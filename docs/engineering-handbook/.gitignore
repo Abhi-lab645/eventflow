@@ -1,0 +1,4 @@
+output/tmp/
+output/qa/*.png
+output/qa/*.log
+__pycache__/
