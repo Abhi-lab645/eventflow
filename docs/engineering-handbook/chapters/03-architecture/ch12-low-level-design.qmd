@@ -1,0 +1,12 @@
+# Chapter 12: Low-Level Design
+
+## 12.1 Backend Component Architecture (C4 Level 3)
+The Express backend modular monolith organizes domain logic across isolated modules:
+
+![C4 Level 3: API Component Architecture](../../diagrams/c4/c4_level3_api_components.svg)
+
+## 12.2 Controller-Service Pattern
+Every API endpoint follows a strict three-layer architectural pattern:
+1. **Route Controller:** Extracts HTTP parameters, validates the request body against a Zod schema from `@eventflow/shared`, extracts the authenticated `SessionPrincipal`, and delegates to the domain service.
+2. **Domain Service:** Implements business logic, performs permission checks via `PolicyEngine`, coordinates state transitions with `StateMachineGuard`, and manages database transactions.
+3. **Data Access Layer:** Executes Prisma queries or raw SQL within `withTenantContext`, applying row locks where necessary.

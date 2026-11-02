@@ -1,0 +1,34 @@
+# Chapter 13: Architecture Patterns
+
+## 13.1 Implemented Patterns
+
+### 1. Modular Monolith
+Rather than introducing distributed microservices overhead, EventFlow groups capabilities into 15 co-located, highly cohesive domain modules (`apps/api/src/modules/`). Each module owns its routes, services, and error definitions, while sharing transactional database access.
+
+### 2. State Machine Guard (`StateMachineGuard`)
+Guarded state transitions prevent invalid lifecycle modifications:
+```typescript
+// Verified in apps/api/src/core/state-machine.service.ts
+export class StateMachineGuard {
+  static transition<TState extends string>(
+    machine: Record<TState, readonly TState[]>,
+    currentState: TState,
+    targetState: TState,
+    context?: string
+  ): void {
+    const allowed = machine[currentState];
+    if (!allowed || !allowed.includes(targetState)) {
+      throw new InvalidStateTransitionError(
+        `Invalid transition from ${currentState} to ${targetState}${context ? ` in ${context}` : ""}`
+      );
+    }
+  }
+}
+```
+
+### 3. Transactional Outbox Pattern
+Domain mutations record outbox events inside the primary database transaction (`outbox_events` table). Asynchronous worker jobs process outbox entries to dispatch email, push alerts, or webhooks without risking dual-write inconsistencies.
+
+### 4. Canonical Lock Ordering
+To prevent deadlocks in complex multi-table workflows (such as event settlement), lock acquisition follows a strictly ordered hierarchy:
+$$\text{Table Lock Order: } \text{public.events} \to \text{public.budgets} \to \text{public.expenses}$$

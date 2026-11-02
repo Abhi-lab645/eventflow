@@ -1,0 +1,11 @@
+# Chapter 11: High-Level Design
+
+## 11.1 Container Architecture (C4 Level 2)
+The runtime containers and transport protocols connecting EventFlow V3 components are detailed below:
+
+![C4 Level 2: Containers Diagram](../../diagrams/c4/c4_level2_containers.svg)
+
+## 11.2 Failure Domains & Trust Boundaries
+1. **Public Edge Boundary:** The browser client operates outside the trusted perimeter. All inputs are treated as untrusted and validated via Zod schemas.
+2. **Server-Side Authorization Boundary:** Web controllers cannot assume user roles. The `IdentityResolver` derives the immutable `SessionPrincipal` directly from the signed cookie.
+3. **Database Tenant Isolation Boundary:** PostgreSQL RLS policies enforce isolation even if application code omits an explicit tenant filter.
