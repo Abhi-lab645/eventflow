@@ -1,0 +1,28 @@
+# Chapter 2: Product Vision and Goals
+
+## 2.1 Mission Statement
+> **EventFlow Mission:** To provide higher-education institutions with an integrated, secure, and verifiable event operating system—unifying discovery, multi-tier faculty governance, conflict-free logistics, tamper-proof ticketing, real-time live operations, and institutional financial settlement into a single, cohesive modern workspace.
+
+## 2.2 System Context Architecture (C4 Level 1)
+EventFlow sits at the operational heart of the university ecosystem, mediating interactions between all campus actors and external infrastructure:
+
+![C4 Level 1: System Context Diagram](../../diagrams/c4/c4_level1_system_context.svg)
+
+## 2.3 Product Strategic Pillars
+
+### Pillar 1: Website-First Operational Independence
+Under the **EventFlow V3 Strategic Development Direction**, the conventional SaaS website operates with **ZERO runtime dependency** on Large Language Model (LLM) inference, agent frameworks, or external AI API keys. Every core event management workflow—from event creation to ticket scanning and ledger reconciliation—is 100% deterministic, backed by PostgreSQL transactions and schema-validated REST APIs.
+
+### Pillar 2: Soft Modern Workspace Aesthetic
+EventFlow rejects cluttered enterprise software defaults and garish multi-colored dashboards in favor of the **EventFlow Soft Modern Workspace** (`DESIGN.md`):
+- **75–80% White/Cloud Surfaces:** Neutral canvas (`#FFFFFF`, `#F6F8F9`, `#F0F3F5`) providing high legibility.
+- **Deep Teal Primary Brand (`#176B63`):** Authoritative, calm primary interactive controls and primary buttons.
+- **Soft Sage Selected Navigation (`#DCEEE5` / `#245C4B`):** Elegant active route indicators.
+- **Selective Pastel Category Accents:** Lavender (`#DCD4F8`), Powder Blue (`#DCE9FA`), Sunset Coral (`#E05828`), Royal Plum (`#71357B`), and Mint Green (`#1B6E4A`).
+- **Permanent Light-Only Architecture:** Explicitly disabled dark-mode toggles to guarantee predictable visual contrast and strict institutional branding.
+
+### Pillar 3: Zero Dead Buttons & Connected Journeys
+Every visible interactive element in the platform must perform a genuine, authenticated, and server-validated operation:
+1. **Zero Dead Buttons:** Every button, tab, modal trigger, or link executes a real API operation, navigation, or accessible dialog.
+2. **End-to-End User Journeys:** Seamless progression from Event Discovery $\to$ Registration $\to$ Waitlist Promotion $\to$ QR Ticket Pass $\to$ Live Check-In $\to$ Verifiable Certificate $\to$ Post-Event Feedback.
+3. **Truthful State Synchronization:** User interfaces never display synthetic optimistic success states before the underlying PostgreSQL transaction has durably committed.

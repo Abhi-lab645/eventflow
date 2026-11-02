@@ -1,0 +1,48 @@
+# Chapter 3: Stakeholders and User Personas
+
+## 3.1 University Role Hierarchy
+EventFlow implements a comprehensive Role-Based Access Control (`RBAC`) architecture. The platform recognizes eight distinct stakeholder personas, each possessing verified permission boundaries:
+
+| Persona | System Role Code | Primary Domain Workspaces | Authoritative Capabilities |
+| :--- | :--- | :--- | :--- |
+| **Platform Administrator** | `SUPERADMIN` | Platform Control Plane | System-wide university onboarding, global configuration, global audit logs |
+| **University Administrator** | `UNIVERSITY_ADMIN` | Institutional Dashboard, Settings | Campus/department management, policy authoring, executive oversight |
+| **Faculty Approver** | `FACULTY_APPROVER` | Approvals & Governance Hub | Reviewing event proposals, signing off on budget thresholds, delegation |
+| **Organizer Lead** | `ORGANIZER_LEAD` | Event Management Workspaces | Drafting proposals, configuring ticketing, managing tasks, submitting expenses |
+| **Finance Officer** | `FINANCE_OFFICER` | University Budgets & Settlement | Disbursing expense funds, ledger audits, final institutional settlement seal |
+| **Event Staff / Volunteer** | `VOLUNTEER` | Live Operations & Check-In Desk | Mobile camera QR ticket scanning, manual attendance marking, incident logging |
+| **Competition Judge** | `JUDGE` | Judging & Scoring Hub | Evaluating team submissions against Rubric Criteria, submitting scores |
+| **Student / Attendee** | `STUDENT` | Discovery, My Passes, Feedback | Event registration, waitlist claims, downloading passes, verifiable certs |
+
+## 3.2 Role Capability & Security Matrix
+
+```
++------------------------------------+---------------+----------------+----------------+----------------+
+| CAPABILITY / DOMAIN                | STUDENT       | ORGANIZER      | FACULTY / DEAN | FINANCE OFFICER|
++------------------------------------+---------------+----------------+----------------+----------------+
+| Public Discovery & Registration    | Full Access   | Full Access    | Full Access    | Full Access    |
+| Event Proposal Submission          | Restricted    | Authorized     | Authorized     | View Only      |
+| Multi-Stage Governance Approval    | Prohibited    | Prohibited     | Authorized     | Threshold Only |
+| Venue & Equipment Reservation      | Prohibited    | Authorized     | Approver       | View Only      |
+| Live Ops QR Scanner                | Prohibited    | Delegated      | View Only      | Prohibited     |
+| Task Management & Kanban Board     | Team Member   | Team Lead      | Oversight      | Prohibited     |
+| Expense Request Submission         | Prohibited    | Authorized     | Approver       | Reviewer       |
+| Expense Disbursement & Ledger      | Prohibited    | Prohibited     | Prohibited     | Authorized     |
+| Final Settlement Reconciliation    | Prohibited    | Prohibited     | Prohibited     | Strict Control |
+| Verifiable Certificate Retrieval   | Recipient     | Creator        | Issuer         | View Only      |
++------------------------------------+---------------+----------------+----------------+----------------+
+```
+
+## 3.3 Persona Workflow Journeys
+
+### 1. Student / Attendee (`Priya Patel`)
+- **Pain Point:** Missing event registration deadlines, waiting in long queues at auditorium entrances, losing paper participation certificates.
+- **Journey:** Logs into portal $\to$ Searches events by category $\to$ Fills dynamic registration form $\to$ Receives encrypted QR pass in `My Tickets` $\to$ Presents pass at entrance $\to$ Downloads cryptographically signed SVG/PDF certificate.
+
+### 2. Event Organizer (`Rohan Mehta`)
+- **Pain Point:** Chasing faculty members across campus for physical proposal signatures, conflicting hall bookings, untracked volunteer tasks.
+- **Journey:** Submits digital event proposal $\to$ Automatic routing to HOD $\to$ Receives digital approval $\to$ Reserves auditorium with real-time conflict checking $\to$ Coordinates volunteers via interactive Kanban task board $\to$ Tracks live check-in numbers.
+
+### 3. Institutional Finance Controller (`Dr. Rajesh Sharma`)
+- **Pain Point:** Lack of receipts, cash advances without documentation, inability to audit final event budgets against institutional ledger accounts.
+- **Journey:** Reviews submitted expense requests $\to$ Verifies attached digital receipts $\to$ Approves disbursement via bank transfer $\to$ Executes automated financial reconciliation with canonical row-level locks $\to$ Permanently seals event ledger.

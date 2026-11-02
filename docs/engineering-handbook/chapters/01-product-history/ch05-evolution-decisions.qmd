@@ -1,0 +1,23 @@
+# Chapter 5: Product Evolution and Engineering Decisions
+
+## 5.1 Major Architectural Pivots
+
+### Pivot 1: AI Copilot $\to$ Website-First Architecture
+- **Initial Assumption:** Conversational AI agents would serve as the primary user interface for campus event management.
+- **Reality Encountered:** University governance requires deterministic, repeatable, and human-auditable outcomes. LLM hallucinations, non-deterministic function calling, and API token latencies proved unacceptable for statutory budget approvals, hall scheduling, and seat allocations.
+- **Architectural Resolution:** Complete freeze of AI development (`AGENTS.md`). The AI codebase was preserved 100% intact for future research, while all 21 core SaaS modules were built as deterministic, Next.js + Express + PostgreSQL web applications.
+
+### Pivot 2: Separation of Duties in Event Settlement
+- **Initial Design:** Event Organizer Leads were permitted to trigger final event settlement.
+- **Security Audit Finding:** In audit Section 6 of Prompt 86, allowing event organizers to certify their own financial ledger violated institutional internal control standards (GAAP / GASB).
+- **Remediation:** Removed `ORGANIZER_LEAD` from final settlement authority in `event-settlement.service.ts`. Settlement finalization strictly requires `FINANCE_OFFICER`, `UNIVERSITY_ADMIN`, or verified `finance.settle` permission. Non-authorized roles attempting settlement trigger a 403 `UnauthorizedPostEventActionError`.
+
+### Pivot 3: Concurrency Coordination & Stale Snapshot Settlement Protection
+- **Initial Design:** Financial reconciliation was calculated prior to opening the database settlement transaction.
+- **Concurrency Risk:** Under high concurrency, an expense debit could commit between the reconciliation calculation and the status transition, resulting in unallocated ledger variance.
+- **Remediation:** Engineered `reconcileEventFinancesWithTx` inside the active transaction. Enforced canonical row-level locking order (`SELECT ... FOR UPDATE` on `events` followed by `budgets`), preventing race conditions with in-flight debit entries.
+
+### Pivot 4: Financial Accounting Terminology Precision
+- **Initial Design:** Section 1 of the settlement workspace was labeled "Institutional Balance Sheet".
+- **Accounting Defect:** An event reconciliation statement accounts for event revenues, allocated grants, and incurred expenses. A "Balance Sheet" represents cumulative institutional assets, liabilities, and equity.
+- **Remediation:** Re-labeled the workspace to **"Event Financial Summary & Settlement Reconciliation"** (*"Verified income and expense reconciliation extracted directly from authoritative transaction records"*), matching GAAP university accounting conventions.
