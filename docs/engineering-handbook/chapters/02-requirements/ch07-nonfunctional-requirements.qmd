@@ -1,0 +1,25 @@
+# Chapter 7: Nonfunctional Requirements
+
+## 7.1 Nonfunctional Architecture Overview
+Nonfunctional requirements define the quality attributes, security boundaries, and operational constraints governing EventFlow V3.
+
+| Quality Dimension | Architecture Specification | Verification Standard |
+| :--- | :--- | :--- |
+| **NFR-SEC-01: Multi-Tenant Isolation** | Strict PostgreSQL Row-Level Security (`RLS`) on all 125 institutional tables. | Zero cross-tenant data access across 30 SQL migrations. |
+| **NFR-SEC-02: Separation of Duties** | Role-Based Access Control (`RBAC`) enforced at API and domain service tiers. | Organizer leads cannot finalize financial settlements. |
+| **NFR-PERF-01: API Response Latency** | P95 latency $< 150\text{ ms}$ for standard read operations; $< 300\text{ ms}$ for transactional writes. | Monitored via Pino HTTP structured logs. |
+| **NFR-PERF-02: Frontend Bundle Efficiency** | Modern tree-shaken Next.js build; shared JavaScript bundle $\le 105\text{ kB}$. | Verified at $103\text{ kB}$ in production build. |
+| **NFR-REL-01: Transactional Consistency** | Strict ACID guarantees on all resource commitments using `SELECT ... FOR UPDATE`. | Validated under simulated concurrency race conditions. |
+| **NFR-AVAIL-01: Service Availability** | Architecture designed for 99.9% uptime during peak campus festival windows. | Stateless containerized API pods behind load balancers. |
+| **NFR-ACC-01: Accessibility Standards** | WCAG 2.2 AA compliance; contrast ratio $\ge 4.5:1$; keyboard navigability. | Tested across modal dialogs, tabbars, and forms. |
+| **NFR-OBS-01: Structured Observability** | Structured JSON logging with `correlation_id` injection across all HTTP requests. | Implemented via `pinoHttp` and `AuditLog` domain events. |
+| **NFR-RESP-01: Responsive Multi-Device Support** | Flawless rendering across 390px (mobile), 1024px (tablet), and 1440px (desktop). | Browser QA verified: `hasWindowOverflow: false` at 390px. |
+
+## 7.2 Security & Multi-Tenancy Invariants
+1. **Zero Client-Supplied Tenant IDs:** Client request payloads or URL parameters cannot override the tenant context. Tenant identity is derived exclusively from the authenticated `SessionPrincipal` extracted from signed HTTP-only session cookies.
+2. **PostgreSQL Session Context Binding:** Every database operation in a multi-tenant domain executes within `withTenantContext`:
+   ```sql
+   SET LOCAL app.current_university_id = $1;
+   SET LOCAL app.current_user_id = $2;
+   ```
+3. **Defense-in-Depth:** In addition to database RLS, application domain services validate membership ownership, ensuring security remains intact even if an unprivileged database connection is established.

@@ -1,0 +1,103 @@
+# Chapter 6: Functional Requirements
+
+## 6.1 Requirements Engineering Methodology
+Functional requirements for EventFlow V3 were extracted directly from authoritative codebase implementations: Prisma schema definitions, Express route controllers, domain service methods, and automated Vitest suites.
+
+Each requirement is assigned a deterministic identifier (`REQ-xxx`), categorized across functional modules, linked to related database models and API endpoints, and classified using the **Evidence and Truthfulness Policy**:
+- **VERIFIED IMPLEMENTED:** Code exists and automated test execution confirms runtime correctness.
+- **IMPLEMENTED BUT UNVERIFIED:** Source code exists but unit/integration tests are pending.
+- **PARTIALLY IMPLEMENTED:** Partial implementation exists; full integration incomplete.
+- **MOCKED / SIMULATED:** Simulated or stubbed behavior.
+
+## 6.2 Module-by-Module Functional Inventory
+
+### Module 01: University, Identity & Authentication
+- **REQ-001: Multi-Tenant University Workspaces**
+  - *Purpose:* Logical segregation of university campuses, academic terms, and departments.
+  - *Actors:* `SUPERADMIN`, `UNIVERSITY_ADMIN`
+  - *Models:* `University`, `Campus`, `Department`, `AcademicTerm`
+  - *APIs:* `POST /api/v1/auth/universities`, `GET /api/v1/academic-calendar`
+  - *Status:* **VERIFIED IMPLEMENTED** (Tests: `apps/api/test/modules/auth.service.test.ts`)
+- **REQ-002: Secure Cookie Session Management**
+  - *Purpose:* Stateless JWT session exchange converted to stateful, revocable database session tokens.
+  - *Actors:* All users
+  - *Models:* `User`, `UserSession`, `UniversityMembership`
+  - *APIs:* `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `GET /api/v1/auth/me`
+  - *Status:* **VERIFIED IMPLEMENTED**
+
+### Module 03: Event Lifecycle & Scheduling
+- **REQ-003: Deterministic Event State Machine**
+  - *Purpose:* Guarded lifecycle transitions from `DRAFT` $\to$ `PROPOSED` $\to$ `APPROVED` $\to$ `PUBLISHED` $\to$ `REGISTRATION_OPEN` $\to$ `ONGOING` $\to$ `COMPLETED`.
+  - *Actors:* `ORGANIZER_LEAD`, `FACULTY_APPROVER`
+  - *Models:* `Event`, `EventProposal`, `ProposalVersion`, `EventScheduleItem`
+  - *APIs:* `POST /api/v1/events`, `PATCH /api/v1/events/:id/status`, `GET /api/v1/events`
+  - *Status:* **VERIFIED IMPLEMENTED** (Tests: `apps/api/test/modules/event-lifecycle.test.ts`)
+- **REQ-004: Event Collision & Conflict Detection**
+  - *Purpose:* Preventing concurrent scheduling overlaps across academic terms, venues, and required resources.
+  - *Actors:* `ORGANIZER_LEAD`, `FACULTY_APPROVER`
+  - *Models:* `Event`, `AcademicCalendarEvent`, `VenueBooking`
+  - *Status:* **VERIFIED IMPLEMENTED**
+
+### Module 04: Governance & Multi-Stage Approvals
+- **REQ-005: Multi-Tier Approval Policies**
+  - *Purpose:* Sequential or parallel administrative approval chains based on event category or budget thresholds.
+  - *Actors:* `FACULTY_APPROVER`, `UNIVERSITY_ADMIN`
+  - *Models:* `ApprovalPolicy`, `ApprovalPolicyStep`, `ApprovalRequest`, `ApprovalDecision`
+  - *APIs:* `GET /api/v1/approvals`, `POST /api/v1/approvals/:id/decide`
+  - *Status:* **VERIFIED IMPLEMENTED**
+
+### Module 06: Finance, Budgeting & Expenses
+- **REQ-006: Hierarchical Event Budget Allocations**
+  - *Purpose:* Tracking category-level budget allocations, revisions, and remaining balances in Paise.
+  - *Actors:* `ORGANIZER_LEAD`, `FINANCE_OFFICER`
+  - *Models:* `Budget`, `BudgetItem`, `BudgetRevision`
+  - *APIs:* `GET /api/v1/events/:id/budget`, `POST /api/v1/events/:id/budget/revisions`
+  - *Status:* **VERIFIED IMPLEMENTED**
+- **REQ-007: Expense Requests & Receipt Management**
+  - *Purpose:* Reimbursable and direct vendor payment requests backed by uploaded digital receipt verification.
+  - *Actors:* `ORGANIZER_LEAD`, `FINANCE_OFFICER`
+  - *Models:* `ExpenseRequest`, `Expense`, `ExpenseReceipt`, `FinancialTransaction`
+  - *APIs:* `POST /api/v1/events/:id/expenses`, `POST /api/v1/events/:id/expenses/:id/receipts`
+  - *Status:* **VERIFIED IMPLEMENTED**
+
+### Module 08: Registration, Capacity & QR Ticketing
+- **REQ-008: Atomic Registration Capacity Enforcement**
+  - *Purpose:* Enforcing strict maximum attendee ceilings using database row-level locking (`SELECT ... FOR UPDATE`).
+  - *Actors:* `STUDENT`
+  - *Models:* `Registration`, `Ticket`, `WaitlistEntry`
+  - *APIs:* `POST /api/v1/events/:id/registrations`
+  - *Status:* **VERIFIED IMPLEMENTED** (Tests: `apps/api/test/modules/registration-concurrency.test.ts`)
+- **REQ-009: Automated FIFO Waitlist Promotion**
+  - *Purpose:* Queueing overflow registrants and offering seats automatically upon cancellation with a 24-hour expiry window.
+  - *Actors:* `STUDENT`, `SYSTEM`
+  - *Models:* `WaitlistEntry`, `Registration`
+  - *APIs:* `POST /api/v1/events/:id/waitlist/accept`
+  - *Status:* **VERIFIED IMPLEMENTED**
+- **REQ-010: QR Code Generation & Mobile Camera Scanning**
+  - *Purpose:* Unique encrypted ticket code generation and sub-second volunteer camera scanning.
+  - *Actors:* `VOLUNTEER`, `STUDENT`
+  - *Models:* `Ticket`, `AttendanceRecord`
+  - *APIs:* `POST /api/v1/events/:id/attendance/scan`
+  - *Status:* **VERIFIED IMPLEMENTED**
+
+### Module 11: Competitions, Judging & Leaderboards
+- **REQ-011: Multi-Criterion Rubric Scoring**
+  - *Purpose:* Anonymous or assigned judge scoring across weighted rubric criteria with real-time leaderboard aggregation.
+  - *Actors:* `JUDGE`, `ORGANIZER_LEAD`
+  - *Models:* `JudgingRubric`, `RubricCriterion`, `Submission`, `Score`, `ScoreItem`, `Result`
+  - *APIs:* `POST /api/v1/events/:id/judging/scores`, `GET /api/v1/events/:id/judging/leaderboard`
+  - *Status:* **VERIFIED IMPLEMENTED**
+
+### Module 12: Post-Event Analytics & Settlement
+- **REQ-012: Cryptographically Verifiable Digital Certificates**
+  - *Purpose:* Automated certificate issuance with unique verification tokens and public verification routes (`/verify/:token`).
+  - *Actors:* `STUDENT`, `ORGANIZER_LEAD`
+  - *Models:* `CertificateTemplate`, `Certificate`
+  - *APIs:* `POST /api/v1/events/:id/certificates/issue`, `GET /api/v1/certificates/verify/:token`
+  - *Status:* **VERIFIED IMPLEMENTED**
+- **REQ-013: Authoritative Financial Settlement & Ledger Seal**
+  - *Purpose:* Institutional financial reconciliation enforcing separation of duties (`FINANCE_OFFICER` only) with row-level locks.
+  - *Actors:* `FINANCE_OFFICER`, `UNIVERSITY_ADMIN`
+  - *Models:* `EventSettlement`, `Budget`, `Expense`
+  - *APIs:* `POST /api/v1/events/:id/settlement/finalize`
+  - *Status:* **VERIFIED IMPLEMENTED** (Tests: `apps/api/test/modules/post-event-reports.concurrency.test.ts`)
