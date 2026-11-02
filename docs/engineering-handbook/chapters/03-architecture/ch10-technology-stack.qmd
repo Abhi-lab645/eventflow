@@ -1,0 +1,18 @@
+# Chapter 10: Technology Stack
+
+## 10.1 Verified Package Inventory
+Every technology utilized within EventFlow V3 has been verified against the workspace package manifests (`package.json`, `pnpm-lock.yaml`):
+
+| Technology | Verified Version | Monorepo Scope | Technical Rationale |
+| :--- | :--- | :--- | :--- |
+| **Next.js** | `15.5.29` | `apps/web` | Server-Side Rendering (SSR), App Router layout nesting, route grouping, fast page transitions. |
+| **React** | `19.0.0` | `apps/web` | Modern React Hooks (`useActionState`, `useOptimistic`), concurrent rendering primitives. |
+| **Tailwind CSS** | `3.4.1` | `apps/web` | Utility-first styling paired with design tokens (`eventflow-v3-tokens.css`). |
+| **Express.js** | `4.21.2` | `apps/api` | Battle-tested HTTP routing, middleware composability, robust streaming support. |
+| **Prisma ORM** | `5.22.0` | `packages/db` | Type-safe schema definition, automated SQL migrations, custom client extensions. |
+| **PostgreSQL** | `16.4` | Infrastructure | Industry-standard relational integrity, native Row-Level Security (`RLS`), ACID locks. |
+| **Redis** | `7.2` | Infrastructure | High-performance distributed key-value cache, session verification, rate limits. |
+| **Zod** | `3.23.8` | `packages/shared` | Runtime schema validation, symmetric DTO enforcement between frontend and backend. |
+| **Vitest** | `3.2.7` | All packages | Fast, ES-module native test runner supporting unit, concurrency, and DOM tests. |
+| **TypeScript** | `5.7.2` | Monorepo-wide | End-to-end static typing, strict null checks, shared DTO interfaces. |
+| **Turborepo** | `2.3.3` | Root workspace | Monorepo task orchestration, pipeline parallelization, build artifact caching. |

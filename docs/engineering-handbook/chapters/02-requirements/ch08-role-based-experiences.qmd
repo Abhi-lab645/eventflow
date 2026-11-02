@@ -1,0 +1,74 @@
+# Chapter 8: Role-Based Product Experiences
+
+## 8.1 Persona Navigation Workspaces
+EventFlow V3 tailors the user experience to the authenticated user's active membership role:
+
+![End-to-End Event Lifecycle Flow](../../diagrams/data-flow/df_event_creation_to_closure.svg)
+
+## 8.2 End-to-End Workflow Specifications
+
+### Workflow WF-01: Event Creation & Faculty Approval Chain
+```
+[Organizer Lead]            [Express API]               [Faculty Approver]          [Postgres Database]
+       |                          |                             |                            |
+       |--- POST /api/v1/events ->|                             |                            |
+       |    (Draft Payload)       |--- INSERT Event(DRAFT) ---->|                            |---> Record Created
+       |                          |                             |                            |
+       |--- POST /proposals ----->|                             |                            |
+       |    (Submit Proposal)     |--- StateMachineGuard ------>|                            |---> Event(UNDER_REVIEW)
+       |                          |    INSERT ApprovalRequest   |                            |---> Step Assigned
+       |                          |                             |<-- Notification (In-App) --|
+       |                          |                             |                            |
+       |                          |<-- POST /approvals/decide --|                            |
+       |                          |    (Decision: 'APPROVE')    |--- UPDATE Event(APPROVED)->|---> Record Sealed
+       |<-- Proposal Approved ----|                             |                            |
+```
+
+### Workflow WF-02: Ticket Registration & Capacity Locking
+```
+[Student Attendee]          [Registration API]          [Postgres Engine]           [Waitlist Queue]
+       |                             |                          |                           |
+       |--- POST /registrations ---->|                          |                           |
+       |                             |-- BEGIN TRANSACTION ---->|                           |
+       |                             |-- SELECT FOR UPDATE ---->| (Row locked)              |
+       |                             |   Check: Count < MaxCap  |                           |
+       |                             |                          |                           |
+       | [Case A: Capacity Available]|                          |                           |
+       |                             |-- INSERT Registration -->|                           |
+       |                             |-- INSERT Ticket (QR) --->|                           |
+       |                             |-- COMMIT --------------->| (Committed)               |
+       |<-- 201 Created (QR Pass) ---|                          |                           |
+       |                             |                          |                           |
+       | [Case B: Capacity Full]     |                          |                           |
+       |                             |-- INSERT WaitlistEntry ->|                           |---> Enqueued (FIFO)
+       |<-- 200 OK (Waitlisted) -----|                          |                           |
+```
+
+### Workflow WF-03: Live Operations QR Check-In
+```
+[Volunteer / Scanner]       [Attendance API]            [Postgres Database]
+       |                            |                           |
+       |--- Camera Scans QR Code -->|                           |
+       |    POST /attendance/scan   |-- BEGIN TRANSACTION ----->|
+       |    { ticketCode }          |-- SELECT Ticket FOR UPDATE|
+       |                            |   Verify: status='ACTIVE' |
+       |                            |-- UPDATE Ticket(USED) --->|
+       |                            |-- INSERT AttendanceRecord>|
+       |                            |-- COMMIT ---------------->|
+       |<-- 200 OK (Verified Green)-|                           |
+```
+
+### Workflow WF-04: Institutional Financial Settlement
+```
+[Finance Officer]           [Settlement Service]        [Postgres Engine]
+       |                             |                          |
+       |--- POST /settlement/finalize|                          |
+       |    (Must have FINANCE role) |-- Lock Events FOR UPDATE>|
+       |                             |-- Lock Budgets FOR UPDATE|
+       |                             |-- reconcileEventFinances |
+       |                             |   Verify Income == Exp+Bal
+       |                             |   Verify Zero Pending Reqs
+       |                             |-- UPDATE Settlement(SETTLED)
+       |                             |-- Event -> COMPLETED --->|
+       |<-- 200 OK (Permanently Sealed)                         |
+```

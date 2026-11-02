@@ -1,0 +1,33 @@
+# Chapter 9: Architecture Overview
+
+## 9.1 System Boundary and Topography
+EventFlow V3 is engineered as a multi-tenant, website-first SaaS platform designed to scale across collegiate institutions. The architecture balances strict data isolation with cohesive modular engineering:
+
+![C4 Level 1: System Context](../../diagrams/c4/c4_level1_system_context.svg)
+
+## 9.2 Logical Layering
+The platform adheres to a disciplined 4-tier logical structure:
+
+```
++-------------------------------------------------------------------------+
+| PRESENTATION TIER                                                       |
+| Next.js 15 App Router | React 19 | Tailwind CSS | Soft Modern Workspace |
++-------------------------------------------------------------------------+
+                                    | HTTPS / REST / SSE
++-------------------------------------------------------------------------+
+| APPLICATION & DOMAIN TIER                                               |
+| Express.js 4 Modular Monolith | IdentityResolver | StateMachineGuard    |
+| 15 Domain Service Modules | Zod Schema Validation Contracts             |
++-------------------------------------------------------------------------+
+                                    | Prisma ORM / SQL Client
++-------------------------------------------------------------------------+
+| DATA PERSISTENCE & CONCURRENCY TIER                                     |
+| PostgreSQL 16 with Row-Level Security (RLS) | ACID Transactions        |
+| Canonical Row Locks (SELECT FOR UPDATE) | Transactional Outbox          |
++-------------------------------------------------------------------------+
+                                    | TCP / In-Memory
++-------------------------------------------------------------------------+
+| CACHE & STORAGE TIER                                                    |
+| Redis 7 (In-Memory Key-Value) | Local / S3 File Storage Adapter         |
++-------------------------------------------------------------------------+
+```
