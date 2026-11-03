@@ -1,0 +1,14 @@
+# Chapter 25: Event Management Services
+
+## 25.1 Event Lifecycle Service Implementation
+The `EventService` (`apps/api/src/modules/03-events/event.service.ts`) manages event creation, schedule sequencing, session definitions, and visibility.
+
+### Guarded Event Status Transitions
+The state transitions are enforced via `StateMachineGuard`:
+- `DRAFT` $\to$ `PROPOSED` (Triggered by proposal submission)
+- `PROPOSED` $\to$ `APPROVED` (Triggered by faculty approval)
+- `APPROVED` $\to$ `PUBLISHED` (Triggered by public publishing)
+- `PUBLISHED` $\to$ `REGISTRATION_OPEN` (Triggered by registration window)
+- `REGISTRATION_OPEN` $\to$ `REGISTRATION_CLOSED` (Capacity reached or time closed)
+- `REGISTRATION_CLOSED` $\to$ `ONGOING` (Event start time reached)
+- `ONGOING` $\to$ `COMPLETED` (Post-event settlement finalization)

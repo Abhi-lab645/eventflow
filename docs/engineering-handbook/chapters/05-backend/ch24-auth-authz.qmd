@@ -1,0 +1,27 @@
+# Chapter 24: Authentication and Authorization
+
+## 24.1 Session-Based Cookie Authentication
+EventFlow V3 uses signed, HTTP-only, secure cookies for session persistence:
+
+![Session Authentication Flow](../../diagrams/sequence/seq_session_auth_login.svg)
+
+### Key Security Invariants
+1. **HttpOnly & Secure:** The `eventflow_session` cookie cannot be read by browser JavaScript, completely mitigating Cross-Site Scripting (XSS) token theft.
+2. **SameSite=Lax:** Prevents Cross-Site Request Forgery (CSRF) on cross-origin requests.
+3. **Session Revocation:** Logout deletes the active session in `user_sessions`, instantly invalidating access across all devices.
+
+## 24.2 The SessionPrincipal Contract
+Every authenticated request is injected with a strongly typed `SessionPrincipal`:
+```typescript
+export interface SessionPrincipal {
+  userId: string;
+  universityId: string;
+  membershipId: string;
+  campusId?: string | null;
+  departmentId?: string | null;
+  roles: string[];
+  permissions: string[];
+  isSuperadmin: boolean;
+}
+```
+Domain services extract tenant context exclusively from the `SessionPrincipal`, guaranteeing complete immunity from client ID manipulation.
