@@ -1,0 +1,8 @@
+# Chapter 32: Agent Lifecycle and Execution
+
+## 32.1 Execution Pipeline
+1. **User Message Ingestion:** Stored in `messages` table with sender type `USER`.
+2. **Context Assembly:** `ContextBuilder` gathers recent conversation history, user memberships, and active event context.
+3. **Intent Detection & Routing:** Model determines which specialist and tools are required.
+4. **Risk Evaluation:** `PolicyEngine` checks the tool's `RiskTier` (`T0` through `T3`).
+5. **Execution or Confirmation:** Read-only (`T0`) tools execute immediately. State-changing (`T2`/`T3`) tools generate an `AgentConfirmation` record and suspend execution until the human user confirms.

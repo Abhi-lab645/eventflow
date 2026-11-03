@@ -1,0 +1,9 @@
+# Chapter 33: AI Memory Architecture
+
+## 33.1 Multi-Scope Memory Model
+The `agent_memories` table partitions stored facts across three isolated scopes:
+- **TENANT Scope:** Institutional guidelines, university curfew hours, standard vendor lists.
+- **EVENT Scope:** Specific theme details, target participant limits, budget ceilings.
+- **USER Scope:** User preferences, past event roles, preferred communication channels.
+
+Every memory query enforces tenant isolation to prevent memory leakage across universities.

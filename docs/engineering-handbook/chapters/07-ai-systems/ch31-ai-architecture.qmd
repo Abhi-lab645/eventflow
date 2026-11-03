@@ -1,0 +1,12 @@
+# Chapter 31: AI Architecture
+
+## 31.1 Subsystem Architecture
+The conversational agent architecture incorporates multi-tier agent routing and strict tool sandboxing:
+
+![AI Agent Runtime Sequence](../../diagrams/sequence/seq_ai_agent_runtime_invocation.svg)
+
+### Core Components
+1. **LlmGateway (`apps/api/src/core/llm-gateway.ts`):** Provider-agnostic abstraction supporting Ollama (local `qwen2.5:7b`), Gemini API, OpenRouter, and a deterministic `MockLlmGateway`.
+2. **IntentRouter (`apps/api/src/core/intent-router.ts`):** Classifies user input into structured domain intents using Zod schemas.
+3. **SpecialistRegistry:** Registers specialized agents (Event Planner, Logistics Coordinator, Budget Analyst).
+4. **ToolRegistry (`apps/api/src/core/tool-registry.ts`):** Exposes validated tools with strict risk tier categorization.
