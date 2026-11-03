@@ -1,0 +1,13 @@
+# Chapter 26: Other Backend Domains
+
+## 26.1 Logistics & Resource Management
+`LogisticsService` (`apps/api/src/modules/07-logistics/`) manages auditorium bookings and equipment assets. It prevents double-bookings through PostgreSQL exclusion constraints and transactional checks.
+
+## 26.2 Governance & Approval Policies
+`GovernanceService` (`apps/api/src/modules/04-governance/`) evaluates multi-step approval workflows. Approvals support delegation, where a faculty approver can assign temporary sign-off authority to a colleague during leave.
+
+## 26.3 Live Operations & Incidents
+`LiveOpsService` (`apps/api/src/modules/10-liveops/`) powers the event command center. It tracks real-time checklists, broadcast status updates, and severity-categorized operational incidents (`LOW`, `MEDIUM`, `HIGH`, `CRITICAL`).
+
+## 26.4 Competition Judging & Results
+`JudgingService` (`apps/api/src/modules/11-judging/`) coordinates hackathons and competitions. It manages rubric criteria, judge scoring assignments, score item persistence, and automatic leaderboard rank calculations.

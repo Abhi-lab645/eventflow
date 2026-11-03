@@ -1,0 +1,9 @@
+# Chapter 30: AI Product Vision
+
+## 30.1 Autonomous Event Orchestration Vision
+The original vision of EventFlow included an intelligent conversational Copilot capable of assisting student organizers in drafting event timelines, generating budget models based on historical benchmarks, checking hall feasibility, and routing approval dossiers.
+
+## 30.2 The Freeze Rationale
+Under the **EventFlow V3 Strategic Agreement**, AI development was **COMPLETELY FROZEN**.
+- **Reason:** University governance requires deterministic, legally binding decisions. Allowing an LLM to directly alter database states or bypass approval thresholds introduced unacceptable hallucination risks.
+- **Current State:** The entire AI agent infrastructure remains preserved in the repository (`apps/api/src/core/`, `apps/api/src/modules/13-agent/`) for future research, while all operational workflows run deterministically.
