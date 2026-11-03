@@ -1,0 +1,27 @@
+# Chapter 22: Backend Architecture
+
+## 22.1 Modular Monolith Layout
+The backend application resides in `apps/api/src/`. It is structured into 15 domain modules:
+
+```
+apps/api/src/
+├── core/                   # Cross-cutting runtime, auth, state machines, policy engine
+├── modules/
+│   ├── 00-public/          # Unauthenticated discovery & university slug endpoints
+│   ├── 01-identity/        # Auth, session, password reset, profile, memberships
+│   ├── 02-organization/    # Roles, permissions, clubs, committees
+│   ├── 03-events/          # Events CRUD, schedules, sessions, proposals, tags
+│   ├── 04-dashboard/       # Role-based dashboard analytics & KPI aggregations
+│   ├── 04-governance/      # Approval policies, steps, requests, decisions
+│   ├── 05-teams/           # Event teams, volunteer staff, Kanban tasks, checklists
+│   ├── 06-finance/         # Budgets, budget items, expense requests, receipts, ledger
+│   ├── 07-logistics/       # Venues, equipment inventory, bookings, asset check-out
+│   ├── 08-registration/    # Registration forms, answers, tickets, waitlists, attendance
+│   ├── 09-comms/           # Announcements, delivery channels, notifications, SSE
+│   ├── 10-liveops/         # Event readiness checklists, incidents, live status broadcasts
+│   ├── 11-judging/         # Judging rubrics, submissions, scoring, leaderboards
+│   ├── 12-post-event/      # Executive reports, feedback forms, certificates, settlements
+│   ├── 13-agent/           # AI Copilot conversation runtime (frozen)
+│   └── 14-infra/           # Signed URL file upload/download, storage adapters
+└── server.ts               # Express application initialization & router mounting
+```

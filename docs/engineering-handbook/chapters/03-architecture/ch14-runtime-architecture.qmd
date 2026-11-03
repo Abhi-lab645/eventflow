@@ -1,0 +1,40 @@
+# Chapter 14: Runtime Architecture
+
+## 14.1 Process Lifecycle & Startup Sequence
+1. **Environment Initialization:** `apps/api/src/env.ts` validates required environment variables (`DATABASE_URL`, `JWT_SECRET`, `PORT`).
+2. **Database Connection Verification:** Prisma client initializes connection pool and verifies database connectivity.
+3. **Middleware Registration:** Express attaches Pino logging, CORS, cookie parser, and JSON body parser.
+4. **Router Mounting:** 15 modular routers mounted at `/api` and `/api/v1`.
+5. **Server Listening:** Express binds to port 4000; signals readiness.
+
+## 14.2 Request Processing Pipeline
+```
+[Client HTTP Request]
+        |
+        v
+[1. correlationIdMiddleware] ----> Injects unique UUID into req.headers['x-correlation-id']
+        |
+        v
+[2. httpLoggingMiddleware] ------> Pino HTTP structured request log
+        |
+        v
+[3. corsMiddleware] -------------> Validates Origin against ALLOWED_ORIGINS
+        |
+        v
+[4. cookieParser] ---------------> Extracts signed session cookies
+        |
+        v
+[5. IdentityResolver] -----------> Derives SessionPrincipal (userId, universityId, roles)
+        |
+        v
+[6. Domain Router] --------------> Validates Zod schema DTO
+        |
+        v
+[7. Domain Service] -------------> withTenantContext(principal, async (tx) => ...)
+        |
+        v
+[8. PostgreSQL Engine] ----------> RLS filtering & ACID transaction
+        |
+        v
+[9. JSON Response] --------------> HTTP 200/201/400/403/500 formatted output
+```
