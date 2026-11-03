@@ -1,0 +1,14 @@
+# Chapter 34: Tools, Permissions and Safety
+
+## 34.1 Risk Tier Classification (T0 – T3)
+EventFlow categorizes all agent tools into four deterministic safety tiers:
+
+| Risk Tier | Definition | Examples | Execution Guard |
+| :--- | :--- | :--- | :--- |
+| **T0 (Read-Only)** | Safe read queries with zero state mutations. | `get_event_schedule`, `check_venue_availability` | Immediate execution. |
+| **T1 (Reversible Low-Risk)** | Minor updates easily undone by user. | `update_draft_description`, `add_event_tag` | Executed with audit log entry. |
+| **T2 (Shared Commitments)** | Resource commitments affecting other campus actors. | `reserve_venue`, `submit_event_proposal` | **Requires Human Confirmation** (`AgentConfirmation`). |
+| **T3 (Destructive / Financial)** | Money transfers, budget changes, permanent deletions. | `approve_expense_request`, `finalize_settlement` | **Strict Human Decision Only** (Agent cannot execute). |
+
+## 34.2 Prompt Injection & Untrusted Content Defenses
+All user messages and retrieved memory payloads are treated as untrusted text. Tools are executed strictly via typed JSON parameters validated by Zod; agents never execute raw SQL, shell commands, or arbitrary code.

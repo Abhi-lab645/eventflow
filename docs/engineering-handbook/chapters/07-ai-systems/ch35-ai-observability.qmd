@@ -1,0 +1,9 @@
+# Chapter 35: AI Observability, Evaluation and Cost
+
+## 35.1 Quotas & Token Caps
+Institutional usage is capped via `TenantAiQuota`:
+- `dailyTokenLimit`: Standard ceiling of 1,000,000 tokens/day.
+- `dailySpendCapPaise`: Financial ceiling in Paise.
+- `hardStopEnabled`: When true, rejects LLM invocations once the ceiling is reached, preventing surprise API billing.
+
+Execution telemetry (prompt tokens, completion tokens, latency) is permanently recorded in `agent_runs`.
