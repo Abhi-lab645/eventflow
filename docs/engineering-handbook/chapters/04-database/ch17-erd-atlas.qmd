@@ -1,0 +1,46 @@
+# Chapter 17: Complete ERD Atlas
+
+## 17.1 Domain ERD Catalog
+Every functional subsystem in EventFlow V3 features a dedicated Entity-Relationship Diagram derived from the authoritative schema:
+
+### Module 01: Identity, Workspaces & Memberships
+![Module 01 ERD](../../diagrams/erd/erd_mod01_identity.svg)
+
+### Module 02: Roles, Permissions & Organization
+![Module 02 ERD](../../diagrams/erd/erd_mod02_organization.svg)
+
+### Module 03: Event Planning & Scheduling
+![Module 03 ERD](../../diagrams/erd/erd_mod03_events.svg)
+
+### Module 04: Administrative Governance & Approvals
+![Module 04 ERD](../../diagrams/erd/erd_mod04_governance.svg)
+
+### Module 05: Teams, Volunteers & Task Kanban
+![Module 05 ERD](../../diagrams/erd/erd_mod05_teams_tasks.svg)
+
+### Module 06: Budgets, Expenses & Financial Ledger
+![Module 06 ERD](../../diagrams/erd/erd_mod06_finance.svg)
+
+### Module 07: Logistics, Venues & Asset Inventory
+![Module 07 ERD](../../diagrams/erd/erd_mod07_logistics.svg)
+
+### Module 08: Registrations, Passes & Attendance
+![Module 08 ERD](../../diagrams/erd/erd_mod08_registration_ticketing.svg)
+
+### Module 09: Communications & Notifications
+![Module 09 ERD](../../diagrams/erd/erd_mod09_communications.svg)
+
+### Module 10: Live Operations & Incidents
+![Module 10 ERD](../../diagrams/erd/erd_mod10_liveops.svg)
+
+### Module 11: Competitions & Rubric Judging
+![Module 11 ERD](../../diagrams/erd/erd_mod11_judging.svg)
+
+### Module 12: Post-Event Analytics, Certificates & Settlement
+![Module 12 ERD](../../diagrams/erd/erd_mod12_post_event.svg)
+
+### Module 13: AI Copilot System (Frozen Architecture)
+![Module 13 ERD](../../diagrams/erd/erd_mod13_ai_agent.svg)
+
+### Module 14: Security, Audit Logging & Infrastructure
+![Module 14 ERD](../../diagrams/erd/erd_mod14_security_audit.svg)
