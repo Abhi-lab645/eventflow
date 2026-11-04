@@ -1,0 +1,9 @@
+# Chapter 42: Reliability Engineering
+
+## 42.1 Service Level Objectives (SLOs)
+| Service Objective | Target | Measurement Method |
+| :--- | :--- | :--- |
+| **API Availability** | 99.9% Uptime | HTTP 2xx/3xx ratio on `/health` and core API endpoints. |
+| **P95 Read Latency** | $< 150\text{ ms}$ | Time from request receipt to response stream completion. |
+| **P95 Write Latency** | $< 300\text{ ms}$ | Database transactional write duration under lock. |
+| **Ticket Scan Latency**| $< 200\text{ ms}$ | End-to-end QR scan verification and attendance commit. |

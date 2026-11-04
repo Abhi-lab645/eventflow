@@ -1,0 +1,12 @@
+# Chapter 43: Production Monitoring
+
+## 43.1 Structured Telemetry Pipeline
+The observability pipeline routes structured metrics, application logs, and security audits:
+
+![Observability Pipeline](../../diagrams/data-flow/df_observability_pipeline.svg)
+
+Every log entry emitted by `pinoHttp` includes:
+- `correlation_id`: Unique trace ID shared across frontend and backend.
+- `university_id`: Tenant context for multi-tenant analytics.
+- `user_id`: Authenticated actor.
+- `duration_ms`: Execution latency in milliseconds.

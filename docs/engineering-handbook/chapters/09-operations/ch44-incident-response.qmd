@@ -1,0 +1,17 @@
+# Chapter 44: Incident Response and Disaster Recovery
+
+## 44.1 Emergency Runbooks
+
+### Runbook 1: PostgreSQL Connection Pool Saturation
+- **Symptom:** API logs indicate `Timed out fetching connection from pool`.
+- **Mitigation:**
+  1. Inspect active connection count: `SELECT count(*) FROM pg_stat_activity;`
+  2. Increase pool size in `packages/db/src/client.ts` (`connection_limit=50`).
+  3. Verify connection pooler (e.g. PgBouncer) configuration.
+
+### Runbook 2: Financial Ledger Variance Detected
+- **Symptom:** `reconcileEventFinancesWithTx` throws `DiscrepancyDetectedError`.
+- **Mitigation:**
+  1. Query event settlement record: `SELECT * FROM event_settlements WHERE event_id = $1;`
+  2. Identify unrecorded or disputed expense receipts: `SELECT * FROM expenses WHERE event_id = $1 AND status != 'SETTLED';`
+  3. Re-run reconciliation check under transaction lock.
