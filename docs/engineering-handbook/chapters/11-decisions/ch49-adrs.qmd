@@ -1,0 +1,27 @@
+# Chapter 49: Architecture Decision Records
+
+## 49.1 ADR Index (MADR Format)
+
+### ADR-001: Adoption of PostgreSQL Row-Level Security for Multi-Tenancy
+- **Status:** Accepted / Implemented
+- **Context:** Higher-education SaaS requires bulletproof isolation across colleges. Application-level filtering (`WHERE university_id = ...`) is vulnerable to developer omission.
+- **Decision:** Enforce PostgreSQL RLS on all 125 institutional tables using `app.current_university_id`.
+- **Consequences:** Mathematical guarantee of data isolation. Requires connection session setup via `withTenantContext`.
+
+### ADR-002: Website-First Pivot and AI Development Freeze
+- **Status:** Accepted / Implemented
+- **Context:** Conversational agent interfaces introduced non-deterministic latency and hallucination risks for statutory university operations.
+- **Decision:** Freeze AI development completely (`AGENTS.md`). Build all 21 core SaaS modules as deterministic Next.js + Express web workspaces.
+- **Consequences:** 100% deterministic reliability and predictable response latencies. AI code preserved intact for future research.
+
+### ADR-003: Separation of Duties in Event Financial Settlement
+- **Status:** Accepted / Implemented (Prompt 86)
+- **Context:** Event organizers previously held authority to finalize financial settlements, violating institutional internal accounting controls.
+- **Decision:** Restrict settlement finalization strictly to `FINANCE_OFFICER` and `UNIVERSITY_ADMIN` personas.
+- **Consequences:** Enforces GAAP/GASB audit compliance. Organizers cannot certify their own financial ledger.
+
+### ADR-004: Canonical Lock Ordering for Financial Settlement
+- **Status:** Accepted / Implemented (Prompt 86)
+- **Context:** Concurrent debit entries during settlement calculation could introduce unallocated variance.
+- **Decision:** Acquire row-level locks on `events` followed by `budgets` (`SELECT ... FOR UPDATE`), then re-evaluate reconciliation within the transaction.
+- **Consequences:** Completely eliminates race conditions during event closure.

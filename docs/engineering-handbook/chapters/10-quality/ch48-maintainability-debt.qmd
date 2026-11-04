@@ -1,0 +1,5 @@
+# Chapter 48: Maintainability and Technical Debt
+
+## 48.1 Technical Debt Inventory
+1. **AI Subsystem Codebase Freeze:** The conversational agent code (`apps/api/src/core/agent-runtime.ts`, `apps/api/src/modules/13-agent/`) remains completely functional but inactive in primary navigation. Future engineering should isolate it into a distinct microservice package.
+2. **Database Migration Count:** 30 sequential SQL migrations have accumulated. Pre-production release should squash initial migrations into a unified baseline.
