@@ -1,0 +1,24 @@
+# Chapter 40: Development Environments
+
+## 40.1 Reproducible Local Setup
+The complete platform can be bootstrapped from scratch using standard tooling:
+
+```bash
+# 1. Start core database and cache containers
+docker compose up -d
+
+# 2. Install workspace dependencies
+pnpm install
+
+# 3. Apply Prisma migrations and generate client
+pnpm --filter @eventflow/db prisma migrate deploy
+pnpm --filter @eventflow/db prisma generate
+
+# 4. Seed demo university dataset (IIT Bombay & MIT sample events)
+pnpm --filter @eventflow/api seed:demo
+
+# 5. Start development servers concurrently
+pnpm dev
+# Web application available at: http://localhost:3000
+# API server available at:        http://localhost:4000
+```

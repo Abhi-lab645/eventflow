@@ -1,0 +1,14 @@
+# Chapter 41: CI/CD and Release Engineering
+
+## 41.1 Turborepo Pipeline & Quality Gates
+EventFlow enforces a strict pre-commit and pre-release pipeline:
+
+![CI/CD Quality Gate Pipeline](../../diagrams/data-flow/df_cicd_release_pipeline.svg)
+
+Every release candidate must pass all 6 automated quality gates:
+1. `pnpm lint`: Code formatting and ESLint rules.
+2. `pnpm --filter @eventflow/api typecheck`: Zero TypeScript compiler errors.
+3. `pnpm --filter @eventflow/web typecheck`: Zero Next.js frontend type errors.
+4. `pnpm test`: 194 test suites, 1,854 passing tests.
+5. `node scripts/generate-schema-index.mjs --check`: Zero Prisma schema index drift.
+6. `pnpm build`: Clean production compilation (46 routes, 103 kB shared JS).

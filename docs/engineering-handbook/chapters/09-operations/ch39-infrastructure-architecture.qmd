@@ -1,0 +1,11 @@
+# Chapter 39: Infrastructure Architecture
+
+## 39.1 Local Development Topology (Docker Compose)
+Local development and automated test environments run via `docker-compose.yml`:
+
+![Docker Compose Local Deployment](../../diagrams/deployment/deploy_docker_compose_local.svg)
+
+### Production Target Architecture
+In production environments, EventFlow is orchestrated across containerized pods behind an Application Load Balancer (`ALB`) and Cloudflare CDN:
+
+![Production Target Deployment](../../diagrams/deployment/deploy_production_target.svg)
