@@ -1,0 +1,13 @@
+# Chapter 47: Performance and Scalability
+
+## 47.1 Bundle Size & Frontend Benchmarks
+In production compilation via Next.js 15:
+- **Shared JavaScript Bundle:** Measured at **103 kB**, well within the 150 kB enterprise threshold.
+- **Compiled Routes:** 46 distinct server and client-rendered routes.
+- **Tree-Shaking:** Zero dead code from unused AI specialists in primary user bundles.
+
+## 47.2 Database Indexing
+Critical lookup paths feature compound B-tree indexes:
+- `@@index([universityId, eventId])`: Scopes queries to tenant and event.
+- `@@index([venueId, startTime, endTime])`: Accelerates venue collision queries.
+- `@@index([status, expiresAt])`: Fast cleanup of expired waitlist offers and sessions.

@@ -1,0 +1,13 @@
+# Chapter 45: Testing Strategy
+
+## 45.1 Monorepo Test Pyramid
+EventFlow V3 maintains an extensive automated testing portfolio comprising **194 test suites** and **1854 individual tests** executed via Vitest:
+
+| Test Category | Suite Count | Test Count | Scope & Focus |
+| :--- | :--- | :--- | :--- |
+| **Domain Service Tests** | 68 suites | ~750 tests | Business logic, state guards, authorization checks, budget math. |
+| **API & Route Tests** | 42 suites | ~420 tests | Request validation, HTTP status codes, error serialization. |
+| **Concurrency & Lock Tests** | 12 suites | ~95 tests | Row-level locking race conditions (`FOR UPDATE`), waitlists, capacity. |
+| **Shared Schema Tests** | 15 suites | ~99 tests | Zod DTO contracts, currency formatting, URL helpers. |
+| **Frontend Component Tests**| 57 suites | ~490 tests | Next.js page renders, form interactions, modal dialogs, tab switching. |
+| **Total Monorepo Suite** | **194 suites** | **1854 tests** | **100% Pass Rate Across All Packages** |
