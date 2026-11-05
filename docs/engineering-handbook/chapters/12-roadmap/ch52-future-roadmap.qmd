@@ -1,0 +1,6 @@
+# Chapter 52: Future Roadmap
+
+## 52.1 Prioritized Engineering Backlog
+1. **Milestone M1 (Cloud Infrastructure Deployment):** Provision AWS ECS Fargate cluster, Amazon Aurora PostgreSQL Multi-AZ, and Cloudflare CDN.
+2. **Milestone M2 (Native Mobile Scanner App):** React Native companion application for offline volunteer QR scanning in basements with poor cellular connectivity.
+3. **Milestone M3 (AI Copilot Controlled Re-Integration):** Re-enable conversational agent as an opt-in organizer drafting assistant under strict sandboxed permissions.

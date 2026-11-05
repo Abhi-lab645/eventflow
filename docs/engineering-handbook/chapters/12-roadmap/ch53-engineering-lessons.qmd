@@ -1,0 +1,6 @@
+# Chapter 53: Engineering Lessons
+
+## 53.1 Architectural Takeaways
+1. **Determinism Trumps Novelty:** In enterprise SaaS, deterministic state machines and reliable ACID transactions deliver vastly higher user trust than non-deterministic AI agents.
+2. **PostgreSQL RLS as an Architectural Superpower:** Enforcing multi-tenancy at the database engine eliminates an entire category of cross-tenant data leakage vulnerabilities.
+3. **Pessimistic Locking is Essential for Physical Assets:** When digital tickets map to physical auditorium seats, optimistic concurrency control is insufficient; pessimistic row locks (`FOR UPDATE`) prevent severe overselling.
