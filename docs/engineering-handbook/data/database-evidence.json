@@ -1,0 +1,1127 @@
+[
+  {
+    "id": "DATA-001",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 66,
+    "symbol": "University",
+    "claim": "University maps to universities; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-002",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 183,
+    "symbol": "Campus",
+    "claim": "Campus maps to campuses; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-003",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 212,
+    "symbol": "Department",
+    "claim": "Department maps to departments; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-004",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 237,
+    "symbol": "AcademicTerm",
+    "claim": "AcademicTerm maps to academic_terms; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-005",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 258,
+    "symbol": "AcademicCalendar",
+    "claim": "AcademicCalendar maps to academic_calendars; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-006",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 278,
+    "symbol": "AcademicCalendarEvent",
+    "claim": "AcademicCalendarEvent maps to academic_calendar_events; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-007",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 299,
+    "symbol": "User",
+    "claim": "User maps to users; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-008",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 347,
+    "symbol": "UserSession",
+    "claim": "UserSession maps to user_sessions; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-009",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 367,
+    "symbol": "VerificationToken",
+    "claim": "VerificationToken maps to verification_tokens; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-010",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 384,
+    "symbol": "UniversityMembership",
+    "claim": "UniversityMembership maps to university_memberships; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-011",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 491,
+    "symbol": "UserInvitation",
+    "claim": "UserInvitation maps to user_invitations; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-012",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 512,
+    "symbol": "UserProfile",
+    "claim": "UserProfile maps to user_profiles; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-013",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 545,
+    "symbol": "Role",
+    "claim": "Role maps to roles; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-014",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 566,
+    "symbol": "Permission",
+    "claim": "Permission maps to permissions; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-015",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 580,
+    "symbol": "RolePermission",
+    "claim": "RolePermission maps to role_permissions; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-016",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 595,
+    "symbol": "MembershipRole",
+    "claim": "MembershipRole maps to membership_roles; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-017",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 611,
+    "symbol": "Club",
+    "claim": "Club maps to clubs; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-018",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 640,
+    "symbol": "ClubMembership",
+    "claim": "ClubMembership maps to club_memberships; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-019",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 660,
+    "symbol": "Committee",
+    "claim": "Committee maps to committees; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-020",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 679,
+    "symbol": "CommitteeMembership",
+    "claim": "CommitteeMembership maps to committee_memberships; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-021",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 737,
+    "symbol": "EventCategory",
+    "claim": "EventCategory maps to event_categories; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-022",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 756,
+    "symbol": "Event",
+    "claim": "Event maps to events; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-023",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 857,
+    "symbol": "EventProposal",
+    "claim": "EventProposal maps to event_proposals; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-024",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 887,
+    "symbol": "ProposalVersion",
+    "claim": "ProposalVersion maps to proposal_versions; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-025",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 904,
+    "symbol": "ProposalComment",
+    "claim": "ProposalComment maps to proposal_comments; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-026",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 921,
+    "symbol": "EventScheduleItem",
+    "claim": "EventScheduleItem maps to event_schedule_items; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-027",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 942,
+    "symbol": "EventSession",
+    "claim": "EventSession maps to event_sessions; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-028",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 965,
+    "symbol": "EventDependency",
+    "claim": "EventDependency maps to event_dependencies; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-029",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 985,
+    "symbol": "EventDocument",
+    "claim": "EventDocument maps to event_documents; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-030",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1007,
+    "symbol": "EventTag",
+    "claim": "EventTag maps to event_tags; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-031",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1023,
+    "symbol": "EventTagAssignment",
+    "claim": "EventTagAssignment maps to event_tag_assignments; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-032",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1076,
+    "symbol": "ApprovalPolicy",
+    "claim": "ApprovalPolicy maps to approval_policies; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-033",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1098,
+    "symbol": "ApprovalPolicyStep",
+    "claim": "ApprovalPolicyStep maps to approval_policy_steps; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-034",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1119,
+    "symbol": "ApprovalSubject",
+    "claim": "ApprovalSubject maps to approval_subjects; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-035",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1152,
+    "symbol": "ApprovalRequest",
+    "claim": "ApprovalRequest maps to approval_requests; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-036",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1179,
+    "symbol": "ApprovalRequestStep",
+    "claim": "ApprovalRequestStep maps to approval_request_steps; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-037",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1203,
+    "symbol": "ApprovalDecision",
+    "claim": "ApprovalDecision maps to approval_decisions; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-038",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1220,
+    "symbol": "ApprovalDelegation",
+    "claim": "ApprovalDelegation maps to approval_delegations; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-039",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1268,
+    "symbol": "Team",
+    "claim": "Team maps to teams; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-040",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1301,
+    "symbol": "TeamMember",
+    "claim": "TeamMember maps to team_members; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-041",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1334,
+    "symbol": "EventStaffAssignment",
+    "claim": "EventStaffAssignment maps to event_staff_assignments; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-042",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1367,
+    "symbol": "Task",
+    "claim": "Task maps to tasks; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-043",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1402,
+    "symbol": "TaskAssignment",
+    "claim": "TaskAssignment maps to task_assignments; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-044",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1418,
+    "symbol": "TaskComment",
+    "claim": "TaskComment maps to task_comments; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-045",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1434,
+    "symbol": "TaskDependency",
+    "claim": "TaskDependency maps to task_dependencies; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-046",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1450,
+    "symbol": "TaskChecklist",
+    "claim": "TaskChecklist maps to task_checklists; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-047",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1525,
+    "symbol": "Budget",
+    "claim": "Budget maps to budgets; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-048",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1547,
+    "symbol": "BudgetItem",
+    "claim": "BudgetItem maps to budget_items; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-049",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1565,
+    "symbol": "BudgetRevision",
+    "claim": "BudgetRevision maps to budget_revisions; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-050",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1585,
+    "symbol": "ExpenseRequest",
+    "claim": "ExpenseRequest maps to expense_requests; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-051",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1614,
+    "symbol": "Expense",
+    "claim": "Expense maps to expenses; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-052",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1642,
+    "symbol": "ExpenseReceipt",
+    "claim": "ExpenseReceipt maps to expense_receipts; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-053",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1659,
+    "symbol": "Sponsor",
+    "claim": "Sponsor maps to sponsors; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-054",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1681,
+    "symbol": "SponsorshipPackage",
+    "claim": "SponsorshipPackage maps to sponsorship_packages; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-055",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1703,
+    "symbol": "Sponsorship",
+    "claim": "Sponsorship maps to sponsorships; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-056",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1727,
+    "symbol": "FinancialTransaction",
+    "claim": "FinancialTransaction maps to financial_transactions; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-057",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1789,
+    "symbol": "Venue",
+    "claim": "Venue maps to venues; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-058",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1817,
+    "symbol": "VenueBooking",
+    "claim": "VenueBooking maps to venue_bookings; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-059",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1845,
+    "symbol": "ResourceCategory",
+    "claim": "ResourceCategory maps to resource_categories; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-060",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1863,
+    "symbol": "Resource",
+    "claim": "Resource maps to resources; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-061",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1892,
+    "symbol": "ResourceBooking",
+    "claim": "ResourceBooking maps to resource_bookings; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-062",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1923,
+    "symbol": "ResourceInventoryMovement",
+    "claim": "ResourceInventoryMovement maps to resource_inventory_movements; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-063",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 1995,
+    "symbol": "RegistrationForm",
+    "claim": "RegistrationForm maps to registration_forms; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-064",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2023,
+    "symbol": "RegistrationQuestion",
+    "claim": "RegistrationQuestion maps to registration_questions; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-065",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2041,
+    "symbol": "RegistrationOption",
+    "claim": "RegistrationOption maps to registration_options; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-066",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2055,
+    "symbol": "Registration",
+    "claim": "Registration maps to registrations; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-067",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2089,
+    "symbol": "RegistrationAnswer",
+    "claim": "RegistrationAnswer maps to registration_answers; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-068",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2106,
+    "symbol": "Ticket",
+    "claim": "Ticket maps to tickets; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-069",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2125,
+    "symbol": "WaitlistEntry",
+    "claim": "WaitlistEntry maps to waitlist_entries; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-070",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2156,
+    "symbol": "AttendanceRecord",
+    "claim": "AttendanceRecord maps to attendance_records; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-071",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2193,
+    "symbol": "RegistrationGroup",
+    "claim": "RegistrationGroup maps to registration_groups; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-072",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2215,
+    "symbol": "RegistrationGroupMember",
+    "claim": "RegistrationGroupMember maps to registration_group_members; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-073",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2276,
+    "symbol": "Announcement",
+    "claim": "Announcement maps to announcements; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-074",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2302,
+    "symbol": "AnnouncementDelivery",
+    "claim": "AnnouncementDelivery maps to announcement_deliveries; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-075",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2325,
+    "symbol": "Notification",
+    "claim": "Notification maps to notifications; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-076",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2344,
+    "symbol": "NotificationPreference",
+    "claim": "NotificationPreference maps to notification_preferences; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-077",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2361,
+    "symbol": "MessageTemplate",
+    "claim": "MessageTemplate maps to message_templates; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-078",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2417,
+    "symbol": "EventReadinessChecklist",
+    "claim": "EventReadinessChecklist maps to event_readiness_checklists; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-079",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2435,
+    "symbol": "EventReadinessItem",
+    "claim": "EventReadinessItem maps to event_readiness_items; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-080",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2456,
+    "symbol": "Incident",
+    "claim": "Incident maps to incidents; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-081",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2482,
+    "symbol": "IncidentUpdate",
+    "claim": "IncidentUpdate maps to incident_updates; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-082",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2499,
+    "symbol": "EventStatusUpdate",
+    "claim": "EventStatusUpdate maps to event_status_updates; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-083",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2531,
+    "symbol": "JudgingRubric",
+    "claim": "JudgingRubric maps to judging_rubrics; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-084",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2554,
+    "symbol": "RubricCriterion",
+    "claim": "RubricCriterion maps to rubric_criteria; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-085",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2572,
+    "symbol": "JudgeAssignment",
+    "claim": "JudgeAssignment maps to judge_assignments; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-086",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2596,
+    "symbol": "Submission",
+    "claim": "Submission maps to submissions; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-087",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2632,
+    "symbol": "SubmissionFile",
+    "claim": "SubmissionFile maps to submission_files; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-088",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2649,
+    "symbol": "Score",
+    "claim": "Score maps to scores; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-089",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2673,
+    "symbol": "ScoreItem",
+    "claim": "ScoreItem maps to score_items; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-090",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2690,
+    "symbol": "Result",
+    "claim": "Result maps to results; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-091",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2737,
+    "symbol": "CertificateTemplate",
+    "claim": "CertificateTemplate maps to certificate_templates; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-092",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2757,
+    "symbol": "Certificate",
+    "claim": "Certificate maps to certificates; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-093",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2797,
+    "symbol": "FeedbackForm",
+    "claim": "FeedbackForm maps to feedback_forms; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-094",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2822,
+    "symbol": "FeedbackQuestion",
+    "claim": "FeedbackQuestion maps to feedback_questions; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-095",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2840,
+    "symbol": "FeedbackResponse",
+    "claim": "FeedbackResponse maps to feedback_responses; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-096",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2857,
+    "symbol": "FeedbackAnswer",
+    "claim": "FeedbackAnswer maps to feedback_answers; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-097",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2875,
+    "symbol": "EventReport",
+    "claim": "EventReport maps to event_reports; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-098",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2905,
+    "symbol": "EventMetric",
+    "claim": "EventMetric maps to event_metrics; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-099",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 2923,
+    "symbol": "EventSettlement",
+    "claim": "EventSettlement maps to event_settlements; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-100",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3052,
+    "symbol": "Conversation",
+    "claim": "Conversation maps to conversations; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-101",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3084,
+    "symbol": "ConversationParticipant",
+    "claim": "ConversationParticipant maps to conversation_participants; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-102",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3103,
+    "symbol": "Message",
+    "claim": "Message maps to messages; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-103",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3131,
+    "symbol": "MessageAttachment",
+    "claim": "MessageAttachment maps to message_attachments; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-104",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3147,
+    "symbol": "AgentRun",
+    "claim": "AgentRun maps to agent_runs; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-105",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3189,
+    "symbol": "AgentPlan",
+    "claim": "AgentPlan maps to agent_plans; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-106",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3205,
+    "symbol": "AgentPlanStep",
+    "claim": "AgentPlanStep maps to agent_plan_steps; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-107",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3227,
+    "symbol": "AgentConfirmation",
+    "claim": "AgentConfirmation maps to agent_confirmations; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-108",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3259,
+    "symbol": "ToolExecution",
+    "claim": "ToolExecution maps to tool_executions; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-109",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3287,
+    "symbol": "AgentMemory",
+    "claim": "AgentMemory maps to agent_memories; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-110",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3314,
+    "symbol": "MemorySource",
+    "claim": "MemorySource maps to memory_sources; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-111",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3327,
+    "symbol": "TenantAiQuota",
+    "claim": "TenantAiQuota maps to tenant_ai_quotas; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-112",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3344,
+    "symbol": "WorkflowDefinition",
+    "claim": "WorkflowDefinition maps to workflow_definitions; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-113",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3363,
+    "symbol": "WorkflowVersion",
+    "claim": "WorkflowVersion maps to workflow_versions; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-114",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3381,
+    "symbol": "WorkflowInstance",
+    "claim": "WorkflowInstance maps to workflow_instances; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-115",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3406,
+    "symbol": "WorkflowStep",
+    "claim": "WorkflowStep maps to workflow_steps; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-116",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3428,
+    "symbol": "WorkflowEvent",
+    "claim": "WorkflowEvent maps to workflow_events; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-117",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3441,
+    "symbol": "Automation",
+    "claim": "Automation maps to automations; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-118",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3463,
+    "symbol": "AutomationRun",
+    "claim": "AutomationRun maps to automation_runs; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-119",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3510,
+    "symbol": "ChannelIdentity",
+    "claim": "ChannelIdentity maps to channel_identities; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-120",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3532,
+    "symbol": "AuditLog",
+    "claim": "AuditLog maps to audit_logs; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-121",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3564,
+    "symbol": "EntityStatusHistory",
+    "claim": "EntityStatusHistory maps to entity_status_histories; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-122",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3589,
+    "symbol": "IdempotencyKey",
+    "claim": "IdempotencyKey maps to idempotency_keys; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-123",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3607,
+    "symbol": "File",
+    "claim": "File maps to files; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-124",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3640,
+    "symbol": "FileAccessGrant",
+    "claim": "FileAccessGrant maps to file_access_grants; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  },
+  {
+    "id": "DATA-125",
+    "path": "packages/db/prisma/schema.prisma",
+    "line": 3659,
+    "symbol": "OutboxEvent",
+    "claim": "OutboxEvent maps to outbox_events; field dictionary cross-checked against DMMF",
+    "status": "VERIFIED IMPLEMENTED",
+    "limitations": "Schema metadata and isolated migration catalog only; business workflow maturity is separate"
+  }
+]

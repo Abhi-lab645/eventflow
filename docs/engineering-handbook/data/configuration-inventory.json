@@ -1,0 +1,1592 @@
+[
+  {
+    "name": "LOG_LEVEL",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/agent-runtime.ts",
+        "line": 126
+      },
+      {
+        "path": "apps/api/src/core/context-builder.ts",
+        "line": 52
+      },
+      {
+        "path": "apps/api/src/core/intent-router.ts",
+        "line": 31
+      },
+      {
+        "path": "apps/api/src/core/llm-gateway.ts",
+        "line": 34
+      },
+      {
+        "path": "apps/api/src/core/mock-llm-gateway.ts",
+        "line": 22
+      },
+      {
+        "path": "apps/api/src/modules/13-agent/memory.service.ts",
+        "line": 29
+      },
+      {
+        "path": "apps/api/src/server.ts",
+        "line": 188
+      }
+    ]
+  },
+  {
+    "name": "NODE_ENV",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/agent-runtime.ts",
+        "line": 126
+      },
+      {
+        "path": "apps/api/src/core/context-builder.ts",
+        "line": 52
+      },
+      {
+        "path": "apps/api/src/core/intent-router.ts",
+        "line": 31
+      },
+      {
+        "path": "apps/api/src/core/llm-gateway.ts",
+        "line": 34
+      },
+      {
+        "path": "apps/api/src/core/llm-gateway.ts",
+        "line": 87
+      },
+      {
+        "path": "apps/api/src/core/mock-llm-gateway.ts",
+        "line": 22
+      },
+      {
+        "path": "apps/api/src/env.ts",
+        "line": 16
+      },
+      {
+        "path": "apps/api/src/modules/01-identity/auth.routes.ts",
+        "line": 174
+      },
+      {
+        "path": "apps/api/src/modules/01-identity/auth.routes.ts",
+        "line": 404
+      },
+      {
+        "path": "apps/api/src/modules/01-identity/auth.service.ts",
+        "line": 596
+      },
+      {
+        "path": "apps/api/src/modules/01-identity/auth.service.ts",
+        "line": 645
+      },
+      {
+        "path": "apps/api/src/modules/01-identity/auth.service.ts",
+        "line": 709
+      },
+      {
+        "path": "apps/api/src/modules/01-identity/auth.service.ts",
+        "line": 797
+      },
+      {
+        "path": "apps/api/src/modules/08-registration/ticket.service.ts",
+        "line": 29
+      },
+      {
+        "path": "apps/api/src/modules/13-agent/memory.service.ts",
+        "line": 29
+      },
+      {
+        "path": "apps/api/src/server.ts",
+        "line": 188
+      },
+      {
+        "path": "apps/api/src/server.ts",
+        "line": 275
+      },
+      {
+        "path": "apps/api/src/server.ts",
+        "line": 1087
+      },
+      {
+        "path": "apps/api/src/server.ts",
+        "line": 1142
+      },
+      {
+        "path": "apps/api/src/server.ts",
+        "line": 1368
+      },
+      {
+        "path": "apps/api/src/server.ts",
+        "line": 1374
+      },
+      {
+        "path": "apps/api/src/server.ts",
+        "line": 1398
+      },
+      {
+        "path": "apps/api/test/core/mock-llm-gateway.test.ts",
+        "line": 57
+      },
+      {
+        "path": "apps/api/test/core/mock-llm-gateway.test.ts",
+        "line": 63
+      },
+      {
+        "path": "apps/api/test/core/mock-llm-gateway.test.ts",
+        "line": 70
+      },
+      {
+        "path": "apps/api/test/modules/stream.routes.test.ts",
+        "line": 79
+      },
+      {
+        "path": "apps/web/src/components/auth/DemoPersonaSwitcher.tsx",
+        "line": 134
+      },
+      {
+        "path": "apps/web/src/lib/chat-stream/stream-events.ts",
+        "line": 199
+      },
+      {
+        "path": "packages/db/prisma/seed.ts",
+        "line": 1419
+      },
+      {
+        "path": "packages/db/src/index.ts",
+        "line": 10
+      },
+      {
+        "path": "packages/db/src/index.ts",
+        "line": 13
+      }
+    ]
+  },
+  {
+    "name": "OLLAMA_RUN_TIMEOUT_MS",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/agent-runtime.ts",
+        "line": 148
+      }
+    ]
+  },
+  {
+    "name": "EVENTFLOW_ALLOW_ADMIN_TEST_CLIENT",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/audit.service.ts",
+        "line": 153
+      },
+      {
+        "path": "apps/api/src/core/audit.service.ts",
+        "line": 210
+      },
+      {
+        "path": "apps/api/src/core/audit.service.ts",
+        "line": 345
+      },
+      {
+        "path": "apps/api/src/core/confirmation.service.ts",
+        "line": 463
+      },
+      {
+        "path": "apps/api/src/core/confirmation.service.ts",
+        "line": 783
+      },
+      {
+        "path": "apps/api/src/core/confirmation.service.ts",
+        "line": 800
+      },
+      {
+        "path": "apps/api/src/core/idempotency.service.ts",
+        "line": 136
+      },
+      {
+        "path": "apps/api/src/core/idempotency.service.ts",
+        "line": 380
+      },
+      {
+        "path": "apps/api/src/modules/09-comms/notification-stream.routes.ts",
+        "line": 104
+      },
+      {
+        "path": "apps/api/src/modules/13-agent/conversation.service.ts",
+        "line": 628
+      },
+      {
+        "path": "apps/api/src/modules/13-agent/conversation.service.ts",
+        "line": 686
+      },
+      {
+        "path": "apps/api/src/modules/13-agent/message.service.ts",
+        "line": 115
+      },
+      {
+        "path": "apps/api/test/announcement.restricted-runtime.acceptance.test.ts",
+        "line": 32
+      },
+      {
+        "path": "apps/api/test/attendance.restricted-runtime.acceptance.test.ts",
+        "line": 32
+      },
+      {
+        "path": "apps/api/test/benchmarks.restricted-runtime.acceptance.test.ts",
+        "line": 24
+      },
+      {
+        "path": "apps/api/test/budget.restricted-runtime.acceptance.test.ts",
+        "line": 28
+      },
+      {
+        "path": "apps/api/test/event.restricted-runtime.acceptance.test.ts",
+        "line": 27
+      },
+      {
+        "path": "apps/api/test/events.context-sync.restricted-runtime.acceptance.test.ts",
+        "line": 26
+      },
+      {
+        "path": "apps/api/test/events.restricted-runtime.acceptance.test.ts",
+        "line": 26
+      },
+      {
+        "path": "apps/api/test/expense.restricted-runtime.acceptance.test.ts",
+        "line": 30
+      },
+      {
+        "path": "apps/api/test/feasibility.restricted-runtime.acceptance.test.ts",
+        "line": 30
+      },
+      {
+        "path": "apps/api/test/judging.restricted-runtime.acceptance.test.ts",
+        "line": 33
+      },
+      {
+        "path": "apps/api/test/live-ops.restricted-runtime.acceptance.test.ts",
+        "line": 37
+      },
+      {
+        "path": "apps/api/test/live-stream.restricted-runtime.acceptance.test.ts",
+        "line": 21
+      },
+      {
+        "path": "apps/api/test/organization.restricted-runtime.acceptance.test.ts",
+        "line": 25
+      },
+      {
+        "path": "apps/api/test/post-event.restricted-runtime.acceptance.test.ts",
+        "line": 29
+      },
+      {
+        "path": "apps/api/test/proposal.restricted-runtime.acceptance.test.ts",
+        "line": 26
+      },
+      {
+        "path": "apps/api/test/registration.restricted-runtime.acceptance.test.ts",
+        "line": 20
+      },
+      {
+        "path": "apps/api/test/restricted-runtime.acceptance.test.ts",
+        "line": 30
+      },
+      {
+        "path": "apps/api/test/schedule.restricted-runtime.acceptance.test.ts",
+        "line": 22
+      },
+      {
+        "path": "apps/api/test/task.restricted-runtime.acceptance.test.ts",
+        "line": 29
+      },
+      {
+        "path": "apps/api/test/team.restricted-runtime.acceptance.test.ts",
+        "line": 28
+      },
+      {
+        "path": "apps/api/test/ticket_and_waitlist.restricted-runtime.acceptance.test.ts",
+        "line": 35
+      },
+      {
+        "path": "apps/api/test/university.restricted-runtime.acceptance.test.ts",
+        "line": 24
+      },
+      {
+        "path": "apps/api/vitest.config.ts",
+        "line": 10
+      }
+    ]
+  },
+  {
+    "name": "CORS_ORIGIN",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/http-origin.ts",
+        "line": 15
+      },
+      {
+        "path": "apps/api/src/server.ts",
+        "line": 260
+      },
+      {
+        "path": "apps/api/src/server.ts",
+        "line": 261
+      }
+    ]
+  },
+  {
+    "name": "ALLOW_MOCK_LLM_IN_PRODUCTION",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm-gateway.ts",
+        "line": 87
+      },
+      {
+        "path": "apps/api/test/core/mock-llm-gateway.test.ts",
+        "line": 58
+      },
+      {
+        "path": "apps/api/test/core/mock-llm-gateway.test.ts",
+        "line": 64
+      },
+      {
+        "path": "apps/api/test/core/mock-llm-gateway.test.ts",
+        "line": 72
+      }
+    ]
+  },
+  {
+    "name": "GEMINI_API_KEY",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm/gemini.adapter.ts",
+        "line": 34
+      },
+      {
+        "path": "apps/api/src/core/llm/model-config.ts",
+        "line": 179
+      }
+    ]
+  },
+  {
+    "name": "LLM_PROVIDER",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm/model-config.ts",
+        "line": 130
+      },
+      {
+        "path": "apps/api/test/core/mock-llm-gateway.test.ts",
+        "line": 39
+      },
+      {
+        "path": "apps/api/test/core/mock-llm-gateway.test.ts",
+        "line": 42
+      },
+      {
+        "path": "apps/api/test/core/mock-llm-gateway.test.ts",
+        "line": 49
+      },
+      {
+        "path": "apps/api/test/core/mock-llm-gateway.test.ts",
+        "line": 55
+      },
+      {
+        "path": "apps/api/test/core/mock-llm-gateway.test.ts",
+        "line": 61
+      },
+      {
+        "path": "apps/api/test/core/mock-llm-gateway.test.ts",
+        "line": 68
+      }
+    ]
+  },
+  {
+    "name": "LLM_PROFILE",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm/model-config.ts",
+        "line": 132
+      },
+      {
+        "path": "apps/api/test/core/mock-llm-gateway.test.ts",
+        "line": 40
+      },
+      {
+        "path": "apps/api/test/core/mock-llm-gateway.test.ts",
+        "line": 43
+      },
+      {
+        "path": "apps/api/test/core/mock-llm-gateway.test.ts",
+        "line": 50
+      },
+      {
+        "path": "apps/api/test/core/mock-llm-gateway.test.ts",
+        "line": 56
+      },
+      {
+        "path": "apps/api/test/core/mock-llm-gateway.test.ts",
+        "line": 62
+      },
+      {
+        "path": "apps/api/test/core/mock-llm-gateway.test.ts",
+        "line": 69
+      },
+      {
+        "path": "apps/api/test/core/ollama-adapter.test.ts",
+        "line": 60
+      },
+      {
+        "path": "scripts/verify-9b-and-dual.mjs",
+        "line": 165
+      }
+    ]
+  },
+  {
+    "name": "LLM_FAST_MODEL",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm/model-config.ts",
+        "line": 148
+      },
+      {
+        "path": "apps/api/test/core/ollama-adapter.test.ts",
+        "line": 66
+      }
+    ]
+  },
+  {
+    "name": "OLLAMA_FAST_MODEL",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm/model-config.ts",
+        "line": 149
+      },
+      {
+        "path": "apps/api/test/core/ollama-adapter.test.ts",
+        "line": 64
+      }
+    ]
+  },
+  {
+    "name": "LLM_REASONING_MODEL",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm/model-config.ts",
+        "line": 152
+      }
+    ]
+  },
+  {
+    "name": "OLLAMA_REASONING_MODEL",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm/model-config.ts",
+        "line": 153
+      }
+    ]
+  },
+  {
+    "name": "LLM_TIMEOUT_MS",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm/model-config.ts",
+        "line": 159
+      }
+    ]
+  },
+  {
+    "name": "LLM_MAX_RETRIES",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm/model-config.ts",
+        "line": 160
+      }
+    ]
+  },
+  {
+    "name": "OLLAMA_MAX_CONCURRENT_REQUESTS",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm/model-config.ts",
+        "line": 166
+      }
+    ]
+  },
+  {
+    "name": "OLLAMA_KEEP_ALIVE",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm/model-config.ts",
+        "line": 170
+      }
+    ]
+  },
+  {
+    "name": "OLLAMA_BASE_URL",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm/model-config.ts",
+        "line": 174
+      },
+      {
+        "path": "scripts/benchmark-local-ollama.mjs",
+        "line": 4
+      }
+    ]
+  },
+  {
+    "name": "OPENROUTER_API_KEY",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm/model-config.ts",
+        "line": 180
+      },
+      {
+        "path": "apps/api/src/core/llm/openrouter.adapter.ts",
+        "line": 32
+      }
+    ]
+  },
+  {
+    "name": "OLLAMA_NUM_CTX",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm/model-config.ts",
+        "line": 186
+      }
+    ]
+  },
+  {
+    "name": "OLLAMA_MAX_QUEUE",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm/model-config.ts",
+        "line": 189
+      }
+    ]
+  },
+  {
+    "name": "OLLAMA_FAST_MAX_TOKENS",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm/model-config.ts",
+        "line": 190
+      }
+    ]
+  },
+  {
+    "name": "OLLAMA_REASONING_MAX_TOKENS",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm/model-config.ts",
+        "line": 191
+      }
+    ]
+  },
+  {
+    "name": "OLLAMA_ROUTING_THINK",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm/model-config.ts",
+        "line": 192
+      }
+    ]
+  },
+  {
+    "name": "OLLAMA_REASONING_THINK",
+    "evidence": [
+      {
+        "path": "apps/api/src/core/llm/model-config.ts",
+        "line": 193
+      }
+    ]
+  },
+  {
+    "name": "VITEST",
+    "evidence": [
+      {
+        "path": "apps/api/src/env.ts",
+        "line": 11
+      }
+    ]
+  },
+  {
+    "name": "API_URL",
+    "evidence": [
+      {
+        "path": "apps/api/src/modules/01-identity/auth.service.ts",
+        "line": 460
+      },
+      {
+        "path": "apps/web/next.config.mjs",
+        "line": 13
+      },
+      {
+        "path": "scripts/prompt54-acceptance-test.mjs",
+        "line": 8
+      },
+      {
+        "path": "scripts/verify-9b-and-dual.mjs",
+        "line": 3
+      }
+    ]
+  },
+  {
+    "name": "EVENTFLOW_QR_SECRET",
+    "evidence": [
+      {
+        "path": "apps/api/src/modules/08-registration/ticket.service.ts",
+        "line": 27
+      }
+    ]
+  },
+  {
+    "name": "SESSION_SECRET",
+    "evidence": [
+      {
+        "path": "apps/api/src/modules/08-registration/ticket.service.ts",
+        "line": 27
+      },
+      {
+        "path": "apps/api/src/modules/14-infra/storage/local-storage.adapter.ts",
+        "line": 35
+      }
+    ]
+  },
+  {
+    "name": "APP_BASE_URL",
+    "evidence": [
+      {
+        "path": "apps/api/src/modules/12-post-event/certificate.service.ts",
+        "line": 233
+      }
+    ]
+  },
+  {
+    "name": "EVENTFLOW_STORAGE_PATH",
+    "evidence": [
+      {
+        "path": "apps/api/src/modules/14-infra/storage/local-storage.adapter.ts",
+        "line": 28
+      }
+    ]
+  },
+  {
+    "name": "STORAGE_PATH",
+    "evidence": [
+      {
+        "path": "apps/api/src/modules/14-infra/storage/local-storage.adapter.ts",
+        "line": 29
+      }
+    ]
+  },
+  {
+    "name": "FILE_SIGNING_SECRET",
+    "evidence": [
+      {
+        "path": "apps/api/src/modules/14-infra/storage/local-storage.adapter.ts",
+        "line": 34
+      }
+    ]
+  },
+  {
+    "name": "PORT",
+    "evidence": [
+      {
+        "path": "apps/api/src/server.ts",
+        "line": 1367
+      }
+    ]
+  },
+  {
+    "name": "MIGRATION_DATABASE_URL",
+    "evidence": [
+      {
+        "path": "apps/api/test/acceptance/get-club-acceptance.test.ts",
+        "line": 11
+      },
+      {
+        "path": "apps/api/test/announcement.restricted-runtime.acceptance.test.ts",
+        "line": 29
+      },
+      {
+        "path": "apps/api/test/announcement.restricted-runtime.acceptance.test.ts",
+        "line": 31
+      },
+      {
+        "path": "apps/api/test/announcement.restricted-runtime.acceptance.test.ts",
+        "line": 39
+      },
+      {
+        "path": "apps/api/test/attendance.restricted-runtime.acceptance.test.ts",
+        "line": 29
+      },
+      {
+        "path": "apps/api/test/attendance.restricted-runtime.acceptance.test.ts",
+        "line": 31
+      },
+      {
+        "path": "apps/api/test/attendance.restricted-runtime.acceptance.test.ts",
+        "line": 38
+      },
+      {
+        "path": "apps/api/test/benchmarks.agent-runtime.integration.test.ts",
+        "line": 24
+      },
+      {
+        "path": "apps/api/test/benchmarks.restricted-runtime.acceptance.test.ts",
+        "line": 22
+      },
+      {
+        "path": "apps/api/test/benchmarks.restricted-runtime.acceptance.test.ts",
+        "line": 25
+      },
+      {
+        "path": "apps/api/test/benchmarks.restricted-runtime.acceptance.test.ts",
+        "line": 31
+      },
+      {
+        "path": "apps/api/test/budget.restricted-runtime.acceptance.test.ts",
+        "line": 25
+      },
+      {
+        "path": "apps/api/test/budget.restricted-runtime.acceptance.test.ts",
+        "line": 27
+      },
+      {
+        "path": "apps/api/test/budget.restricted-runtime.acceptance.test.ts",
+        "line": 35
+      },
+      {
+        "path": "apps/api/test/core/context-builder.privacy-redaction.test.ts",
+        "line": 18
+      },
+      {
+        "path": "apps/api/test/event.restricted-runtime.acceptance.test.ts",
+        "line": 25
+      },
+      {
+        "path": "apps/api/test/event.restricted-runtime.acceptance.test.ts",
+        "line": 28
+      },
+      {
+        "path": "apps/api/test/event.restricted-runtime.acceptance.test.ts",
+        "line": 34
+      },
+      {
+        "path": "apps/api/test/events.agent-runtime.integration.test.ts",
+        "line": 25
+      },
+      {
+        "path": "apps/api/test/events.context-sync.integration.test.ts",
+        "line": 26
+      },
+      {
+        "path": "apps/api/test/events.context-sync.restricted-runtime.acceptance.test.ts",
+        "line": 24
+      },
+      {
+        "path": "apps/api/test/events.context-sync.restricted-runtime.acceptance.test.ts",
+        "line": 27
+      },
+      {
+        "path": "apps/api/test/events.context-sync.restricted-runtime.acceptance.test.ts",
+        "line": 33
+      },
+      {
+        "path": "apps/api/test/events.restricted-runtime.acceptance.test.ts",
+        "line": 24
+      },
+      {
+        "path": "apps/api/test/events.restricted-runtime.acceptance.test.ts",
+        "line": 27
+      },
+      {
+        "path": "apps/api/test/events.restricted-runtime.acceptance.test.ts",
+        "line": 33
+      },
+      {
+        "path": "apps/api/test/expense.restricted-runtime.acceptance.test.ts",
+        "line": 27
+      },
+      {
+        "path": "apps/api/test/expense.restricted-runtime.acceptance.test.ts",
+        "line": 29
+      },
+      {
+        "path": "apps/api/test/expense.restricted-runtime.acceptance.test.ts",
+        "line": 37
+      },
+      {
+        "path": "apps/api/test/feasibility.restricted-runtime.acceptance.test.ts",
+        "line": 28
+      },
+      {
+        "path": "apps/api/test/feasibility.restricted-runtime.acceptance.test.ts",
+        "line": 31
+      },
+      {
+        "path": "apps/api/test/feasibility.restricted-runtime.acceptance.test.ts",
+        "line": 37
+      },
+      {
+        "path": "apps/api/test/golden/golden-test-harness.ts",
+        "line": 136
+      },
+      {
+        "path": "apps/api/test/judging.restricted-runtime.acceptance.test.ts",
+        "line": 30
+      },
+      {
+        "path": "apps/api/test/judging.restricted-runtime.acceptance.test.ts",
+        "line": 32
+      },
+      {
+        "path": "apps/api/test/judging.restricted-runtime.acceptance.test.ts",
+        "line": 40
+      },
+      {
+        "path": "apps/api/test/live-ops.restricted-runtime.acceptance.test.ts",
+        "line": 34
+      },
+      {
+        "path": "apps/api/test/live-ops.restricted-runtime.acceptance.test.ts",
+        "line": 36
+      },
+      {
+        "path": "apps/api/test/live-ops.restricted-runtime.acceptance.test.ts",
+        "line": 44
+      },
+      {
+        "path": "apps/api/test/live-stream.restricted-runtime.acceptance.test.ts",
+        "line": 19
+      },
+      {
+        "path": "apps/api/test/live-stream.restricted-runtime.acceptance.test.ts",
+        "line": 20
+      },
+      {
+        "path": "apps/api/test/live-stream.restricted-runtime.acceptance.test.ts",
+        "line": 34
+      },
+      {
+        "path": "apps/api/test/modules/identity-whoami.privacy.test.ts",
+        "line": 9
+      },
+      {
+        "path": "apps/api/test/modules/post-event-reports.concurrency.test.ts",
+        "line": 11
+      },
+      {
+        "path": "apps/api/test/modules/post-event-reports.service.test.ts",
+        "line": 18
+      },
+      {
+        "path": "apps/api/test/modules/post-event.concurrency.test.ts",
+        "line": 21
+      },
+      {
+        "path": "apps/api/test/modules/post-event.service.test.ts",
+        "line": 27
+      },
+      {
+        "path": "apps/api/test/organization.restricted-runtime.acceptance.test.ts",
+        "line": 23
+      },
+      {
+        "path": "apps/api/test/organization.restricted-runtime.acceptance.test.ts",
+        "line": 26
+      },
+      {
+        "path": "apps/api/test/organization.restricted-runtime.acceptance.test.ts",
+        "line": 32
+      },
+      {
+        "path": "apps/api/test/post-event-reports.restricted-runtime.acceptance.test.ts",
+        "line": 15
+      },
+      {
+        "path": "apps/api/test/post-event.restricted-runtime.acceptance.test.ts",
+        "line": 26
+      },
+      {
+        "path": "apps/api/test/post-event.restricted-runtime.acceptance.test.ts",
+        "line": 28
+      },
+      {
+        "path": "apps/api/test/post-event.restricted-runtime.acceptance.test.ts",
+        "line": 36
+      },
+      {
+        "path": "apps/api/test/proposal.restricted-runtime.acceptance.test.ts",
+        "line": 24
+      },
+      {
+        "path": "apps/api/test/proposal.restricted-runtime.acceptance.test.ts",
+        "line": 27
+      },
+      {
+        "path": "apps/api/test/proposal.restricted-runtime.acceptance.test.ts",
+        "line": 33
+      },
+      {
+        "path": "apps/api/test/registration.restricted-runtime.acceptance.test.ts",
+        "line": 20
+      },
+      {
+        "path": "apps/api/test/registration.restricted-runtime.acceptance.test.ts",
+        "line": 20
+      },
+      {
+        "path": "apps/api/test/registration.restricted-runtime.acceptance.test.ts",
+        "line": 24
+      },
+      {
+        "path": "apps/api/test/restricted-runtime.acceptance.test.ts",
+        "line": 28
+      },
+      {
+        "path": "apps/api/test/restricted-runtime.acceptance.test.ts",
+        "line": 31
+      },
+      {
+        "path": "apps/api/test/restricted-runtime.acceptance.test.ts",
+        "line": 37
+      },
+      {
+        "path": "apps/api/test/schedule.restricted-runtime.acceptance.test.ts",
+        "line": 20
+      },
+      {
+        "path": "apps/api/test/schedule.restricted-runtime.acceptance.test.ts",
+        "line": 23
+      },
+      {
+        "path": "apps/api/test/schedule.restricted-runtime.acceptance.test.ts",
+        "line": 29
+      },
+      {
+        "path": "apps/api/test/task.restricted-runtime.acceptance.test.ts",
+        "line": 26
+      },
+      {
+        "path": "apps/api/test/task.restricted-runtime.acceptance.test.ts",
+        "line": 28
+      },
+      {
+        "path": "apps/api/test/task.restricted-runtime.acceptance.test.ts",
+        "line": 36
+      },
+      {
+        "path": "apps/api/test/team.restricted-runtime.acceptance.test.ts",
+        "line": 25
+      },
+      {
+        "path": "apps/api/test/team.restricted-runtime.acceptance.test.ts",
+        "line": 27
+      },
+      {
+        "path": "apps/api/test/team.restricted-runtime.acceptance.test.ts",
+        "line": 34
+      },
+      {
+        "path": "apps/api/test/ticket_and_waitlist.restricted-runtime.acceptance.test.ts",
+        "line": 32
+      },
+      {
+        "path": "apps/api/test/ticket_and_waitlist.restricted-runtime.acceptance.test.ts",
+        "line": 34
+      },
+      {
+        "path": "apps/api/test/ticket_and_waitlist.restricted-runtime.acceptance.test.ts",
+        "line": 41
+      },
+      {
+        "path": "apps/api/test/tools/mod01-02.tools.test.ts",
+        "line": 37
+      },
+      {
+        "path": "apps/api/test/tools/mod03-events.tools.test.ts",
+        "line": 34
+      },
+      {
+        "path": "apps/api/test/university.restricted-runtime.acceptance.test.ts",
+        "line": 22
+      },
+      {
+        "path": "apps/api/test/university.restricted-runtime.acceptance.test.ts",
+        "line": 25
+      },
+      {
+        "path": "apps/api/test/university.restricted-runtime.acceptance.test.ts",
+        "line": 31
+      },
+      {
+        "path": "packages/db/test/rls.test.ts",
+        "line": 11
+      },
+      {
+        "path": "packages/db/test/seed.test.ts",
+        "line": 5
+      }
+    ]
+  },
+  {
+    "name": "DATABASE_URL",
+    "evidence": [
+      {
+        "path": "apps/api/test/acceptance/get-club-acceptance.test.ts",
+        "line": 11
+      },
+      {
+        "path": "apps/api/test/announcement.restricted-runtime.acceptance.test.ts",
+        "line": 30
+      },
+      {
+        "path": "apps/api/test/announcement.restricted-runtime.acceptance.test.ts",
+        "line": 31
+      },
+      {
+        "path": "apps/api/test/attendance.restricted-runtime.acceptance.test.ts",
+        "line": 30
+      },
+      {
+        "path": "apps/api/test/attendance.restricted-runtime.acceptance.test.ts",
+        "line": 31
+      },
+      {
+        "path": "apps/api/test/benchmarks.agent-runtime.integration.test.ts",
+        "line": 24
+      },
+      {
+        "path": "apps/api/test/benchmarks.restricted-runtime.acceptance.test.ts",
+        "line": 23
+      },
+      {
+        "path": "apps/api/test/benchmarks.restricted-runtime.acceptance.test.ts",
+        "line": 25
+      },
+      {
+        "path": "apps/api/test/budget.restricted-runtime.acceptance.test.ts",
+        "line": 26
+      },
+      {
+        "path": "apps/api/test/budget.restricted-runtime.acceptance.test.ts",
+        "line": 27
+      },
+      {
+        "path": "apps/api/test/core/context-builder.privacy-redaction.test.ts",
+        "line": 18
+      },
+      {
+        "path": "apps/api/test/event.restricted-runtime.acceptance.test.ts",
+        "line": 26
+      },
+      {
+        "path": "apps/api/test/event.restricted-runtime.acceptance.test.ts",
+        "line": 28
+      },
+      {
+        "path": "apps/api/test/events.agent-runtime.integration.test.ts",
+        "line": 25
+      },
+      {
+        "path": "apps/api/test/events.context-sync.integration.test.ts",
+        "line": 26
+      },
+      {
+        "path": "apps/api/test/events.context-sync.restricted-runtime.acceptance.test.ts",
+        "line": 25
+      },
+      {
+        "path": "apps/api/test/events.context-sync.restricted-runtime.acceptance.test.ts",
+        "line": 27
+      },
+      {
+        "path": "apps/api/test/events.restricted-runtime.acceptance.test.ts",
+        "line": 25
+      },
+      {
+        "path": "apps/api/test/events.restricted-runtime.acceptance.test.ts",
+        "line": 27
+      },
+      {
+        "path": "apps/api/test/expense.restricted-runtime.acceptance.test.ts",
+        "line": 28
+      },
+      {
+        "path": "apps/api/test/expense.restricted-runtime.acceptance.test.ts",
+        "line": 29
+      },
+      {
+        "path": "apps/api/test/feasibility.restricted-runtime.acceptance.test.ts",
+        "line": 29
+      },
+      {
+        "path": "apps/api/test/feasibility.restricted-runtime.acceptance.test.ts",
+        "line": 31
+      },
+      {
+        "path": "apps/api/test/golden/golden-test-harness.ts",
+        "line": 137
+      },
+      {
+        "path": "apps/api/test/judging.restricted-runtime.acceptance.test.ts",
+        "line": 31
+      },
+      {
+        "path": "apps/api/test/judging.restricted-runtime.acceptance.test.ts",
+        "line": 32
+      },
+      {
+        "path": "apps/api/test/live-ops.restricted-runtime.acceptance.test.ts",
+        "line": 35
+      },
+      {
+        "path": "apps/api/test/live-ops.restricted-runtime.acceptance.test.ts",
+        "line": 36
+      },
+      {
+        "path": "apps/api/test/live-stream.restricted-runtime.acceptance.test.ts",
+        "line": 19
+      },
+      {
+        "path": "apps/api/test/live-stream.restricted-runtime.acceptance.test.ts",
+        "line": 20
+      },
+      {
+        "path": "apps/api/test/modules/identity-whoami.privacy.test.ts",
+        "line": 9
+      },
+      {
+        "path": "apps/api/test/modules/post-event-reports.concurrency.test.ts",
+        "line": 11
+      },
+      {
+        "path": "apps/api/test/modules/post-event-reports.service.test.ts",
+        "line": 18
+      },
+      {
+        "path": "apps/api/test/modules/post-event.concurrency.test.ts",
+        "line": 21
+      },
+      {
+        "path": "apps/api/test/modules/post-event.service.test.ts",
+        "line": 27
+      },
+      {
+        "path": "apps/api/test/organization.restricted-runtime.acceptance.test.ts",
+        "line": 24
+      },
+      {
+        "path": "apps/api/test/organization.restricted-runtime.acceptance.test.ts",
+        "line": 26
+      },
+      {
+        "path": "apps/api/test/post-event-reports.restricted-runtime.acceptance.test.ts",
+        "line": 15
+      },
+      {
+        "path": "apps/api/test/post-event.restricted-runtime.acceptance.test.ts",
+        "line": 27
+      },
+      {
+        "path": "apps/api/test/post-event.restricted-runtime.acceptance.test.ts",
+        "line": 28
+      },
+      {
+        "path": "apps/api/test/proposal.restricted-runtime.acceptance.test.ts",
+        "line": 25
+      },
+      {
+        "path": "apps/api/test/proposal.restricted-runtime.acceptance.test.ts",
+        "line": 27
+      },
+      {
+        "path": "apps/api/test/registration.restricted-runtime.acceptance.test.ts",
+        "line": 20
+      },
+      {
+        "path": "apps/api/test/registration.restricted-runtime.acceptance.test.ts",
+        "line": 20
+      },
+      {
+        "path": "apps/api/test/restricted-runtime.acceptance.test.ts",
+        "line": 29
+      },
+      {
+        "path": "apps/api/test/restricted-runtime.acceptance.test.ts",
+        "line": 31
+      },
+      {
+        "path": "apps/api/test/schedule.restricted-runtime.acceptance.test.ts",
+        "line": 21
+      },
+      {
+        "path": "apps/api/test/schedule.restricted-runtime.acceptance.test.ts",
+        "line": 23
+      },
+      {
+        "path": "apps/api/test/task.restricted-runtime.acceptance.test.ts",
+        "line": 27
+      },
+      {
+        "path": "apps/api/test/task.restricted-runtime.acceptance.test.ts",
+        "line": 28
+      },
+      {
+        "path": "apps/api/test/team.restricted-runtime.acceptance.test.ts",
+        "line": 26
+      },
+      {
+        "path": "apps/api/test/team.restricted-runtime.acceptance.test.ts",
+        "line": 27
+      },
+      {
+        "path": "apps/api/test/ticket_and_waitlist.restricted-runtime.acceptance.test.ts",
+        "line": 33
+      },
+      {
+        "path": "apps/api/test/ticket_and_waitlist.restricted-runtime.acceptance.test.ts",
+        "line": 34
+      },
+      {
+        "path": "apps/api/test/tools/mod01-02.tools.test.ts",
+        "line": 38
+      },
+      {
+        "path": "apps/api/test/tools/mod03-events.tools.test.ts",
+        "line": 35
+      },
+      {
+        "path": "apps/api/test/university.restricted-runtime.acceptance.test.ts",
+        "line": 23
+      },
+      {
+        "path": "apps/api/test/university.restricted-runtime.acceptance.test.ts",
+        "line": 25
+      }
+    ]
+  },
+  {
+    "name": "EVENTFLOW_DB_RLS_ROLE",
+    "evidence": [
+      {
+        "path": "apps/api/test/announcement.restricted-runtime.acceptance.test.ts",
+        "line": 37
+      },
+      {
+        "path": "apps/api/test/announcement.restricted-runtime.acceptance.test.ts",
+        "line": 189
+      },
+      {
+        "path": "apps/api/test/attendance.restricted-runtime.acceptance.test.ts",
+        "line": 62
+      },
+      {
+        "path": "apps/api/test/budget.restricted-runtime.acceptance.test.ts",
+        "line": 33
+      },
+      {
+        "path": "apps/api/test/budget.restricted-runtime.acceptance.test.ts",
+        "line": 183
+      },
+      {
+        "path": "apps/api/test/budget.restricted-runtime.acceptance.test.ts",
+        "line": 216
+      },
+      {
+        "path": "apps/api/test/budget.restricted-runtime.acceptance.test.ts",
+        "line": 218
+      },
+      {
+        "path": "apps/api/test/expense.restricted-runtime.acceptance.test.ts",
+        "line": 35
+      },
+      {
+        "path": "apps/api/test/expense.restricted-runtime.acceptance.test.ts",
+        "line": 211
+      },
+      {
+        "path": "apps/api/test/expense.restricted-runtime.acceptance.test.ts",
+        "line": 251
+      },
+      {
+        "path": "apps/api/test/expense.restricted-runtime.acceptance.test.ts",
+        "line": 253
+      },
+      {
+        "path": "apps/api/test/judging.restricted-runtime.acceptance.test.ts",
+        "line": 38
+      },
+      {
+        "path": "apps/api/test/judging.restricted-runtime.acceptance.test.ts",
+        "line": 60
+      },
+      {
+        "path": "apps/api/test/judging.restricted-runtime.acceptance.test.ts",
+        "line": 147
+      },
+      {
+        "path": "apps/api/test/judging.restricted-runtime.acceptance.test.ts",
+        "line": 149
+      },
+      {
+        "path": "apps/api/test/live-ops.restricted-runtime.acceptance.test.ts",
+        "line": 42
+      },
+      {
+        "path": "apps/api/test/live-ops.restricted-runtime.acceptance.test.ts",
+        "line": 68
+      },
+      {
+        "path": "apps/api/test/live-ops.restricted-runtime.acceptance.test.ts",
+        "line": 173
+      },
+      {
+        "path": "apps/api/test/live-ops.restricted-runtime.acceptance.test.ts",
+        "line": 175
+      },
+      {
+        "path": "apps/api/test/modules/announcement.concurrency.test.ts",
+        "line": 72
+      },
+      {
+        "path": "apps/api/test/modules/announcement.concurrency.test.ts",
+        "line": 126
+      },
+      {
+        "path": "apps/api/test/modules/announcement.service.test.ts",
+        "line": 84
+      },
+      {
+        "path": "apps/api/test/modules/announcement.service.test.ts",
+        "line": 159
+      },
+      {
+        "path": "apps/api/test/modules/budget.concurrency.test.ts",
+        "line": 81
+      },
+      {
+        "path": "apps/api/test/modules/budget.service.test.ts",
+        "line": 92
+      },
+      {
+        "path": "apps/api/test/modules/expense.concurrency.test.ts",
+        "line": 72
+      },
+      {
+        "path": "apps/api/test/modules/expense.concurrency.test.ts",
+        "line": 125
+      },
+      {
+        "path": "apps/api/test/modules/expense.service.test.ts",
+        "line": 72
+      },
+      {
+        "path": "apps/api/test/modules/expense.service.test.ts",
+        "line": 127
+      },
+      {
+        "path": "apps/api/test/modules/judging.concurrency.test.ts",
+        "line": 74
+      },
+      {
+        "path": "apps/api/test/modules/judging.concurrency.test.ts",
+        "line": 134
+      },
+      {
+        "path": "apps/api/test/modules/judging.service.test.ts",
+        "line": 90
+      },
+      {
+        "path": "apps/api/test/modules/judging.service.test.ts",
+        "line": 159
+      },
+      {
+        "path": "apps/api/test/modules/live-ops.concurrency.test.ts",
+        "line": 79
+      },
+      {
+        "path": "apps/api/test/modules/live-ops.concurrency.test.ts",
+        "line": 119
+      },
+      {
+        "path": "apps/api/test/modules/live-ops.service.test.ts",
+        "line": 89
+      },
+      {
+        "path": "apps/api/test/modules/live-ops.service.test.ts",
+        "line": 157
+      },
+      {
+        "path": "apps/api/test/modules/post-event.concurrency.test.ts",
+        "line": 90
+      },
+      {
+        "path": "apps/api/test/modules/post-event.service.test.ts",
+        "line": 108
+      },
+      {
+        "path": "apps/api/test/modules/task.concurrency.test.ts",
+        "line": 81
+      },
+      {
+        "path": "apps/api/test/modules/task.service.test.ts",
+        "line": 90
+      },
+      {
+        "path": "apps/api/test/post-event.restricted-runtime.acceptance.test.ts",
+        "line": 34
+      },
+      {
+        "path": "apps/api/test/post-event.restricted-runtime.acceptance.test.ts",
+        "line": 56
+      },
+      {
+        "path": "apps/api/test/post-event.restricted-runtime.acceptance.test.ts",
+        "line": 143
+      },
+      {
+        "path": "apps/api/test/post-event.restricted-runtime.acceptance.test.ts",
+        "line": 145
+      },
+      {
+        "path": "apps/api/test/registration.restricted-runtime.acceptance.test.ts",
+        "line": 38
+      },
+      {
+        "path": "apps/api/test/registration.restricted-runtime.acceptance.test.ts",
+        "line": 47
+      },
+      {
+        "path": "apps/api/test/registration.restricted-runtime.acceptance.test.ts",
+        "line": 97
+      },
+      {
+        "path": "apps/api/test/registration.restricted-runtime.acceptance.test.ts",
+        "line": 98
+      },
+      {
+        "path": "apps/api/test/task.restricted-runtime.acceptance.test.ts",
+        "line": 34
+      },
+      {
+        "path": "apps/api/test/task.restricted-runtime.acceptance.test.ts",
+        "line": 227
+      },
+      {
+        "path": "apps/api/test/task.restricted-runtime.acceptance.test.ts",
+        "line": 229
+      },
+      {
+        "path": "apps/api/test/ticket_and_waitlist.restricted-runtime.acceptance.test.ts",
+        "line": 64
+      },
+      {
+        "path": "apps/api/test/ticket_and_waitlist.restricted-runtime.acceptance.test.ts",
+        "line": 94
+      },
+      {
+        "path": "apps/api/test/ticket_and_waitlist.restricted-runtime.acceptance.test.ts",
+        "line": 303
+      },
+      {
+        "path": "packages/db/src/rls.ts",
+        "line": 115
+      }
+    ]
+  },
+  {
+    "name": "NEXT_PUBLIC_API_URL",
+    "evidence": [
+      {
+        "path": "apps/web/next.config.mjs",
+        "line": 13
+      },
+      {
+        "path": "apps/web/src/app/events/[eventId]/expenses/[expenseId]/page.tsx",
+        "line": 179
+      },
+      {
+        "path": "apps/web/src/lib/attendance/client.ts",
+        "line": 11
+      },
+      {
+        "path": "apps/web/src/lib/budget/client.ts",
+        "line": 14
+      },
+      {
+        "path": "apps/web/src/lib/expense/client.ts",
+        "line": 17
+      },
+      {
+        "path": "apps/web/src/lib/judging/client.ts",
+        "line": 19
+      },
+      {
+        "path": "apps/web/src/lib/live-ops/client.ts",
+        "line": 18
+      },
+      {
+        "path": "apps/web/src/lib/post-event/client.ts",
+        "line": 28
+      },
+      {
+        "path": "apps/web/src/lib/public/client.ts",
+        "line": 16
+      },
+      {
+        "path": "apps/web/src/lib/public/client.ts",
+        "line": 19
+      },
+      {
+        "path": "apps/web/src/lib/tasks/client.ts",
+        "line": 23
+      },
+      {
+        "path": "apps/web/src/lib/teams/client.ts",
+        "line": 16
+      }
+    ]
+  },
+  {
+    "name": "NEXT_PUBLIC_DEMO_AUTH_ENABLED",
+    "evidence": [
+      {
+        "path": "apps/web/src/components/auth/DemoPersonaSwitcher.tsx",
+        "line": 135
+      }
+    ]
+  },
+  {
+    "name": "INTERNAL_API_URL",
+    "evidence": [
+      {
+        "path": "apps/web/src/lib/public/client.ts",
+        "line": 19
+      }
+    ]
+  },
+  {
+    "name": "OLLAMA_BENCHMARK_TIMEOUT_MS",
+    "evidence": [
+      {
+        "path": "scripts/benchmark-local-ollama.mjs",
+        "line": 11
+      }
+    ]
+  },
+  {
+    "name": "WEB_URL",
+    "evidence": [
+      {
+        "path": "scripts/seed-prompt84-demo.ts",
+        "line": 100
+      },
+      {
+        "path": "scripts/seed-prompt84-demo.ts",
+        "line": 171
+      }
+    ]
+  }
+]
