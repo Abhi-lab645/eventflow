@@ -1,0 +1,21 @@
+# Preface: Engineering Philosophy & Principles
+
+## The Website-First Imperative
+During the second half of 2026, the software engineering industry witnessed an explosion of autonomous AI agent frameworks. Early iterations of EventFlow explored LLM-driven event creation, natural language room scheduling, and conversational chat interfaces. 
+
+However, rigorous field analysis across collegiate pilot environments revealed a critical vulnerability: **nondeterminism in core administrative workflows is intolerable**. When a university allocates a \$50,000 budget, locks a 1,200-seat auditorium, or reconciles cash receipts with university accounts, the system cannot rely on probabilistic token predictions, hallucinated JSON payloads, or model downtime.
+
+EventFlow V3 established a clear, non-negotiable operational doctrine:
+> **Core university SaaS operations must operate with ZERO dependency on LLMs, remote AI APIs, or GPU inference.**
+
+Every button, form, filter, approval flow, registration queue, and ledger reconciliation was re-engineered as a first-class, deterministic SaaS website. The AI architecture was not discarded; it was preserved completely intact, ready to act as a supplementary conversational co-pilot only when the core platform reached absolute operational maturity.
+
+## The Six Invariable Engineering Rules
+Every engineer contributing to EventFlow adheres to six strict architectural invariants:
+
+1. **Authoritative Backend Security:** The client browser is untrusted. Role-based permissions, university tenant scoping, capacity limits, and financial authorizations are evaluated exclusively by the server-authenticated `SessionPrincipal` and PostgreSQL Row-Level Security.
+2. **Zero Dead Buttons:** Every button, tab, link, and interactive control in the user interface must trigger an authentic server mutation, navigation, or operational dialog. If a capability is restricted or pending, it must display a disabled explanation or be omitted.
+3. **Truthful State Synchronization:** Optimistic UI state updates for high-risk operations (approvals, financial debits, ticket purchases) are strictly forbidden. The UI renders success only when PostgreSQL confirms the transaction.
+4. **Permanent Light Only Architecture:** To maintain visual ergonomics, high contrast, and accessibility in sunny campus libraries and administrative offices, the UI strictly enforces the **EventFlow Soft Modern Workspace** palette (`#176B63` deep teal, `#FFFFFF` cloud surfaces, `#DCEEE5` sage highlights) with zero dark mode overrides.
+5. **Separation of Financial Duties:** Event organizers are strictly prohibited from performing financial reconciliation or releasing university funds. Settlements require two-person cryptographic sign-off by an institutional `FINANCE_OFFICER` or `UNIVERSITY_ADMIN`.
+6. **Auditability & Traceability:** Every state machine transition across events, tasks, approvals, and budget allocations records an immutable transaction row and outbox event for asynchronous processing.

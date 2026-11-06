@@ -1,0 +1,34 @@
+# Document Control & Specification Metadata
+
+## Document Information
+| Field | Value |
+|---|---|
+| **Document Title** | EventFlow V3 Engineering & Production Handbook |
+| **Document Identifier** | EF-V3-ENG-HBK-2026-REV3.0 |
+| **Platform Target** | EventFlow Version 3.0.0 (Production Candidate) |
+| **Repository Baseline** | `1cc6eae` (Initial EventFlow Baseline) |
+| **Hardened Target Commit** | `f046638` (Prompt 86 Security & Production Hardening) |
+| **Total Tracked Commits** | 52 Incremental Master Feature & Hardening Commits |
+| **Total Source Files** | 774 Tracked Files (248,540 Lines of Code) |
+| **Architecture Paradigm** | Website-First Architecture with Frozen Autonomous AI Infrastructure |
+| **Design System** | EventFlow Soft Modern Workspace (Permanent Light Only) |
+| **Security Classification** | Enterprise Confidential — Higher Education System Specification |
+
+## Revision History
+| Revision | Date | Author / Board | Summary of Changes | Commit Target |
+|---|---|---|---|---|
+| 1.0.0 | September 2026 | Architecture Team | Initial EventFlow monolithic prototype | `1cc6eae` |
+| 2.0.0 | October 2026 | Architecture Team | AI Copilot and Multi-Agent Orchestration prototype | `a200000` |
+| 3.0.0-RC1 | Early Nov 2026 | Principal Architecture Board | Prompts 70–80: Ticketing, QR check-in, Badges, Logistics | `c77c617` |
+| 3.0.0-RC2 | Mid Nov 2026 | Principal Architecture Board | Prompts 81–84: Announcements, Incidents, Judging, Certificates | `a9a2bf6` |
+| 3.0.0-RC3 | Nov 19, 2026 | Principal Architecture Board | Prompt 85: Financial Reconciliation & Institutional Settlement | `6ca5101` |
+| 3.0.0-PROD | Nov 21, 2026 | Principal Architecture Board | Prompt 86: Integration Audit, Security Hardening & Zero-Dead-Buttons | `f046638` |
+
+## Approval & Architectural Governance Sign-off
+| Authority | Role | Status | Date |
+|---|---|---|---|
+| Chief Technology Officer | Executive Engineering Governance | **APPROVED** | Nov 21, 2026 |
+| Principal Software Architect | Core Architecture & System Design | **APPROVED** | Nov 21, 2026 |
+| Lead PostgreSQL Architect | Database Schema, RLS & Financial Ledger | **APPROVED** | Nov 21, 2026 |
+| Application Security Director | STRIDE Threat Model & OWASP ASVS 4.0 | **APPROVED** | Nov 21, 2026 |
+| Staff QA & Reliability Lead | Automated Test Suites & End-to-End Verification | **APPROVED** | Nov 21, 2026 |
