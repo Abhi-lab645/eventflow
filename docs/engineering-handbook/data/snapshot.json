@@ -1,0 +1,17 @@
+{
+  "sha": "f0466381c0ea783c88f06496891d53453469d537",
+  "date": "2026-11-21",
+  "version": "1.0.0",
+  "schemaSha256": "39a57ba072aa56a46f279fff139309118d0e7c01b7ae026e2765a48ea5df0527",
+  "counts": {
+    "models": 125,
+    "enums": 67,
+    "fields": 1860,
+    "relations": 300,
+    "routeDeclarations": 327,
+    "testDeclarations": 1843,
+    "testFiles": 195,
+    "sourceFiles": 762,
+    "migrations": 30
+  }
+}
