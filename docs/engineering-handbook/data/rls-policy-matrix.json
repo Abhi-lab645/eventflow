@@ -1,0 +1,752 @@
+[
+  {
+    "migration": "0008_worker_idempotency_cleanup",
+    "policyName": "worker_expired_idempotency_cleanup",
+    "tableName": "public.idempotency_keys",
+    "command": "DELETE",
+    "roles": "eventflow_worker",
+    "usingExpression": "expires_at <= now()",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0008_worker_idempotency_cleanup/migration.sql"
+  },
+  {
+    "migration": "0009_worker_idempotency_cleanup_visibility",
+    "policyName": "worker_expired_idempotency_visibility",
+    "tableName": "public.idempotency_keys",
+    "command": "SELECT",
+    "roles": "eventflow_worker",
+    "usingExpression": "expires_at <= now()",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0009_worker_idempotency_cleanup_visibility/migration.sql"
+  },
+  {
+    "migration": "0027_live_ops_child_rls",
+    "policyName": "event_readiness_items_tenant",
+    "tableName": "public.event_readiness_items",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.event_readiness_checklists c\n    WHERE c.id = event_readiness_item",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0027_live_ops_child_rls/migration.sql"
+  },
+  {
+    "migration": "0027_live_ops_child_rls",
+    "policyName": "incident_updates_tenant",
+    "tableName": "public.incident_updates",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.incidents i\n    WHERE i.id = incident_updates.incident_id\n      AN",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0027_live_ops_child_rls/migration.sql"
+  },
+  {
+    "migration": "0030_post_event_reports_settlement_and_security_hardening",
+    "policyName": "certificate_verify_capability_read",
+    "tableName": "public.certificates",
+    "command": "SELECT",
+    "roles": "eventflow_app",
+    "usingExpression": "app.current_certificate_verify_token() IS NOT NULL\n  AND (\n    verification_token = app.current_cert",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0030_post_event_reports_settlement_and_security_hardening/migration.sql"
+  },
+  {
+    "migration": "0012_organization_role_security",
+    "policyName": "club_membership_tenant",
+    "tableName": "public.club_memberships",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n      SELECT 1 FROM public.clubs c\n      JOIN public.university_memberships m ON m.id = uni",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0012_organization_role_security/migration.sql"
+  },
+  {
+    "migration": "0012_organization_role_security",
+    "policyName": "committee_membership_tenant",
+    "tableName": "public.committee_memberships",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n      SELECT 1 FROM public.committees c\n      JOIN public.university_memberships m ON m.id ",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0012_organization_role_security/migration.sql"
+  },
+  {
+    "migration": "0026_announcement_delivery_rls",
+    "policyName": "announcement_delivery_tenant",
+    "tableName": "public.announcement_deliveries",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.announcements a\n    WHERE a.id = announcement_deliveries.announcem",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0026_announcement_delivery_rls/migration.sql"
+  },
+  {
+    "migration": "0026_announcement_delivery_rls",
+    "policyName": "notification_recipient_select",
+    "tableName": "public.notifications",
+    "command": "SELECT",
+    "roles": "eventflow_app",
+    "usingExpression": "user_id = app.current_user_id()\n  OR EXISTS (\n    SELECT 1 FROM public.university_memberships um\n   ",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0026_announcement_delivery_rls/migration.sql"
+  },
+  {
+    "migration": "0026_announcement_delivery_rls",
+    "policyName": "notification_recipient_update",
+    "tableName": "public.notifications",
+    "command": "UPDATE",
+    "roles": "eventflow_app",
+    "usingExpression": "user_id = app.current_user_id())\nWITH CHECK (user_id = app.current_user_id()",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0026_announcement_delivery_rls/migration.sql"
+  },
+  {
+    "migration": "0026_announcement_delivery_rls",
+    "policyName": "notification_recipient_delete",
+    "tableName": "public.notifications",
+    "command": "DELETE",
+    "roles": "eventflow_app",
+    "usingExpression": "user_id = app.current_user_id()",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0026_announcement_delivery_rls/migration.sql"
+  },
+  {
+    "migration": "0026_announcement_delivery_rls",
+    "policyName": "notification_preference_select",
+    "tableName": "public.notification_preferences",
+    "command": "SELECT",
+    "roles": "eventflow_app",
+    "usingExpression": "user_id = app.current_user_id()\n  OR EXISTS (\n    SELECT 1 FROM public.university_memberships um\n   ",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0026_announcement_delivery_rls/migration.sql"
+  },
+  {
+    "migration": "0026_announcement_delivery_rls",
+    "policyName": "notification_preference_write",
+    "tableName": "public.notification_preferences",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "user_id = app.current_user_id())\nWITH CHECK (user_id = app.current_user_id()",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0026_announcement_delivery_rls/migration.sql"
+  },
+  {
+    "migration": "0022_event_teams_and_staff_rls",
+    "policyName": "team_member_tenant",
+    "tableName": "public.team_members",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.teams t\n    WHERE t.id = team_id AND t.university_id = app.current",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0022_event_teams_and_staff_rls/migration.sql"
+  },
+  {
+    "migration": "0022_event_teams_and_staff_rls",
+    "policyName": "event_staff_tenant",
+    "tableName": "public.event_staff_assignments",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "university_id = app.current_university_id())\n  WITH CHECK (university_id = app.current_university_id",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0022_event_teams_and_staff_rls/migration.sql"
+  },
+  {
+    "migration": "0004_signed_file_capability_rls",
+    "policyName": "file_tenant_write",
+    "tableName": "public.files",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "university_id = app.current_university_id())\n  WITH CHECK (university_id = app.current_university_id",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0004_signed_file_capability_rls/migration.sql"
+  },
+  {
+    "migration": "0004_signed_file_capability_rls",
+    "policyName": "file_signed_capability_read",
+    "tableName": "public.files",
+    "command": "SELECT",
+    "roles": "eventflow_app",
+    "usingExpression": "id = app.current_file_id()",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0004_signed_file_capability_rls/migration.sql"
+  },
+  {
+    "migration": "0016_governance_child_tables_rls",
+    "policyName": "approval_policy_step_tenant",
+    "tableName": "public.approval_policy_steps",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n      SELECT 1 FROM public.approval_policies p\n      WHERE p.id = approval_policy_id\n      ",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0016_governance_child_tables_rls/migration.sql"
+  },
+  {
+    "migration": "0016_governance_child_tables_rls",
+    "policyName": "approval_request_step_tenant",
+    "tableName": "public.approval_request_steps",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n      SELECT 1 FROM public.approval_requests r\n      WHERE r.id = approval_request_id\n     ",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0016_governance_child_tables_rls/migration.sql"
+  },
+  {
+    "migration": "0016_governance_child_tables_rls",
+    "policyName": "approval_decision_tenant",
+    "tableName": "public.approval_decisions",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n      SELECT 1 FROM public.approval_request_steps s\n      JOIN public.approval_requests r O",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0016_governance_child_tables_rls/migration.sql"
+  },
+  {
+    "migration": "0029_post_event_certificates_and_feedback",
+    "policyName": "feedback_questions_tenant",
+    "tableName": "public.feedback_questions",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.feedback_forms f\n    WHERE f.id = feedback_questions.feedback_form",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0029_post_event_certificates_and_feedback/migration.sql"
+  },
+  {
+    "migration": "0029_post_event_certificates_and_feedback",
+    "policyName": "feedback_responses_tenant",
+    "tableName": "public.feedback_responses",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.feedback_forms f\n    WHERE f.id = feedback_responses.feedback_form",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0029_post_event_certificates_and_feedback/migration.sql"
+  },
+  {
+    "migration": "0029_post_event_certificates_and_feedback",
+    "policyName": "feedback_answers_tenant",
+    "tableName": "public.feedback_answers",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.feedback_responses r\n    JOIN public.feedback_forms f ON f.id = r.",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0029_post_event_certificates_and_feedback/migration.sql"
+  },
+  {
+    "migration": "0029_post_event_certificates_and_feedback",
+    "policyName": "public_certificate_verify_read",
+    "tableName": "public.certificates",
+    "command": "SELECT",
+    "roles": "eventflow_app",
+    "usingExpression": "status IN ('ISSUED', 'REVOKED')",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0029_post_event_certificates_and_feedback/migration.sql"
+  },
+  {
+    "migration": "0015_public_discovery_rls",
+    "policyName": "public_university_read",
+    "tableName": "public.universities",
+    "command": "SELECT",
+    "roles": "eventflow_app",
+    "usingExpression": "status::text = 'ACTIVE' AND deleted_at IS NULL",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0015_public_discovery_rls/migration.sql"
+  },
+  {
+    "migration": "0015_public_discovery_rls",
+    "policyName": "public_event_read",
+    "tableName": "public.events",
+    "command": "SELECT",
+    "roles": "eventflow_app",
+    "usingExpression": "visibility::text = 'PUBLIC'\n    AND status::text IN ('PUBLISHED', 'REGISTRATION_OPEN', 'REGISTRATION",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0015_public_discovery_rls/migration.sql"
+  },
+  {
+    "migration": "0015_public_discovery_rls",
+    "policyName": "public_category_read",
+    "tableName": "public.event_categories",
+    "command": "SELECT",
+    "roles": "eventflow_app",
+    "usingExpression": "true",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0015_public_discovery_rls/migration.sql"
+  },
+  {
+    "migration": "0015_public_discovery_rls",
+    "policyName": "public_club_read",
+    "tableName": "public.clubs",
+    "command": "SELECT",
+    "roles": "eventflow_app",
+    "usingExpression": "status::text = 'ACTIVE' AND deleted_at IS NULL",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0015_public_discovery_rls/migration.sql"
+  },
+  {
+    "migration": "0015_public_discovery_rls",
+    "policyName": "public_venue_read",
+    "tableName": "public.venues",
+    "command": "SELECT",
+    "roles": "eventflow_app",
+    "usingExpression": "status::text = 'ACTIVE' AND deleted_at IS NULL",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0015_public_discovery_rls/migration.sql"
+  },
+  {
+    "migration": "0015_public_discovery_rls",
+    "policyName": "public_campus_read",
+    "tableName": "public.campuses",
+    "command": "SELECT",
+    "roles": "eventflow_app",
+    "usingExpression": "deleted_at IS NULL",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0015_public_discovery_rls/migration.sql"
+  },
+  {
+    "migration": "0015_public_discovery_rls",
+    "policyName": "public_schedule_item_read",
+    "tableName": "public.event_schedule_items",
+    "command": "SELECT",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n      SELECT 1 FROM public.events e\n      WHERE e.id = event_id\n        AND e.visibility::t",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0015_public_discovery_rls/migration.sql"
+  },
+  {
+    "migration": "0015_public_discovery_rls",
+    "policyName": "public_session_read",
+    "tableName": "public.event_sessions",
+    "command": "SELECT",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n      SELECT 1 FROM public.events e\n      WHERE e.id = event_id\n        AND e.visibility::t",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0015_public_discovery_rls/migration.sql"
+  },
+  {
+    "migration": "0018_resource_inventory_tracking",
+    "policyName": "resource_inventory_movement_tenant",
+    "tableName": "public.resource_inventory_movements",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n      SELECT 1 FROM public.resources r\n      WHERE r.id = resource_id\n        AND r.univers",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0018_resource_inventory_tracking/migration.sql"
+  },
+  {
+    "migration": "0003_memory_scope_rls",
+    "policyName": "agent_memory_scope",
+    "tableName": "public.agent_memories",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "university_id = app.current_university_id()\n    AND (\n      scope::text = 'TENANT'\n      OR (\n      ",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0003_memory_scope_rls/migration.sql"
+  },
+  {
+    "migration": "0023_task_child_rls",
+    "policyName": "task_assignment_tenant",
+    "tableName": "public.task_assignments",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.tasks t\n    WHERE t.id = task_id AND t.university_id = app.current",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0023_task_child_rls/migration.sql"
+  },
+  {
+    "migration": "0023_task_child_rls",
+    "policyName": "task_comment_tenant",
+    "tableName": "public.task_comments",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.tasks t\n    WHERE t.id = task_id AND t.university_id = app.current",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0023_task_child_rls/migration.sql"
+  },
+  {
+    "migration": "0023_task_child_rls",
+    "policyName": "task_checklist_tenant",
+    "tableName": "public.task_checklists",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.tasks t\n    WHERE t.id = task_id AND t.university_id = app.current",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0023_task_child_rls/migration.sql"
+  },
+  {
+    "migration": "0023_task_child_rls",
+    "policyName": "task_dependency_tenant",
+    "tableName": "public.task_dependencies",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.tasks t\n    WHERE t.id = task_id AND t.university_id = app.current",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0023_task_child_rls/migration.sql"
+  },
+  {
+    "migration": "0013_event_tag_assignment_rls",
+    "policyName": "event_tag_assignment_tenant",
+    "tableName": "public.event_tag_assignments",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n      SELECT 1 FROM public.events e\n      JOIN public.event_tags t ON t.id = event_tag_id\n ",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0013_event_tag_assignment_rls/migration.sql"
+  },
+  {
+    "migration": "0002_tenant_rls",
+    "policyName": "tenant_isolation",
+    "tableName": "public.%I",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "university_id = app.current_university_id()) WITH CHECK (university_id = app.current_university_id()",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql"
+  },
+  {
+    "migration": "0002_tenant_rls",
+    "policyName": "university_tenant_read",
+    "tableName": "public.universities",
+    "command": "SELECT",
+    "roles": "eventflow_app",
+    "usingExpression": "id = app.current_university_id()",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql"
+  },
+  {
+    "migration": "0002_tenant_rls",
+    "policyName": "membership_tenant_or_self_read",
+    "tableName": "public.university_memberships",
+    "command": "SELECT",
+    "roles": "eventflow_app",
+    "usingExpression": "university_id = app.current_university_id() OR user_id = app.current_user_id()",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql"
+  },
+  {
+    "migration": "0002_tenant_rls",
+    "policyName": "membership_tenant_update",
+    "tableName": "public.university_memberships",
+    "command": "UPDATE",
+    "roles": "eventflow_app",
+    "usingExpression": "university_id = app.current_university_id())\n  WITH CHECK (university_id = app.current_university_id",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql"
+  },
+  {
+    "migration": "0002_tenant_rls",
+    "policyName": "membership_tenant_delete",
+    "tableName": "public.university_memberships",
+    "command": "DELETE",
+    "roles": "eventflow_app",
+    "usingExpression": "university_id = app.current_university_id()",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql"
+  },
+  {
+    "migration": "0002_tenant_rls",
+    "policyName": "conversation_participant_tenant",
+    "tableName": "public.conversation_participants",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (SELECT 1 FROM public.conversations c WHERE c.id = conversation_id AND c.university_id = app.",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql"
+  },
+  {
+    "migration": "0002_tenant_rls",
+    "policyName": "message_tenant",
+    "tableName": "public.messages",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (SELECT 1 FROM public.conversations c WHERE c.id = conversation_id AND c.university_id = app.",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql"
+  },
+  {
+    "migration": "0002_tenant_rls",
+    "policyName": "message_attachment_tenant",
+    "tableName": "public.message_attachments",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (SELECT 1 FROM public.messages m JOIN public.conversations c ON c.id = m.conversation_id WHER",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql"
+  },
+  {
+    "migration": "0002_tenant_rls",
+    "policyName": "agent_plan_tenant",
+    "tableName": "public.agent_plans",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (SELECT 1 FROM public.agent_runs r WHERE r.id = agent_run_id AND r.university_id = app.curren",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql"
+  },
+  {
+    "migration": "0002_tenant_rls",
+    "policyName": "agent_plan_step_tenant",
+    "tableName": "public.agent_plan_steps",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (SELECT 1 FROM public.agent_plans p JOIN public.agent_runs r ON r.id = p.agent_run_id WHERE p",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql"
+  },
+  {
+    "migration": "0002_tenant_rls",
+    "policyName": "memory_source_tenant",
+    "tableName": "public.memory_sources",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (SELECT 1 FROM public.agent_memories m WHERE m.id = agent_memory_id AND m.university_id = app",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql"
+  },
+  {
+    "migration": "0002_tenant_rls",
+    "policyName": "file_access_grant_tenant",
+    "tableName": "public.file_access_grants",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (SELECT 1 FROM public.files f WHERE f.id = file_id AND f.university_id = app.current_universi",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql"
+  },
+  {
+    "migration": "0002_tenant_rls",
+    "policyName": "membership_role_tenant",
+    "tableName": "public.membership_roles",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (SELECT 1 FROM public.university_memberships m WHERE m.id = university_membership_id AND m.un",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql"
+  },
+  {
+    "migration": "0002_tenant_rls",
+    "policyName": "role_permission_tenant",
+    "tableName": "public.role_permissions",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (SELECT 1 FROM public.roles r WHERE r.id = role_id AND r.university_id = app.current_universi",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql"
+  },
+  {
+    "migration": "0002_tenant_rls",
+    "policyName": "user_profile_private",
+    "tableName": "public.user_profiles",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "user_id = app.current_user_id()) WITH CHECK (user_id = app.current_user_id()",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql"
+  },
+  {
+    "migration": "0002_tenant_rls",
+    "policyName": "notification_private",
+    "tableName": "public.notifications",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "user_id = app.current_user_id()) WITH CHECK (user_id = app.current_user_id()",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql"
+  },
+  {
+    "migration": "0002_tenant_rls",
+    "policyName": "notification_preference_private",
+    "tableName": "public.notification_preferences",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "user_id = app.current_user_id()) WITH CHECK (user_id = app.current_user_id()",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql"
+  },
+  {
+    "migration": "0002_tenant_rls",
+    "policyName": "idempotency_key_private",
+    "tableName": "public.idempotency_keys",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "user_id = app.current_user_id()) WITH CHECK (user_id = app.current_user_id()",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql"
+  },
+  {
+    "migration": "0002_tenant_rls",
+    "policyName": "deny_unclassified_tenant_access",
+    "tableName": "public.%I",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "false) WITH CHECK (false)', protected_table",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql"
+  },
+  {
+    "migration": "0020_ticket_and_waitlist_enhancements",
+    "policyName": "ticket_tenant",
+    "tableName": "public.tickets",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.registrations r\n    WHERE r.id = registration_id AND r.university_",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0020_ticket_and_waitlist_enhancements/migration.sql"
+  },
+  {
+    "migration": "0028_judging_child_rls",
+    "policyName": "rubric_criteria_tenant",
+    "tableName": "public.rubric_criteria",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.judging_rubrics r\n    WHERE r.id = rubric_criteria.rubric_id\n     ",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0028_judging_child_rls/migration.sql"
+  },
+  {
+    "migration": "0028_judging_child_rls",
+    "policyName": "submission_files_tenant",
+    "tableName": "public.submission_files",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.submissions s\n    WHERE s.id = submission_files.submission_id\n    ",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0028_judging_child_rls/migration.sql"
+  },
+  {
+    "migration": "0028_judging_child_rls",
+    "policyName": "scores_tenant",
+    "tableName": "public.scores",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.submissions s\n    WHERE s.id = scores.submission_id\n      AND s.un",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0028_judging_child_rls/migration.sql"
+  },
+  {
+    "migration": "0028_judging_child_rls",
+    "policyName": "score_items_tenant",
+    "tableName": "public.score_items",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.scores sc\n    JOIN public.submissions s ON s.id = sc.submission_id",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0028_judging_child_rls/migration.sql"
+  },
+  {
+    "migration": "0007_worker_discovery_role",
+    "policyName": "worker_job_discovery",
+    "tableName": "public.agent_runs",
+    "command": "SELECT",
+    "roles": "eventflow_worker",
+    "usingExpression": "true",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0007_worker_discovery_role/migration.sql"
+  },
+  {
+    "migration": "0007_worker_discovery_role",
+    "policyName": "worker_job_discovery",
+    "tableName": "public.agent_confirmations",
+    "command": "SELECT",
+    "roles": "eventflow_worker",
+    "usingExpression": "true",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0007_worker_discovery_role/migration.sql"
+  },
+  {
+    "migration": "0025_expense_and_receipt_rls",
+    "policyName": "expense_receipt_tenant",
+    "tableName": "public.expense_receipts",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.expenses e\n    WHERE e.id = expense_receipts.expense_id\n      AND ",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0025_expense_and_receipt_rls/migration.sql"
+  },
+  {
+    "migration": "0019_registration_child_rls",
+    "policyName": "registration_question_tenant",
+    "tableName": "public.registration_questions",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.registration_forms f\n    WHERE f.id = registration_form_id AND f.u",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0019_registration_child_rls/migration.sql"
+  },
+  {
+    "migration": "0019_registration_child_rls",
+    "policyName": "registration_option_tenant",
+    "tableName": "public.registration_options",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.registration_questions q\n    JOIN public.registration_forms f ON f",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0019_registration_child_rls/migration.sql"
+  },
+  {
+    "migration": "0019_registration_child_rls",
+    "policyName": "registration_answer_owner_read",
+    "tableName": "public.registration_answers",
+    "command": "SELECT",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.registrations r\n    WHERE r.id = registration_id\n      AND r.unive",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0019_registration_child_rls/migration.sql"
+  },
+  {
+    "migration": "0019_registration_child_rls",
+    "policyName": "registration_group_member_owner",
+    "tableName": "public.registration_group_members",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.registration_groups g\n    JOIN public.registrations r ON r.id = re",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0019_registration_child_rls/migration.sql"
+  },
+  {
+    "migration": "0014_proposal_child_tables_rls",
+    "policyName": "proposal_version_tenant",
+    "tableName": "public.proposal_versions",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n      SELECT 1 FROM public.event_proposals p\n      WHERE p.id = event_proposal_id\n        A",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0014_proposal_child_tables_rls/migration.sql"
+  },
+  {
+    "migration": "0014_proposal_child_tables_rls",
+    "policyName": "proposal_comment_tenant",
+    "tableName": "public.proposal_comments",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n      SELECT 1 FROM public.event_proposals p\n      WHERE p.id = event_proposal_id\n        A",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0014_proposal_child_tables_rls/migration.sql"
+  },
+  {
+    "migration": "0024_budget_child_rls",
+    "policyName": "budget_item_tenant",
+    "tableName": "public.budget_items",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.budgets b\n    WHERE b.id = budget_id AND b.university_id = app.cur",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0024_budget_child_rls/migration.sql"
+  },
+  {
+    "migration": "0024_budget_child_rls",
+    "policyName": "budget_revision_tenant",
+    "tableName": "public.budget_revisions",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "EXISTS (\n    SELECT 1 FROM public.budgets b\n    WHERE b.id = budget_id AND b.university_id = app.cur",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0024_budget_child_rls/migration.sql"
+  },
+  {
+    "migration": "0005_active_membership_memory_rls",
+    "policyName": "agent_memory_scope",
+    "tableName": "public.agent_memories",
+    "command": "ALL",
+    "roles": "eventflow_app",
+    "usingExpression": "university_id = app.current_university_id()\n    AND (\n      scope::text = 'TENANT'\n      OR (\n      ",
+    "checkExpression": null,
+    "sourceFile": "packages/db/prisma/migrations/0005_active_membership_memory_rls/migration.sql"
+  }
+]

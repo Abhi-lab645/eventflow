@@ -1,0 +1,3854 @@
+[
+  {
+    "path": "packages/db/prisma/migrations/0001_init/migration.sql",
+    "sha256": "77e75f7159f958d1159e2ca30849818ec85508bfcc5e30e17211508fbd457746",
+    "lines": 4186,
+    "policyStatements": [],
+    "objects": [
+      {
+        "line": 197,
+        "text": "CREATE TABLE \"universities\" ("
+      },
+      {
+        "line": 216,
+        "text": "CREATE TABLE \"campuses\" ("
+      },
+      {
+        "line": 235,
+        "text": "CREATE TABLE \"departments\" ("
+      },
+      {
+        "line": 251,
+        "text": "CREATE TABLE \"academic_terms\" ("
+      },
+      {
+        "line": 267,
+        "text": "CREATE TABLE \"academic_calendars\" ("
+      },
+      {
+        "line": 281,
+        "text": "CREATE TABLE \"academic_calendar_events\" ("
+      },
+      {
+        "line": 298,
+        "text": "CREATE TABLE \"users\" ("
+      },
+      {
+        "line": 316,
+        "text": "CREATE TABLE \"user_sessions\" ("
+      },
+      {
+        "line": 332,
+        "text": "CREATE TABLE \"verification_tokens\" ("
+      },
+      {
+        "line": 346,
+        "text": "CREATE TABLE \"university_memberships\" ("
+      },
+      {
+        "line": 363,
+        "text": "CREATE TABLE \"user_invitations\" ("
+      },
+      {
+        "line": 380,
+        "text": "CREATE TABLE \"user_profiles\" ("
+      },
+      {
+        "line": 396,
+        "text": "CREATE TABLE \"roles\" ("
+      },
+      {
+        "line": 410,
+        "text": "CREATE TABLE \"permissions\" ("
+      },
+      {
+        "line": 423,
+        "text": "CREATE TABLE \"role_permissions\" ("
+      },
+      {
+        "line": 433,
+        "text": "CREATE TABLE \"membership_roles\" ("
+      },
+      {
+        "line": 444,
+        "text": "CREATE TABLE \"clubs\" ("
+      },
+      {
+        "line": 463,
+        "text": "CREATE TABLE \"club_memberships\" ("
+      },
+      {
+        "line": 478,
+        "text": "CREATE TABLE \"committees\" ("
+      },
+      {
+        "line": 493,
+        "text": "CREATE TABLE \"committee_memberships\" ("
+      },
+      {
+        "line": 507,
+        "text": "CREATE TABLE \"event_categories\" ("
+      },
+      {
+        "line": 521,
+        "text": "CREATE TABLE \"events\" ("
+      },
+      {
+        "line": 548,
+        "text": "CREATE TABLE \"event_proposals\" ("
+      },
+      {
+        "line": 568,
+        "text": "CREATE TABLE \"proposal_versions\" ("
+      },
+      {
+        "line": 581,
+        "text": "CREATE TABLE \"proposal_comments\" ("
+      },
+      {
+        "line": 594,
+        "text": "CREATE TABLE \"event_schedule_items\" ("
+      },
+      {
+        "line": 611,
+        "text": "CREATE TABLE \"event_sessions\" ("
+      },
+      {
+        "line": 629,
+        "text": "CREATE TABLE \"event_dependencies\" ("
+      },
+      {
+        "line": 642,
+        "text": "CREATE TABLE \"event_documents\" ("
+      },
+      {
+        "line": 658,
+        "text": "CREATE TABLE \"event_tags\" ("
+      },
+      {
+        "line": 670,
+        "text": "CREATE TABLE \"event_tag_assignments\" ("
+      },
+      {
+        "line": 680,
+        "text": "CREATE TABLE \"approval_policies\" ("
+      },
+      {
+        "line": 696,
+        "text": "CREATE TABLE \"approval_policy_steps\" ("
+      },
+      {
+        "line": 712,
+        "text": "CREATE TABLE \"approval_subjects\" ("
+      },
+      {
+        "line": 728,
+        "text": "CREATE TABLE \"approval_requests\" ("
+      },
+      {
+        "line": 745,
+        "text": "CREATE TABLE \"approval_request_steps\" ("
+      },
+      {
+        "line": 761,
+        "text": "CREATE TABLE \"approval_decisions\" ("
+      },
+      {
+        "line": 774,
+        "text": "CREATE TABLE \"approval_delegations\" ("
+      },
+      {
+        "line": 790,
+        "text": "CREATE TABLE \"teams\" ("
+      },
+      {
+        "line": 805,
+        "text": "CREATE TABLE \"team_members\" ("
+      },
+      {
+        "line": 818,
+        "text": "CREATE TABLE \"tasks\" ("
+      },
+      {
+        "line": 837,
+        "text": "CREATE TABLE \"task_assignments\" ("
+      },
+      {
+        "line": 848,
+        "text": "CREATE TABLE \"task_comments\" ("
+      },
+      {
+        "line": 860,
+        "text": "CREATE TABLE \"task_dependencies\" ("
+      },
+      {
+        "line": 871,
+        "text": "CREATE TABLE \"task_checklists\" ("
+      },
+      {
+        "line": 886,
+        "text": "CREATE TABLE \"budgets\" ("
+      },
+      {
+        "line": 901,
+        "text": "CREATE TABLE \"budget_items\" ("
+      },
+      {
+        "line": 915,
+        "text": "CREATE TABLE \"budget_revisions\" ("
+      },
+      {
+        "line": 930,
+        "text": "CREATE TABLE \"expense_requests\" ("
+      },
+      {
+        "line": 947,
+        "text": "CREATE TABLE \"expenses\" ("
+      },
+      {
+        "line": 965,
+        "text": "CREATE TABLE \"expense_receipts\" ("
+      },
+      {
+        "line": 978,
+        "text": "CREATE TABLE \"sponsors\" ("
+      },
+      {
+        "line": 996,
+        "text": "CREATE TABLE \"sponsorship_packages\" ("
+      },
+      {
+        "line": 1012,
+        "text": "CREATE TABLE \"sponsorships\" ("
+      },
+      {
+        "line": 1028,
+        "text": "CREATE TABLE \"financial_transactions\" ("
+      },
+      {
+        "line": 1047,
+        "text": "CREATE TABLE \"venues\" ("
+      },
+      {
+        "line": 1068,
+        "text": "CREATE TABLE \"venue_bookings\" ("
+      },
+      {
+        "line": 1086,
+        "text": "CREATE TABLE \"resource_categories\" ("
+      },
+      {
+        "line": 1099,
+        "text": "CREATE TABLE \"resources\" ("
+      },
+      {
+        "line": 1117,
+        "text": "CREATE TABLE \"resource_bookings\" ("
+      },
+      {
+        "line": 1135,
+        "text": "CREATE TABLE \"resource_inventory_movements\" ("
+      },
+      {
+        "line": 1150,
+        "text": "CREATE TABLE \"registration_forms\" ("
+      },
+      {
+        "line": 1170,
+        "text": "CREATE TABLE \"registration_questions\" ("
+      },
+      {
+        "line": 1184,
+        "text": "CREATE TABLE \"registration_options\" ("
+      },
+      {
+        "line": 1196,
+        "text": "CREATE TABLE \"registrations\" ("
+      },
+      {
+        "line": 1213,
+        "text": "CREATE TABLE \"registration_answers\" ("
+      },
+      {
+        "line": 1225,
+        "text": "CREATE TABLE \"tickets\" ("
+      },
+      {
+        "line": 1241,
+        "text": "CREATE TABLE \"waitlist_entries\" ("
+      },
+      {
+        "line": 1257,
+        "text": "CREATE TABLE \"attendance_records\" ("
+      },
+      {
+        "line": 1274,
+        "text": "CREATE TABLE \"registration_groups\" ("
+      },
+      {
+        "line": 1288,
+        "text": "CREATE TABLE \"registration_group_members\" ("
+      },
+      {
+        "line": 1299,
+        "text": "CREATE TABLE \"announcements\" ("
+      },
+      {
+        "line": 1317,
+        "text": "CREATE TABLE \"announcement_deliveries\" ("
+      },
+      {
+        "line": 1335,
+        "text": "CREATE TABLE \"notifications\" ("
+      },
+      {
+        "line": 1351,
+        "text": "CREATE TABLE \"notification_preferences\" ("
+      },
+      {
+        "line": 1365,
+        "text": "CREATE TABLE \"message_templates\" ("
+      },
+      {
+        "line": 1380,
+        "text": "CREATE TABLE \"event_readiness_checklists\" ("
+      },
+      {
+        "line": 1393,
+        "text": "CREATE TABLE \"event_readiness_items\" ("
+      },
+      {
+        "line": 1410,
+        "text": "CREATE TABLE \"incidents\" ("
+      },
+      {
+        "line": 1427,
+        "text": "CREATE TABLE \"incident_updates\" ("
+      },
+      {
+        "line": 1440,
+        "text": "CREATE TABLE \"event_status_updates\" ("
+      },
+      {
+        "line": 1454,
+        "text": "CREATE TABLE \"judging_rubrics\" ("
+      },
+      {
+        "line": 1469,
+        "text": "CREATE TABLE \"rubric_criteria\" ("
+      },
+      {
+        "line": 1484,
+        "text": "CREATE TABLE \"judge_assignments\" ("
+      },
+      {
+        "line": 1499,
+        "text": "CREATE TABLE \"submissions\" ("
+      },
+      {
+        "line": 1520,
+        "text": "CREATE TABLE \"submission_files\" ("
+      },
+      {
+        "line": 1533,
+        "text": "CREATE TABLE \"scores\" ("
+      },
+      {
+        "line": 1549,
+        "text": "CREATE TABLE \"score_items\" ("
+      },
+      {
+        "line": 1561,
+        "text": "CREATE TABLE \"results\" ("
+      },
+      {
+        "line": 1577,
+        "text": "CREATE TABLE \"certificate_templates\" ("
+      },
+      {
+        "line": 1592,
+        "text": "CREATE TABLE \"certificates\" ("
+      },
+      {
+        "line": 1613,
+        "text": "CREATE TABLE \"feedback_forms\" ("
+      },
+      {
+        "line": 1627,
+        "text": "CREATE TABLE \"feedback_questions\" ("
+      },
+      {
+        "line": 1642,
+        "text": "CREATE TABLE \"feedback_responses\" ("
+      },
+      {
+        "line": 1654,
+        "text": "CREATE TABLE \"feedback_answers\" ("
+      },
+      {
+        "line": 1667,
+        "text": "CREATE TABLE \"event_reports\" ("
+      },
+      {
+        "line": 1686,
+        "text": "CREATE TABLE \"event_metrics\" ("
+      },
+      {
+        "line": 1699,
+        "text": "CREATE TABLE \"event_settlements\" ("
+      },
+      {
+        "line": 1717,
+        "text": "CREATE TABLE \"conversations\" ("
+      },
+      {
+        "line": 1736,
+        "text": "CREATE TABLE \"conversation_participants\" ("
+      },
+      {
+        "line": 1748,
+        "text": "CREATE TABLE \"messages\" ("
+      },
+      {
+        "line": 1766,
+        "text": "CREATE TABLE \"message_attachments\" ("
+      },
+      {
+        "line": 1777,
+        "text": "CREATE TABLE \"agent_runs\" ("
+      },
+      {
+        "line": 1804,
+        "text": "CREATE TABLE \"agent_plans\" ("
+      },
+      {
+        "line": 1817,
+        "text": "CREATE TABLE \"agent_plan_steps\" ("
+      },
+      {
+        "line": 1834,
+        "text": "CREATE TABLE \"agent_confirmations\" ("
+      },
+      {
+        "line": 1856,
+        "text": "CREATE TABLE \"tool_executions\" ("
+      },
+      {
+        "line": 1876,
+        "text": "CREATE TABLE \"agent_memories\" ("
+      },
+      {
+        "line": 1895,
+        "text": "CREATE TABLE \"memory_sources\" ("
+      },
+      {
+        "line": 1906,
+        "text": "CREATE TABLE \"tenant_ai_quotas\" ("
+      },
+      {
+        "line": 1922,
+        "text": "CREATE TABLE \"workflow_definitions\" ("
+      },
+      {
+        "line": 1937,
+        "text": "CREATE TABLE \"workflow_versions\" ("
+      },
+      {
+        "line": 1951,
+        "text": "CREATE TABLE \"workflow_instances\" ("
+      },
+      {
+        "line": 1968,
+        "text": "CREATE TABLE \"workflow_steps\" ("
+      },
+      {
+        "line": 1987,
+        "text": "CREATE TABLE \"workflow_events\" ("
+      },
+      {
+        "line": 1998,
+        "text": "CREATE TABLE \"automations\" ("
+      },
+      {
+        "line": 2015,
+        "text": "CREATE TABLE \"automation_runs\" ("
+      },
+      {
+        "line": 2028,
+        "text": "CREATE TABLE \"channel_identities\" ("
+      },
+      {
+        "line": 2045,
+        "text": "CREATE TABLE \"audit_logs\" ("
+      },
+      {
+        "line": 2066,
+        "text": "CREATE TABLE \"entity_status_histories\" ("
+      },
+      {
+        "line": 2084,
+        "text": "CREATE TABLE \"idempotency_keys\" ("
+      },
+      {
+        "line": 2099,
+        "text": "CREATE TABLE \"files\" ("
+      },
+      {
+        "line": 2119,
+        "text": "CREATE TABLE \"file_access_grants\" ("
+      },
+      {
+        "line": 2132,
+        "text": "CREATE TABLE \"outbox_events\" ("
+      },
+      {
+        "line": 2150,
+        "text": "CREATE UNIQUE INDEX \"universities_slug_key\" ON \"universities\"(\"slug\");"
+      },
+      {
+        "line": 2153,
+        "text": "CREATE UNIQUE INDEX \"universities_code_key\" ON \"universities\"(\"code\");"
+      },
+      {
+        "line": 2156,
+        "text": "CREATE INDEX \"campuses_university_id_idx\" ON \"campuses\"(\"university_id\");"
+      },
+      {
+        "line": 2159,
+        "text": "CREATE UNIQUE INDEX \"campuses_university_id_code_key\" ON \"campuses\"(\"university_id\", \"code\");"
+      },
+      {
+        "line": 2162,
+        "text": "CREATE UNIQUE INDEX \"campuses_university_id_id_key\" ON \"campuses\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2165,
+        "text": "CREATE INDEX \"departments_university_id_idx\" ON \"departments\"(\"university_id\");"
+      },
+      {
+        "line": 2168,
+        "text": "CREATE INDEX \"departments_campus_id_idx\" ON \"departments\"(\"campus_id\");"
+      },
+      {
+        "line": 2171,
+        "text": "CREATE UNIQUE INDEX \"departments_university_id_code_key\" ON \"departments\"(\"university_id\", \"code\");"
+      },
+      {
+        "line": 2174,
+        "text": "CREATE UNIQUE INDEX \"departments_university_id_id_key\" ON \"departments\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2177,
+        "text": "CREATE INDEX \"academic_terms_university_id_idx\" ON \"academic_terms\"(\"university_id\");"
+      },
+      {
+        "line": 2180,
+        "text": "CREATE UNIQUE INDEX \"academic_terms_university_id_code_key\" ON \"academic_terms\"(\"university_id\", \"code\");"
+      },
+      {
+        "line": 2183,
+        "text": "CREATE UNIQUE INDEX \"academic_terms_university_id_id_key\" ON \"academic_terms\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2186,
+        "text": "CREATE INDEX \"academic_calendars_university_id_idx\" ON \"academic_calendars\"(\"university_id\");"
+      },
+      {
+        "line": 2189,
+        "text": "CREATE INDEX \"academic_calendars_academic_term_id_idx\" ON \"academic_calendars\"(\"academic_term_id\");"
+      },
+      {
+        "line": 2192,
+        "text": "CREATE UNIQUE INDEX \"academic_calendars_university_id_id_key\" ON \"academic_calendars\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2195,
+        "text": "CREATE INDEX \"academic_calendar_events_university_id_idx\" ON \"academic_calendar_events\"(\"university_id\");"
+      },
+      {
+        "line": 2198,
+        "text": "CREATE INDEX \"academic_calendar_events_academic_calendar_id_idx\" ON \"academic_calendar_events\"(\"academic_calendar_id\");"
+      },
+      {
+        "line": 2201,
+        "text": "CREATE UNIQUE INDEX \"users_email_key\" ON \"users\"(\"email\");"
+      },
+      {
+        "line": 2204,
+        "text": "CREATE UNIQUE INDEX \"users_phone_key\" ON \"users\"(\"phone\");"
+      },
+      {
+        "line": 2207,
+        "text": "CREATE UNIQUE INDEX \"user_sessions_session_token_hash_key\" ON \"user_sessions\"(\"session_token_hash\");"
+      },
+      {
+        "line": 2210,
+        "text": "CREATE INDEX \"user_sessions_user_id_idx\" ON \"user_sessions\"(\"user_id\");"
+      },
+      {
+        "line": 2213,
+        "text": "CREATE INDEX \"user_sessions_expires_at_idx\" ON \"user_sessions\"(\"expires_at\");"
+      },
+      {
+        "line": 2216,
+        "text": "CREATE UNIQUE INDEX \"verification_tokens_code_hash_key\" ON \"verification_tokens\"(\"code_hash\");"
+      },
+      {
+        "line": 2219,
+        "text": "CREATE INDEX \"verification_tokens_email_purpose_idx\" ON \"verification_tokens\"(\"email\", \"purpose\");"
+      },
+      {
+        "line": 2222,
+        "text": "CREATE INDEX \"verification_tokens_user_id_idx\" ON \"verification_tokens\"(\"user_id\");"
+      },
+      {
+        "line": 2225,
+        "text": "CREATE INDEX \"university_memberships_university_id_idx\" ON \"university_memberships\"(\"university_id\");"
+      },
+      {
+        "line": 2228,
+        "text": "CREATE INDEX \"university_memberships_user_id_idx\" ON \"university_memberships\"(\"user_id\");"
+      },
+      {
+        "line": 2231,
+        "text": "CREATE INDEX \"university_memberships_campus_id_idx\" ON \"university_memberships\"(\"campus_id\");"
+      },
+      {
+        "line": 2234,
+        "text": "CREATE INDEX \"university_memberships_department_id_idx\" ON \"university_memberships\"(\"department_id\");"
+      },
+      {
+        "line": 2237,
+        "text": "CREATE UNIQUE INDEX \"university_memberships_university_id_user_id_key\" ON \"university_memberships\"(\"university_id\", \"user_id\");"
+      },
+      {
+        "line": 2240,
+        "text": "CREATE UNIQUE INDEX \"university_memberships_university_id_id_key\" ON \"university_memberships\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2243,
+        "text": "CREATE UNIQUE INDEX \"user_invitations_token_key\" ON \"user_invitations\"(\"token\");"
+      },
+      {
+        "line": 2246,
+        "text": "CREATE INDEX \"user_invitations_university_id_idx\" ON \"user_invitations\"(\"university_id\");"
+      },
+      {
+        "line": 2249,
+        "text": "CREATE INDEX \"user_invitations_email_idx\" ON \"user_invitations\"(\"email\");"
+      },
+      {
+        "line": 2252,
+        "text": "CREATE UNIQUE INDEX \"user_profiles_user_id_key\" ON \"user_profiles\"(\"user_id\");"
+      },
+      {
+        "line": 2255,
+        "text": "CREATE INDEX \"roles_university_id_idx\" ON \"roles\"(\"university_id\");"
+      },
+      {
+        "line": 2258,
+        "text": "CREATE UNIQUE INDEX \"roles_university_id_code_key\" ON \"roles\"(\"university_id\", \"code\");"
+      },
+      {
+        "line": 2261,
+        "text": "CREATE UNIQUE INDEX \"permissions_code_key\" ON \"permissions\"(\"code\");"
+      },
+      {
+        "line": 2264,
+        "text": "CREATE INDEX \"role_permissions_role_id_idx\" ON \"role_permissions\"(\"role_id\");"
+      },
+      {
+        "line": 2267,
+        "text": "CREATE INDEX \"role_permissions_permission_id_idx\" ON \"role_permissions\"(\"permission_id\");"
+      },
+      {
+        "line": 2270,
+        "text": "CREATE UNIQUE INDEX \"role_permissions_role_id_permission_id_key\" ON \"role_permissions\"(\"role_id\", \"permission_id\");"
+      },
+      {
+        "line": 2273,
+        "text": "CREATE INDEX \"membership_roles_university_membership_id_idx\" ON \"membership_roles\"(\"university_membership_id\");"
+      },
+      {
+        "line": 2276,
+        "text": "CREATE INDEX \"membership_roles_role_id_idx\" ON \"membership_roles\"(\"role_id\");"
+      },
+      {
+        "line": 2279,
+        "text": "CREATE UNIQUE INDEX \"membership_roles_university_membership_id_role_id_scope_key\" ON \"membership_roles\"(\"university_membership_id\", \"role_id\", \"scope\");"
+      },
+      {
+        "line": 2282,
+        "text": "CREATE INDEX \"clubs_university_id_idx\" ON \"clubs\"(\"university_id\");"
+      },
+      {
+        "line": 2285,
+        "text": "CREATE INDEX \"clubs_campus_id_idx\" ON \"clubs\"(\"campus_id\");"
+      },
+      {
+        "line": 2288,
+        "text": "CREATE INDEX \"clubs_department_id_idx\" ON \"clubs\"(\"department_id\");"
+      },
+      {
+        "line": 2291,
+        "text": "CREATE UNIQUE INDEX \"clubs_university_id_slug_key\" ON \"clubs\"(\"university_id\", \"slug\");"
+      },
+      {
+        "line": 2294,
+        "text": "CREATE UNIQUE INDEX \"clubs_university_id_id_key\" ON \"clubs\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2297,
+        "text": "CREATE INDEX \"club_memberships_club_id_idx\" ON \"club_memberships\"(\"club_id\");"
+      },
+      {
+        "line": 2300,
+        "text": "CREATE INDEX \"club_memberships_university_membership_id_idx\" ON \"club_memberships\"(\"university_membership_id\");"
+      },
+      {
+        "line": 2303,
+        "text": "CREATE UNIQUE INDEX \"club_memberships_club_id_university_membership_id_key\" ON \"club_memberships\"(\"club_id\", \"university_membership_id\");"
+      },
+      {
+        "line": 2306,
+        "text": "CREATE INDEX \"committees_university_id_idx\" ON \"committees\"(\"university_id\");"
+      },
+      {
+        "line": 2309,
+        "text": "CREATE UNIQUE INDEX \"committees_university_id_id_key\" ON \"committees\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2312,
+        "text": "CREATE INDEX \"committee_memberships_committee_id_idx\" ON \"committee_memberships\"(\"committee_id\");"
+      },
+      {
+        "line": 2315,
+        "text": "CREATE INDEX \"committee_memberships_university_membership_id_idx\" ON \"committee_memberships\"(\"university_membership_id\");"
+      },
+      {
+        "line": 2318,
+        "text": "CREATE UNIQUE INDEX \"committee_memberships_committee_id_university_membership_id_key\" ON \"committee_memberships\"(\"committee_id\", \"university_membership_id\");"
+      },
+      {
+        "line": 2321,
+        "text": "CREATE INDEX \"event_categories_university_id_idx\" ON \"event_categories\"(\"university_id\");"
+      },
+      {
+        "line": 2324,
+        "text": "CREATE UNIQUE INDEX \"event_categories_university_id_code_key\" ON \"event_categories\"(\"university_id\", \"code\");"
+      },
+      {
+        "line": 2327,
+        "text": "CREATE UNIQUE INDEX \"event_categories_university_id_id_key\" ON \"event_categories\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2330,
+        "text": "CREATE INDEX \"events_university_id_idx\" ON \"events\"(\"university_id\");"
+      },
+      {
+        "line": 2333,
+        "text": "CREATE INDEX \"events_campus_id_idx\" ON \"events\"(\"campus_id\");"
+      },
+      {
+        "line": 2336,
+        "text": "CREATE INDEX \"events_department_id_idx\" ON \"events\"(\"department_id\");"
+      },
+      {
+        "line": 2339,
+        "text": "CREATE INDEX \"events_club_id_idx\" ON \"events\"(\"club_id\");"
+      },
+      {
+        "line": 2342,
+        "text": "CREATE INDEX \"events_category_id_idx\" ON \"events\"(\"category_id\");"
+      },
+      {
+        "line": 2345,
+        "text": "CREATE INDEX \"events_start_time_end_time_idx\" ON \"events\"(\"start_time\", \"end_time\");"
+      },
+      {
+        "line": 2348,
+        "text": "CREATE UNIQUE INDEX \"events_university_id_slug_key\" ON \"events\"(\"university_id\", \"slug\");"
+      },
+      {
+        "line": 2351,
+        "text": "CREATE UNIQUE INDEX \"events_university_id_id_key\" ON \"events\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2354,
+        "text": "CREATE INDEX \"event_proposals_university_id_idx\" ON \"event_proposals\"(\"university_id\");"
+      },
+      {
+        "line": 2357,
+        "text": "CREATE INDEX \"event_proposals_event_id_idx\" ON \"event_proposals\"(\"event_id\");"
+      },
+      {
+        "line": 2360,
+        "text": "CREATE INDEX \"event_proposals_proposed_by_membership_id_idx\" ON \"event_proposals\"(\"proposed_by_membership_id\");"
+      },
+      {
+        "line": 2363,
+        "text": "CREATE UNIQUE INDEX \"event_proposals_university_id_id_key\" ON \"event_proposals\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2366,
+        "text": "CREATE INDEX \"proposal_versions_event_proposal_id_idx\" ON \"proposal_versions\"(\"event_proposal_id\");"
+      },
+      {
+        "line": 2369,
+        "text": "CREATE UNIQUE INDEX \"proposal_versions_event_proposal_id_version_number_key\" ON \"proposal_versions\"(\"event_proposal_id\", \"version_number\");"
+      },
+      {
+        "line": 2372,
+        "text": "CREATE INDEX \"proposal_comments_event_proposal_id_idx\" ON \"proposal_comments\"(\"event_proposal_id\");"
+      },
+      {
+        "line": 2375,
+        "text": "CREATE INDEX \"proposal_comments_author_membership_id_idx\" ON \"proposal_comments\"(\"author_membership_id\");"
+      },
+      {
+        "line": 2378,
+        "text": "CREATE INDEX \"event_schedule_items_university_id_idx\" ON \"event_schedule_items\"(\"university_id\");"
+      },
+      {
+        "line": 2381,
+        "text": "CREATE INDEX \"event_schedule_items_event_id_idx\" ON \"event_schedule_items\"(\"event_id\");"
+      },
+      {
+        "line": 2384,
+        "text": "CREATE INDEX \"event_sessions_university_id_idx\" ON \"event_sessions\"(\"university_id\");"
+      },
+      {
+        "line": 2387,
+        "text": "CREATE INDEX \"event_sessions_event_id_idx\" ON \"event_sessions\"(\"event_id\");"
+      },
+      {
+        "line": 2390,
+        "text": "CREATE INDEX \"event_dependencies_university_id_idx\" ON \"event_dependencies\"(\"university_id\");"
+      },
+      {
+        "line": 2393,
+        "text": "CREATE INDEX \"event_dependencies_event_id_idx\" ON \"event_dependencies\"(\"event_id\");"
+      },
+      {
+        "line": 2396,
+        "text": "CREATE INDEX \"event_dependencies_depends_on_event_id_idx\" ON \"event_dependencies\"(\"depends_on_event_id\");"
+      },
+      {
+        "line": 2399,
+        "text": "CREATE UNIQUE INDEX \"event_dependencies_event_id_depends_on_event_id_key\" ON \"event_dependencies\"(\"event_id\", \"depends_on_event_id\");"
+      },
+      {
+        "line": 2402,
+        "text": "CREATE INDEX \"event_documents_university_id_idx\" ON \"event_documents\"(\"university_id\");"
+      },
+      {
+        "line": 2405,
+        "text": "CREATE INDEX \"event_documents_event_id_idx\" ON \"event_documents\"(\"event_id\");"
+      },
+      {
+        "line": 2408,
+        "text": "CREATE INDEX \"event_documents_file_id_idx\" ON \"event_documents\"(\"file_id\");"
+      },
+      {
+        "line": 2411,
+        "text": "CREATE INDEX \"event_tags_university_id_idx\" ON \"event_tags\"(\"university_id\");"
+      },
+      {
+        "line": 2414,
+        "text": "CREATE UNIQUE INDEX \"event_tags_university_id_slug_key\" ON \"event_tags\"(\"university_id\", \"slug\");"
+      },
+      {
+        "line": 2417,
+        "text": "CREATE INDEX \"event_tag_assignments_event_id_idx\" ON \"event_tag_assignments\"(\"event_id\");"
+      },
+      {
+        "line": 2420,
+        "text": "CREATE INDEX \"event_tag_assignments_event_tag_id_idx\" ON \"event_tag_assignments\"(\"event_tag_id\");"
+      },
+      {
+        "line": 2423,
+        "text": "CREATE UNIQUE INDEX \"event_tag_assignments_event_id_event_tag_id_key\" ON \"event_tag_assignments\"(\"event_id\", \"event_tag_id\");"
+      },
+      {
+        "line": 2426,
+        "text": "CREATE INDEX \"approval_policies_university_id_idx\" ON \"approval_policies\"(\"university_id\");"
+      },
+      {
+        "line": 2429,
+        "text": "CREATE INDEX \"approval_policies_subject_type_idx\" ON \"approval_policies\"(\"subject_type\");"
+      },
+      {
+        "line": 2432,
+        "text": "CREATE UNIQUE INDEX \"approval_policies_university_id_id_key\" ON \"approval_policies\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2435,
+        "text": "CREATE INDEX \"approval_policy_steps_approval_policy_id_idx\" ON \"approval_policy_steps\"(\"approval_policy_id\");"
+      },
+      {
+        "line": 2438,
+        "text": "CREATE UNIQUE INDEX \"approval_policy_steps_approval_policy_id_step_order_key\" ON \"approval_policy_steps\"(\"approval_policy_id\", \"step_order\");"
+      },
+      {
+        "line": 2441,
+        "text": "CREATE INDEX \"approval_subjects_university_id_idx\" ON \"approval_subjects\"(\"university_id\");"
+      },
+      {
+        "line": 2444,
+        "text": "CREATE INDEX \"approval_subjects_event_id_idx\" ON \"approval_subjects\"(\"event_id\");"
+      },
+      {
+        "line": 2447,
+        "text": "CREATE INDEX \"approval_subjects_event_proposal_id_idx\" ON \"approval_subjects\"(\"event_proposal_id\");"
+      },
+      {
+        "line": 2450,
+        "text": "CREATE INDEX \"approval_subjects_expense_request_id_idx\" ON \"approval_subjects\"(\"expense_request_id\");"
+      },
+      {
+        "line": 2453,
+        "text": "CREATE INDEX \"approval_subjects_venue_booking_id_idx\" ON \"approval_subjects\"(\"venue_booking_id\");"
+      },
+      {
+        "line": 2456,
+        "text": "CREATE INDEX \"approval_subjects_resource_booking_id_idx\" ON \"approval_subjects\"(\"resource_booking_id\");"
+      },
+      {
+        "line": 2459,
+        "text": "CREATE INDEX \"approval_subjects_budget_revision_id_idx\" ON \"approval_subjects\"(\"budget_revision_id\");"
+      },
+      {
+        "line": 2462,
+        "text": "CREATE UNIQUE INDEX \"approval_subjects_university_id_id_key\" ON \"approval_subjects\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2465,
+        "text": "CREATE UNIQUE INDEX \"approval_requests_approval_subject_id_key\" ON \"approval_requests\"(\"approval_subject_id\");"
+      },
+      {
+        "line": 2468,
+        "text": "CREATE INDEX \"approval_requests_university_id_idx\" ON \"approval_requests\"(\"university_id\");"
+      },
+      {
+        "line": 2471,
+        "text": "CREATE INDEX \"approval_requests_approval_policy_id_idx\" ON \"approval_requests\"(\"approval_policy_id\");"
+      },
+      {
+        "line": 2474,
+        "text": "CREATE INDEX \"approval_requests_requested_by_membership_id_idx\" ON \"approval_requests\"(\"requested_by_membership_id\");"
+      },
+      {
+        "line": 2477,
+        "text": "CREATE INDEX \"approval_requests_status_idx\" ON \"approval_requests\"(\"status\");"
+      },
+      {
+        "line": 2480,
+        "text": "CREATE UNIQUE INDEX \"approval_requests_university_id_approval_subject_id_key\" ON \"approval_requests\"(\"university_id\", \"approval_subject_id\");"
+      },
+      {
+        "line": 2483,
+        "text": "CREATE INDEX \"approval_request_steps_approval_request_id_idx\" ON \"approval_request_steps\"(\"approval_request_id\");"
+      },
+      {
+        "line": 2486,
+        "text": "CREATE INDEX \"approval_request_steps_assigned_membership_id_idx\" ON \"approval_request_steps\"(\"assigned_membership_id\");"
+      },
+      {
+        "line": 2489,
+        "text": "CREATE INDEX \"approval_request_steps_assigned_role_id_idx\" ON \"approval_request_steps\"(\"assigned_role_id\");"
+      },
+      {
+        "line": 2492,
+        "text": "CREATE UNIQUE INDEX \"approval_request_steps_approval_request_id_step_order_key\" ON \"approval_request_steps\"(\"approval_request_id\", \"step_order\");"
+      },
+      {
+        "line": 2495,
+        "text": "CREATE INDEX \"approval_decisions_approval_request_step_id_idx\" ON \"approval_decisions\"(\"approval_request_step_id\");"
+      },
+      {
+        "line": 2498,
+        "text": "CREATE INDEX \"approval_decisions_decided_by_membership_id_idx\" ON \"approval_decisions\"(\"decided_by_membership_id\");"
+      },
+      {
+        "line": 2501,
+        "text": "CREATE INDEX \"approval_delegations_university_id_idx\" ON \"approval_delegations\"(\"university_id\");"
+      },
+      {
+        "line": 2504,
+        "text": "CREATE INDEX \"approval_delegations_delegator_membership_id_idx\" ON \"approval_delegations\"(\"delegator_membership_id\");"
+      },
+      {
+        "line": 2507,
+        "text": "CREATE INDEX \"approval_delegations_delegatee_membership_id_idx\" ON \"approval_delegations\"(\"delegatee_membership_id\");"
+      },
+      {
+        "line": 2510,
+        "text": "CREATE INDEX \"teams_university_id_idx\" ON \"teams\"(\"university_id\");"
+      },
+      {
+        "line": 2513,
+        "text": "CREATE INDEX \"teams_event_id_idx\" ON \"teams\"(\"event_id\");"
+      },
+      {
+        "line": 2516,
+        "text": "CREATE INDEX \"teams_team_lead_membership_id_idx\" ON \"teams\"(\"team_lead_membership_id\");"
+      },
+      {
+        "line": 2519,
+        "text": "CREATE UNIQUE INDEX \"teams_event_id_name_key\" ON \"teams\"(\"event_id\", \"name\");"
+      },
+      {
+        "line": 2522,
+        "text": "CREATE UNIQUE INDEX \"teams_university_id_id_key\" ON \"teams\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2525,
+        "text": "CREATE INDEX \"team_members_team_id_idx\" ON \"team_members\"(\"team_id\");"
+      },
+      {
+        "line": 2528,
+        "text": "CREATE INDEX \"team_members_university_membership_id_idx\" ON \"team_members\"(\"university_membership_id\");"
+      },
+      {
+        "line": 2531,
+        "text": "CREATE UNIQUE INDEX \"team_members_team_id_university_membership_id_key\" ON \"team_members\"(\"team_id\", \"university_membership_id\");"
+      },
+      {
+        "line": 2534,
+        "text": "CREATE INDEX \"tasks_university_id_idx\" ON \"tasks\"(\"university_id\");"
+      },
+      {
+        "line": 2537,
+        "text": "CREATE INDEX \"tasks_event_id_idx\" ON \"tasks\"(\"event_id\");"
+      },
+      {
+        "line": 2540,
+        "text": "CREATE INDEX \"tasks_team_id_idx\" ON \"tasks\"(\"team_id\");"
+      },
+      {
+        "line": 2543,
+        "text": "CREATE INDEX \"tasks_status_idx\" ON \"tasks\"(\"status\");"
+      },
+      {
+        "line": 2546,
+        "text": "CREATE INDEX \"tasks_priority_idx\" ON \"tasks\"(\"priority\");"
+      },
+      {
+        "line": 2549,
+        "text": "CREATE UNIQUE INDEX \"tasks_university_id_id_key\" ON \"tasks\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2552,
+        "text": "CREATE INDEX \"task_assignments_task_id_idx\" ON \"task_assignments\"(\"task_id\");"
+      },
+      {
+        "line": 2555,
+        "text": "CREATE INDEX \"task_assignments_university_membership_id_idx\" ON \"task_assignments\"(\"university_membership_id\");"
+      },
+      {
+        "line": 2558,
+        "text": "CREATE UNIQUE INDEX \"task_assignments_task_id_university_membership_id_key\" ON \"task_assignments\"(\"task_id\", \"university_membership_id\");"
+      },
+      {
+        "line": 2561,
+        "text": "CREATE INDEX \"task_comments_task_id_idx\" ON \"task_comments\"(\"task_id\");"
+      },
+      {
+        "line": 2564,
+        "text": "CREATE INDEX \"task_comments_author_membership_id_idx\" ON \"task_comments\"(\"author_membership_id\");"
+      },
+      {
+        "line": 2567,
+        "text": "CREATE INDEX \"task_dependencies_task_id_idx\" ON \"task_dependencies\"(\"task_id\");"
+      },
+      {
+        "line": 2570,
+        "text": "CREATE INDEX \"task_dependencies_depends_on_task_id_idx\" ON \"task_dependencies\"(\"depends_on_task_id\");"
+      },
+      {
+        "line": 2573,
+        "text": "CREATE UNIQUE INDEX \"task_dependencies_task_id_depends_on_task_id_key\" ON \"task_dependencies\"(\"task_id\", \"depends_on_task_id\");"
+      },
+      {
+        "line": 2576,
+        "text": "CREATE INDEX \"task_checklists_task_id_idx\" ON \"task_checklists\"(\"task_id\");"
+      },
+      {
+        "line": 2579,
+        "text": "CREATE INDEX \"budgets_university_id_idx\" ON \"budgets\"(\"university_id\");"
+      },
+      {
+        "line": 2582,
+        "text": "CREATE INDEX \"budgets_event_id_idx\" ON \"budgets\"(\"event_id\");"
+      },
+      {
+        "line": 2585,
+        "text": "CREATE UNIQUE INDEX \"budgets_university_id_id_key\" ON \"budgets\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2588,
+        "text": "CREATE INDEX \"budget_items_budget_id_idx\" ON \"budget_items\"(\"budget_id\");"
+      },
+      {
+        "line": 2591,
+        "text": "CREATE INDEX \"budget_revisions_budget_id_idx\" ON \"budget_revisions\"(\"budget_id\");"
+      },
+      {
+        "line": 2594,
+        "text": "CREATE UNIQUE INDEX \"budget_revisions_budget_id_revision_number_key\" ON \"budget_revisions\"(\"budget_id\", \"revision_number\");"
+      },
+      {
+        "line": 2597,
+        "text": "CREATE INDEX \"expense_requests_university_id_idx\" ON \"expense_requests\"(\"university_id\");"
+      },
+      {
+        "line": 2600,
+        "text": "CREATE INDEX \"expense_requests_event_id_idx\" ON \"expense_requests\"(\"event_id\");"
+      },
+      {
+        "line": 2603,
+        "text": "CREATE INDEX \"expense_requests_budget_item_id_idx\" ON \"expense_requests\"(\"budget_item_id\");"
+      },
+      {
+        "line": 2606,
+        "text": "CREATE INDEX \"expense_requests_requested_by_membership_id_idx\" ON \"expense_requests\"(\"requested_by_membership_id\");"
+      },
+      {
+        "line": 2609,
+        "text": "CREATE INDEX \"expense_requests_status_idx\" ON \"expense_requests\"(\"status\");"
+      },
+      {
+        "line": 2612,
+        "text": "CREATE UNIQUE INDEX \"expense_requests_university_id_id_key\" ON \"expense_requests\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2615,
+        "text": "CREATE INDEX \"expenses_university_id_idx\" ON \"expenses\"(\"university_id\");"
+      },
+      {
+        "line": 2618,
+        "text": "CREATE INDEX \"expenses_event_id_idx\" ON \"expenses\"(\"event_id\");"
+      },
+      {
+        "line": 2621,
+        "text": "CREATE INDEX \"expenses_expense_request_id_idx\" ON \"expenses\"(\"expense_request_id\");"
+      },
+      {
+        "line": 2624,
+        "text": "CREATE INDEX \"expenses_budget_item_id_idx\" ON \"expenses\"(\"budget_item_id\");"
+      },
+      {
+        "line": 2627,
+        "text": "CREATE UNIQUE INDEX \"expenses_university_id_id_key\" ON \"expenses\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2630,
+        "text": "CREATE INDEX \"expense_receipts_expense_id_idx\" ON \"expense_receipts\"(\"expense_id\");"
+      },
+      {
+        "line": 2633,
+        "text": "CREATE INDEX \"expense_receipts_file_id_idx\" ON \"expense_receipts\"(\"file_id\");"
+      },
+      {
+        "line": 2636,
+        "text": "CREATE INDEX \"sponsors_university_id_idx\" ON \"sponsors\"(\"university_id\");"
+      },
+      {
+        "line": 2639,
+        "text": "CREATE UNIQUE INDEX \"sponsors_university_id_id_key\" ON \"sponsors\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2642,
+        "text": "CREATE INDEX \"sponsorship_packages_university_id_idx\" ON \"sponsorship_packages\"(\"university_id\");"
+      },
+      {
+        "line": 2645,
+        "text": "CREATE INDEX \"sponsorship_packages_event_id_idx\" ON \"sponsorship_packages\"(\"event_id\");"
+      },
+      {
+        "line": 2648,
+        "text": "CREATE UNIQUE INDEX \"sponsorship_packages_university_id_id_key\" ON \"sponsorship_packages\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2651,
+        "text": "CREATE INDEX \"sponsorships_university_id_idx\" ON \"sponsorships\"(\"university_id\");"
+      },
+      {
+        "line": 2654,
+        "text": "CREATE INDEX \"sponsorships_event_id_idx\" ON \"sponsorships\"(\"event_id\");"
+      },
+      {
+        "line": 2657,
+        "text": "CREATE INDEX \"sponsorships_sponsor_id_idx\" ON \"sponsorships\"(\"sponsor_id\");"
+      },
+      {
+        "line": 2660,
+        "text": "CREATE UNIQUE INDEX \"sponsorships_event_id_sponsor_id_key\" ON \"sponsorships\"(\"event_id\", \"sponsor_id\");"
+      },
+      {
+        "line": 2663,
+        "text": "CREATE INDEX \"financial_transactions_university_id_idx\" ON \"financial_transactions\"(\"university_id\");"
+      },
+      {
+        "line": 2666,
+        "text": "CREATE INDEX \"financial_transactions_event_id_idx\" ON \"financial_transactions\"(\"event_id\");"
+      },
+      {
+        "line": 2669,
+        "text": "CREATE INDEX \"financial_transactions_transaction_type_idx\" ON \"financial_transactions\"(\"transaction_type\");"
+      },
+      {
+        "line": 2672,
+        "text": "CREATE INDEX \"financial_transactions_source_type_source_id_idx\" ON \"financial_transactions\"(\"source_type\", \"source_id\");"
+      },
+      {
+        "line": 2675,
+        "text": "CREATE INDEX \"venues_university_id_idx\" ON \"venues\"(\"university_id\");"
+      },
+      {
+        "line": 2678,
+        "text": "CREATE INDEX \"venues_campus_id_idx\" ON \"venues\"(\"campus_id\");"
+      },
+      {
+        "line": 2681,
+        "text": "CREATE UNIQUE INDEX \"venues_campus_id_code_key\" ON \"venues\"(\"campus_id\", \"code\");"
+      },
+      {
+        "line": 2684,
+        "text": "CREATE UNIQUE INDEX \"venues_university_id_id_key\" ON \"venues\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2687,
+        "text": "CREATE INDEX \"venue_bookings_university_id_idx\" ON \"venue_bookings\"(\"university_id\");"
+      },
+      {
+        "line": 2690,
+        "text": "CREATE INDEX \"venue_bookings_event_id_idx\" ON \"venue_bookings\"(\"event_id\");"
+      },
+      {
+        "line": 2693,
+        "text": "CREATE INDEX \"venue_bookings_venue_id_idx\" ON \"venue_bookings\"(\"venue_id\");"
+      },
+      {
+        "line": 2696,
+        "text": "CREATE INDEX \"venue_bookings_venue_id_start_time_end_time_idx\" ON \"venue_bookings\"(\"venue_id\", \"start_time\", \"end_time\");"
+      },
+      {
+        "line": 2699,
+        "text": "CREATE UNIQUE INDEX \"venue_bookings_university_id_id_key\" ON \"venue_bookings\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2702,
+        "text": "CREATE INDEX \"resource_categories_university_id_idx\" ON \"resource_categories\"(\"university_id\");"
+      },
+      {
+        "line": 2705,
+        "text": "CREATE UNIQUE INDEX \"resource_categories_university_id_code_key\" ON \"resource_categories\"(\"university_id\", \"code\");"
+      },
+      {
+        "line": 2708,
+        "text": "CREATE UNIQUE INDEX \"resource_categories_university_id_id_key\" ON \"resource_categories\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2711,
+        "text": "CREATE UNIQUE INDEX \"resources_asset_tag_key\" ON \"resources\"(\"asset_tag\");"
+      },
+      {
+        "line": 2714,
+        "text": "CREATE INDEX \"resources_university_id_idx\" ON \"resources\"(\"university_id\");"
+      },
+      {
+        "line": 2717,
+        "text": "CREATE INDEX \"resources_campus_id_idx\" ON \"resources\"(\"campus_id\");"
+      },
+      {
+        "line": 2720,
+        "text": "CREATE INDEX \"resources_category_id_idx\" ON \"resources\"(\"category_id\");"
+      },
+      {
+        "line": 2723,
+        "text": "CREATE UNIQUE INDEX \"resources_university_id_id_key\" ON \"resources\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2726,
+        "text": "CREATE INDEX \"resource_bookings_university_id_idx\" ON \"resource_bookings\"(\"university_id\");"
+      },
+      {
+        "line": 2729,
+        "text": "CREATE INDEX \"resource_bookings_event_id_idx\" ON \"resource_bookings\"(\"event_id\");"
+      },
+      {
+        "line": 2732,
+        "text": "CREATE INDEX \"resource_bookings_resource_id_idx\" ON \"resource_bookings\"(\"resource_id\");"
+      },
+      {
+        "line": 2735,
+        "text": "CREATE INDEX \"resource_bookings_resource_id_start_time_end_time_idx\" ON \"resource_bookings\"(\"resource_id\", \"start_time\", \"end_time\");"
+      },
+      {
+        "line": 2738,
+        "text": "CREATE UNIQUE INDEX \"resource_bookings_university_id_id_key\" ON \"resource_bookings\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2741,
+        "text": "CREATE INDEX \"resource_inventory_movements_resource_id_idx\" ON \"resource_inventory_movements\"(\"resource_id\");"
+      },
+      {
+        "line": 2744,
+        "text": "CREATE INDEX \"resource_inventory_movements_handled_by_membership_id_idx\" ON \"resource_inventory_movements\"(\"handled_by_membership_id\");"
+      },
+      {
+        "line": 2747,
+        "text": "CREATE INDEX \"registration_forms_university_id_idx\" ON \"registration_forms\"(\"university_id\");"
+      },
+      {
+        "line": 2750,
+        "text": "CREATE INDEX \"registration_forms_event_id_idx\" ON \"registration_forms\"(\"event_id\");"
+      },
+      {
+        "line": 2753,
+        "text": "CREATE UNIQUE INDEX \"registration_forms_university_id_id_key\" ON \"registration_forms\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2756,
+        "text": "CREATE INDEX \"registration_questions_registration_form_id_idx\" ON \"registration_questions\"(\"registration_form_id\");"
+      },
+      {
+        "line": 2759,
+        "text": "CREATE INDEX \"registration_options_registration_question_id_idx\" ON \"registration_options\"(\"registration_question_id\");"
+      },
+      {
+        "line": 2762,
+        "text": "CREATE UNIQUE INDEX \"registrations_registration_number_key\" ON \"registrations\"(\"registration_number\");"
+      },
+      {
+        "line": 2765,
+        "text": "CREATE INDEX \"registrations_university_id_idx\" ON \"registrations\"(\"university_id\");"
+      },
+      {
+        "line": 2768,
+        "text": "CREATE INDEX \"registrations_event_id_idx\" ON \"registrations\"(\"event_id\");"
+      },
+      {
+        "line": 2771,
+        "text": "CREATE INDEX \"registrations_user_id_idx\" ON \"registrations\"(\"user_id\");"
+      },
+      {
+        "line": 2774,
+        "text": "CREATE INDEX \"registrations_university_membership_id_idx\" ON \"registrations\"(\"university_membership_id\");"
+      },
+      {
+        "line": 2777,
+        "text": "CREATE UNIQUE INDEX \"registrations_university_id_id_key\" ON \"registrations\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2780,
+        "text": "CREATE INDEX \"registration_answers_registration_id_idx\" ON \"registration_answers\"(\"registration_id\");"
+      },
+      {
+        "line": 2783,
+        "text": "CREATE INDEX \"registration_answers_registration_question_id_idx\" ON \"registration_answers\"(\"registration_question_id\");"
+      },
+      {
+        "line": 2786,
+        "text": "CREATE UNIQUE INDEX \"registration_answers_registration_id_registration_question__key\" ON \"registration_answers\"(\"registration_id\", \"registration_question_id\");"
+      },
+      {
+        "line": 2789,
+        "text": "CREATE UNIQUE INDEX \"tickets_ticket_code_key\" ON \"tickets\"(\"ticket_code\");"
+      },
+      {
+        "line": 2792,
+        "text": "CREATE INDEX \"tickets_registration_id_idx\" ON \"tickets\"(\"registration_id\");"
+      },
+      {
+        "line": 2795,
+        "text": "CREATE INDEX \"waitlist_entries_university_id_idx\" ON \"waitlist_entries\"(\"university_id\");"
+      },
+      {
+        "line": 2798,
+        "text": "CREATE INDEX \"waitlist_entries_event_id_idx\" ON \"waitlist_entries\"(\"event_id\");"
+      },
+      {
+        "line": 2801,
+        "text": "CREATE INDEX \"waitlist_entries_user_id_idx\" ON \"waitlist_entries\"(\"user_id\");"
+      },
+      {
+        "line": 2804,
+        "text": "CREATE INDEX \"attendance_records_university_id_idx\" ON \"attendance_records\"(\"university_id\");"
+      },
+      {
+        "line": 2807,
+        "text": "CREATE INDEX \"attendance_records_event_id_idx\" ON \"attendance_records\"(\"event_id\");"
+      },
+      {
+        "line": 2810,
+        "text": "CREATE INDEX \"attendance_records_registration_id_idx\" ON \"attendance_records\"(\"registration_id\");"
+      },
+      {
+        "line": 2813,
+        "text": "CREATE INDEX \"attendance_records_ticket_id_idx\" ON \"attendance_records\"(\"ticket_id\");"
+      },
+      {
+        "line": 2816,
+        "text": "CREATE INDEX \"attendance_records_participant_user_id_idx\" ON \"attendance_records\"(\"participant_user_id\");"
+      },
+      {
+        "line": 2819,
+        "text": "CREATE UNIQUE INDEX \"registration_groups_join_code_key\" ON \"registration_groups\"(\"join_code\");"
+      },
+      {
+        "line": 2822,
+        "text": "CREATE INDEX \"registration_groups_university_id_idx\" ON \"registration_groups\"(\"university_id\");"
+      },
+      {
+        "line": 2825,
+        "text": "CREATE INDEX \"registration_groups_event_id_idx\" ON \"registration_groups\"(\"event_id\");"
+      },
+      {
+        "line": 2828,
+        "text": "CREATE UNIQUE INDEX \"registration_groups_university_id_id_key\" ON \"registration_groups\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2831,
+        "text": "CREATE UNIQUE INDEX \"registration_group_members_registration_id_key\" ON \"registration_group_members\"(\"registration_id\");"
+      },
+      {
+        "line": 2834,
+        "text": "CREATE INDEX \"registration_group_members_registration_group_id_idx\" ON \"registration_group_members\"(\"registration_group_id\");"
+      },
+      {
+        "line": 2837,
+        "text": "CREATE INDEX \"announcements_university_id_idx\" ON \"announcements\"(\"university_id\");"
+      },
+      {
+        "line": 2840,
+        "text": "CREATE INDEX \"announcements_event_id_idx\" ON \"announcements\"(\"event_id\");"
+      },
+      {
+        "line": 2843,
+        "text": "CREATE INDEX \"announcements_target_audience_idx\" ON \"announcements\"(\"target_audience\");"
+      },
+      {
+        "line": 2846,
+        "text": "CREATE INDEX \"announcement_deliveries_announcement_id_idx\" ON \"announcement_deliveries\"(\"announcement_id\");"
+      },
+      {
+        "line": 2849,
+        "text": "CREATE INDEX \"announcement_deliveries_recipient_user_id_idx\" ON \"announcement_deliveries\"(\"recipient_user_id\");"
+      },
+      {
+        "line": 2852,
+        "text": "CREATE INDEX \"announcement_deliveries_channel_status_idx\" ON \"announcement_deliveries\"(\"channel\", \"status\");"
+      },
+      {
+        "line": 2855,
+        "text": "CREATE INDEX \"notifications_user_id_idx\" ON \"notifications\"(\"user_id\");"
+      },
+      {
+        "line": 2858,
+        "text": "CREATE INDEX \"notifications_is_read_idx\" ON \"notifications\"(\"is_read\");"
+      },
+      {
+        "line": 2861,
+        "text": "CREATE INDEX \"notification_preferences_user_id_idx\" ON \"notification_preferences\"(\"user_id\");"
+      },
+      {
+        "line": 2864,
+        "text": "CREATE UNIQUE INDEX \"notification_preferences_user_id_channel_key\" ON \"notification_preferences\"(\"user_id\", \"channel\");"
+      },
+      {
+        "line": 2867,
+        "text": "CREATE INDEX \"message_templates_university_id_idx\" ON \"message_templates\"(\"university_id\");"
+      },
+      {
+        "line": 2870,
+        "text": "CREATE UNIQUE INDEX \"message_templates_university_id_template_key_key\" ON \"message_templates\"(\"university_id\", \"template_key\");"
+      },
+      {
+        "line": 2873,
+        "text": "CREATE UNIQUE INDEX \"message_templates_university_id_id_key\" ON \"message_templates\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2876,
+        "text": "CREATE INDEX \"event_readiness_checklists_university_id_idx\" ON \"event_readiness_checklists\"(\"university_id\");"
+      },
+      {
+        "line": 2879,
+        "text": "CREATE INDEX \"event_readiness_checklists_event_id_idx\" ON \"event_readiness_checklists\"(\"event_id\");"
+      },
+      {
+        "line": 2882,
+        "text": "CREATE INDEX \"event_readiness_items_checklist_id_idx\" ON \"event_readiness_items\"(\"checklist_id\");"
+      },
+      {
+        "line": 2885,
+        "text": "CREATE INDEX \"event_readiness_items_verified_by_membership_id_idx\" ON \"event_readiness_items\"(\"verified_by_membership_id\");"
+      },
+      {
+        "line": 2888,
+        "text": "CREATE INDEX \"incidents_university_id_idx\" ON \"incidents\"(\"university_id\");"
+      },
+      {
+        "line": 2891,
+        "text": "CREATE INDEX \"incidents_event_id_idx\" ON \"incidents\"(\"event_id\");"
+      },
+      {
+        "line": 2894,
+        "text": "CREATE INDEX \"incidents_reported_by_membership_id_idx\" ON \"incidents\"(\"reported_by_membership_id\");"
+      },
+      {
+        "line": 2897,
+        "text": "CREATE INDEX \"incidents_severity_idx\" ON \"incidents\"(\"severity\");"
+      },
+      {
+        "line": 2900,
+        "text": "CREATE INDEX \"incidents_status_idx\" ON \"incidents\"(\"status\");"
+      },
+      {
+        "line": 2903,
+        "text": "CREATE INDEX \"incident_updates_incident_id_idx\" ON \"incident_updates\"(\"incident_id\");"
+      },
+      {
+        "line": 2906,
+        "text": "CREATE INDEX \"incident_updates_updated_by_membership_id_idx\" ON \"incident_updates\"(\"updated_by_membership_id\");"
+      },
+      {
+        "line": 2909,
+        "text": "CREATE INDEX \"event_status_updates_university_id_idx\" ON \"event_status_updates\"(\"university_id\");"
+      },
+      {
+        "line": 2912,
+        "text": "CREATE INDEX \"event_status_updates_event_id_idx\" ON \"event_status_updates\"(\"event_id\");"
+      },
+      {
+        "line": 2915,
+        "text": "CREATE INDEX \"event_status_updates_created_at_idx\" ON \"event_status_updates\"(\"created_at\");"
+      },
+      {
+        "line": 2918,
+        "text": "CREATE INDEX \"judging_rubrics_university_id_idx\" ON \"judging_rubrics\"(\"university_id\");"
+      },
+      {
+        "line": 2921,
+        "text": "CREATE INDEX \"judging_rubrics_event_id_idx\" ON \"judging_rubrics\"(\"event_id\");"
+      },
+      {
+        "line": 2924,
+        "text": "CREATE UNIQUE INDEX \"judging_rubrics_university_id_id_key\" ON \"judging_rubrics\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2927,
+        "text": "CREATE INDEX \"rubric_criteria_rubric_id_idx\" ON \"rubric_criteria\"(\"rubric_id\");"
+      },
+      {
+        "line": 2930,
+        "text": "CREATE INDEX \"judge_assignments_university_id_idx\" ON \"judge_assignments\"(\"university_id\");"
+      },
+      {
+        "line": 2933,
+        "text": "CREATE INDEX \"judge_assignments_event_id_idx\" ON \"judge_assignments\"(\"event_id\");"
+      },
+      {
+        "line": 2936,
+        "text": "CREATE INDEX \"judge_assignments_judge_membership_id_idx\" ON \"judge_assignments\"(\"judge_membership_id\");"
+      },
+      {
+        "line": 2939,
+        "text": "CREATE UNIQUE INDEX \"judge_assignments_event_id_judge_membership_id_key\" ON \"judge_assignments\"(\"event_id\", \"judge_membership_id\");"
+      },
+      {
+        "line": 2942,
+        "text": "CREATE INDEX \"submissions_university_id_idx\" ON \"submissions\"(\"university_id\");"
+      },
+      {
+        "line": 2945,
+        "text": "CREATE INDEX \"submissions_event_id_idx\" ON \"submissions\"(\"event_id\");"
+      },
+      {
+        "line": 2948,
+        "text": "CREATE INDEX \"submissions_registration_id_idx\" ON \"submissions\"(\"registration_id\");"
+      },
+      {
+        "line": 2951,
+        "text": "CREATE INDEX \"submissions_team_id_idx\" ON \"submissions\"(\"team_id\");"
+      },
+      {
+        "line": 2954,
+        "text": "CREATE INDEX \"submissions_registration_group_id_idx\" ON \"submissions\"(\"registration_group_id\");"
+      },
+      {
+        "line": 2957,
+        "text": "CREATE UNIQUE INDEX \"submissions_university_id_id_key\" ON \"submissions\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 2960,
+        "text": "CREATE INDEX \"submission_files_submission_id_idx\" ON \"submission_files\"(\"submission_id\");"
+      },
+      {
+        "line": 2963,
+        "text": "CREATE INDEX \"submission_files_file_id_idx\" ON \"submission_files\"(\"file_id\");"
+      },
+      {
+        "line": 2966,
+        "text": "CREATE INDEX \"scores_rubric_id_idx\" ON \"scores\"(\"rubric_id\");"
+      },
+      {
+        "line": 2969,
+        "text": "CREATE INDEX \"scores_judge_assignment_id_idx\" ON \"scores\"(\"judge_assignment_id\");"
+      },
+      {
+        "line": 2972,
+        "text": "CREATE INDEX \"scores_submission_id_idx\" ON \"scores\"(\"submission_id\");"
+      },
+      {
+        "line": 2975,
+        "text": "CREATE UNIQUE INDEX \"scores_judge_assignment_id_submission_id_key\" ON \"scores\"(\"judge_assignment_id\", \"submission_id\");"
+      },
+      {
+        "line": 2978,
+        "text": "CREATE INDEX \"score_items_score_id_idx\" ON \"score_items\"(\"score_id\");"
+      },
+      {
+        "line": 2981,
+        "text": "CREATE INDEX \"score_items_rubric_criterion_id_idx\" ON \"score_items\"(\"rubric_criterion_id\");"
+      },
+      {
+        "line": 2984,
+        "text": "CREATE UNIQUE INDEX \"score_items_score_id_rubric_criterion_id_key\" ON \"score_items\"(\"score_id\", \"rubric_criterion_id\");"
+      },
+      {
+        "line": 2987,
+        "text": "CREATE INDEX \"results_university_id_idx\" ON \"results\"(\"university_id\");"
+      },
+      {
+        "line": 2990,
+        "text": "CREATE INDEX \"results_event_id_idx\" ON \"results\"(\"event_id\");"
+      },
+      {
+        "line": 2993,
+        "text": "CREATE INDEX \"results_submission_id_idx\" ON \"results\"(\"submission_id\");"
+      },
+      {
+        "line": 2996,
+        "text": "CREATE INDEX \"certificate_templates_university_id_idx\" ON \"certificate_templates\"(\"university_id\");"
+      },
+      {
+        "line": 2999,
+        "text": "CREATE UNIQUE INDEX \"certificate_templates_university_id_id_key\" ON \"certificate_templates\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 3002,
+        "text": "CREATE UNIQUE INDEX \"certificates_certificate_number_key\" ON \"certificates\"(\"certificate_number\");"
+      },
+      {
+        "line": 3005,
+        "text": "CREATE INDEX \"certificates_university_id_idx\" ON \"certificates\"(\"university_id\");"
+      },
+      {
+        "line": 3008,
+        "text": "CREATE INDEX \"certificates_event_id_idx\" ON \"certificates\"(\"event_id\");"
+      },
+      {
+        "line": 3011,
+        "text": "CREATE INDEX \"certificates_certificate_template_id_idx\" ON \"certificates\"(\"certificate_template_id\");"
+      },
+      {
+        "line": 3014,
+        "text": "CREATE INDEX \"certificates_recipient_user_id_idx\" ON \"certificates\"(\"recipient_user_id\");"
+      },
+      {
+        "line": 3017,
+        "text": "CREATE INDEX \"certificates_recipient_membership_id_idx\" ON \"certificates\"(\"recipient_membership_id\");"
+      },
+      {
+        "line": 3020,
+        "text": "CREATE INDEX \"feedback_forms_university_id_idx\" ON \"feedback_forms\"(\"university_id\");"
+      },
+      {
+        "line": 3023,
+        "text": "CREATE INDEX \"feedback_forms_event_id_idx\" ON \"feedback_forms\"(\"event_id\");"
+      },
+      {
+        "line": 3026,
+        "text": "CREATE INDEX \"feedback_questions_feedback_form_id_idx\" ON \"feedback_questions\"(\"feedback_form_id\");"
+      },
+      {
+        "line": 3029,
+        "text": "CREATE INDEX \"feedback_responses_feedback_form_id_idx\" ON \"feedback_responses\"(\"feedback_form_id\");"
+      },
+      {
+        "line": 3032,
+        "text": "CREATE INDEX \"feedback_responses_user_id_idx\" ON \"feedback_responses\"(\"user_id\");"
+      },
+      {
+        "line": 3035,
+        "text": "CREATE INDEX \"feedback_answers_feedback_response_id_idx\" ON \"feedback_answers\"(\"feedback_response_id\");"
+      },
+      {
+        "line": 3038,
+        "text": "CREATE INDEX \"feedback_answers_feedback_question_id_idx\" ON \"feedback_answers\"(\"feedback_question_id\");"
+      },
+      {
+        "line": 3041,
+        "text": "CREATE UNIQUE INDEX \"feedback_answers_feedback_response_id_feedback_question_id_key\" ON \"feedback_answers\"(\"feedback_response_id\", \"feedback_question_id\");"
+      },
+      {
+        "line": 3044,
+        "text": "CREATE INDEX \"event_reports_university_id_idx\" ON \"event_reports\"(\"university_id\");"
+      },
+      {
+        "line": 3047,
+        "text": "CREATE INDEX \"event_reports_event_id_idx\" ON \"event_reports\"(\"event_id\");"
+      },
+      {
+        "line": 3050,
+        "text": "CREATE INDEX \"event_reports_generated_by_membership_id_idx\" ON \"event_reports\"(\"generated_by_membership_id\");"
+      },
+      {
+        "line": 3053,
+        "text": "CREATE INDEX \"event_metrics_university_id_idx\" ON \"event_metrics\"(\"university_id\");"
+      },
+      {
+        "line": 3056,
+        "text": "CREATE INDEX \"event_metrics_event_id_idx\" ON \"event_metrics\"(\"event_id\");"
+      },
+      {
+        "line": 3059,
+        "text": "CREATE UNIQUE INDEX \"event_metrics_event_id_metric_key_key\" ON \"event_metrics\"(\"event_id\", \"metric_key\");"
+      },
+      {
+        "line": 3062,
+        "text": "CREATE UNIQUE INDEX \"event_settlements_event_id_key\" ON \"event_settlements\"(\"event_id\");"
+      },
+      {
+        "line": 3065,
+        "text": "CREATE INDEX \"event_settlements_university_id_idx\" ON \"event_settlements\"(\"university_id\");"
+      },
+      {
+        "line": 3068,
+        "text": "CREATE INDEX \"event_settlements_settled_by_membership_id_idx\" ON \"event_settlements\"(\"settled_by_membership_id\");"
+      },
+      {
+        "line": 3071,
+        "text": "CREATE UNIQUE INDEX \"event_settlements_university_id_event_id_key\" ON \"event_settlements\"(\"university_id\", \"event_id\");"
+      },
+      {
+        "line": 3074,
+        "text": "CREATE INDEX \"conversations_university_id_idx\" ON \"conversations\"(\"university_id\");"
+      },
+      {
+        "line": 3077,
+        "text": "CREATE INDEX \"conversations_active_membership_id_idx\" ON \"conversations\"(\"active_membership_id\");"
+      },
+      {
+        "line": 3080,
+        "text": "CREATE INDEX \"conversations_event_id_idx\" ON \"conversations\"(\"event_id\");"
+      },
+      {
+        "line": 3083,
+        "text": "CREATE INDEX \"conversations_last_message_at_idx\" ON \"conversations\"(\"last_message_at\");"
+      },
+      {
+        "line": 3086,
+        "text": "CREATE UNIQUE INDEX \"conversations_university_id_id_key\" ON \"conversations\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 3089,
+        "text": "CREATE UNIQUE INDEX \"conversations_channel_type_external_chat_id_key\" ON \"conversations\"(\"channel_type\", \"external_chat_id\");"
+      },
+      {
+        "line": 3092,
+        "text": "CREATE INDEX \"conversation_participants_conversation_id_idx\" ON \"conversation_participants\"(\"conversation_id\");"
+      },
+      {
+        "line": 3095,
+        "text": "CREATE INDEX \"conversation_participants_user_id_idx\" ON \"conversation_participants\"(\"user_id\");"
+      },
+      {
+        "line": 3098,
+        "text": "CREATE INDEX \"conversation_participants_university_membership_id_idx\" ON \"conversation_participants\"(\"university_membership_id\");"
+      },
+      {
+        "line": 3101,
+        "text": "CREATE UNIQUE INDEX \"conversation_participants_conversation_id_user_id_key\" ON \"conversation_participants\"(\"conversation_id\", \"user_id\");"
+      },
+      {
+        "line": 3104,
+        "text": "CREATE INDEX \"messages_conversation_id_created_at_idx\" ON \"messages\"(\"conversation_id\", \"created_at\");"
+      },
+      {
+        "line": 3107,
+        "text": "CREATE INDEX \"messages_sender_user_id_idx\" ON \"messages\"(\"sender_user_id\");"
+      },
+      {
+        "line": 3110,
+        "text": "CREATE INDEX \"messages_sender_membership_id_idx\" ON \"messages\"(\"sender_membership_id\");"
+      },
+      {
+        "line": 3113,
+        "text": "CREATE INDEX \"messages_reply_to_message_id_idx\" ON \"messages\"(\"reply_to_message_id\");"
+      },
+      {
+        "line": 3116,
+        "text": "CREATE INDEX \"message_attachments_message_id_idx\" ON \"message_attachments\"(\"message_id\");"
+      },
+      {
+        "line": 3119,
+        "text": "CREATE INDEX \"message_attachments_file_id_idx\" ON \"message_attachments\"(\"file_id\");"
+      },
+      {
+        "line": 3122,
+        "text": "CREATE UNIQUE INDEX \"message_attachments_message_id_file_id_key\" ON \"message_attachments\"(\"message_id\", \"file_id\");"
+      },
+      {
+        "line": 3125,
+        "text": "CREATE INDEX \"agent_runs_university_id_idx\" ON \"agent_runs\"(\"university_id\");"
+      },
+      {
+        "line": 3128,
+        "text": "CREATE INDEX \"agent_runs_conversation_id_idx\" ON \"agent_runs\"(\"conversation_id\");"
+      },
+      {
+        "line": 3131,
+        "text": "CREATE INDEX \"agent_runs_actor_membership_id_idx\" ON \"agent_runs\"(\"actor_membership_id\");"
+      },
+      {
+        "line": 3134,
+        "text": "CREATE INDEX \"agent_runs_agent_type_idx\" ON \"agent_runs\"(\"agent_type\");"
+      },
+      {
+        "line": 3137,
+        "text": "CREATE INDEX \"agent_runs_status_idx\" ON \"agent_runs\"(\"status\");"
+      },
+      {
+        "line": 3140,
+        "text": "CREATE UNIQUE INDEX \"agent_runs_university_id_id_key\" ON \"agent_runs\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 3143,
+        "text": "CREATE INDEX \"agent_plans_agent_run_id_idx\" ON \"agent_plans\"(\"agent_run_id\");"
+      },
+      {
+        "line": 3146,
+        "text": "CREATE INDEX \"agent_plan_steps_agent_plan_id_idx\" ON \"agent_plan_steps\"(\"agent_plan_id\");"
+      },
+      {
+        "line": 3149,
+        "text": "CREATE UNIQUE INDEX \"agent_plan_steps_agent_plan_id_step_number_key\" ON \"agent_plan_steps\"(\"agent_plan_id\", \"step_number\");"
+      },
+      {
+        "line": 3152,
+        "text": "CREATE UNIQUE INDEX \"agent_confirmations_confirmation_token_key\" ON \"agent_confirmations\"(\"confirmation_token\");"
+      },
+      {
+        "line": 3155,
+        "text": "CREATE INDEX \"agent_confirmations_university_id_idx\" ON \"agent_confirmations\"(\"university_id\");"
+      },
+      {
+        "line": 3158,
+        "text": "CREATE INDEX \"agent_confirmations_conversation_id_idx\" ON \"agent_confirmations\"(\"conversation_id\");"
+      },
+      {
+        "line": 3161,
+        "text": "CREATE INDEX \"agent_confirmations_agent_run_id_idx\" ON \"agent_confirmations\"(\"agent_run_id\");"
+      },
+      {
+        "line": 3164,
+        "text": "CREATE INDEX \"agent_confirmations_status_expires_at_idx\" ON \"agent_confirmations\"(\"status\", \"expires_at\");"
+      },
+      {
+        "line": 3167,
+        "text": "CREATE UNIQUE INDEX \"tool_executions_idempotency_key_key\" ON \"tool_executions\"(\"idempotency_key\");"
+      },
+      {
+        "line": 3170,
+        "text": "CREATE INDEX \"tool_executions_university_id_idx\" ON \"tool_executions\"(\"university_id\");"
+      },
+      {
+        "line": 3173,
+        "text": "CREATE INDEX \"tool_executions_agent_run_id_idx\" ON \"tool_executions\"(\"agent_run_id\");"
+      },
+      {
+        "line": 3176,
+        "text": "CREATE INDEX \"tool_executions_step_id_idx\" ON \"tool_executions\"(\"step_id\");"
+      },
+      {
+        "line": 3179,
+        "text": "CREATE INDEX \"tool_executions_tool_name_idx\" ON \"tool_executions\"(\"tool_name\");"
+      },
+      {
+        "line": 3182,
+        "text": "CREATE INDEX \"agent_memories_university_id_idx\" ON \"agent_memories\"(\"university_id\");"
+      },
+      {
+        "line": 3185,
+        "text": "CREATE INDEX \"agent_memories_membership_id_idx\" ON \"agent_memories\"(\"membership_id\");"
+      },
+      {
+        "line": 3188,
+        "text": "CREATE INDEX \"agent_memories_agent_type_idx\" ON \"agent_memories\"(\"agent_type\");"
+      },
+      {
+        "line": 3191,
+        "text": "CREATE INDEX \"agent_memories_entity_type_entity_id_idx\" ON \"agent_memories\"(\"entity_type\", \"entity_id\");"
+      },
+      {
+        "line": 3194,
+        "text": "CREATE UNIQUE INDEX \"agent_memories_university_id_scope_membership_id_agent_type_key\" ON \"agent_memories\"(\"university_id\", \"scope\", \"membership_id\", \"agent_type\", \"memory_key\");"
+      },
+      {
+        "line": 3197,
+        "text": "CREATE INDEX \"memory_sources_agent_memory_id_idx\" ON \"memory_sources\"(\"agent_memory_id\");"
+      },
+      {
+        "line": 3200,
+        "text": "CREATE UNIQUE INDEX \"tenant_ai_quotas_university_id_key\" ON \"tenant_ai_quotas\"(\"university_id\");"
+      },
+      {
+        "line": 3203,
+        "text": "CREATE INDEX \"workflow_definitions_university_id_idx\" ON \"workflow_definitions\"(\"university_id\");"
+      },
+      {
+        "line": 3206,
+        "text": "CREATE UNIQUE INDEX \"workflow_definitions_university_id_code_key\" ON \"workflow_definitions\"(\"university_id\", \"code\");"
+      },
+      {
+        "line": 3209,
+        "text": "CREATE INDEX \"workflow_versions_workflow_definition_id_idx\" ON \"workflow_versions\"(\"workflow_definition_id\");"
+      },
+      {
+        "line": 3212,
+        "text": "CREATE UNIQUE INDEX \"workflow_versions_workflow_definition_id_version_number_key\" ON \"workflow_versions\"(\"workflow_definition_id\", \"version_number\");"
+      },
+      {
+        "line": 3215,
+        "text": "CREATE INDEX \"workflow_instances_university_id_idx\" ON \"workflow_instances\"(\"university_id\");"
+      },
+      {
+        "line": 3218,
+        "text": "CREATE INDEX \"workflow_instances_workflow_version_id_idx\" ON \"workflow_instances\"(\"workflow_version_id\");"
+      },
+      {
+        "line": 3221,
+        "text": "CREATE INDEX \"workflow_instances_status_idx\" ON \"workflow_instances\"(\"status\");"
+      },
+      {
+        "line": 3224,
+        "text": "CREATE INDEX \"workflow_instances_trigger_entity_type_trigger_entity_id_idx\" ON \"workflow_instances\"(\"trigger_entity_type\", \"trigger_entity_id\");"
+      },
+      {
+        "line": 3227,
+        "text": "CREATE INDEX \"workflow_steps_workflow_instance_id_idx\" ON \"workflow_steps\"(\"workflow_instance_id\");"
+      },
+      {
+        "line": 3230,
+        "text": "CREATE UNIQUE INDEX \"workflow_steps_workflow_instance_id_step_key_key\" ON \"workflow_steps\"(\"workflow_instance_id\", \"step_key\");"
+      },
+      {
+        "line": 3233,
+        "text": "CREATE INDEX \"workflow_events_workflow_instance_id_idx\" ON \"workflow_events\"(\"workflow_instance_id\");"
+      },
+      {
+        "line": 3236,
+        "text": "CREATE INDEX \"automations_university_id_idx\" ON \"automations\"(\"university_id\");"
+      },
+      {
+        "line": 3239,
+        "text": "CREATE INDEX \"automations_event_id_idx\" ON \"automations\"(\"event_id\");"
+      },
+      {
+        "line": 3242,
+        "text": "CREATE INDEX \"automation_runs_automation_id_idx\" ON \"automation_runs\"(\"automation_id\");"
+      },
+      {
+        "line": 3245,
+        "text": "CREATE INDEX \"channel_identities_user_id_idx\" ON \"channel_identities\"(\"user_id\");"
+      },
+      {
+        "line": 3248,
+        "text": "CREATE INDEX \"channel_identities_university_id_idx\" ON \"channel_identities\"(\"university_id\");"
+      },
+      {
+        "line": 3251,
+        "text": "CREATE UNIQUE INDEX \"channel_identities_channel_type_external_user_id_key\" ON \"channel_identities\"(\"channel_type\", \"external_user_id\");"
+      },
+      {
+        "line": 3254,
+        "text": "CREATE INDEX \"audit_logs_university_id_idx\" ON \"audit_logs\"(\"university_id\");"
+      },
+      {
+        "line": 3257,
+        "text": "CREATE INDEX \"audit_logs_user_id_idx\" ON \"audit_logs\"(\"user_id\");"
+      },
+      {
+        "line": 3260,
+        "text": "CREATE INDEX \"audit_logs_actor_membership_id_idx\" ON \"audit_logs\"(\"actor_membership_id\");"
+      },
+      {
+        "line": 3263,
+        "text": "CREATE INDEX \"audit_logs_agent_run_id_idx\" ON \"audit_logs\"(\"agent_run_id\");"
+      },
+      {
+        "line": 3266,
+        "text": "CREATE INDEX \"audit_logs_entity_type_entity_id_idx\" ON \"audit_logs\"(\"entity_type\", \"entity_id\");"
+      },
+      {
+        "line": 3269,
+        "text": "CREATE INDEX \"audit_logs_action_idx\" ON \"audit_logs\"(\"action\");"
+      },
+      {
+        "line": 3272,
+        "text": "CREATE INDEX \"audit_logs_created_at_idx\" ON \"audit_logs\"(\"created_at\");"
+      },
+      {
+        "line": 3275,
+        "text": "CREATE INDEX \"entity_status_histories_university_id_idx\" ON \"entity_status_histories\"(\"university_id\");"
+      },
+      {
+        "line": 3278,
+        "text": "CREATE INDEX \"entity_status_histories_entity_type_entity_id_created_at_idx\" ON \"entity_status_histories\"(\"entity_type\", \"entity_id\", \"created_at\");"
+      },
+      {
+        "line": 3281,
+        "text": "CREATE INDEX \"entity_status_histories_actor_membership_id_idx\" ON \"entity_status_histories\"(\"actor_membership_id\");"
+      },
+      {
+        "line": 3284,
+        "text": "CREATE INDEX \"entity_status_histories_agent_run_id_idx\" ON \"entity_status_histories\"(\"agent_run_id\");"
+      },
+      {
+        "line": 3287,
+        "text": "CREATE UNIQUE INDEX \"idempotency_keys_idempotency_key_key\" ON \"idempotency_keys\"(\"idempotency_key\");"
+      },
+      {
+        "line": 3290,
+        "text": "CREATE INDEX \"idempotency_keys_user_id_idx\" ON \"idempotency_keys\"(\"user_id\");"
+      },
+      {
+        "line": 3293,
+        "text": "CREATE INDEX \"idempotency_keys_expires_at_idx\" ON \"idempotency_keys\"(\"expires_at\");"
+      },
+      {
+        "line": 3296,
+        "text": "CREATE UNIQUE INDEX \"files_file_key_key\" ON \"files\"(\"file_key\");"
+      },
+      {
+        "line": 3299,
+        "text": "CREATE INDEX \"files_university_id_idx\" ON \"files\"(\"university_id\");"
+      },
+      {
+        "line": 3302,
+        "text": "CREATE INDEX \"files_uploaded_by_user_id_idx\" ON \"files\"(\"uploaded_by_user_id\");"
+      },
+      {
+        "line": 3305,
+        "text": "CREATE INDEX \"files_mime_type_idx\" ON \"files\"(\"mime_type\");"
+      },
+      {
+        "line": 3308,
+        "text": "CREATE UNIQUE INDEX \"files_university_id_id_key\" ON \"files\"(\"university_id\", \"id\");"
+      },
+      {
+        "line": 3311,
+        "text": "CREATE INDEX \"file_access_grants_file_id_idx\" ON \"file_access_grants\"(\"file_id\");"
+      },
+      {
+        "line": 3314,
+        "text": "CREATE INDEX \"file_access_grants_user_id_idx\" ON \"file_access_grants\"(\"user_id\");"
+      },
+      {
+        "line": 3317,
+        "text": "CREATE INDEX \"file_access_grants_university_membership_id_idx\" ON \"file_access_grants\"(\"university_membership_id\");"
+      },
+      {
+        "line": 3320,
+        "text": "CREATE INDEX \"outbox_events_university_id_idx\" ON \"outbox_events\"(\"university_id\");"
+      },
+      {
+        "line": 3323,
+        "text": "CREATE INDEX \"outbox_events_status_scheduled_for_idx\" ON \"outbox_events\"(\"status\", \"scheduled_for\");"
+      },
+      {
+        "line": 3326,
+        "text": "CREATE INDEX \"outbox_events_aggregate_type_aggregate_id_idx\" ON \"outbox_events\"(\"aggregate_type\", \"aggregate_id\");"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql",
+    "sha256": "2d87f7d7e2fd952f53fb00d129a18c3e15661f534c28e7c59d29ffd1465e58b9",
+    "lines": 233,
+    "policyStatements": [
+      {
+        "name": "tenant_isolation",
+        "table": "%I",
+        "statement": "CREATE POLICY tenant_isolation ON public.%I AS PERMISSIVE FOR ALL TO eventflow_app USING (university_id = app.current_university_id()) WITH CHECK (university_id = app.current_university_id())',\n      tenant_table\n    );",
+        "line": 92,
+        "dynamic": true
+      },
+      {
+        "name": "university_tenant_read",
+        "table": "universities",
+        "statement": "CREATE POLICY university_tenant_read ON public.universities AS PERMISSIVE\n  FOR SELECT TO eventflow_app USING (id = app.current_university_id());",
+        "line": 105,
+        "dynamic": false
+      },
+      {
+        "name": "membership_tenant_or_self_read",
+        "table": "university_memberships",
+        "statement": "CREATE POLICY membership_tenant_or_self_read ON public.university_memberships AS PERMISSIVE\n  FOR SELECT TO eventflow_app\n  USING (university_id = app.current_university_id() OR user_id = app.current_user_id());",
+        "line": 112,
+        "dynamic": false
+      },
+      {
+        "name": "membership_tenant_insert",
+        "table": "university_memberships",
+        "statement": "CREATE POLICY membership_tenant_insert ON public.university_memberships AS PERMISSIVE\n  FOR INSERT TO eventflow_app\n  WITH CHECK (university_id = app.current_university_id());",
+        "line": 115,
+        "dynamic": false
+      },
+      {
+        "name": "membership_tenant_update",
+        "table": "university_memberships",
+        "statement": "CREATE POLICY membership_tenant_update ON public.university_memberships AS PERMISSIVE\n  FOR UPDATE TO eventflow_app\n  USING (university_id = app.current_university_id())\n  WITH CHECK (university_id = app.current_university_id());",
+        "line": 118,
+        "dynamic": false
+      },
+      {
+        "name": "membership_tenant_delete",
+        "table": "university_memberships",
+        "statement": "CREATE POLICY membership_tenant_delete ON public.university_memberships AS PERMISSIVE\n  FOR DELETE TO eventflow_app\n  USING (university_id = app.current_university_id());",
+        "line": 122,
+        "dynamic": false
+      },
+      {
+        "name": "conversation_participant_tenant",
+        "table": "conversation_participants",
+        "statement": "CREATE POLICY conversation_participant_tenant ON public.conversation_participants AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (SELECT 1 FROM public.conversations c WHERE c.id = conversation_id AND c.university_id = app.current_university_id()))\n  WITH CHECK (EXISTS (SELECT 1 FROM public.conversations c WHERE c.id = conversation_id AND c.university_id = app.current_university_id()));",
+        "line": 130,
+        "dynamic": false
+      },
+      {
+        "name": "message_tenant",
+        "table": "messages",
+        "statement": "CREATE POLICY message_tenant ON public.messages AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (SELECT 1 FROM public.conversations c WHERE c.id = conversation_id AND c.university_id = app.current_university_id()))\n  WITH CHECK (EXISTS (SELECT 1 FROM public.conversations c WHERE c.id = conversation_id AND c.university_id = app.current_university_id()));",
+        "line": 136,
+        "dynamic": false
+      },
+      {
+        "name": "message_attachment_tenant",
+        "table": "message_attachments",
+        "statement": "CREATE POLICY message_attachment_tenant ON public.message_attachments AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (SELECT 1 FROM public.messages m JOIN public.conversations c ON c.id = m.conversation_id WHERE m.id = message_id AND c.university_id = app.current_university_id()))\n  WITH CHECK (EXISTS (SELECT 1 FROM public.messages m JOIN public.conversations c ON c.id = m.conversation_id WHERE m.id = message_id AND c.university_id = app.current_university_id()));",
+        "line": 142,
+        "dynamic": false
+      },
+      {
+        "name": "agent_plan_tenant",
+        "table": "agent_plans",
+        "statement": "CREATE POLICY agent_plan_tenant ON public.agent_plans AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (SELECT 1 FROM public.agent_runs r WHERE r.id = agent_run_id AND r.university_id = app.current_university_id()))\n  WITH CHECK (EXISTS (SELECT 1 FROM public.agent_runs r WHERE r.id = agent_run_id AND r.university_id = app.current_university_id()));",
+        "line": 148,
+        "dynamic": false
+      },
+      {
+        "name": "agent_plan_step_tenant",
+        "table": "agent_plan_steps",
+        "statement": "CREATE POLICY agent_plan_step_tenant ON public.agent_plan_steps AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (SELECT 1 FROM public.agent_plans p JOIN public.agent_runs r ON r.id = p.agent_run_id WHERE p.id = agent_plan_id AND r.university_id = app.current_university_id()))\n  WITH CHECK (EXISTS (SELECT 1 FROM public.agent_plans p JOIN public.agent_runs r ON r.id = p.agent_run_id WHERE p.id = agent_plan_id AND r.university_id = app.current_university_id()));",
+        "line": 154,
+        "dynamic": false
+      },
+      {
+        "name": "memory_source_tenant",
+        "table": "memory_sources",
+        "statement": "CREATE POLICY memory_source_tenant ON public.memory_sources AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (SELECT 1 FROM public.agent_memories m WHERE m.id = agent_memory_id AND m.university_id = app.current_university_id()))\n  WITH CHECK (EXISTS (SELECT 1 FROM public.agent_memories m WHERE m.id = agent_memory_id AND m.university_id = app.current_university_id()));",
+        "line": 160,
+        "dynamic": false
+      },
+      {
+        "name": "file_access_grant_tenant",
+        "table": "file_access_grants",
+        "statement": "CREATE POLICY file_access_grant_tenant ON public.file_access_grants AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (SELECT 1 FROM public.files f WHERE f.id = file_id AND f.university_id = app.current_university_id()))\n  WITH CHECK (EXISTS (SELECT 1 FROM public.files f WHERE f.id = file_id AND f.university_id = app.current_university_id()));",
+        "line": 166,
+        "dynamic": false
+      },
+      {
+        "name": "membership_role_tenant",
+        "table": "membership_roles",
+        "statement": "CREATE POLICY membership_role_tenant ON public.membership_roles AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (SELECT 1 FROM public.university_memberships m WHERE m.id = university_membership_id AND m.university_id = app.current_university_id()))\n  WITH CHECK (EXISTS (SELECT 1 FROM public.university_memberships m WHERE m.id = university_membership_id AND m.university_id = app.current_university_id()));",
+        "line": 172,
+        "dynamic": false
+      },
+      {
+        "name": "role_permission_tenant",
+        "table": "role_permissions",
+        "statement": "CREATE POLICY role_permission_tenant ON public.role_permissions AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (SELECT 1 FROM public.roles r WHERE r.id = role_id AND r.university_id = app.current_university_id()))\n  WITH CHECK (EXISTS (SELECT 1 FROM public.roles r WHERE r.id = role_id AND r.university_id = app.current_university_id()));",
+        "line": 178,
+        "dynamic": false
+      },
+      {
+        "name": "user_profile_private",
+        "table": "user_profiles",
+        "statement": "CREATE POLICY user_profile_private ON public.user_profiles AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (user_id = app.current_user_id()) WITH CHECK (user_id = app.current_user_id());",
+        "line": 187,
+        "dynamic": false
+      },
+      {
+        "name": "notification_private",
+        "table": "notifications",
+        "statement": "CREATE POLICY notification_private ON public.notifications AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (user_id = app.current_user_id()) WITH CHECK (user_id = app.current_user_id());",
+        "line": 192,
+        "dynamic": false
+      },
+      {
+        "name": "notification_preference_private",
+        "table": "notification_preferences",
+        "statement": "CREATE POLICY notification_preference_private ON public.notification_preferences AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (user_id = app.current_user_id()) WITH CHECK (user_id = app.current_user_id());",
+        "line": 197,
+        "dynamic": false
+      },
+      {
+        "name": "idempotency_key_private",
+        "table": "idempotency_keys",
+        "statement": "CREATE POLICY idempotency_key_private ON public.idempotency_keys AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (user_id = app.current_user_id()) WITH CHECK (user_id = app.current_user_id());",
+        "line": 202,
+        "dynamic": false
+      },
+      {
+        "name": "deny_unclassified_tenant_access",
+        "table": "%I",
+        "statement": "CREATE POLICY deny_unclassified_tenant_access ON public.%I AS PERMISSIVE FOR ALL TO eventflow_app USING (false) WITH CHECK (false)', protected_table);",
+        "line": 229,
+        "dynamic": true
+      }
+    ],
+    "objects": [
+      {
+        "line": 18,
+        "text": "CREATE ROLE eventflow_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;"
+      },
+      {
+        "line": 24,
+        "text": "REVOKE ALL ON SCHEMA app FROM PUBLIC;"
+      },
+      {
+        "line": 25,
+        "text": "GRANT USAGE ON SCHEMA app TO eventflow_app;"
+      },
+      {
+        "line": 27,
+        "text": "CREATE OR REPLACE FUNCTION app.current_university_id()"
+      },
+      {
+        "line": 46,
+        "text": "CREATE OR REPLACE FUNCTION app.current_user_id()"
+      },
+      {
+        "line": 64,
+        "text": "REVOKE ALL ON FUNCTION app.current_university_id() FROM PUBLIC;"
+      },
+      {
+        "line": 65,
+        "text": "REVOKE ALL ON FUNCTION app.current_user_id() FROM PUBLIC;"
+      },
+      {
+        "line": 66,
+        "text": "GRANT EXECUTE ON FUNCTION app.current_university_id() TO eventflow_app;"
+      },
+      {
+        "line": 67,
+        "text": "GRANT EXECUTE ON FUNCTION app.current_user_id() TO eventflow_app;"
+      },
+      {
+        "line": 71,
+        "text": "GRANT USAGE ON SCHEMA public TO eventflow_app;"
+      },
+      {
+        "line": 72,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO eventflow_app;"
+      },
+      {
+        "line": 88,
+        "text": "EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', tenant_table);"
+      },
+      {
+        "line": 89,
+        "text": "EXECUTE format('ALTER TABLE public.%I FORCE ROW LEVEL SECURITY', tenant_table);"
+      },
+      {
+        "line": 103,
+        "text": "ALTER TABLE public.universities ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 104,
+        "text": "ALTER TABLE public.universities FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 110,
+        "text": "ALTER TABLE public.university_memberships ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 111,
+        "text": "ALTER TABLE public.university_memberships FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 128,
+        "text": "ALTER TABLE public.conversation_participants ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 129,
+        "text": "ALTER TABLE public.conversation_participants FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 134,
+        "text": "ALTER TABLE public.messages ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 135,
+        "text": "ALTER TABLE public.messages FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 140,
+        "text": "ALTER TABLE public.message_attachments ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 141,
+        "text": "ALTER TABLE public.message_attachments FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 146,
+        "text": "ALTER TABLE public.agent_plans ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 147,
+        "text": "ALTER TABLE public.agent_plans FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 152,
+        "text": "ALTER TABLE public.agent_plan_steps ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 153,
+        "text": "ALTER TABLE public.agent_plan_steps FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 158,
+        "text": "ALTER TABLE public.memory_sources ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 159,
+        "text": "ALTER TABLE public.memory_sources FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 164,
+        "text": "ALTER TABLE public.file_access_grants ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 165,
+        "text": "ALTER TABLE public.file_access_grants FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 170,
+        "text": "ALTER TABLE public.membership_roles ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 171,
+        "text": "ALTER TABLE public.membership_roles FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 176,
+        "text": "ALTER TABLE public.role_permissions ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 177,
+        "text": "ALTER TABLE public.role_permissions FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 185,
+        "text": "ALTER TABLE public.user_profiles ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 186,
+        "text": "ALTER TABLE public.user_profiles FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 190,
+        "text": "ALTER TABLE public.notifications ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 191,
+        "text": "ALTER TABLE public.notifications FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 195,
+        "text": "ALTER TABLE public.notification_preferences ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 196,
+        "text": "ALTER TABLE public.notification_preferences FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 200,
+        "text": "ALTER TABLE public.idempotency_keys ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 201,
+        "text": "ALTER TABLE public.idempotency_keys FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 227,
+        "text": "EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', protected_table);"
+      },
+      {
+        "line": 228,
+        "text": "EXECUTE format('ALTER TABLE public.%I FORCE ROW LEVEL SECURITY', protected_table);"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0003_memory_scope_rls/migration.sql",
+    "sha256": "6bfb5b5d1a01059b603139fe18b454a134ae6df734994480beb3bcbd76b1e933",
+    "lines": 72,
+    "policyStatements": [
+      {
+        "name": "agent_memory_scope",
+        "table": "agent_memories",
+        "statement": "CREATE POLICY agent_memory_scope ON public.agent_memories AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (\n    university_id = app.current_university_id()\n    AND (\n      scope::text = 'TENANT'\n      OR (\n        scope::text = 'USER'\n        AND EXISTS (\n          SELECT 1\n          FROM public.university_memberships membership\n          WHERE membership.id = agent_memories.membership_id\n            AND membership.university_id = app.current_university_id()\n            AND membership.user_id = app.current_user_id()\n        )\n      )\n      OR (\n        scope::text = 'EVENT'\n        AND entity_type = 'Event'\n        AND entity_id = app.current_event_id()\n      )\n    )\n  )\n  WITH CHECK (\n    university_id = app.current_university_id()\n    AND (\n      scope::text = 'TENANT'\n      OR (\n        scope::text = 'USER'\n        AND EXISTS (\n          SELECT 1\n          FROM public.university_memberships membership\n          WHERE membership.id = agent_memories.membership_id\n            AND membership.university_id = app.current_university_id()\n            AND membership.user_id = app.current_user_id()\n        )\n      )\n      OR (\n        scope::text = 'EVENT'\n        AND entity_type = 'Event'\n        AND entity_id = app.current_event_id()\n      )\n    )\n  );",
+        "line": 29,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 7,
+        "text": "CREATE OR REPLACE FUNCTION app.current_event_id()"
+      },
+      {
+        "line": 25,
+        "text": "REVOKE ALL ON FUNCTION app.current_event_id() FROM PUBLIC;"
+      },
+      {
+        "line": 26,
+        "text": "GRANT EXECUTE ON FUNCTION app.current_event_id() TO eventflow_app;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0004_signed_file_capability_rls/migration.sql",
+    "sha256": "c0071405c72daca60ab2f1f2529889e36c7e617ac3dd81464bf4921142126b83",
+    "lines": 33,
+    "policyStatements": [
+      {
+        "name": "file_tenant_write",
+        "table": "files",
+        "statement": "CREATE POLICY file_tenant_write ON public.files AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (university_id = app.current_university_id())\n  WITH CHECK (university_id = app.current_university_id());",
+        "line": 28,
+        "dynamic": false
+      },
+      {
+        "name": "file_signed_capability_read",
+        "table": "files",
+        "statement": "CREATE POLICY file_signed_capability_read ON public.files AS PERMISSIVE FOR SELECT TO eventflow_app\n  USING (id = app.current_file_id());",
+        "line": 31,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 6,
+        "text": "CREATE OR REPLACE FUNCTION app.current_file_id()"
+      },
+      {
+        "line": 24,
+        "text": "REVOKE ALL ON FUNCTION app.current_file_id() FROM PUBLIC;"
+      },
+      {
+        "line": 25,
+        "text": "GRANT EXECUTE ON FUNCTION app.current_file_id() TO eventflow_app;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0005_active_membership_memory_rls/migration.sql",
+    "sha256": "6461f60669365ed741fd13fa57ed6465610e8db5b5bb0de73b16d3c5f753efba",
+    "lines": 69,
+    "policyStatements": [
+      {
+        "name": "agent_memory_scope",
+        "table": "agent_memories",
+        "statement": "CREATE POLICY agent_memory_scope ON public.agent_memories AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (\n    university_id = app.current_university_id()\n    AND (\n      scope::text = 'TENANT'\n      OR (\n        scope::text = 'USER'\n        AND EXISTS (\n          SELECT 1\n          FROM public.university_memberships membership\n          WHERE membership.id = agent_memories.membership_id\n            AND membership.university_id = app.current_university_id()\n            AND membership.user_id = app.current_user_id()\n            AND membership.membership_status::text = 'ACTIVE'\n            AND membership.left_at IS NULL\n        )\n      )\n      OR (\n        scope::text = 'EVENT'\n        AND entity_type = 'Event'\n        AND entity_id = app.current_event_id()\n        AND EXISTS (\n          SELECT 1\n          FROM public.events event\n          WHERE event.id = agent_memories.entity_id\n            AND event.university_id = app.current_university_id()\n        )\n      )\n    )\n  )\n  WITH CHECK (\n    university_id = app.current_university_id()\n    AND (\n      scope::text = 'TENANT'\n      OR (\n        scope::text = 'USER'\n        AND EXISTS (\n          SELECT 1\n          FROM public.university_memberships membership\n          WHERE membership.id = agent_memories.membership_id\n            AND membership.university_id = app.current_university_id()\n            AND membership.user_id = app.current_user_id()\n            AND membership.membership_status::text = 'ACTIVE'\n            AND membership.left_at IS NULL\n        )\n      )\n      OR (\n        scope::text = 'EVENT'\n        AND entity_type = 'Event'\n        AND entity_id = app.current_event_id()\n        AND EXISTS (\n          SELECT 1\n          FROM public.events event\n          WHERE event.id = agent_memories.entity_id\n            AND event.university_id = app.current_university_id()\n        )\n      )\n    )\n  );",
+        "line": 10,
+        "dynamic": false
+      }
+    ],
+    "objects": []
+  },
+  {
+    "path": "packages/db/prisma/migrations/0006_restricted_auth_bootstrap/migration.sql",
+    "sha256": "632a8e116dc5b23afdac61889dba5606e99e84a89e204ff8a1e48140c6610855",
+    "lines": 31,
+    "policyStatements": [],
+    "objects": [
+      {
+        "line": 9,
+        "text": "CREATE ROLE eventflow_auth NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT;"
+      },
+      {
+        "line": 14,
+        "text": "GRANT USAGE ON SCHEMA public TO eventflow_auth;"
+      },
+      {
+        "line": 15,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.users TO eventflow_auth;"
+      },
+      {
+        "line": 16,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.user_sessions TO eventflow_auth;"
+      },
+      {
+        "line": 17,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.verification_tokens TO eventflow_auth;"
+      },
+      {
+        "line": 18,
+        "text": "GRANT SELECT ON TABLE public.permissions TO eventflow_auth;"
+      },
+      {
+        "line": 26,
+        "text": "GRANT eventflow_auth TO eventflow_runtime;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0007_worker_discovery_role/migration.sql",
+    "sha256": "bee5d545ff2b0e0b61ee9c1b21a918457f170d34452bcc0f367129568a400792",
+    "lines": 39,
+    "policyStatements": [
+      {
+        "name": "worker_job_discovery",
+        "table": "agent_runs",
+        "statement": "CREATE POLICY worker_job_discovery ON public.agent_runs\n  FOR SELECT TO eventflow_worker\n  USING (true);",
+        "line": 20,
+        "dynamic": false
+      },
+      {
+        "name": "worker_job_discovery",
+        "table": "agent_confirmations",
+        "statement": "CREATE POLICY worker_job_discovery ON public.agent_confirmations\n  FOR SELECT TO eventflow_worker\n  USING (true);",
+        "line": 27,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 8,
+        "text": "CREATE ROLE eventflow_worker NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;"
+      },
+      {
+        "line": 13,
+        "text": "GRANT USAGE ON SCHEMA public TO eventflow_worker;"
+      },
+      {
+        "line": 14,
+        "text": "GRANT SELECT ON TABLE public.agent_runs, public.agent_confirmations TO eventflow_worker;"
+      },
+      {
+        "line": 15,
+        "text": "GRANT eventflow_worker TO eventflow_auth;"
+      },
+      {
+        "line": 17,
+        "text": "ALTER TABLE public.agent_runs ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 18,
+        "text": "ALTER TABLE public.agent_runs FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 24,
+        "text": "ALTER TABLE public.agent_confirmations ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 25,
+        "text": "ALTER TABLE public.agent_confirmations FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 34,
+        "text": "GRANT eventflow_auth TO eventflow_runtime;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0008_worker_idempotency_cleanup/migration.sql",
+    "sha256": "eb29c4f5f6a4f48d3c470dfaea2d09b96faebfb9c2e234510830005b00fbba1a",
+    "lines": 12,
+    "policyStatements": [
+      {
+        "name": "worker_expired_idempotency_cleanup",
+        "table": "idempotency_keys",
+        "statement": "CREATE POLICY worker_expired_idempotency_cleanup ON public.idempotency_keys\n  FOR DELETE TO eventflow_worker\n  USING (expires_at <= now());",
+        "line": 9,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 4,
+        "text": "GRANT DELETE ON TABLE public.idempotency_keys TO eventflow_worker;"
+      },
+      {
+        "line": 6,
+        "text": "ALTER TABLE public.idempotency_keys ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 7,
+        "text": "ALTER TABLE public.idempotency_keys FORCE ROW LEVEL SECURITY;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0009_worker_idempotency_cleanup_visibility/migration.sql",
+    "sha256": "fd0886cfff79cb0a0b211d8dc72f51c8842d8728a1ef812fcf07e71ca602a9c7",
+    "lines": 10,
+    "policyStatements": [
+      {
+        "name": "worker_expired_idempotency_visibility",
+        "table": "idempotency_keys",
+        "statement": "CREATE POLICY worker_expired_idempotency_visibility ON public.idempotency_keys\n  FOR SELECT TO eventflow_worker\n  USING (expires_at <= now());",
+        "line": 7,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 4,
+        "text": "GRANT SELECT ON TABLE public.idempotency_keys TO eventflow_worker;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0010_minimize_auth_bootstrap_privileges/migration.sql",
+    "sha256": "2fbf1d313093d7bd5b41798099c77bdece73f8a835b9ba6a32cb06a1f6918810",
+    "lines": 5,
+    "policyStatements": [],
+    "objects": [
+      {
+        "line": 4,
+        "text": "REVOKE SELECT ON TABLE public.permissions FROM eventflow_auth;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0011_pending_invitation_uniqueness/migration.sql",
+    "sha256": "2d4756ac14e86a20f9c5432cfe9f13975a534e0674d1ed73b3ce0bc3e107faf5",
+    "lines": 7,
+    "policyStatements": [],
+    "objects": [
+      {
+        "line": 4,
+        "text": "CREATE UNIQUE INDEX IF NOT EXISTS \"user_invitations_pending_university_email_key\""
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0012_organization_role_security/migration.sql",
+    "sha256": "a912b8fbdca4c8f4baac1f34bd78455c7d70e20da3ae963c904c602d42bc0091",
+    "lines": 55,
+    "policyStatements": [
+      {
+        "name": "club_membership_tenant",
+        "table": "club_memberships",
+        "statement": "CREATE POLICY club_membership_tenant ON public.club_memberships AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (\n    EXISTS (\n      SELECT 1 FROM public.clubs c\n      JOIN public.university_memberships m ON m.id = university_membership_id\n      WHERE c.id = club_id\n        AND c.university_id = app.current_university_id()\n        AND m.university_id = app.current_university_id()\n    )\n  )\n  WITH CHECK (\n    EXISTS (\n      SELECT 1 FROM public.clubs c\n      JOIN public.university_memberships m ON m.id = university_membership_id\n      WHERE c.id = club_id\n        AND c.university_id = app.current_university_id()\n        AND m.university_id = app.current_university_id()\n    )\n  );",
+        "line": 7,
+        "dynamic": false
+      },
+      {
+        "name": "committee_membership_tenant",
+        "table": "committee_memberships",
+        "statement": "CREATE POLICY committee_membership_tenant ON public.committee_memberships AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (\n    EXISTS (\n      SELECT 1 FROM public.committees c\n      JOIN public.university_memberships m ON m.id = university_membership_id\n      WHERE c.id = committee_id\n        AND c.university_id = app.current_university_id()\n        AND m.university_id = app.current_university_id()\n    )\n  )\n  WITH CHECK (\n    EXISTS (\n      SELECT 1 FROM public.committees c\n      JOIN public.university_memberships m ON m.id = university_membership_id\n      WHERE c.id = committee_id\n        AND c.university_id = app.current_university_id()\n        AND m.university_id = app.current_university_id()\n    )\n  );",
+        "line": 30,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 4,
+        "text": "ALTER TABLE public.club_memberships ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 5,
+        "text": "ALTER TABLE public.club_memberships FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 27,
+        "text": "ALTER TABLE public.committee_memberships ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 28,
+        "text": "ALTER TABLE public.committee_memberships FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 52,
+        "text": "CREATE UNIQUE INDEX IF NOT EXISTS \"membership_roles_global_scope_key\""
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0013_event_tag_assignment_rls/migration.sql",
+    "sha256": "9004df79379364133b9aae4683d939dfa5f25f6972df7d586b21345772757f27",
+    "lines": 26,
+    "policyStatements": [
+      {
+        "name": "event_tag_assignment_tenant",
+        "table": "event_tag_assignments",
+        "statement": "CREATE POLICY event_tag_assignment_tenant ON public.event_tag_assignments AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (\n    EXISTS (\n      SELECT 1 FROM public.events e\n      JOIN public.event_tags t ON t.id = event_tag_id\n      WHERE e.id = event_id\n        AND e.university_id = app.current_university_id()\n        AND t.university_id = app.current_university_id()\n    )\n  )\n  WITH CHECK (\n    EXISTS (\n      SELECT 1 FROM public.events e\n      JOIN public.event_tags t ON t.id = event_tag_id\n      WHERE e.id = event_id\n        AND e.university_id = app.current_university_id()\n        AND t.university_id = app.current_university_id()\n    )\n  );",
+        "line": 7,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 3,
+        "text": "ALTER TABLE public.event_tag_assignments ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 4,
+        "text": "ALTER TABLE public.event_tag_assignments FORCE ROW LEVEL SECURITY;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0014_proposal_child_tables_rls/migration.sql",
+    "sha256": "a404cfbe8388a93234becb1c4057f27e3b6672b82573b6837a4ab4cb2a5bc387",
+    "lines": 65,
+    "policyStatements": [
+      {
+        "name": "proposal_version_tenant",
+        "table": "proposal_versions",
+        "statement": "CREATE POLICY proposal_version_tenant ON public.proposal_versions AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (\n    EXISTS (\n      SELECT 1 FROM public.event_proposals p\n      WHERE p.id = event_proposal_id\n        AND p.university_id = app.current_university_id()\n    )\n    AND EXISTS (\n      SELECT 1 FROM public.university_memberships m\n      WHERE m.id = created_by_membership_id\n        AND m.university_id = app.current_university_id()\n    )\n  )\n  WITH CHECK (\n    EXISTS (\n      SELECT 1 FROM public.event_proposals p\n      WHERE p.id = event_proposal_id\n        AND p.university_id = app.current_university_id()\n    )\n    AND EXISTS (\n      SELECT 1 FROM public.university_memberships m\n      WHERE m.id = created_by_membership_id\n        AND m.university_id = app.current_university_id()\n    )\n  );",
+        "line": 8,
+        "dynamic": false
+      },
+      {
+        "name": "proposal_comment_tenant",
+        "table": "proposal_comments",
+        "statement": "CREATE POLICY proposal_comment_tenant ON public.proposal_comments AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (\n    EXISTS (\n      SELECT 1 FROM public.event_proposals p\n      WHERE p.id = event_proposal_id\n        AND p.university_id = app.current_university_id()\n    )\n    AND EXISTS (\n      SELECT 1 FROM public.university_memberships m\n      WHERE m.id = author_membership_id\n        AND m.university_id = app.current_university_id()\n    )\n  )\n  WITH CHECK (\n    EXISTS (\n      SELECT 1 FROM public.event_proposals p\n      WHERE p.id = event_proposal_id\n        AND p.university_id = app.current_university_id()\n    )\n    AND EXISTS (\n      SELECT 1 FROM public.university_memberships m\n      WHERE m.id = author_membership_id\n        AND m.university_id = app.current_university_id()\n    )\n  );",
+        "line": 40,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 4,
+        "text": "ALTER TABLE public.proposal_versions ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 5,
+        "text": "ALTER TABLE public.proposal_versions FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 34,
+        "text": "REVOKE UPDATE, DELETE ON public.proposal_versions FROM eventflow_app;"
+      },
+      {
+        "line": 36,
+        "text": "ALTER TABLE public.proposal_comments ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 37,
+        "text": "ALTER TABLE public.proposal_comments FORCE ROW LEVEL SECURITY;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0015_public_discovery_rls/migration.sql",
+    "sha256": "89f9f40627a78171e52f22b00a768dd23f7f50b23b7a3b68c16dc642fb28c578",
+    "lines": 72,
+    "policyStatements": [
+      {
+        "name": "public_university_read",
+        "table": "universities",
+        "statement": "CREATE POLICY public_university_read ON public.universities AS PERMISSIVE\n  FOR SELECT TO eventflow_app\n  USING (status::text = 'ACTIVE' AND deleted_at IS NULL);",
+        "line": 7,
+        "dynamic": false
+      },
+      {
+        "name": "public_event_read",
+        "table": "events",
+        "statement": "CREATE POLICY public_event_read ON public.events AS PERMISSIVE\n  FOR SELECT TO eventflow_app\n  USING (\n    visibility::text = 'PUBLIC'\n    AND status::text IN ('PUBLISHED', 'REGISTRATION_OPEN', 'REGISTRATION_CLOSED', 'ONGOING', 'COMPLETED')\n    AND deleted_at IS NULL\n  );",
+        "line": 13,
+        "dynamic": false
+      },
+      {
+        "name": "public_category_read",
+        "table": "event_categories",
+        "statement": "CREATE POLICY public_category_read ON public.event_categories AS PERMISSIVE\n  FOR SELECT TO eventflow_app\n  USING (true);",
+        "line": 23,
+        "dynamic": false
+      },
+      {
+        "name": "public_club_read",
+        "table": "clubs",
+        "statement": "CREATE POLICY public_club_read ON public.clubs AS PERMISSIVE\n  FOR SELECT TO eventflow_app\n  USING (status::text = 'ACTIVE' AND deleted_at IS NULL);",
+        "line": 29,
+        "dynamic": false
+      },
+      {
+        "name": "public_venue_read",
+        "table": "venues",
+        "statement": "CREATE POLICY public_venue_read ON public.venues AS PERMISSIVE\n  FOR SELECT TO eventflow_app\n  USING (status::text = 'ACTIVE' AND deleted_at IS NULL);",
+        "line": 35,
+        "dynamic": false
+      },
+      {
+        "name": "public_campus_read",
+        "table": "campuses",
+        "statement": "CREATE POLICY public_campus_read ON public.campuses AS PERMISSIVE\n  FOR SELECT TO eventflow_app\n  USING (deleted_at IS NULL);",
+        "line": 41,
+        "dynamic": false
+      },
+      {
+        "name": "public_schedule_item_read",
+        "table": "event_schedule_items",
+        "statement": "CREATE POLICY public_schedule_item_read ON public.event_schedule_items AS PERMISSIVE\n  FOR SELECT TO eventflow_app\n  USING (\n    EXISTS (\n      SELECT 1 FROM public.events e\n      WHERE e.id = event_id\n        AND e.visibility::text = 'PUBLIC'\n        AND e.status::text IN ('PUBLISHED', 'REGISTRATION_OPEN', 'REGISTRATION_CLOSED', 'ONGOING', 'COMPLETED')\n        AND e.deleted_at IS NULL\n    )\n  );",
+        "line": 47,
+        "dynamic": false
+      },
+      {
+        "name": "public_session_read",
+        "table": "event_sessions",
+        "statement": "CREATE POLICY public_session_read ON public.event_sessions AS PERMISSIVE\n  FOR SELECT TO eventflow_app\n  USING (\n    EXISTS (\n      SELECT 1 FROM public.events e\n      WHERE e.id = event_id\n        AND e.visibility::text = 'PUBLIC'\n        AND e.status::text IN ('PUBLISHED', 'REGISTRATION_OPEN', 'REGISTRATION_CLOSED', 'ONGOING', 'COMPLETED')\n        AND e.deleted_at IS NULL\n    )\n  );",
+        "line": 61,
+        "dynamic": false
+      }
+    ],
+    "objects": []
+  },
+  {
+    "path": "packages/db/prisma/migrations/0016_governance_child_tables_rls/migration.sql",
+    "sha256": "36ae30b88c16bd1f4c247066c3a86bd3229b59e35d1b11c18f2567c988487d1e",
+    "lines": 77,
+    "policyStatements": [
+      {
+        "name": "approval_policy_step_tenant",
+        "table": "approval_policy_steps",
+        "statement": "CREATE POLICY approval_policy_step_tenant ON public.approval_policy_steps AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (\n    EXISTS (\n      SELECT 1 FROM public.approval_policies p\n      WHERE p.id = approval_policy_id\n        AND p.university_id = app.current_university_id()\n    )\n  )\n  WITH CHECK (\n    EXISTS (\n      SELECT 1 FROM public.approval_policies p\n      WHERE p.id = approval_policy_id\n        AND p.university_id = app.current_university_id()\n    )\n  );",
+        "line": 10,
+        "dynamic": false
+      },
+      {
+        "name": "approval_request_step_tenant",
+        "table": "approval_request_steps",
+        "statement": "CREATE POLICY approval_request_step_tenant ON public.approval_request_steps AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (\n    EXISTS (\n      SELECT 1 FROM public.approval_requests r\n      WHERE r.id = approval_request_id\n        AND r.university_id = app.current_university_id()\n    )\n  )\n  WITH CHECK (\n    EXISTS (\n      SELECT 1 FROM public.approval_requests r\n      WHERE r.id = approval_request_id\n        AND r.university_id = app.current_university_id()\n    )\n  );",
+        "line": 31,
+        "dynamic": false
+      },
+      {
+        "name": "approval_decision_tenant",
+        "table": "approval_decisions",
+        "statement": "CREATE POLICY approval_decision_tenant ON public.approval_decisions AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (\n    EXISTS (\n      SELECT 1 FROM public.approval_request_steps s\n      JOIN public.approval_requests r ON r.id = s.approval_request_id\n      WHERE s.id = approval_request_step_id\n        AND r.university_id = app.current_university_id()\n    )\n  )\n  WITH CHECK (\n    EXISTS (\n      SELECT 1 FROM public.approval_request_steps s\n      JOIN public.approval_requests r ON r.id = s.approval_request_id\n      WHERE s.id = approval_request_step_id\n        AND r.university_id = app.current_university_id()\n    )\n    AND EXISTS (\n      SELECT 1 FROM public.university_memberships m\n      WHERE m.id = decided_by_membership_id\n        AND m.university_id = app.current_university_id()\n    )\n  );",
+        "line": 52,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 6,
+        "text": "ALTER TABLE public.approval_policy_steps ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 7,
+        "text": "ALTER TABLE public.approval_policy_steps FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 27,
+        "text": "ALTER TABLE public.approval_request_steps ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 28,
+        "text": "ALTER TABLE public.approval_request_steps FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 48,
+        "text": "ALTER TABLE public.approval_decisions ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 49,
+        "text": "ALTER TABLE public.approval_decisions FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 76,
+        "text": "REVOKE UPDATE, DELETE ON public.approval_decisions FROM eventflow_app;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0017_venue_booking_concurrency_exclusion/migration.sql",
+    "sha256": "bb9a876180ee45c4f7cfbf555e45b8b8bbd58982bbec006dcecbccf879edcb37",
+    "lines": 19,
+    "policyStatements": [],
+    "objects": [
+      {
+        "line": 5,
+        "text": "CREATE EXTENSION IF NOT EXISTS btree_gist;"
+      },
+      {
+        "line": 13,
+        "text": "EXCLUDE USING gist ("
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0018_resource_inventory_tracking/migration.sql",
+    "sha256": "b404cec14c05f4667fcc6dc3d06f10ca0fe89115e9b35c5db68c1535b5c73b27",
+    "lines": 51,
+    "policyStatements": [
+      {
+        "name": "resource_inventory_movement_tenant",
+        "table": "resource_inventory_movements",
+        "statement": "CREATE POLICY resource_inventory_movement_tenant ON public.resource_inventory_movements AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (\n    EXISTS (\n      SELECT 1 FROM public.resources r\n      WHERE r.id = resource_id\n        AND r.university_id = app.current_university_id()\n    )\n  )\n  WITH CHECK (\n    EXISTS (\n      SELECT 1 FROM public.resources r\n      WHERE r.id = resource_id\n        AND r.university_id = app.current_university_id()\n    )\n    AND EXISTS (\n      SELECT 1 FROM public.university_memberships m\n      WHERE m.id = handled_by_membership_id\n        AND m.university_id = app.current_university_id()\n    )\n  );",
+        "line": 28,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 17,
+        "text": "CREATE INDEX IF NOT EXISTS \"resource_inventory_movements_booking_id_idx\" ON \"resource_inventory_movements\"(\"booking_id\");"
+      },
+      {
+        "line": 23,
+        "text": "ALTER TABLE public.resource_inventory_movements ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 24,
+        "text": "ALTER TABLE public.resource_inventory_movements FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 50,
+        "text": "REVOKE UPDATE, DELETE ON public.resource_inventory_movements FROM eventflow_app;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0019_registration_child_rls/migration.sql",
+    "sha256": "53c821807112e0b022462f3a7b1ffbf1930842ab245fae50b5c22e3ed7d8366f",
+    "lines": 98,
+    "policyStatements": [
+      {
+        "name": "registration_question_tenant",
+        "table": "registration_questions",
+        "statement": "CREATE POLICY registration_question_tenant ON public.registration_questions AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (\n    SELECT 1 FROM public.registration_forms f\n    WHERE f.id = registration_form_id AND f.university_id = app.current_university_id()\n  ))\n  WITH CHECK (EXISTS (\n    SELECT 1 FROM public.registration_forms f\n    WHERE f.id = registration_form_id AND f.university_id = app.current_university_id()\n  ));",
+        "line": 23,
+        "dynamic": false
+      },
+      {
+        "name": "registration_option_tenant",
+        "table": "registration_options",
+        "statement": "CREATE POLICY registration_option_tenant ON public.registration_options AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (\n    SELECT 1 FROM public.registration_questions q\n    JOIN public.registration_forms f ON f.id = q.registration_form_id\n    WHERE q.id = registration_question_id AND f.university_id = app.current_university_id()\n  ))\n  WITH CHECK (EXISTS (\n    SELECT 1 FROM public.registration_questions q\n    JOIN public.registration_forms f ON f.id = q.registration_form_id\n    WHERE q.id = registration_question_id AND f.university_id = app.current_university_id()\n  ));",
+        "line": 36,
+        "dynamic": false
+      },
+      {
+        "name": "registration_answer_owner_read",
+        "table": "registration_answers",
+        "statement": "CREATE POLICY registration_answer_owner_read ON public.registration_answers AS PERMISSIVE FOR SELECT TO eventflow_app\n  USING (EXISTS (\n    SELECT 1 FROM public.registrations r\n    WHERE r.id = registration_id\n      AND r.university_id = app.current_university_id()\n      AND r.university_membership_id = app.current_membership_id()\n  ));",
+        "line": 51,
+        "dynamic": false
+      },
+      {
+        "name": "registration_answer_owner_insert",
+        "table": "registration_answers",
+        "statement": "CREATE POLICY registration_answer_owner_insert ON public.registration_answers AS PERMISSIVE FOR INSERT TO eventflow_app\n  WITH CHECK (\n    EXISTS (\n      SELECT 1 FROM public.registrations r\n      WHERE r.id = registration_id\n        AND r.university_id = app.current_university_id()\n        AND r.university_membership_id = app.current_membership_id()\n    )\n    AND EXISTS (\n      SELECT 1 FROM public.registration_questions q\n      JOIN public.registration_forms f ON f.id = q.registration_form_id\n      JOIN public.registrations r ON r.id = registration_id\n      WHERE q.id = registration_question_id\n        AND f.id = r.registration_form_id\n        AND f.university_id = app.current_university_id()\n    )\n  );",
+        "line": 58,
+        "dynamic": false
+      },
+      {
+        "name": "registration_group_member_owner",
+        "table": "registration_group_members",
+        "statement": "CREATE POLICY registration_group_member_owner ON public.registration_group_members AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (\n    SELECT 1 FROM public.registration_groups g\n    JOIN public.registrations r ON r.id = registration_id\n    WHERE g.id = registration_group_id\n      AND g.event_id = r.event_id\n      AND g.university_id = app.current_university_id()\n      AND r.university_id = app.current_university_id()\n      AND r.university_membership_id = app.current_membership_id()\n  ))\n  WITH CHECK (EXISTS (\n    SELECT 1 FROM public.registration_groups g\n    JOIN public.registrations r ON r.id = registration_id\n    WHERE g.id = registration_group_id\n      AND g.event_id = r.event_id\n      AND g.university_id = app.current_university_id()\n      AND r.university_id = app.current_university_id()\n      AND r.university_membership_id = app.current_membership_id()\n  ));",
+        "line": 79,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 4,
+        "text": "CREATE OR REPLACE FUNCTION app.current_membership_id()"
+      },
+      {
+        "line": 17,
+        "text": "REVOKE ALL ON FUNCTION app.current_membership_id() FROM PUBLIC;"
+      },
+      {
+        "line": 18,
+        "text": "GRANT EXECUTE ON FUNCTION app.current_membership_id() TO eventflow_app;"
+      },
+      {
+        "line": 20,
+        "text": "ALTER TABLE public.registration_questions ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 21,
+        "text": "ALTER TABLE public.registration_questions FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 33,
+        "text": "ALTER TABLE public.registration_options ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 34,
+        "text": "ALTER TABLE public.registration_options FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 48,
+        "text": "ALTER TABLE public.registration_answers ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 49,
+        "text": "ALTER TABLE public.registration_answers FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 76,
+        "text": "ALTER TABLE public.registration_group_members ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 77,
+        "text": "ALTER TABLE public.registration_group_members FORCE ROW LEVEL SECURITY;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0020_ticket_and_waitlist_enhancements/migration.sql",
+    "sha256": "4c6f8c6d3f358911f668f007d370aec408317690db8f10c30b5730a92f37a6c8",
+    "lines": 42,
+    "policyStatements": [
+      {
+        "name": "ticket_tenant",
+        "table": "tickets",
+        "statement": "CREATE POLICY ticket_tenant ON public.tickets AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (\n    SELECT 1 FROM public.registrations r\n    WHERE r.id = registration_id AND r.university_id = app.current_university_id()\n  ))\n  WITH CHECK (EXISTS (\n    SELECT 1 FROM public.registrations r\n    WHERE r.id = registration_id AND r.university_id = app.current_university_id()\n  ));",
+        "line": 33,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 7,
+        "text": "CREATE INDEX IF NOT EXISTS \"waitlist_entries_registration_id_idx\" ON \"waitlist_entries\"(\"registration_id\");"
+      },
+      {
+        "line": 8,
+        "text": "CREATE INDEX IF NOT EXISTS \"waitlist_entries_registration_form_id_idx\" ON \"waitlist_entries\"(\"registration_form_id\");"
+      },
+      {
+        "line": 9,
+        "text": "CREATE INDEX IF NOT EXISTS \"waitlist_entries_status_idx\" ON \"waitlist_entries\"(\"status\");"
+      },
+      {
+        "line": 29,
+        "text": "ALTER TABLE public.tickets ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 30,
+        "text": "ALTER TABLE public.tickets FORCE ROW LEVEL SECURITY;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0021_attendance_session_and_correction/migration.sql",
+    "sha256": "ecf5db43820c530c354b93cc33db424ca4b87a80fe8fd26ecec887008794c7ba",
+    "lines": 64,
+    "policyStatements": [],
+    "objects": [
+      {
+        "line": 44,
+        "text": "CREATE INDEX IF NOT EXISTS \"attendance_records_event_session_id_idx\" ON \"attendance_records\"(\"event_session_id\");"
+      },
+      {
+        "line": 45,
+        "text": "CREATE INDEX IF NOT EXISTS \"attendance_records_status_idx\" ON \"attendance_records\"(\"status\");"
+      },
+      {
+        "line": 48,
+        "text": "CREATE UNIQUE INDEX IF NOT EXISTS \"idx_unique_active_event_attendance_registration\""
+      },
+      {
+        "line": 52,
+        "text": "CREATE UNIQUE INDEX IF NOT EXISTS \"idx_unique_active_event_attendance_ticket\""
+      },
+      {
+        "line": 57,
+        "text": "CREATE UNIQUE INDEX IF NOT EXISTS \"idx_unique_active_session_attendance_registration\""
+      },
+      {
+        "line": 61,
+        "text": "CREATE UNIQUE INDEX IF NOT EXISTS \"idx_unique_active_session_attendance_ticket\""
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0022_event_teams_and_staff_rls/migration.sql",
+    "sha256": "8c94250007b7826247288c82124c73305d023b04344952bf612d88c01a8727e1",
+    "lines": 143,
+    "policyStatements": [
+      {
+        "name": "team_member_tenant",
+        "table": "team_members",
+        "statement": "CREATE POLICY team_member_tenant ON public.team_members AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (\n    SELECT 1 FROM public.teams t\n    WHERE t.id = team_id AND t.university_id = app.current_university_id()\n  ))\n  WITH CHECK (EXISTS (\n    SELECT 1 FROM public.teams t\n    WHERE t.id = team_id AND t.university_id = app.current_university_id()\n  ));",
+        "line": 122,
+        "dynamic": false
+      },
+      {
+        "name": "event_staff_tenant",
+        "table": "event_staff_assignments",
+        "statement": "CREATE POLICY event_staff_tenant ON public.event_staff_assignments AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (university_id = app.current_university_id())\n  WITH CHECK (university_id = app.current_university_id());",
+        "line": 135,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 7,
+        "text": "CREATE INDEX IF NOT EXISTS \"teams_is_archived_idx\" ON \"teams\"(\"is_archived\");"
+      },
+      {
+        "line": 8,
+        "text": "CREATE INDEX IF NOT EXISTS \"teams_event_id_is_archived_idx\" ON \"teams\"(\"event_id\", \"is_archived\");"
+      },
+      {
+        "line": 41,
+        "text": "CREATE TABLE IF NOT EXISTS \"event_staff_assignments\" ("
+      },
+      {
+        "line": 61,
+        "text": "CREATE UNIQUE INDEX IF NOT EXISTS \"idx_unique_active_event_staff_perm\""
+      },
+      {
+        "line": 66,
+        "text": "CREATE INDEX IF NOT EXISTS \"event_staff_assignments_university_id_idx\" ON \"event_staff_assignments\"(\"university_id\");"
+      },
+      {
+        "line": 67,
+        "text": "CREATE INDEX IF NOT EXISTS \"event_staff_assignments_event_id_idx\" ON \"event_staff_assignments\"(\"event_id\");"
+      },
+      {
+        "line": 68,
+        "text": "CREATE INDEX IF NOT EXISTS \"event_staff_assignments_university_membership_id_idx\" ON \"event_staff_assignments\"(\"university_membership_id\");"
+      },
+      {
+        "line": 69,
+        "text": "CREATE INDEX IF NOT EXISTS \"event_staff_assignments_team_id_idx\" ON \"event_staff_assignments\"(\"team_id\");"
+      },
+      {
+        "line": 70,
+        "text": "CREATE INDEX IF NOT EXISTS \"event_staff_assignments_status_idx\" ON \"event_staff_assignments\"(\"status\");"
+      },
+      {
+        "line": 119,
+        "text": "ALTER TABLE public.team_members ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 120,
+        "text": "ALTER TABLE public.team_members FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 132,
+        "text": "ALTER TABLE public.event_staff_assignments ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 133,
+        "text": "ALTER TABLE public.event_staff_assignments FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 140,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.team_members TO eventflow_app;"
+      },
+      {
+        "line": 141,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.event_staff_assignments TO eventflow_app;"
+      },
+      {
+        "line": 142,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.teams TO eventflow_app;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0023_task_child_rls/migration.sql",
+    "sha256": "d6b0ec0b8ca9bf05b82e042349c6038d3e8803725baf3f7ec03d02b2629099ea",
+    "lines": 76,
+    "policyStatements": [
+      {
+        "name": "task_assignment_tenant",
+        "table": "task_assignments",
+        "statement": "CREATE POLICY task_assignment_tenant ON public.task_assignments AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (\n    SELECT 1 FROM public.tasks t\n    WHERE t.id = task_id AND t.university_id = app.current_university_id()\n  ))\n  WITH CHECK (EXISTS (\n    SELECT 1 FROM public.tasks t\n    WHERE t.id = task_id AND t.university_id = app.current_university_id()\n  ));",
+        "line": 9,
+        "dynamic": false
+      },
+      {
+        "name": "task_comment_tenant",
+        "table": "task_comments",
+        "statement": "CREATE POLICY task_comment_tenant ON public.task_comments AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (\n    SELECT 1 FROM public.tasks t\n    WHERE t.id = task_id AND t.university_id = app.current_university_id()\n  ))\n  WITH CHECK (EXISTS (\n    SELECT 1 FROM public.tasks t\n    WHERE t.id = task_id AND t.university_id = app.current_university_id()\n  ));",
+        "line": 24,
+        "dynamic": false
+      },
+      {
+        "name": "task_checklist_tenant",
+        "table": "task_checklists",
+        "statement": "CREATE POLICY task_checklist_tenant ON public.task_checklists AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (\n    SELECT 1 FROM public.tasks t\n    WHERE t.id = task_id AND t.university_id = app.current_university_id()\n  ))\n  WITH CHECK (EXISTS (\n    SELECT 1 FROM public.tasks t\n    WHERE t.id = task_id AND t.university_id = app.current_university_id()\n  ));",
+        "line": 39,
+        "dynamic": false
+      },
+      {
+        "name": "task_dependency_tenant",
+        "table": "task_dependencies",
+        "statement": "CREATE POLICY task_dependency_tenant ON public.task_dependencies AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (\n    SELECT 1 FROM public.tasks t\n    WHERE t.id = task_id AND t.university_id = app.current_university_id()\n  ) AND EXISTS (\n    SELECT 1 FROM public.tasks dt\n    WHERE dt.id = depends_on_task_id AND dt.university_id = app.current_university_id()\n  ))\n  WITH CHECK (EXISTS (\n    SELECT 1 FROM public.tasks t\n    WHERE t.id = task_id AND t.university_id = app.current_university_id()\n  ) AND EXISTS (\n    SELECT 1 FROM public.tasks dt\n    WHERE dt.id = depends_on_task_id AND dt.university_id = app.current_university_id()\n  ));",
+        "line": 54,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 5,
+        "text": "ALTER TABLE public.task_assignments ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 6,
+        "text": "ALTER TABLE public.task_assignments FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 20,
+        "text": "ALTER TABLE public.task_comments ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 21,
+        "text": "ALTER TABLE public.task_comments FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 35,
+        "text": "ALTER TABLE public.task_checklists ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 36,
+        "text": "ALTER TABLE public.task_checklists FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 50,
+        "text": "ALTER TABLE public.task_dependencies ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 51,
+        "text": "ALTER TABLE public.task_dependencies FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 71,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.tasks TO eventflow_app;"
+      },
+      {
+        "line": 72,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.task_assignments TO eventflow_app;"
+      },
+      {
+        "line": 73,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.task_comments TO eventflow_app;"
+      },
+      {
+        "line": 74,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.task_checklists TO eventflow_app;"
+      },
+      {
+        "line": 75,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.task_dependencies TO eventflow_app;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0024_budget_child_rls/migration.sql",
+    "sha256": "a931871c5b267d08acec67b0c06306af5411141b03c0c4432c2af1305c22d5fc",
+    "lines": 44,
+    "policyStatements": [
+      {
+        "name": "budget_item_tenant",
+        "table": "budget_items",
+        "statement": "CREATE POLICY budget_item_tenant ON public.budget_items AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (\n    SELECT 1 FROM public.budgets b\n    WHERE b.id = budget_id AND b.university_id = app.current_university_id()\n  ))\n  WITH CHECK (EXISTS (\n    SELECT 1 FROM public.budgets b\n    WHERE b.id = budget_id AND b.university_id = app.current_university_id()\n  ));",
+        "line": 15,
+        "dynamic": false
+      },
+      {
+        "name": "budget_revision_tenant",
+        "table": "budget_revisions",
+        "statement": "CREATE POLICY budget_revision_tenant ON public.budget_revisions AS PERMISSIVE FOR ALL TO eventflow_app\n  USING (EXISTS (\n    SELECT 1 FROM public.budgets b\n    WHERE b.id = budget_id AND b.university_id = app.current_university_id()\n  ))\n  WITH CHECK (EXISTS (\n    SELECT 1 FROM public.budgets b\n    WHERE b.id = budget_id AND b.university_id = app.current_university_id()\n  ));",
+        "line": 30,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 6,
+        "text": "CREATE UNIQUE INDEX IF NOT EXISTS uq_budgets_active_event"
+      },
+      {
+        "line": 11,
+        "text": "ALTER TABLE public.budget_items ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 12,
+        "text": "ALTER TABLE public.budget_items FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 26,
+        "text": "ALTER TABLE public.budget_revisions ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 27,
+        "text": "ALTER TABLE public.budget_revisions FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 41,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.budgets TO eventflow_app;"
+      },
+      {
+        "line": 42,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.budget_items TO eventflow_app;"
+      },
+      {
+        "line": 43,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.budget_revisions TO eventflow_app;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0025_expense_and_receipt_rls/migration.sql",
+    "sha256": "c7aaeea20b1fce1f0872774e4375bb6187662708a079fdbd9080c7fbf5b6e9a8",
+    "lines": 45,
+    "policyStatements": [
+      {
+        "name": "expense_receipt_tenant",
+        "table": "expense_receipts",
+        "statement": "CREATE POLICY expense_receipt_tenant ON public.expense_receipts\nAS PERMISSIVE FOR ALL TO eventflow_app\nUSING (\n  EXISTS (\n    SELECT 1 FROM public.expenses e\n    WHERE e.id = expense_receipts.expense_id\n      AND e.university_id = app.current_university_id()\n  )\n)\nWITH CHECK (\n  EXISTS (\n    SELECT 1 FROM public.expenses e\n    WHERE e.id = expense_receipts.expense_id\n      AND e.university_id = app.current_university_id()\n  )\n);",
+        "line": 11,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 6,
+        "text": "ALTER TABLE public.expense_receipts ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 7,
+        "text": "ALTER TABLE public.expense_receipts FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 30,
+        "text": "CREATE UNIQUE INDEX IF NOT EXISTS uq_financial_tx_source_debit"
+      },
+      {
+        "line": 36,
+        "text": "CREATE UNIQUE INDEX IF NOT EXISTS uq_financial_tx_reference"
+      },
+      {
+        "line": 41,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.expense_requests TO eventflow_app;"
+      },
+      {
+        "line": 42,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.expenses TO eventflow_app;"
+      },
+      {
+        "line": 43,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.expense_receipts TO eventflow_app;"
+      },
+      {
+        "line": 44,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.financial_transactions TO eventflow_app;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0026_announcement_delivery_rls/migration.sql",
+    "sha256": "a8b53f60ddfd889f5f5d98cd5d7263c0fe417234ab487d332f2f53883db3f7a7",
+    "lines": 104,
+    "policyStatements": [
+      {
+        "name": "announcement_delivery_tenant",
+        "table": "announcement_deliveries",
+        "statement": "CREATE POLICY announcement_delivery_tenant ON public.announcement_deliveries\nAS PERMISSIVE FOR ALL TO eventflow_app\nUSING (\n  EXISTS (\n    SELECT 1 FROM public.announcements a\n    WHERE a.id = announcement_deliveries.announcement_id\n      AND a.university_id = app.current_university_id()\n  )\n  OR recipient_user_id = app.current_user_id()\n)\nWITH CHECK (\n  EXISTS (\n    SELECT 1 FROM public.announcements a\n    WHERE a.id = announcement_deliveries.announcement_id\n      AND a.university_id = app.current_university_id()\n  )\n);",
+        "line": 11,
+        "dynamic": false
+      },
+      {
+        "name": "notification_recipient_select",
+        "table": "notifications",
+        "statement": "CREATE POLICY notification_recipient_select ON public.notifications\nAS PERMISSIVE FOR SELECT TO eventflow_app\nUSING (\n  user_id = app.current_user_id()\n  OR EXISTS (\n    SELECT 1 FROM public.university_memberships um\n    WHERE um.user_id = notifications.user_id\n      AND um.university_id = app.current_university_id()\n  )\n);",
+        "line": 53,
+        "dynamic": false
+      },
+      {
+        "name": "notification_recipient_update",
+        "table": "notifications",
+        "statement": "CREATE POLICY notification_recipient_update ON public.notifications\nAS PERMISSIVE FOR UPDATE TO eventflow_app\nUSING (user_id = app.current_user_id())\nWITH CHECK (user_id = app.current_user_id());",
+        "line": 64,
+        "dynamic": false
+      },
+      {
+        "name": "notification_recipient_delete",
+        "table": "notifications",
+        "statement": "CREATE POLICY notification_recipient_delete ON public.notifications\nAS PERMISSIVE FOR DELETE TO eventflow_app\nUSING (user_id = app.current_user_id());",
+        "line": 69,
+        "dynamic": false
+      },
+      {
+        "name": "notification_tenant_insert",
+        "table": "notifications",
+        "statement": "CREATE POLICY notification_tenant_insert ON public.notifications\nAS PERMISSIVE FOR INSERT TO eventflow_app\nWITH CHECK (\n  user_id = app.current_user_id()\n  OR EXISTS (\n    SELECT 1 FROM public.university_memberships um\n    WHERE um.user_id = notifications.user_id\n      AND um.university_id = app.current_university_id()\n  )\n);",
+        "line": 73,
+        "dynamic": false
+      },
+      {
+        "name": "notification_preference_select",
+        "table": "notification_preferences",
+        "statement": "CREATE POLICY notification_preference_select ON public.notification_preferences\nAS PERMISSIVE FOR SELECT TO eventflow_app\nUSING (\n  user_id = app.current_user_id()\n  OR EXISTS (\n    SELECT 1 FROM public.university_memberships um\n    WHERE um.user_id = notification_preferences.user_id\n      AND um.university_id = app.current_university_id()\n  )\n);",
+        "line": 89,
+        "dynamic": false
+      },
+      {
+        "name": "notification_preference_write",
+        "table": "notification_preferences",
+        "statement": "CREATE POLICY notification_preference_write ON public.notification_preferences\nAS PERMISSIVE FOR ALL TO eventflow_app\nUSING (user_id = app.current_user_id())\nWITH CHECK (user_id = app.current_user_id());",
+        "line": 100,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 6,
+        "text": "ALTER TABLE public.announcement_deliveries ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 7,
+        "text": "ALTER TABLE public.announcement_deliveries FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 31,
+        "text": "CREATE UNIQUE INDEX IF NOT EXISTS uq_announcement_delivery_recipient_channel"
+      },
+      {
+        "line": 35,
+        "text": "CREATE INDEX IF NOT EXISTS idx_announcements_published_at"
+      },
+      {
+        "line": 39,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.announcements TO eventflow_app;"
+      },
+      {
+        "line": 40,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.announcement_deliveries TO eventflow_app;"
+      },
+      {
+        "line": 41,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.notifications TO eventflow_app;"
+      },
+      {
+        "line": 42,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.notification_preferences TO eventflow_app;"
+      },
+      {
+        "line": 43,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.message_templates TO eventflow_app;"
+      },
+      {
+        "line": 44,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.outbox_events TO eventflow_app;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0027_live_ops_child_rls/migration.sql",
+    "sha256": "3fb7b8fc59d43aeb08bfc82b8708e4a87c9e1d06af9aa5cab26fb5b432afc237",
+    "lines": 67,
+    "policyStatements": [
+      {
+        "name": "event_readiness_items_tenant",
+        "table": "event_readiness_items",
+        "statement": "CREATE POLICY event_readiness_items_tenant ON public.event_readiness_items\nAS PERMISSIVE FOR ALL TO eventflow_app\nUSING (\n  EXISTS (\n    SELECT 1 FROM public.event_readiness_checklists c\n    WHERE c.id = event_readiness_items.checklist_id\n      AND c.university_id = app.current_university_id()\n  )\n)\nWITH CHECK (\n  EXISTS (\n    SELECT 1 FROM public.event_readiness_checklists c\n    WHERE c.id = event_readiness_items.checklist_id\n      AND c.university_id = app.current_university_id()\n  )\n);",
+        "line": 11,
+        "dynamic": false
+      },
+      {
+        "name": "incident_updates_tenant",
+        "table": "incident_updates",
+        "statement": "CREATE POLICY incident_updates_tenant ON public.incident_updates\nAS PERMISSIVE FOR ALL TO eventflow_app\nUSING (\n  EXISTS (\n    SELECT 1 FROM public.incidents i\n    WHERE i.id = incident_updates.incident_id\n      AND i.university_id = app.current_university_id()\n  )\n)\nWITH CHECK (\n  EXISTS (\n    SELECT 1 FROM public.incidents i\n    WHERE i.id = incident_updates.incident_id\n      AND i.university_id = app.current_university_id()\n  )\n);",
+        "line": 34,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 6,
+        "text": "ALTER TABLE public.event_readiness_items ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 7,
+        "text": "ALTER TABLE public.event_readiness_items FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 29,
+        "text": "ALTER TABLE public.incident_updates ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 30,
+        "text": "ALTER TABLE public.incident_updates FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 52,
+        "text": "CREATE INDEX IF NOT EXISTS idx_event_readiness_items_mandatory"
+      },
+      {
+        "line": 55,
+        "text": "CREATE INDEX IF NOT EXISTS idx_incidents_active"
+      },
+      {
+        "line": 58,
+        "text": "CREATE INDEX IF NOT EXISTS idx_event_status_updates_event"
+      },
+      {
+        "line": 62,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.event_readiness_checklists TO eventflow_app;"
+      },
+      {
+        "line": 63,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.event_readiness_items TO eventflow_app;"
+      },
+      {
+        "line": 64,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.incidents TO eventflow_app;"
+      },
+      {
+        "line": 65,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.incident_updates TO eventflow_app;"
+      },
+      {
+        "line": 66,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.event_status_updates TO eventflow_app;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0028_judging_child_rls/migration.sql",
+    "sha256": "d67a970898de809741f08b717306e35508f76d725b3dcbfc29105d18e3105552",
+    "lines": 130,
+    "policyStatements": [
+      {
+        "name": "rubric_criteria_tenant",
+        "table": "rubric_criteria",
+        "statement": "CREATE POLICY rubric_criteria_tenant ON public.rubric_criteria\nAS PERMISSIVE FOR ALL TO eventflow_app\nUSING (\n  EXISTS (\n    SELECT 1 FROM public.judging_rubrics r\n    WHERE r.id = rubric_criteria.rubric_id\n      AND r.university_id = app.current_university_id()\n  )\n)\nWITH CHECK (\n  EXISTS (\n    SELECT 1 FROM public.judging_rubrics r\n    WHERE r.id = rubric_criteria.rubric_id\n      AND r.university_id = app.current_university_id()\n  )\n);",
+        "line": 11,
+        "dynamic": false
+      },
+      {
+        "name": "submission_files_tenant",
+        "table": "submission_files",
+        "statement": "CREATE POLICY submission_files_tenant ON public.submission_files\nAS PERMISSIVE FOR ALL TO eventflow_app\nUSING (\n  EXISTS (\n    SELECT 1 FROM public.submissions s\n    WHERE s.id = submission_files.submission_id\n      AND s.university_id = app.current_university_id()\n  )\n)\nWITH CHECK (\n  EXISTS (\n    SELECT 1 FROM public.submissions s\n    WHERE s.id = submission_files.submission_id\n      AND s.university_id = app.current_university_id()\n  )\n);",
+        "line": 34,
+        "dynamic": false
+      },
+      {
+        "name": "scores_tenant",
+        "table": "scores",
+        "statement": "CREATE POLICY scores_tenant ON public.scores\nAS PERMISSIVE FOR ALL TO eventflow_app\nUSING (\n  EXISTS (\n    SELECT 1 FROM public.submissions s\n    WHERE s.id = scores.submission_id\n      AND s.university_id = app.current_university_id()\n  )\n)\nWITH CHECK (\n  EXISTS (\n    SELECT 1 FROM public.submissions s\n    WHERE s.id = scores.submission_id\n      AND s.university_id = app.current_university_id()\n  )\n);",
+        "line": 57,
+        "dynamic": false
+      },
+      {
+        "name": "score_items_tenant",
+        "table": "score_items",
+        "statement": "CREATE POLICY score_items_tenant ON public.score_items\nAS PERMISSIVE FOR ALL TO eventflow_app\nUSING (\n  EXISTS (\n    SELECT 1 FROM public.scores sc\n    JOIN public.submissions s ON s.id = sc.submission_id\n    WHERE sc.id = score_items.score_id\n      AND s.university_id = app.current_university_id()\n  )\n)\nWITH CHECK (\n  EXISTS (\n    SELECT 1 FROM public.scores sc\n    JOIN public.submissions s ON s.id = sc.submission_id\n    WHERE sc.id = score_items.score_id\n      AND s.university_id = app.current_university_id()\n  )\n);",
+        "line": 80,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 6,
+        "text": "ALTER TABLE public.rubric_criteria ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 7,
+        "text": "ALTER TABLE public.rubric_criteria FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 29,
+        "text": "ALTER TABLE public.submission_files ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 30,
+        "text": "ALTER TABLE public.submission_files FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 52,
+        "text": "ALTER TABLE public.scores ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 53,
+        "text": "ALTER TABLE public.scores FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 75,
+        "text": "ALTER TABLE public.score_items ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 76,
+        "text": "ALTER TABLE public.score_items FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 100,
+        "text": "CREATE INDEX IF NOT EXISTS idx_judge_assignments_event"
+      },
+      {
+        "line": 103,
+        "text": "CREATE INDEX IF NOT EXISTS idx_submissions_event_status"
+      },
+      {
+        "line": 106,
+        "text": "CREATE INDEX IF NOT EXISTS idx_submissions_registration"
+      },
+      {
+        "line": 109,
+        "text": "CREATE INDEX IF NOT EXISTS idx_scores_submission_finalized"
+      },
+      {
+        "line": 112,
+        "text": "CREATE INDEX IF NOT EXISTS idx_scores_assignment"
+      },
+      {
+        "line": 115,
+        "text": "CREATE INDEX IF NOT EXISTS idx_results_event_rank"
+      },
+      {
+        "line": 118,
+        "text": "CREATE INDEX IF NOT EXISTS idx_rubric_criteria_rubric_seq"
+      },
+      {
+        "line": 122,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.judging_rubrics TO eventflow_app;"
+      },
+      {
+        "line": 123,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.rubric_criteria TO eventflow_app;"
+      },
+      {
+        "line": 124,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.judge_assignments TO eventflow_app;"
+      },
+      {
+        "line": 125,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.submissions TO eventflow_app;"
+      },
+      {
+        "line": 126,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.submission_files TO eventflow_app;"
+      },
+      {
+        "line": 127,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.scores TO eventflow_app;"
+      },
+      {
+        "line": 128,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.score_items TO eventflow_app;"
+      },
+      {
+        "line": 129,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.results TO eventflow_app;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0029_post_event_certificates_and_feedback/migration.sql",
+    "sha256": "62f4e55205d63f1ce9415fb63c4987c8fdf9c46552b08526817c2a3e27781127",
+    "lines": 118,
+    "policyStatements": [
+      {
+        "name": "feedback_questions_tenant",
+        "table": "feedback_questions",
+        "statement": "CREATE POLICY feedback_questions_tenant ON public.feedback_questions\nAS PERMISSIVE FOR ALL TO eventflow_app\nUSING (\n  EXISTS (\n    SELECT 1 FROM public.feedback_forms f\n    WHERE f.id = feedback_questions.feedback_form_id\n      AND f.university_id = app.current_university_id()\n  )\n)\nWITH CHECK (\n  EXISTS (\n    SELECT 1 FROM public.feedback_forms f\n    WHERE f.id = feedback_questions.feedback_form_id\n      AND f.university_id = app.current_university_id()\n  )\n);",
+        "line": 33,
+        "dynamic": false
+      },
+      {
+        "name": "feedback_responses_tenant",
+        "table": "feedback_responses",
+        "statement": "CREATE POLICY feedback_responses_tenant ON public.feedback_responses\nAS PERMISSIVE FOR ALL TO eventflow_app\nUSING (\n  EXISTS (\n    SELECT 1 FROM public.feedback_forms f\n    WHERE f.id = feedback_responses.feedback_form_id\n      AND f.university_id = app.current_university_id()\n  )\n)\nWITH CHECK (\n  EXISTS (\n    SELECT 1 FROM public.feedback_forms f\n    WHERE f.id = feedback_responses.feedback_form_id\n      AND f.university_id = app.current_university_id()\n  )\n);",
+        "line": 56,
+        "dynamic": false
+      },
+      {
+        "name": "feedback_answers_tenant",
+        "table": "feedback_answers",
+        "statement": "CREATE POLICY feedback_answers_tenant ON public.feedback_answers\nAS PERMISSIVE FOR ALL TO eventflow_app\nUSING (\n  EXISTS (\n    SELECT 1 FROM public.feedback_responses r\n    JOIN public.feedback_forms f ON f.id = r.feedback_form_id\n    WHERE r.id = feedback_answers.feedback_response_id\n      AND f.university_id = app.current_university_id()\n  )\n)\nWITH CHECK (\n  EXISTS (\n    SELECT 1 FROM public.feedback_responses r\n    JOIN public.feedback_forms f ON f.id = r.feedback_form_id\n    WHERE r.id = feedback_answers.feedback_response_id\n      AND f.university_id = app.current_university_id()\n  )\n);",
+        "line": 79,
+        "dynamic": false
+      },
+      {
+        "name": "public_certificate_verify_read",
+        "table": "certificates",
+        "statement": "CREATE POLICY public_certificate_verify_read ON public.certificates\nAS PERMISSIVE FOR SELECT TO eventflow_app\nUSING (status IN ('ISSUED', 'REVOKED'));",
+        "line": 115,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 20,
+        "text": "CREATE UNIQUE INDEX IF NOT EXISTS certificates_verification_token_key ON public.certificates (verification_token) WHERE verification_token IS NOT NULL;"
+      },
+      {
+        "line": 21,
+        "text": "CREATE UNIQUE INDEX IF NOT EXISTS idx_certificates_unique_active_user ON public.certificates (event_id, recipient_user_id, certificate_type) WHERE recipient_user_id IS NOT NULL AND status = 'ISSUED';"
+      },
+      {
+        "line": 22,
+        "text": "CREATE INDEX IF NOT EXISTS idx_certificates_type ON public.certificates (certificate_type);"
+      },
+      {
+        "line": 23,
+        "text": "CREATE INDEX IF NOT EXISTS idx_certificates_status ON public.certificates (status);"
+      },
+      {
+        "line": 24,
+        "text": "CREATE INDEX IF NOT EXISTS idx_feedback_forms_published ON public.feedback_forms (is_published, is_active);"
+      },
+      {
+        "line": 25,
+        "text": "CREATE UNIQUE INDEX IF NOT EXISTS idx_feedback_response_user_form ON public.feedback_responses (feedback_form_id, user_id) WHERE user_id IS NOT NULL;"
+      },
+      {
+        "line": 28,
+        "text": "ALTER TABLE public.feedback_questions ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 29,
+        "text": "ALTER TABLE public.feedback_questions FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 51,
+        "text": "ALTER TABLE public.feedback_responses ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 52,
+        "text": "ALTER TABLE public.feedback_responses FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 74,
+        "text": "ALTER TABLE public.feedback_answers ENABLE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 75,
+        "text": "ALTER TABLE public.feedback_answers FORCE ROW LEVEL SECURITY;"
+      },
+      {
+        "line": 99,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.certificate_templates TO eventflow_app;"
+      },
+      {
+        "line": 100,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.certificates TO eventflow_app;"
+      },
+      {
+        "line": 101,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.feedback_forms TO eventflow_app;"
+      },
+      {
+        "line": 102,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.feedback_questions TO eventflow_app;"
+      },
+      {
+        "line": 103,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.feedback_responses TO eventflow_app;"
+      },
+      {
+        "line": 104,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.feedback_answers TO eventflow_app;"
+      },
+      {
+        "line": 106,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.certificate_templates TO eventflow_runtime;"
+      },
+      {
+        "line": 107,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.certificates TO eventflow_runtime;"
+      },
+      {
+        "line": 108,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.feedback_forms TO eventflow_runtime;"
+      },
+      {
+        "line": 109,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.feedback_questions TO eventflow_runtime;"
+      },
+      {
+        "line": 110,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.feedback_responses TO eventflow_runtime;"
+      },
+      {
+        "line": 111,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.feedback_answers TO eventflow_runtime;"
+      }
+    ]
+  },
+  {
+    "path": "packages/db/prisma/migrations/0030_post_event_reports_settlement_and_security_hardening/migration.sql",
+    "sha256": "71ae1195ae306ae5bd7dfb81df83e6c9ea48064a6cd533847f697be61fd87bfd",
+    "lines": 78,
+    "policyStatements": [
+      {
+        "name": "certificate_verify_capability_read",
+        "table": "certificates",
+        "statement": "CREATE POLICY certificate_verify_capability_read ON public.certificates\nAS PERMISSIVE FOR SELECT TO eventflow_app\nUSING (\n  app.current_certificate_verify_token() IS NOT NULL\n  AND (\n    verification_token = app.current_certificate_verify_token()\n    OR certificate_number = app.current_certificate_verify_token()\n  )\n);",
+        "line": 65,
+        "dynamic": false
+      }
+    ],
+    "objects": [
+      {
+        "line": 10,
+        "text": "CREATE INDEX IF NOT EXISTS event_reports_published_by_membership_id_idx ON public.event_reports (published_by_membership_id);"
+      },
+      {
+        "line": 32,
+        "text": "CREATE INDEX IF NOT EXISTS event_settlements_disputed_by_membership_id_idx ON public.event_settlements (disputed_by_membership_id);"
+      },
+      {
+        "line": 48,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.event_reports TO eventflow_app;"
+      },
+      {
+        "line": 49,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.event_settlements TO eventflow_app;"
+      },
+      {
+        "line": 50,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.event_metrics TO eventflow_app;"
+      },
+      {
+        "line": 52,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.event_reports TO eventflow_runtime;"
+      },
+      {
+        "line": 53,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.event_settlements TO eventflow_runtime;"
+      },
+      {
+        "line": 54,
+        "text": "GRANT SELECT, INSERT, UPDATE, DELETE ON public.event_metrics TO eventflow_runtime;"
+      },
+      {
+        "line": 57,
+        "text": "CREATE OR REPLACE FUNCTION app.current_certificate_verify_token()"
+      },
+      {
+        "line": 77,
+        "text": "CREATE INDEX IF NOT EXISTS idx_feedback_response_form_user ON public.feedback_responses (feedback_form_id, user_id) WHERE user_id IS NOT NULL;"
+      }
+    ]
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "REF-001",
+    "title": "arc42",
+    "url": "https://arc42.org/documentation/",
+    "version": "Living documentation; version not fixed",
+    "access_date": "2026-11-21",
+    "application": "Architecture concerns and chapter coverage"
+  },
+  {
+    "id": "REF-002",
+    "title": "C4 model",
+    "url": "https://c4model.com/",
+    "version": "Living documentation",
+    "access_date": "2026-11-21",
+    "application": "Context, container and component views"
+  },
+  {
+    "id": "REF-003",
+    "title": "ISO/IEC/IEEE 42010",
+    "url": "https://www.iso.org/standard/74393.html",
+    "version": "2022 edition 2, public abstract only",
+    "access_date": "2026-11-21",
+    "application": "Stakeholders and concerns; no conformity claim"
+  },
+  {
+    "id": "REF-004",
+    "title": "Di\u00e1taxis",
+    "url": "https://diataxis.fr/",
+    "version": "Living documentation",
+    "access_date": "2026-11-21",
+    "application": "Separate tutorial, how-to, reference, explanation"
+  },
+  {
+    "id": "REF-005",
+    "title": "MADR",
+    "url": "https://adr.github.io/madr/",
+    "version": "Living documentation",
+    "access_date": "2026-11-21",
+    "application": "Decision status, context, consequences"
+  },
+  {
+    "id": "REF-006",
+    "title": "OWASP ASVS",
+    "url": "https://asvs.owasp.org/",
+    "version": "Public overview; pin version for future audit",
+    "access_date": "2026-11-21",
+    "application": "Verification framework, no certification claim"
+  },
+  {
+    "id": "REF-007",
+    "title": "NIST SSDF",
+    "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+    "version": "SP 800-218 version 1.1",
+    "access_date": "2026-11-21",
+    "application": "Secure development practices"
+  },
+  {
+    "id": "REF-008",
+    "title": "SLSA",
+    "url": "https://slsa.dev/",
+    "version": "Site lists v1.2 and v1.1",
+    "access_date": "2026-11-21",
+    "application": "Artifact provenance and build integrity"
+  },
+  {
+    "id": "REF-009",
+    "title": "Google SRE",
+    "url": "https://sre.google/",
+    "version": "Living resource index",
+    "access_date": "2026-11-21",
+    "application": "SLO, error budget and operational discipline"
+  },
+  {
+    "id": "REF-010",
+    "title": "OpenTelemetry",
+    "url": "https://opentelemetry.io/docs/",
+    "version": "Living documentation",
+    "access_date": "2026-11-21",
+    "application": "Telemetry proposal, not installed stack"
+  },
+  {
+    "id": "REF-011",
+    "title": "Quarto books",
+    "url": "https://quarto.org/docs/books/",
+    "version": "Living documentation",
+    "access_date": "2026-11-21",
+    "application": "Maintainable source-controlled publishing"
+  },
+  {
+    "id": "REF-012",
+    "title": "Mermaid",
+    "url": "https://mermaid.js.org/",
+    "version": "Site displayed 12.3.0",
+    "access_date": "2026-11-21",
+    "application": "Editable diagram sources"
+  },
+  {
+    "id": "REF-013",
+    "title": "Prisma",
+    "url": "https://www.prisma.io/docs/",
+    "version": "Living documentation; repository dependency range ^6.4.1",
+    "access_date": "2026-11-21",
+    "application": "Migration and ORM documentation"
+  }
+]
