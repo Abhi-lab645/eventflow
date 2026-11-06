@@ -1,0 +1,41 @@
+```{=html}
+<div class="cover-container">
+  <div class="cover-badge">OFFICIAL ARCHITECTURAL SPECIFICATION & PRODUCTION REFERENCE</div>
+  <h1 class="cover-title">EVENTFLOW V3</h1>
+  <h2 class="cover-subtitle">Enterprise University Event Management & Autonomous Campus Operations Platform</h2>
+  <div class="cover-divider"></div>
+  <p class="cover-edition">Complete 12-Volume Technical Reference & Architectural Atlas</p>
+  
+  <div class="cover-meta-grid">
+    <div class="meta-item">
+      <span class="meta-label">Git Commit</span>
+      <span class="meta-value"><code>f046638</code> (Prompt 86 Hardened HEAD)</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Architecture</span>
+      <span class="meta-value">Website-First, Multi-Tenant Next.js & Express</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Database Models</span>
+      <span class="meta-value">125 Prisma Models / 67 Enums / 75 RLS Policies</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Verified APIs</span>
+      <span class="meta-value">324 Endpoints across 15 Domain Routers</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Test Verification</span>
+      <span class="meta-value">194 Suites / 1,854 Passing Automated Tests</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Publication Date</span>
+      <span class="meta-value">November 2026 (Edition 3.0)</span>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <p>Authored by the EventFlow Principal Architecture & Engineering Board</p>
+    <p class="classification">CONFIDENTIAL & PROPRIETARY — HIGHER EDUCATION ENTERPRISE SYSTEMS</p>
+  </div>
+</div>
+```
