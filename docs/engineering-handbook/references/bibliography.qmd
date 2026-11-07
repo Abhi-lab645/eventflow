@@ -1,0 +1,12 @@
+# Architectural References & Bibliography
+
+1. **Bass, L., Clements, P., & Kazman, R.** (2021). *Software Architecture in Practice* (4th ed.). Addison-Wesley Professional.
+2. **Brown, S.** (2018). *Visualising Software Architecture with the C4 Model*. Leanpub.
+3. **Fowler, M.** (2002). *Patterns of Enterprise Application Architecture*. Addison-Wesley.
+4. **Kleppmann, M.** (2017). *Designing Data-Intensive Applications: The Big Ideas Behind Reliable, Scalable, and Maintainable Systems*. O'Reilly Media.
+5. **Nygard, M. T.** (2018). *Release It!: Design and Deploy Production-Ready Software* (2nd ed.). Pragmatic Bookshelf.
+6. **PostgreSQL Global Development Group.** (2026). *PostgreSQL 16 Documentation: Row Security Policies*. https://www.postgresql.org/docs/16/ddl-rowsecurity.html
+7. **Prisma Technologies.** (2026). *Prisma ORM Architecture and Data Model Meta Format (DMMF)*. https://www.prisma.io/docs
+8. **National Institute of Standards and Technology (NIST).** (2020). *Security and Privacy Controls for Information Systems and Organizations* (NIST SP 800-53 Rev. 5). U.S. Department of Commerce.
+9. **OWASP Foundation.** (2025). *OWASP Application Security Verification Standard (ASVS) 4.0.3*. https://owasp.org/www-project-application-security-verification-standard/
+10. **World Wide Web Consortium (W3C).** (2023). *Web Content Accessibility Guidelines (WCAG) 2.2*. W3C Recommendation.

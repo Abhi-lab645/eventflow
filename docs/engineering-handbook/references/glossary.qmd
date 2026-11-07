@@ -1,0 +1,33 @@
+# Architectural & Domain Glossary
+
+## Core Terms & Definitions
+
+### ACID Transactions
+A set of database properties (Atomicity, Consistency, Isolation, Durability) guaranteeing that database modifications are processed reliably. In EventFlow, all multi-table mutations (such as ticket reservation + capacity decrement) occur within Prisma `$transaction` blocks.
+
+### C4 Model
+An architectural diagramming framework consisting of four hierarchical levels: Context (L1), Containers (L2), Components (L3), and Code (L4). EventFlow utilizes C4 L1, L2, and L3 diagrams.
+
+### Deterministic State Machine
+A mathematical model of computation consisting of a finite number of states, transitions, and guard conditions. EventFlow enforces deterministic state machines via `StateMachineGuard.transition()` for events, tasks, approvals, tickets, and incident tickets.
+
+### EventFlow Soft Modern Workspace
+The official design system and visual token architecture of EventFlow V3. Built on 75–80% white/cloud neutral surfaces (`#FFFFFF`, `#F6F8F9`), deep teal interactive accents (`#176B63`), and soft sage navigation highlights (`#DCEEE5`).
+
+### Outbox Pattern
+An architectural design pattern where state-changing mutations and their corresponding event messages are written to the database within the same local ACID transaction. A background worker reads the outbox table and dispatches messages to queues, guaranteeing at-least-once delivery.
+
+### PolicyEngine
+The server-side security authorization layer in EventFlow that evaluates role-based access control (RBAC) and attribute-based permissions before executing domain actions or AI tool invocations.
+
+### Row-Level Security (RLS)
+A PostgreSQL security mechanism that restricts which rows in a table can be queried or modified based on the identity and attributes of the currently connected database user (`app.current_university_id`). EventFlow enforces 75 RLS policies across all domain tables.
+
+### SessionPrincipal
+The authenticated server-side security context in EventFlow, containing the user's verified identity (`id`, `email`), active university tenancy (`universityId`), role (`GLOBAL_ADMIN`, `UNIVERSITY_ADMIN`, `ORGANIZER`, `STUDENT`), and permissions.
+
+### STRIDE
+A threat modeling methodology developed by Microsoft, categorizing security threats into Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege.
+
+### Zero Dead Buttons
+The non-negotiable EventFlow UX standard mandating that every visible button, tab, link, and interactive control must be fully connected to functional backend APIs or dialogs, eliminating decorative mockups.

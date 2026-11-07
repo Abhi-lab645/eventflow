@@ -1,0 +1,34 @@
+# Acronyms & Abbreviations
+
+| Acronym | Full Expansion | Architectural Context in EventFlow |
+|---|---|---|
+| **ACID** | Atomicity, Consistency, Isolation, Durability | PostgreSQL transactional guarantees in financial & ticketing mutations |
+| **ADR** | Architecture Decision Record | Documented architectural decisions in Volume 11 |
+| **API** | Application Programming Interface | 324 RESTful endpoints exposed via Express.js |
+| **AST** | Abstract Syntax Tree | TypeScript static analysis used to verify API routes and models |
+| **C4** | Context, Containers, Components, Code | Architectural diagramming hierarchy in Volume 3 |
+| **CI/CD** | Continuous Integration / Continuous Deployment | GitHub Actions automated test, lint, and build pipeline |
+| **CSP** | Content Security Policy | HTTP security headers preventing XSS and unauthorized resource loading |
+| **CSRF** | Cross-Site Request Forgery | Cookie-based security tokens protecting state-modifying requests |
+| **DMMF** | Data Model Meta Format | Prisma engine AST representation of schema entities and fields |
+| **DTO** | Data Transfer Object | Validated request and response schemas (Zod) |
+| **ERD** | Entity-Relationship Diagram | Vector schema models in Volume 4 (15 domain diagrams) |
+| **HMAC** | Hash-based Message Authentication Code | Cryptographic signing for digital certificate verification QR codes |
+| **HLD** | High-Level Design | System container and module architecture |
+| **LLD** | Low-Level Design | Class, service, and data structure specifications |
+| **MTBF** | Mean Time Between Failures | Reliability metric targeting > 720 hours continuous uptime |
+| **MTTD** | Mean Time to Detect | Operational observability metric targeting < 2 minutes |
+| **MTTR** | Mean Time to Recover | Incident response metric targeting < 15 minutes |
+| **ORM** | Object-Relational Mapping | Prisma ORM mapping TypeScript types to PostgreSQL tables |
+| **PBAC** | Policy-Based Access Control | Fine-grained permission evaluation in `PolicyEngine` |
+| **RBAC** | Role-Based Access Control | Hierarchical roles (Global Admin, University Admin, Organizer, Student) |
+| **RLS** | Row-Level Security | PostgreSQL kernel-level tenant isolation |
+| **SaaS** | Software as a Service | Multi-tenant university event management platform model |
+| **SLA** | Service Level Agreement | 99.9% uptime commitment during academic calendar |
+| **SLO** | Service Level Objective | Latency targets (< 200ms p95 for API reads) |
+| **SPA** | Single Page Application | Client-side hydration within Next.js App Router |
+| **SSR** | Server-Side Rendering | Next.js server components for initial catalog load |
+| **STRIDE** | Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege | Threat modeling methodology in Volume 8 |
+| **TOTP** | Time-based One-Time Password | Multi-factor authentication for administrative users |
+| **WCAG** | Web Content Accessibility Guidelines | Accessibility compliance (WCAG 2.2 AA) |
+| **XSS** | Cross-Site Scripting | Client-side injection mitigated by React escaping & CSP |
