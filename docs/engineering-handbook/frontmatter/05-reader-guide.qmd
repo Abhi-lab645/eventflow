@@ -1,0 +1,23 @@
+# Reader's Guide & Typographical Conventions
+
+## Navigating This Volume
+This handbook is designed as both a cover-to-cover architectural textbook and an exhaustive desk reference for backend engineers, frontend developers, database administrators, and security auditors.
+
+Depending on your engineering role, we recommend the following reading paths:
+
+| Engineering Role | Primary Volumes | Key Focus Chapters |
+|---|---|---|
+| **Executive / CTO / VP Engineering** | Volumes 1, 2, 11, 12 | Ch 1 (Origins), Ch 6 (Requirements), Ch 49 (ADRs), Ch 50-54 (Readiness) |
+| **Backend & API Engineers** | Volumes 3, 5, 8, 10 | Ch 9-14 (Architecture), Ch 22-26 (APIs & Services), Ch 36 (Security) |
+| **Database Architects & DBAs** | Volumes 4, 8, 9 | Ch 15-21 (Schema, ERDs, RLS), Appendices A, C, E |
+| **Frontend & UI/UX Engineers** | Volumes 2, 6, 8 | Ch 8 (Personas), Ch 27-29 (Next.js, Design Tokens, Data Flow) |
+| **Security & Compliance Officers** | Volumes 4, 8, 10 | Ch 19 (RLS Policies), Ch 36-38 (STRIDE & Threat Models) |
+| **SRE & DevOps Engineers** | Volumes 9, 10, 12 | Ch 39-44 (Infrastructure & Monitoring), Ch 51 (Production Audit) |
+| **AI & ML Research Engineers** | Volume 7 | Ch 30-35 (Agent Architecture, Tool Safety, Memory, Guardrails) |
+
+## Status Classifications
+Throughout the handbook, architecture components and capabilities are tagged with clear, evidence-based status badges:
+
+- `[VERIFIED IMPLEMENTED]`: The capability is fully implemented in production source code, covered by automated test suites, and verified via browser inspection.
+- `[PRESERVED / FROZEN]`: The capability exists in full technical fidelity within the codebase but is deliberately paused, unhooked from primary navigation, or kept in read-only maintenance.
+- `[PLANNED ROADMAP]`: The capability is an architectural objective scheduled for post-V3 deployment, documented with clear prerequisite dependencies.
