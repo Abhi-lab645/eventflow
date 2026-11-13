@@ -1,0 +1,15 @@
+# Chapter 15: Database Design Philosophy
+
+## 15.1 Relational Architecture in Campus SaaS
+Collegiate event management involves tightly coupled institutional assets: budgets in Paise, fixed-capacity auditoriums, faculty delegation chains, and audited certification numbers. A NoSQL or document store is poorly suited for such workloads due to the risk of phantom reads, lack of cross-document transactions, and weak referential integrity.
+
+EventFlow V3 adopts **PostgreSQL 16** as its sole source of truth, leveraging:
+1. **Third Normal Form (3NF) Core Schema:** Eliminating redundancy across users, universities, campuses, and memberships.
+2. **Foreign Key Integrity:** Cascading deletes where appropriate (e.g. deleting an unapproved draft removes its draft schedule items), and restrictive deletes on institutional records (`onDelete: Restrict` on financial entries, proposals, and verified attendances).
+3. **Native Row-Level Security (RLS):** Mathematical guarantee that no query can cross institutional boundaries, enforced at the database kernel level.
+4. **Pessimistic Concurrency Control:** Native `SELECT ... FOR UPDATE` row locks to serialize high-velocity operations (ticket registration bursts, financial settlements).
+
+## 15.2 Global Database Relationship Atlas
+The bird's-eye topology connecting all 14 functional domains is shown below:
+
+![Global ERD Atlas](../../diagrams/erd/erd_overview_global.svg)
