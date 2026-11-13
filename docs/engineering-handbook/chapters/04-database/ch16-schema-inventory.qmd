@@ -1,0 +1,2741 @@
+# Chapter 16: Complete Database Schema Inventory
+
+## 16.1 Inventory Summary
+The EventFlow V3 database schema is formally defined in `packages/db/prisma/schema.prisma` (3,679 lines). The schema contains **125 distinct models** and **67 enums** across 14 functional modules.
+
+## 16.2 Complete Model Inventory
+
+### 16.2.1 Model: `University` (Table: `universities`)
+- **Functional Module:** Module 01 — UNIVERSITY, IDENTITY & WEB SESSION MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 66-181
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `name` | `String` | `@db.VarChar(255)` |  |
+| `slug` | `String` | `@unique, @db.VarChar(100)` | Unique |
+| `code` | `String` | `@unique, @db.VarChar(50)` | Unique |
+| `logoUrl` | `String?` | `@map("logo_url"), @db.Text` |  |
+| `website` | `String?` | `@db.VarChar(255)` |  |
+| `address` | `String?` | `@db.Text` |  |
+| `timezone` | `String` | `@default("Asia/Kolkata"), @db.VarChar(50)` |  |
+| `currency` | `String` | `@default("INR"), @db.VarChar(10)` |  |
+| `status` | `UniversityStatus` | `@default(ACTIVE)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `deletedAt` | `DateTime?` | `@map("deleted_at")` |  |
+| `campuses` | `Campus[]` | `—` |  |
+| `departments` | `Department[]` | `—` |  |
+| `academicTerms` | `AcademicTerm[]` | `—` |  |
+| `academicCalendars` | `AcademicCalendar[]` | `—` |  |
+| `calendarEvents` | `AcademicCalendarEvent[]` | `—` |  |
+| `memberships` | `UniversityMembership[]` | `—` |  |
+| `invitations` | `UserInvitation[]` | `—` |  |
+| `roles` | `Role[]` | `—` |  |
+| `clubs` | `Club[]` | `—` |  |
+| `committees` | `Committee[]` | `—` |  |
+| `eventCategories` | `EventCategory[]` | `—` |  |
+| `events` | `Event[]` | `—` |  |
+| `eventProposals` | `EventProposal[]` | `—` |  |
+| `eventScheduleItems` | `EventScheduleItem[]` | `—` |  |
+| `eventSessions` | `EventSession[]` | `—` |  |
+| `eventDependencies` | `EventDependency[]` | `—` |  |
+| `eventDocuments` | `EventDocument[]` | `—` |  |
+| `eventTags` | `EventTag[]` | `—` |  |
+| `approvalPolicies` | `ApprovalPolicy[]` | `—` |  |
+| `approvalSubjects` | `ApprovalSubject[]` | `—` |  |
+| `approvalRequests` | `ApprovalRequest[]` | `—` |  |
+| `approvalDelegations` | `ApprovalDelegation[]` | `—` |  |
+| `teams` | `Team[]` | `—` |  |
+| `tasks` | `Task[]` | `—` |  |
+| `staffAssignments` | `EventStaffAssignment[]` | `—` |  |
+| `budgets` | `Budget[]` | `—` |  |
+| `expenseRequests` | `ExpenseRequest[]` | `—` |  |
+| `expenses` | `Expense[]` | `—` |  |
+| `sponsors` | `Sponsor[]` | `—` |  |
+| `sponsorshipPackages` | `SponsorshipPackage[]` | `—` |  |
+| `sponsorships` | `Sponsorship[]` | `—` |  |
+| `financialTransactions` | `FinancialTransaction[]` | `—` |  |
+| `venues` | `Venue[]` | `—` |  |
+| `venueBookings` | `VenueBooking[]` | `—` |  |
+| `resourceCategories` | `ResourceCategory[]` | `—` |  |
+| `resources` | `Resource[]` | `—` |  |
+| `resourceBookings` | `ResourceBooking[]` | `—` |  |
+| `registrationForms` | `RegistrationForm[]` | `—` |  |
+| `registrations` | `Registration[]` | `—` |  |
+| `waitlistEntries` | `WaitlistEntry[]` | `—` |  |
+| `attendanceRecords` | `AttendanceRecord[]` | `—` |  |
+| `registrationGroups` | `RegistrationGroup[]` | `—` |  |
+| `announcements` | `Announcement[]` | `—` |  |
+| `messageTemplates` | `MessageTemplate[]` | `—` |  |
+| `readinessChecklists` | `EventReadinessChecklist[]` | `—` |  |
+| `incidents` | `Incident[]` | `—` |  |
+| `eventStatusUpdates` | `EventStatusUpdate[]` | `—` |  |
+| `judgingRubrics` | `JudgingRubric[]` | `—` |  |
+| `judgeAssignments` | `JudgeAssignment[]` | `—` |  |
+| `submissions` | `Submission[]` | `—` |  |
+| `results` | `Result[]` | `—` |  |
+| `certificateTemplates` | `CertificateTemplate[]` | `—` |  |
+| `certificates` | `Certificate[]` | `—` |  |
+| `feedbackForms` | `FeedbackForm[]` | `—` |  |
+| `eventReports` | `EventReport[]` | `—` |  |
+| `eventMetrics` | `EventMetric[]` | `—` |  |
+| `eventSettlements` | `EventSettlement[]` | `—` |  |
+| `conversations` | `Conversation[]` | `—` |  |
+| `agentRuns` | `AgentRun[]` | `—` |  |
+| `toolExecutions` | `ToolExecution[]` | `—` |  |
+| `agentConfirmations` | `AgentConfirmation[]` | `—` |  |
+| `agentMemories` | `AgentMemory[]` | `—` |  |
+| `workflowDefinitions` | `WorkflowDefinition[]` | `—` |  |
+| `workflowInstances` | `WorkflowInstance[]` | `—` |  |
+| `automations` | `Automation[]` | `—` |  |
+| `aiQuota` | `TenantAiQuota?` | `—` |  |
+| `files` | `File[]` | `—` |  |
+| `auditLogs` | `AuditLog[]` | `—` |  |
+| `statusHistories` | `EntityStatusHistory[]` | `—` |  |
+| `outboxEvents` | `OutboxEvent[]` | `—` |  |
+| `channelIdentities` | `ChannelIdentity[]` | `—` |  |
+
+### 16.2.2 Model: `Campus` (Table: `campuses`)
+- **Functional Module:** Module 01 — UNIVERSITY, IDENTITY & WEB SESSION MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 183-210
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(255)` |  |
+| `code` | `String` | `@db.VarChar(50)` |  |
+| `address` | `String?` | `@db.Text` |  |
+| `city` | `String?` | `@db.VarChar(100)` |  |
+| `state` | `String?` | `@db.VarChar(100)` |  |
+| `country` | `String?` | `@default("India"), @db.VarChar(100)` |  |
+| `timezone` | `String` | `@default("Asia/Kolkata"), @db.VarChar(50)` |  |
+| `status` | `CommonStatus` | `@default(ACTIVE)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `deletedAt` | `DateTime?` | `@map("deleted_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `departments` | `Department[]` | `—` |  |
+| `memberships` | `UniversityMembership[]` | `—` |  |
+| `clubs` | `Club[]` | `—` |  |
+| `events` | `Event[]` | `—` |  |
+| `venues` | `Venue[]` | `—` |  |
+| `resources` | `Resource[]` | `—` |  |
+
+### 16.2.3 Model: `Department` (Table: `departments`)
+- **Functional Module:** Module 01 — UNIVERSITY, IDENTITY & WEB SESSION MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 212-235
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `campusId` | `String?` | `@map("campus_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(255)` |  |
+| `code` | `String` | `@db.VarChar(50)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `status` | `CommonStatus` | `@default(ACTIVE)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `deletedAt` | `DateTime?` | `@map("deleted_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `campus` | `Campus?` | `@relation(fields: [universityId, campusId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `memberships` | `UniversityMembership[]` | `—` |  |
+| `clubs` | `Club[]` | `—` |  |
+| `events` | `Event[]` | `—` |  |
+
+### 16.2.4 Model: `AcademicTerm` (Table: `academic_terms`)
+- **Functional Module:** Module 01 — UNIVERSITY, IDENTITY & WEB SESSION MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 237-256
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(100)` |  |
+| `code` | `String` | `@db.VarChar(50)` |  |
+| `startDate` | `DateTime` | `@map("start_date"), @db.Date` |  |
+| `endDate` | `DateTime` | `@map("end_date"), @db.Date` |  |
+| `isCurrent` | `Boolean` | `@default(false), @map("is_current")` |  |
+| `status` | `CommonStatus` | `@default(ACTIVE)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `academicCalendars` | `AcademicCalendar[]` | `—` |  |
+
+### 16.2.5 Model: `AcademicCalendar` (Table: `academic_calendars`)
+- **Functional Module:** Module 01 — UNIVERSITY, IDENTITY & WEB SESSION MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 258-276
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `academicTermId` | `String` | `@map("academic_term_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(255)` |  |
+| `version` | `Int` | `@default(1)` |  |
+| `status` | `CommonStatus` | `@default(ACTIVE)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `academicTerm` | `AcademicTerm` | `@relation(fields: [universityId, academicTermId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `events` | `AcademicCalendarEvent[]` | `—` |  |
+
+### 16.2.6 Model: `AcademicCalendarEvent` (Table: `academic_calendar_events`)
+- **Functional Module:** Module 01 — UNIVERSITY, IDENTITY & WEB SESSION MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 278-297
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `academicCalendarId` | `String` | `@map("academic_calendar_id"), @db.Uuid` |  |
+| `title` | `String` | `@db.VarChar(255)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `eventType` | `CalendarEventType` | `@default(HOLIDAY), @map("event_type")` |  |
+| `startDate` | `DateTime` | `@map("start_date")` |  |
+| `endDate` | `DateTime` | `@map("end_date")` |  |
+| `affectsClasses` | `Boolean` | `@default(false), @map("affects_classes")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `academicCalendar` | `AcademicCalendar` | `@relation(fields: [universityId, academicCalendarId], references: [universityId, id], onDelete: Cascade)` | FK |
+
+### 16.2.7 Model: `User` (Table: `users`)
+- **Functional Module:** Module 01 — UNIVERSITY, IDENTITY & WEB SESSION MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 299-345
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `email` | `String` | `@unique, @db.VarChar(255)` | Unique |
+| `phone` | `String?` | `@unique, @db.VarChar(20)` | Unique |
+| `passwordHash` | `String?` | `@map("password_hash"), @db.Text` |  |
+| `fullName` | `String` | `@map("full_name"), @db.VarChar(255)` |  |
+| `avatarUrl` | `String?` | `@map("avatar_url"), @db.Text` |  |
+| `accountStatus` | `AccountStatus` | `@default(ACTIVE), @map("account_status")` |  |
+| `isSuperadmin` | `Boolean` | `@default(false), @map("is_superadmin")` |  |
+| `lastLoginAt` | `DateTime?` | `@map("last_login_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `deletedAt` | `DateTime?` | `@map("deleted_at")` |  |
+| `profile` | `UserProfile?` | `—` |  |
+| `sessions` | `UserSession[]` | `—` |  |
+| `verificationTokens` | `VerificationToken[]` | `—` |  |
+| `channelIdentities` | `ChannelIdentity[]` | `—` |  |
+| `memberships` | `UniversityMembership[]` | `—` |  |
+| `registrations` | `Registration[]` | `—` |  |
+| `waitlistEntries` | `WaitlistEntry[]` | `—` |  |
+| `attendances` | `AttendanceRecord[]` | `—` |  |
+| `deliveries` | `AnnouncementDelivery[]` | `—` |  |
+| `notifications` | `Notification[]` | `—` |  |
+| `notificationPreferences` | `NotificationPreference[]` | `—` |  |
+| `certificates` | `Certificate[]` | `—` |  |
+| `feedbackResponses` | `FeedbackResponse[]` | `—` |  |
+| `conversationParticipants` | `ConversationParticipant[]` | `—` |  |
+| `messagesSent` | `Message[]` | `—` |  |
+| `agentRunsTriggered` | `AgentRun[]` | `@relation("AgentRunActorUser")` | FK |
+| `auditLogs` | `AuditLog[]` | `—` |  |
+| `idempotencyKeys` | `IdempotencyKey[]` | `—` |  |
+| `filesUploaded` | `File[]` | `@relation("FileUploader")` | FK |
+| `fileAccessGrants` | `FileAccessGrant[]` | `—` |  |
+
+### 16.2.8 Model: `UserSession` (Table: `user_sessions`)
+- **Functional Module:** Module 01 — UNIVERSITY, IDENTITY & WEB SESSION MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 347-365
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `userId` | `String` | `@map("user_id"), @db.Uuid` |  |
+| `sessionTokenHash` | `String` | `@unique, @map("session_token_hash"), @db.VarChar(255)` | Unique |
+| `activeMembershipId` | `String?` | `@map("active_membership_id"), @db.Uuid` |  |
+| `ipAddress` | `String?` | `@map("ip_address"), @db.VarChar(50)` |  |
+| `userAgent` | `String?` | `@map("user_agent"), @db.VarChar(500)` |  |
+| `expiresAt` | `DateTime` | `@map("expires_at")` |  |
+| `revokedAt` | `DateTime?` | `@map("revoked_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `user` | `User` | `@relation(fields: [userId], references: [id], onDelete: Cascade)` | FK |
+| `activeMembership` | `UniversityMembership?` | `@relation("SessionActiveMembership", fields: [activeMembershipId], references: [id], onDelete: SetNull)` | FK |
+
+### 16.2.9 Model: `VerificationToken` (Table: `verification_tokens`)
+- **Functional Module:** Module 01 — UNIVERSITY, IDENTITY & WEB SESSION MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 367-382
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `userId` | `String?` | `@map("user_id"), @db.Uuid` |  |
+| `email` | `String` | `@db.VarChar(255)` |  |
+| `codeHash` | `String` | `@unique, @map("code_hash"), @db.VarChar(255)` | Unique |
+| `purpose` | `VerificationPurpose` | `@default(LOGIN_OTP)` |  |
+| `expiresAt` | `DateTime` | `@map("expires_at")` |  |
+| `usedAt` | `DateTime?` | `@map("used_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `user` | `User?` | `@relation(fields: [userId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.10 Model: `UniversityMembership` (Table: `university_memberships`)
+- **Functional Module:** Module 01 — UNIVERSITY, IDENTITY & WEB SESSION MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 384-489
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `userId` | `String` | `@map("user_id"), @db.Uuid` |  |
+| `campusId` | `String?` | `@map("campus_id"), @db.Uuid` |  |
+| `departmentId` | `String?` | `@map("department_id"), @db.Uuid` |  |
+| `membershipNumber` | `String?` | `@map("membership_number"), @db.VarChar(100)` |  |
+| `membershipStatus` | `MembershipStatus` | `@default(ACTIVE), @map("membership_status")` |  |
+| `joinedAt` | `DateTime` | `@default(now()), @map("joined_at")` |  |
+| `leftAt` | `DateTime?` | `@map("left_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `user` | `User` | `@relation(fields: [userId], references: [id], onDelete: Cascade)` | FK |
+| `campus` | `Campus?` | `@relation(fields: [universityId, campusId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `department` | `Department?` | `@relation(fields: [universityId, departmentId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `invitations` | `UserInvitation[]` | `@relation("InvitedByMembership")` | FK |
+| `activeSessions` | `UserSession[]` | `@relation("SessionActiveMembership")` | FK |
+| `roles` | `MembershipRole[]` | `—` |  |
+| `clubMemberships` | `ClubMembership[]` | `—` |  |
+| `committeeMemberships` | `CommitteeMembership[]` | `—` |  |
+| `proposalsCreated` | `ProposalVersion[]` | `@relation("ProposalVersionCreator")` | FK |
+| `proposedEvents` | `EventProposal[]` | `@relation("ProposedByMembership")` | FK |
+| `proposalComments` | `ProposalComment[]` | `—` |  |
+| `requestedApprovals` | `ApprovalRequest[]` | `@relation("ApprovalRequester")` | FK |
+| `assignedApprovalSteps` | `ApprovalRequestStep[]` | `@relation("AssignedStepApprover")` | FK |
+| `approvalDecisions` | `ApprovalDecision[]` | `—` |  |
+| `delegationsGiven` | `ApprovalDelegation[]` | `@relation("DelegatorMembership")` | FK |
+| `delegationsReceived` | `ApprovalDelegation[]` | `@relation("DelegateeMembership")` | FK |
+| `specificPolicySteps` | `ApprovalPolicyStep[]` | `@relation("SpecificPolicyStepApprover")` | FK |
+| `teamsLed` | `Team[]` | `@relation("TeamLeadMembership")` | FK |
+| `teamsArchived` | `Team[]` | `@relation("TeamArchivedBy")` | FK |
+| `teamMemberships` | `TeamMember[]` | `—` |  |
+| `tasksCreated` | `Task[]` | `@relation("TaskCreator")` | FK |
+| `taskAssignments` | `TaskAssignment[]` | `—` |  |
+| `taskComments` | `TaskComment[]` | `—` |  |
+| `taskChecklistCompletions` | `TaskChecklist[]` | `@relation("TaskChecklistCompletedBy")` | FK |
+| `staffAssignments` | `EventStaffAssignment[]` | `@relation("StaffMembership")` | FK |
+| `staffAssigned` | `EventStaffAssignment[]` | `@relation("StaffAssignedBy")` | FK |
+| `staffRevoked` | `EventStaffAssignment[]` | `@relation("StaffRevokedBy")` | FK |
+| `budgetRevisionsRequested` | `BudgetRevision[]` | `@relation("BudgetRevisionRequester")` | FK |
+| `expenseRequestsCreated` | `ExpenseRequest[]` | `@relation("ExpenseRequestCreator")` | FK |
+| `venueBookings` | `VenueBooking[]` | `—` |  |
+| `resourceBookings` | `ResourceBooking[]` | `—` |  |
+| `inventoryMovements` | `ResourceInventoryMovement[]` | `—` |  |
+| `registrations` | `Registration[]` | `—` |  |
+| `waitlistEntries` | `WaitlistEntry[]` | `—` |  |
+| `attendancesMarked` | `AttendanceRecord[]` | `@relation("AttendanceChecker")` | FK |
+| `attendancesInvalidated` | `AttendanceRecord[]` | `@relation("AttendanceInvalidator")` | FK |
+| `registrationGroupsLed` | `RegistrationGroup[]` | `@relation("GroupLeader")` | FK |
+| `announcementsCreated` | `Announcement[]` | `@relation("AnnouncementAuthor")` | FK |
+| `readinessItemsVerified` | `EventReadinessItem[]` | `—` |  |
+| `incidentsReported` | `Incident[]` | `@relation("IncidentReporter")` | FK |
+| `incidentUpdatesMade` | `IncidentUpdate[]` | `@relation("IncidentUpdater")` | FK |
+| `statusUpdatesAuthored` | `EventStatusUpdate[]` | `@relation("StatusUpdateAuthor")` | FK |
+| `judgeAssignments` | `JudgeAssignment[]` | `—` |  |
+| `certificatesReceived` | `Certificate[]` | `@relation("CertificateRecipient")` | FK |
+| `reportsGenerated` | `EventReport[]` | `@relation("ReportGenerator")` | FK |
+| `reportsPublished` | `EventReport[]` | `@relation("ReportPublisher")` | FK |
+| `settlementsCreated` | `EventSettlement[]` | `@relation("SettlementOfficer")` | FK |
+| `settlementsDisputed` | `EventSettlement[]` | `@relation("SettlementDisputer")` | FK |
+| `activeInConversations` | `Conversation[]` | `@relation("ConversationActiveMembership")` | FK |
+| `conversationParticipants` | `ConversationParticipant[]` | `—` |  |
+| `messagesSent` | `Message[]` | `—` |  |
+| `agentRunsTriggered` | `AgentRun[]` | `@relation("AgentRunActorMembership")` | FK |
+| `confirmationsDecided` | `AgentConfirmation[]` | `@relation("ConfirmationDecider")` | FK |
+| `memories` | `AgentMemory[]` | `—` |  |
+| `fileAccessGrants` | `FileAccessGrant[]` | `—` |  |
+| `auditLogs` | `AuditLog[]` | `@relation("AuditActorMembership")` | FK |
+| `statusHistories` | `EntityStatusHistory[]` | `@relation("StatusHistoryActor")` | FK |
+
+### 16.2.11 Model: `UserInvitation` (Table: `user_invitations`)
+- **Functional Module:** Module 01 — UNIVERSITY, IDENTITY & WEB SESSION MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 491-510
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `email` | `String` | `@db.VarChar(255)` |  |
+| `role` | `String` | `@db.VarChar(100)` |  |
+| `token` | `String` | `@unique, @db.VarChar(255)` | Unique |
+| `invitedByMembershipId` | `String?` | `@map("invited_by_membership_id"), @db.Uuid` |  |
+| `status` | `InvitationStatus` | `@default(PENDING)` |  |
+| `expiresAt` | `DateTime` | `@map("expires_at")` |  |
+| `acceptedAt` | `DateTime?` | `@map("accepted_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `invitedByMembership` | `UniversityMembership?` | `@relation("InvitedByMembership", fields: [universityId, invitedByMembershipId], references: [universityId, id], onDelete: SetNull)` | FK |
+
+### 16.2.12 Model: `UserProfile` (Table: `user_profiles`)
+- **Functional Module:** Module 01 — UNIVERSITY, IDENTITY & WEB SESSION MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 512-527
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `userId` | `String` | `@unique, @map("user_id"), @db.Uuid` | Unique |
+| `bio` | `String?` | `@db.Text` |  |
+| `gender` | `String?` | `@db.VarChar(50)` |  |
+| `dateOfBirth` | `DateTime?` | `@map("date_of_birth"), @db.Date` |  |
+| `emergencyContact` | `Json?` | `@map("emergency_contact")` |  |
+| `address` | `Json?` | `—` |  |
+| `metadata` | `Json?` | `—` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `user` | `User` | `@relation(fields: [userId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.13 Model: `Role` (Table: `roles`)
+- **Functional Module:** Module 02 — ROLES, PERMISSIONS AND ORGANIZATION
+- **Source Lines:** `schema.prisma` lines 545-564
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String?` | `@map("university_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(100)` |  |
+| `code` | `String` | `@db.VarChar(50)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `isSystem` | `Boolean` | `@default(false), @map("is_system")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University?` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `rolePermissions` | `RolePermission[]` | `—` |  |
+| `membershipRoles` | `MembershipRole[]` | `—` |  |
+| `approvalPolicySteps` | `ApprovalPolicyStep[]` | `—` |  |
+| `approvalRequestSteps` | `ApprovalRequestStep[]` | `—` |  |
+
+### 16.2.14 Model: `Permission` (Table: `permissions`)
+- **Functional Module:** Module 02 — ROLES, PERMISSIONS AND ORGANIZATION
+- **Source Lines:** `schema.prisma` lines 566-578
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `code` | `String` | `@unique, @db.VarChar(100)` | Unique |
+| `name` | `String` | `@db.VarChar(100)` |  |
+| `module` | `String` | `@db.VarChar(50)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `rolePermissions` | `RolePermission[]` | `—` |  |
+
+### 16.2.15 Model: `RolePermission` (Table: `role_permissions`)
+- **Functional Module:** Module 02 — ROLES, PERMISSIONS AND ORGANIZATION
+- **Source Lines:** `schema.prisma` lines 580-593
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `roleId` | `String` | `@map("role_id"), @db.Uuid` |  |
+| `permissionId` | `String` | `@map("permission_id"), @db.Uuid` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `role` | `Role` | `@relation(fields: [roleId], references: [id], onDelete: Cascade)` | FK |
+| `permission` | `Permission` | `@relation(fields: [permissionId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.16 Model: `MembershipRole` (Table: `membership_roles`)
+- **Functional Module:** Module 02 — ROLES, PERMISSIONS AND ORGANIZATION
+- **Source Lines:** `schema.prisma` lines 595-609
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityMembershipId` | `String` | `@map("university_membership_id"), @db.Uuid` |  |
+| `roleId` | `String` | `@map("role_id"), @db.Uuid` |  |
+| `scope` | `String?` | `@db.VarChar(100)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `membership` | `UniversityMembership` | `@relation(fields: [universityMembershipId], references: [id], onDelete: Cascade)` | FK |
+| `role` | `Role` | `@relation(fields: [roleId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.17 Model: `Club` (Table: `clubs`)
+- **Functional Module:** Module 02 — ROLES, PERMISSIONS AND ORGANIZATION
+- **Source Lines:** `schema.prisma` lines 611-638
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `campusId` | `String?` | `@map("campus_id"), @db.Uuid` |  |
+| `departmentId` | `String?` | `@map("department_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(255)` |  |
+| `slug` | `String` | `@db.VarChar(100)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `category` | `String?` | `@db.VarChar(100)` |  |
+| `logoUrl` | `String?` | `@map("logo_url"), @db.Text` |  |
+| `status` | `CommonStatus` | `@default(ACTIVE)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `deletedAt` | `DateTime?` | `@map("deleted_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `campus` | `Campus?` | `@relation(fields: [universityId, campusId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `department` | `Department?` | `@relation(fields: [universityId, departmentId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `memberships` | `ClubMembership[]` | `—` |  |
+| `events` | `Event[]` | `—` |  |
+
+### 16.2.18 Model: `ClubMembership` (Table: `club_memberships`)
+- **Functional Module:** Module 02 — ROLES, PERMISSIONS AND ORGANIZATION
+- **Source Lines:** `schema.prisma` lines 640-658
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `clubId` | `String` | `@map("club_id"), @db.Uuid` |  |
+| `universityMembershipId` | `String` | `@map("university_membership_id"), @db.Uuid` |  |
+| `role` | `ClubRole` | `@default(MEMBER)` |  |
+| `status` | `CommonStatus` | `@default(ACTIVE)` |  |
+| `joinedAt` | `DateTime` | `@default(now()), @map("joined_at")` |  |
+| `leftAt` | `DateTime?` | `@map("left_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `club` | `Club` | `@relation(fields: [clubId], references: [id], onDelete: Cascade)` | FK |
+| `membership` | `UniversityMembership` | `@relation(fields: [universityMembershipId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.19 Model: `Committee` (Table: `committees`)
+- **Functional Module:** Module 02 — ROLES, PERMISSIONS AND ORGANIZATION
+- **Source Lines:** `schema.prisma` lines 660-677
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(255)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `committeeType` | `String` | `@map("committee_type"), @db.VarChar(100)` |  |
+| `status` | `CommonStatus` | `@default(ACTIVE)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `deletedAt` | `DateTime?` | `@map("deleted_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `memberships` | `CommitteeMembership[]` | `—` |  |
+
+### 16.2.20 Model: `CommitteeMembership` (Table: `committee_memberships`)
+- **Functional Module:** Module 02 — ROLES, PERMISSIONS AND ORGANIZATION
+- **Source Lines:** `schema.prisma` lines 679-696
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `committeeId` | `String` | `@map("committee_id"), @db.Uuid` |  |
+| `universityMembershipId` | `String` | `@map("university_membership_id"), @db.Uuid` |  |
+| `designation` | `String` | `@db.VarChar(100)` |  |
+| `joinedAt` | `DateTime` | `@default(now()), @map("joined_at")` |  |
+| `leftAt` | `DateTime?` | `@map("left_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `committee` | `Committee` | `@relation(fields: [committeeId], references: [id], onDelete: Cascade)` | FK |
+| `membership` | `UniversityMembership` | `@relation(fields: [universityMembershipId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.21 Model: `EventCategory` (Table: `event_categories`)
+- **Functional Module:** Module 03 — EVENT MANAGEMENT AND PLANNING
+- **Source Lines:** `schema.prisma` lines 737-754
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(100)` |  |
+| `code` | `String` | `@db.VarChar(50)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `iconUrl` | `String?` | `@map("icon_url"), @db.Text` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `events` | `Event[]` | `—` |  |
+
+### 16.2.22 Model: `Event` (Table: `events`)
+- **Functional Module:** Module 03 — EVENT MANAGEMENT AND PLANNING
+- **Source Lines:** `schema.prisma` lines 756-855
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `campusId` | `String?` | `@map("campus_id"), @db.Uuid` |  |
+| `departmentId` | `String?` | `@map("department_id"), @db.Uuid` |  |
+| `clubId` | `String?` | `@map("club_id"), @db.Uuid` |  |
+| `categoryId` | `String` | `@map("category_id"), @db.Uuid` |  |
+| `title` | `String` | `@db.VarChar(255)` |  |
+| `slug` | `String` | `@db.VarChar(100)` |  |
+| `shortDescription` | `String?` | `@map("short_description"), @db.VarChar(500)` |  |
+| `fullDescription` | `String?` | `@map("full_description"), @db.Text` |  |
+| `bannerUrl` | `String?` | `@map("banner_url"), @db.Text` |  |
+| `eventType` | `EventType` | `@default(IN_PERSON), @map("event_type")` |  |
+| `status` | `EventStatus` | `@default(DRAFT)` |  |
+| `visibility` | `EventVisibility` | `@default(PUBLIC)` |  |
+| `startTime` | `DateTime` | `@map("start_time")` |  |
+| `endTime` | `DateTime` | `@map("end_time")` |  |
+| `timezone` | `String` | `@default("Asia/Kolkata"), @db.VarChar(50)` |  |
+| `maxCapacity` | `Int?` | `@map("max_capacity")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `deletedAt` | `DateTime?` | `@map("deleted_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `campus` | `Campus?` | `@relation(fields: [universityId, campusId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `department` | `Department?` | `@relation(fields: [universityId, departmentId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `club` | `Club?` | `@relation(fields: [universityId, clubId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `category` | `EventCategory` | `@relation(fields: [universityId, categoryId], references: [universityId, id], onDelete: Restrict)` | FK |
+| `proposals` | `EventProposal[]` | `—` |  |
+| `scheduleItems` | `EventScheduleItem[]` | `—` |  |
+| `sessions` | `EventSession[]` | `—` |  |
+| `tagAssignments` | `EventTagAssignment[]` | `—` |  |
+| `documents` | `EventDocument[]` | `—` |  |
+| `dependencies` | `EventDependency[]` | `@relation("PrimaryEventDependencies")` | FK |
+| `dependentEvents` | `EventDependency[]` | `@relation("DependentOnEvents")` | FK |
+| `approvalSubjects` | `ApprovalSubject[]` | `—` |  |
+| `teams` | `Team[]` | `—` |  |
+| `tasks` | `Task[]` | `—` |  |
+| `staffAssignments` | `EventStaffAssignment[]` | `—` |  |
+| `budgets` | `Budget[]` | `—` |  |
+| `expenseRequests` | `ExpenseRequest[]` | `—` |  |
+| `expenses` | `Expense[]` | `—` |  |
+| `sponsorshipPackages` | `SponsorshipPackage[]` | `—` |  |
+| `sponsorships` | `Sponsorship[]` | `—` |  |
+| `financialTransactions` | `FinancialTransaction[]` | `—` |  |
+| `venueBookings` | `VenueBooking[]` | `—` |  |
+| `resourceBookings` | `ResourceBooking[]` | `—` |  |
+| `registrationForms` | `RegistrationForm[]` | `—` |  |
+| `registrations` | `Registration[]` | `—` |  |
+| `waitlistEntries` | `WaitlistEntry[]` | `—` |  |
+| `attendanceRecords` | `AttendanceRecord[]` | `—` |  |
+| `registrationGroups` | `RegistrationGroup[]` | `—` |  |
+| `announcements` | `Announcement[]` | `—` |  |
+| `readinessChecklists` | `EventReadinessChecklist[]` | `—` |  |
+| `incidents` | `Incident[]` | `—` |  |
+| `statusUpdates` | `EventStatusUpdate[]` | `—` |  |
+| `judgingRubrics` | `JudgingRubric[]` | `—` |  |
+| `judgeAssignments` | `JudgeAssignment[]` | `—` |  |
+| `submissions` | `Submission[]` | `—` |  |
+| `results` | `Result[]` | `—` |  |
+| `certificates` | `Certificate[]` | `—` |  |
+| `feedbackForms` | `FeedbackForm[]` | `—` |  |
+| `eventReports` | `EventReport[]` | `—` |  |
+| `eventMetrics` | `EventMetric[]` | `—` |  |
+| `settlement` | `EventSettlement?` | `—` |  |
+| `conversations` | `Conversation[]` | `—` |  |
+| `automations` | `Automation[]` | `—` |  |
+
+### 16.2.23 Model: `EventProposal` (Table: `event_proposals`)
+- **Functional Module:** Module 03 — EVENT MANAGEMENT AND PLANNING
+- **Source Lines:** `schema.prisma` lines 857-885
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `proposedByMembershipId` | `String` | `@map("proposed_by_membership_id"), @db.Uuid` |  |
+| `title` | `String` | `@db.VarChar(255)` |  |
+| `rationale` | `String?` | `@db.Text` |  |
+| `expectedOutcomes` | `String?` | `@map("expected_outcomes"), @db.Text` |  |
+| `estimatedBudgetPaise` | `BigInt` | `@default(0), @map("estimated_budget_paise")` |  |
+| `status` | `ProposalStatus` | `@default(DRAFT)` |  |
+| `submittedAt` | `DateTime?` | `@map("submitted_at")` |  |
+| `approvedAt` | `DateTime?` | `@map("approved_at")` |  |
+| `rejectedAt` | `DateTime?` | `@map("rejected_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `proposedByMembership` | `UniversityMembership` | `@relation("ProposedByMembership", fields: [universityId, proposedByMembershipId], references: [universityId, id], onDelete: Restrict)` | FK |
+| `versions` | `ProposalVersion[]` | `—` |  |
+| `comments` | `ProposalComment[]` | `—` |  |
+| `approvalSubjects` | `ApprovalSubject[]` | `—` |  |
+
+### 16.2.24 Model: `ProposalVersion` (Table: `proposal_versions`)
+- **Functional Module:** Module 03 — EVENT MANAGEMENT AND PLANNING
+- **Source Lines:** `schema.prisma` lines 887-902
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `eventProposalId` | `String` | `@map("event_proposal_id"), @db.Uuid` |  |
+| `versionNumber` | `Int` | `@map("version_number")` |  |
+| `changesSummary` | `String?` | `@map("changes_summary"), @db.Text` |  |
+| `contentSnapshot` | `Json` | `@map("content_snapshot")` |  |
+| `createdByMembershipId` | `String` | `@map("created_by_membership_id"), @db.Uuid` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `proposal` | `EventProposal` | `@relation(fields: [eventProposalId], references: [id], onDelete: Cascade)` | FK |
+| `createdByMembership` | `UniversityMembership` | `@relation("ProposalVersionCreator", fields: [createdByMembershipId], references: [id], onDelete: Restrict)` | FK |
+
+### 16.2.25 Model: `ProposalComment` (Table: `proposal_comments`)
+- **Functional Module:** Module 03 — EVENT MANAGEMENT AND PLANNING
+- **Source Lines:** `schema.prisma` lines 904-919
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `eventProposalId` | `String` | `@map("event_proposal_id"), @db.Uuid` |  |
+| `authorMembershipId` | `String` | `@map("author_membership_id"), @db.Uuid` |  |
+| `comment` | `String` | `@db.Text` |  |
+| `isInternal` | `Boolean` | `@default(false), @map("is_internal")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `proposal` | `EventProposal` | `@relation(fields: [eventProposalId], references: [id], onDelete: Cascade)` | FK |
+| `authorMembership` | `UniversityMembership` | `@relation(fields: [authorMembershipId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.26 Model: `EventScheduleItem` (Table: `event_schedule_items`)
+- **Functional Module:** Module 03 — EVENT MANAGEMENT AND PLANNING
+- **Source Lines:** `schema.prisma` lines 921-940
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `title` | `String` | `@db.VarChar(255)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `startTime` | `DateTime` | `@map("start_time")` |  |
+| `endTime` | `DateTime` | `@map("end_time")` |  |
+| `venueNotes` | `String?` | `@map("venue_notes"), @db.VarChar(255)` |  |
+| `sequenceOrder` | `Int` | `@default(0), @map("sequence_order")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+
+### 16.2.27 Model: `EventSession` (Table: `event_sessions`)
+- **Functional Module:** Module 03 — EVENT MANAGEMENT AND PLANNING
+- **Source Lines:** `schema.prisma` lines 942-963
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `title` | `String` | `@db.VarChar(255)` |  |
+| `speakerDetails` | `Json?` | `@map("speaker_details")` |  |
+| `startTime` | `DateTime` | `@map("start_time")` |  |
+| `endTime` | `DateTime` | `@map("end_time")` |  |
+| `capacity` | `Int?` | `—` |  |
+| `sessionType` | `String?` | `@map("session_type"), @db.VarChar(100)` |  |
+| `status` | `CommonStatus` | `@default(ACTIVE)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `attendanceRecords` | `AttendanceRecord[]` | `—` |  |
+
+### 16.2.28 Model: `EventDependency` (Table: `event_dependencies`)
+- **Functional Module:** Module 03 — EVENT MANAGEMENT AND PLANNING
+- **Source Lines:** `schema.prisma` lines 965-983
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `dependsOnEventId` | `String` | `@map("depends_on_event_id"), @db.Uuid` |  |
+| `dependencyType` | `String` | `@map("dependency_type"), @db.VarChar(100)` |  |
+| `notes` | `String?` | `@db.Text` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation("PrimaryEventDependencies", fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `dependsOnEvent` | `Event` | `@relation("DependentOnEvents", fields: [universityId, dependsOnEventId], references: [universityId, id], onDelete: Restrict)` | FK |
+
+### 16.2.29 Model: `EventDocument` (Table: `event_documents`)
+- **Functional Module:** Module 03 — EVENT MANAGEMENT AND PLANNING
+- **Source Lines:** `schema.prisma` lines 985-1005
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `fileId` | `String?` | `@map("file_id"), @db.Uuid` |  |
+| `documentType` | `String` | `@map("document_type"), @db.VarChar(100)` |  |
+| `title` | `String` | `@db.VarChar(255)` |  |
+| `documentUrl` | `String?` | `@map("document_url"), @db.Text` |  |
+| `isPublic` | `Boolean` | `@default(true), @map("is_public")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `file` | `File?` | `@relation("EventDocumentFile", fields: [fileId], references: [id], onDelete: SetNull)` | FK |
+
+### 16.2.30 Model: `EventTag` (Table: `event_tags`)
+- **Functional Module:** Module 03 — EVENT MANAGEMENT AND PLANNING
+- **Source Lines:** `schema.prisma` lines 1007-1021
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(100)` |  |
+| `slug` | `String` | `@db.VarChar(100)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `assignments` | `EventTagAssignment[]` | `—` |  |
+
+### 16.2.31 Model: `EventTagAssignment` (Table: `event_tag_assignments`)
+- **Functional Module:** Module 03 — EVENT MANAGEMENT AND PLANNING
+- **Source Lines:** `schema.prisma` lines 1023-1036
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `eventTagId` | `String` | `@map("event_tag_id"), @db.Uuid` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `event` | `Event` | `@relation(fields: [eventId], references: [id], onDelete: Cascade)` | FK |
+| `tag` | `EventTag` | `@relation(fields: [eventTagId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.32 Model: `ApprovalPolicy` (Table: `approval_policies`)
+- **Functional Module:** Module 04 — APPROVAL AND GOVERNANCE
+- **Source Lines:** `schema.prisma` lines 1076-1096
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(255)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `subjectType` | `ApprovalSubjectType` | `@map("subject_type")` |  |
+| `minAmountPaise` | `BigInt?` | `@map("min_amount_paise")` |  |
+| `maxAmountPaise` | `BigInt?` | `@map("max_amount_paise")` |  |
+| `isActive` | `Boolean` | `@default(true), @map("is_active")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `steps` | `ApprovalPolicyStep[]` | `—` |  |
+| `requests` | `ApprovalRequest[]` | `—` |  |
+
+### 16.2.33 Model: `ApprovalPolicyStep` (Table: `approval_policy_steps`)
+- **Functional Module:** Module 04 — APPROVAL AND GOVERNANCE
+- **Source Lines:** `schema.prisma` lines 1098-1117
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `approvalPolicyId` | `String` | `@map("approval_policy_id"), @db.Uuid` |  |
+| `stepOrder` | `Int` | `@map("step_order")` |  |
+| `stepName` | `String` | `@map("step_name"), @db.VarChar(100)` |  |
+| `approverRoleId` | `String?` | `@map("approver_role_id"), @db.Uuid` |  |
+| `specificMembershipId` | `String?` | `@map("specific_membership_id"), @db.Uuid` |  |
+| `isRequired` | `Boolean` | `@default(true), @map("is_required")` |  |
+| `escalationTimeoutHours` | `Int?` | `@map("escalation_timeout_hours")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `policy` | `ApprovalPolicy` | `@relation(fields: [approvalPolicyId], references: [id], onDelete: Cascade)` | FK |
+| `approverRole` | `Role?` | `@relation(fields: [approverRoleId], references: [id], onDelete: SetNull)` | FK |
+| `specificMembership` | `UniversityMembership?` | `@relation("SpecificPolicyStepApprover", fields: [specificMembershipId], references: [id], onDelete: SetNull)` | FK |
+
+### 16.2.34 Model: `ApprovalSubject` (Table: `approval_subjects`)
+- **Functional Module:** Module 04 — APPROVAL AND GOVERNANCE
+- **Source Lines:** `schema.prisma` lines 1119-1150
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `subjectType` | `ApprovalSubjectType` | `@map("subject_type")` |  |
+| `eventId` | `String?` | `@map("event_id"), @db.Uuid` |  |
+| `eventProposalId` | `String?` | `@map("event_proposal_id"), @db.Uuid` |  |
+| `expenseRequestId` | `String?` | `@map("expense_request_id"), @db.Uuid` |  |
+| `venueBookingId` | `String?` | `@map("venue_booking_id"), @db.Uuid` |  |
+| `resourceBookingId` | `String?` | `@map("resource_booking_id"), @db.Uuid` |  |
+| `budgetRevisionId` | `String?` | `@map("budget_revision_id"), @db.Uuid` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event?` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `eventProposal` | `EventProposal?` | `@relation(fields: [universityId, eventProposalId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `expenseRequest` | `ExpenseRequest?` | `@relation(fields: [universityId, expenseRequestId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `venueBooking` | `VenueBooking?` | `@relation(fields: [universityId, venueBookingId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `resourceBooking` | `ResourceBooking?` | `@relation(fields: [universityId, resourceBookingId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `budgetRevision` | `BudgetRevision?` | `@relation(fields: [budgetRevisionId], references: [id], onDelete: Cascade)` | FK |
+| `request` | `ApprovalRequest?` | `—` |  |
+
+### 16.2.35 Model: `ApprovalRequest` (Table: `approval_requests`)
+- **Functional Module:** Module 04 — APPROVAL AND GOVERNANCE
+- **Source Lines:** `schema.prisma` lines 1152-1177
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `approvalSubjectId` | `String` | `@unique, @map("approval_subject_id"), @db.Uuid` | Unique |
+| `approvalPolicyId` | `String?` | `@map("approval_policy_id"), @db.Uuid` |  |
+| `requestedByMembershipId` | `String` | `@map("requested_by_membership_id"), @db.Uuid` |  |
+| `status` | `ApprovalRequestStatus` | `@default(PENDING)` |  |
+| `submittedAt` | `DateTime` | `@default(now()), @map("submitted_at")` |  |
+| `resolvedAt` | `DateTime?` | `@map("resolved_at")` |  |
+| `notes` | `String?` | `@db.Text` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `subject` | `ApprovalSubject` | `@relation(fields: [universityId, approvalSubjectId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `policy` | `ApprovalPolicy?` | `@relation(fields: [universityId, approvalPolicyId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `requestedByMembership` | `UniversityMembership` | `@relation("ApprovalRequester", fields: [universityId, requestedByMembershipId], references: [universityId, id], onDelete: Restrict)` | FK |
+| `steps` | `ApprovalRequestStep[]` | `—` |  |
+
+### 16.2.36 Model: `ApprovalRequestStep` (Table: `approval_request_steps`)
+- **Functional Module:** Module 04 — APPROVAL AND GOVERNANCE
+- **Source Lines:** `schema.prisma` lines 1179-1201
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `approvalRequestId` | `String` | `@map("approval_request_id"), @db.Uuid` |  |
+| `stepOrder` | `Int` | `@map("step_order")` |  |
+| `stepName` | `String` | `@map("step_name"), @db.VarChar(100)` |  |
+| `assignedMembershipId` | `String?` | `@map("assigned_membership_id"), @db.Uuid` |  |
+| `assignedRoleId` | `String?` | `@map("assigned_role_id"), @db.Uuid` |  |
+| `status` | `ApprovalStepStatus` | `@default(PENDING)` |  |
+| `dueDate` | `DateTime?` | `@map("due_date")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `request` | `ApprovalRequest` | `@relation(fields: [approvalRequestId], references: [id], onDelete: Cascade)` | FK |
+| `assignedMembership` | `UniversityMembership?` | `@relation("AssignedStepApprover", fields: [assignedMembershipId], references: [id], onDelete: SetNull)` | FK |
+| `assignedRole` | `Role?` | `@relation(fields: [assignedRoleId], references: [id], onDelete: SetNull)` | FK |
+| `decisions` | `ApprovalDecision[]` | `—` |  |
+
+### 16.2.37 Model: `ApprovalDecision` (Table: `approval_decisions`)
+- **Functional Module:** Module 04 — APPROVAL AND GOVERNANCE
+- **Source Lines:** `schema.prisma` lines 1203-1218
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `approvalRequestStepId` | `String` | `@map("approval_request_step_id"), @db.Uuid` |  |
+| `decidedByMembershipId` | `String` | `@map("decided_by_membership_id"), @db.Uuid` |  |
+| `decision` | `ApprovalDecisionType` | `—` |  |
+| `remarks` | `String?` | `@db.Text` |  |
+| `decidedAt` | `DateTime` | `@default(now()), @map("decided_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `step` | `ApprovalRequestStep` | `@relation(fields: [approvalRequestStepId], references: [id], onDelete: Cascade)` | FK |
+| `decidedByMembership` | `UniversityMembership` | `@relation(fields: [decidedByMembershipId], references: [id], onDelete: Restrict)` | FK |
+
+### 16.2.38 Model: `ApprovalDelegation` (Table: `approval_delegations`)
+- **Functional Module:** Module 04 — APPROVAL AND GOVERNANCE
+- **Source Lines:** `schema.prisma` lines 1220-1240
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `delegatorMembershipId` | `String` | `@map("delegator_membership_id"), @db.Uuid` |  |
+| `delegateeMembershipId` | `String` | `@map("delegatee_membership_id"), @db.Uuid` |  |
+| `startTime` | `DateTime` | `@map("start_time")` |  |
+| `endTime` | `DateTime` | `@map("end_time")` |  |
+| `reason` | `String?` | `@db.Text` |  |
+| `isActive` | `Boolean` | `@default(true), @map("is_active")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `delegatorMembership` | `UniversityMembership` | `@relation("DelegatorMembership", fields: [universityId, delegatorMembershipId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `delegateeMembership` | `UniversityMembership` | `@relation("DelegateeMembership", fields: [universityId, delegateeMembershipId], references: [universityId, id], onDelete: Cascade)` | FK |
+
+### 16.2.39 Model: `Team` (Table: `teams`)
+- **Functional Module:** Module 05 — TEAM AND TASK MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 1268-1299
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(100)` |  |
+| `code` | `String?` | `@db.VarChar(50)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `teamLeadMembershipId` | `String?` | `@map("team_lead_membership_id"), @db.Uuid` |  |
+| `isArchived` | `Boolean` | `@default(false), @map("is_archived")` |  |
+| `archivedAt` | `DateTime?` | `@map("archived_at")` |  |
+| `archivedByMembershipId` | `String?` | `@map("archived_by_membership_id"), @db.Uuid` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `teamLead` | `UniversityMembership?` | `@relation("TeamLeadMembership", fields: [universityId, teamLeadMembershipId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `archivedBy` | `UniversityMembership?` | `@relation("TeamArchivedBy", fields: [universityId, archivedByMembershipId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `members` | `TeamMember[]` | `—` |  |
+| `tasks` | `Task[]` | `—` |  |
+| `submissions` | `Submission[]` | `—` |  |
+| `staffAssignments` | `EventStaffAssignment[]` | `—` |  |
+
+### 16.2.40 Model: `TeamMember` (Table: `team_members`)
+- **Functional Module:** Module 05 — TEAM AND TASK MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 1301-1317
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `teamId` | `String` | `@map("team_id"), @db.Uuid` |  |
+| `universityMembershipId` | `String` | `@map("university_membership_id"), @db.Uuid` |  |
+| `roleInTeam` | `String` | `@default("MEMBER"), @map("role_in_team"), @db.VarChar(50)` |  |
+| `joinedAt` | `DateTime` | `@default(now()), @map("joined_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `team` | `Team` | `@relation(fields: [teamId], references: [id], onDelete: Cascade)` | FK |
+| `membership` | `UniversityMembership` | `@relation(fields: [universityMembershipId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.41 Model: `EventStaffAssignment` (Table: `event_staff_assignments`)
+- **Functional Module:** Module 05 — TEAM AND TASK MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 1334-1365
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `universityMembershipId` | `String` | `@map("university_membership_id"), @db.Uuid` |  |
+| `teamId` | `String?` | `@map("team_id"), @db.Uuid` |  |
+| `permission` | `EventStaffPermission` | `@map("permission")` |  |
+| `status` | `EventStaffStatus` | `@default(ACTIVE), @map("status")` |  |
+| `notes` | `String?` | `@db.VarChar(255)` |  |
+| `assignedByMembershipId` | `String` | `@map("assigned_by_membership_id"), @db.Uuid` |  |
+| `assignedAt` | `DateTime` | `@default(now()), @map("assigned_at")` |  |
+| `revokedAt` | `DateTime?` | `@map("revoked_at")` |  |
+| `revokedByMembershipId` | `String?` | `@map("revoked_by_membership_id"), @db.Uuid` |  |
+| `revocationReason` | `String?` | `@map("revocation_reason"), @db.VarChar(255)` |  |
+| `expiresAt` | `DateTime?` | `@map("expires_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `membership` | `UniversityMembership` | `@relation("StaffMembership", fields: [universityMembershipId], references: [id], onDelete: Cascade)` | FK |
+| `team` | `Team?` | `@relation(fields: [teamId], references: [id], onDelete: SetNull)` | FK |
+| `assignedBy` | `UniversityMembership` | `@relation("StaffAssignedBy", fields: [assignedByMembershipId], references: [id], onDelete: Restrict)` | FK |
+| `revokedBy` | `UniversityMembership?` | `@relation("StaffRevokedBy", fields: [revokedByMembershipId], references: [id], onDelete: SetNull)` | FK |
+
+### 16.2.42 Model: `Task` (Table: `tasks`)
+- **Functional Module:** Module 05 — TEAM AND TASK MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 1367-1400
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `teamId` | `String?` | `@map("team_id"), @db.Uuid` |  |
+| `title` | `String` | `@db.VarChar(255)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `priority` | `TaskPriority` | `@default(MEDIUM)` |  |
+| `status` | `TaskStatus` | `@default(TODO)` |  |
+| `dueDate` | `DateTime?` | `@map("due_date")` |  |
+| `estimatedHours` | `Int?` | `@default(0), @map("estimated_hours")` |  |
+| `createdByMembershipId` | `String` | `@map("created_by_membership_id"), @db.Uuid` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `team` | `Team?` | `@relation(fields: [universityId, teamId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `creator` | `UniversityMembership` | `@relation("TaskCreator", fields: [universityId, createdByMembershipId], references: [universityId, id], onDelete: Restrict)` | FK |
+| `assignments` | `TaskAssignment[]` | `—` |  |
+| `comments` | `TaskComment[]` | `—` |  |
+| `checklists` | `TaskChecklist[]` | `—` |  |
+| `dependencies` | `TaskDependency[]` | `@relation("PrimaryTaskDependencies")` | FK |
+| `dependents` | `TaskDependency[]` | `@relation("DependentTasks")` | FK |
+
+### 16.2.43 Model: `TaskAssignment` (Table: `task_assignments`)
+- **Functional Module:** Module 05 — TEAM AND TASK MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 1402-1416
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `taskId` | `String` | `@map("task_id"), @db.Uuid` |  |
+| `universityMembershipId` | `String` | `@map("university_membership_id"), @db.Uuid` |  |
+| `assignedAt` | `DateTime` | `@default(now()), @map("assigned_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `task` | `Task` | `@relation(fields: [taskId], references: [id], onDelete: Cascade)` | FK |
+| `membership` | `UniversityMembership` | `@relation(fields: [universityMembershipId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.44 Model: `TaskComment` (Table: `task_comments`)
+- **Functional Module:** Module 05 — TEAM AND TASK MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 1418-1432
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `taskId` | `String` | `@map("task_id"), @db.Uuid` |  |
+| `authorMembershipId` | `String` | `@map("author_membership_id"), @db.Uuid` |  |
+| `comment` | `String` | `@db.Text` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `task` | `Task` | `@relation(fields: [taskId], references: [id], onDelete: Cascade)` | FK |
+| `authorMembership` | `UniversityMembership` | `@relation(fields: [authorMembershipId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.45 Model: `TaskDependency` (Table: `task_dependencies`)
+- **Functional Module:** Module 05 — TEAM AND TASK MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 1434-1448
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `taskId` | `String` | `@map("task_id"), @db.Uuid` |  |
+| `dependsOnTaskId` | `String` | `@map("depends_on_task_id"), @db.Uuid` |  |
+| `dependencyType` | `TaskDependencyType` | `@default(FINISH_TO_START), @map("dependency_type")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `task` | `Task` | `@relation("PrimaryTaskDependencies", fields: [taskId], references: [id], onDelete: Cascade)` | FK |
+| `dependsOnTask` | `Task` | `@relation("DependentTasks", fields: [dependsOnTaskId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.46 Model: `TaskChecklist` (Table: `task_checklists`)
+- **Functional Module:** Module 05 — TEAM AND TASK MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 1450-1466
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `taskId` | `String` | `@map("task_id"), @db.Uuid` |  |
+| `title` | `String` | `@db.VarChar(255)` |  |
+| `isCompleted` | `Boolean` | `@default(false), @map("is_completed")` |  |
+| `completedByMembershipId` | `String?` | `@map("completed_by_membership_id"), @db.Uuid` |  |
+| `completedAt` | `DateTime?` | `@map("completed_at")` |  |
+| `position` | `Int` | `@default(0)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `task` | `Task` | `@relation(fields: [taskId], references: [id], onDelete: Cascade)` | FK |
+| `completedBy` | `UniversityMembership?` | `@relation("TaskChecklistCompletedBy", fields: [completedByMembershipId], references: [id], onDelete: SetNull)` | FK |
+
+### 16.2.47 Model: `Budget` (Table: `budgets`)
+- **Functional Module:** Module 06 — FINANCE AND SPONSORSHIP
+- **Source Lines:** `schema.prisma` lines 1525-1545
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `totalAllocatedPaise` | `BigInt` | `@default(0), @map("total_allocated_paise")` |  |
+| `totalSpentPaise` | `BigInt` | `@default(0), @map("total_spent_paise")` |  |
+| `currency` | `String` | `@default("INR"), @db.VarChar(10)` |  |
+| `status` | `CommonStatus` | `@default(ACTIVE)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `items` | `BudgetItem[]` | `—` |  |
+| `revisions` | `BudgetRevision[]` | `—` |  |
+
+### 16.2.48 Model: `BudgetItem` (Table: `budget_items`)
+- **Functional Module:** Module 06 — FINANCE AND SPONSORSHIP
+- **Source Lines:** `schema.prisma` lines 1547-1563
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `budgetId` | `String` | `@map("budget_id"), @db.Uuid` |  |
+| `categoryName` | `String` | `@map("category_name"), @db.VarChar(100)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `allocatedPaise` | `BigInt` | `@default(0), @map("allocated_paise")` |  |
+| `spentPaise` | `BigInt` | `@default(0), @map("spent_paise")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `budget` | `Budget` | `@relation(fields: [budgetId], references: [id], onDelete: Cascade)` | FK |
+| `expenseRequests` | `ExpenseRequest[]` | `—` |  |
+| `expenses` | `Expense[]` | `—` |  |
+
+### 16.2.49 Model: `BudgetRevision` (Table: `budget_revisions`)
+- **Functional Module:** Module 06 — FINANCE AND SPONSORSHIP
+- **Source Lines:** `schema.prisma` lines 1565-1583
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `budgetId` | `String` | `@map("budget_id"), @db.Uuid` |  |
+| `revisionNumber` | `Int` | `@map("revision_number")` |  |
+| `previousAmountPaise` | `BigInt` | `@map("previous_amount_paise")` |  |
+| `revisedAmountPaise` | `BigInt` | `@map("revised_amount_paise")` |  |
+| `reason` | `String` | `@db.Text` |  |
+| `requestedByMembershipId` | `String` | `@map("requested_by_membership_id"), @db.Uuid` |  |
+| `approvedAt` | `DateTime?` | `@map("approved_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `budget` | `Budget` | `@relation(fields: [budgetId], references: [id], onDelete: Cascade)` | FK |
+| `requestedByMembership` | `UniversityMembership` | `@relation("BudgetRevisionRequester", fields: [requestedByMembershipId], references: [id], onDelete: Restrict)` | FK |
+| `approvalSubjects` | `ApprovalSubject[]` | `—` |  |
+
+### 16.2.50 Model: `ExpenseRequest` (Table: `expense_requests`)
+- **Functional Module:** Module 06 — FINANCE AND SPONSORSHIP
+- **Source Lines:** `schema.prisma` lines 1585-1612
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `budgetItemId` | `String?` | `@map("budget_item_id"), @db.Uuid` |  |
+| `requestedByMembershipId` | `String` | `@map("requested_by_membership_id"), @db.Uuid` |  |
+| `title` | `String` | `@db.VarChar(255)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `amountPaise` | `BigInt` | `@map("amount_paise")` |  |
+| `status` | `ExpenseRequestStatus` | `@default(PENDING)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `budgetItem` | `BudgetItem?` | `@relation(fields: [budgetItemId], references: [id], onDelete: SetNull)` | FK |
+| `requestedByMembership` | `UniversityMembership` | `@relation("ExpenseRequestCreator", fields: [universityId, requestedByMembershipId], references: [universityId, id], onDelete: Restrict)` | FK |
+| `expenses` | `Expense[]` | `—` |  |
+| `approvalSubjects` | `ApprovalSubject[]` | `—` |  |
+
+### 16.2.51 Model: `Expense` (Table: `expenses`)
+- **Functional Module:** Module 06 — FINANCE AND SPONSORSHIP
+- **Source Lines:** `schema.prisma` lines 1614-1640
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `expenseRequestId` | `String?` | `@map("expense_request_id"), @db.Uuid` |  |
+| `budgetItemId` | `String?` | `@map("budget_item_id"), @db.Uuid` |  |
+| `payeeName` | `String` | `@map("payee_name"), @db.VarChar(255)` |  |
+| `amountPaise` | `BigInt` | `@map("amount_paise")` |  |
+| `paymentMode` | `PaymentMode` | `@default(BANK_TRANSFER), @map("payment_mode")` |  |
+| `paidAt` | `DateTime?` | `@map("paid_at")` |  |
+| `status` | `ExpenseStatus` | `@default(RECORDED)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `expenseRequest` | `ExpenseRequest?` | `@relation(fields: [universityId, expenseRequestId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `budgetItem` | `BudgetItem?` | `@relation(fields: [budgetItemId], references: [id], onDelete: SetNull)` | FK |
+| `receipts` | `ExpenseReceipt[]` | `—` |  |
+
+### 16.2.52 Model: `ExpenseReceipt` (Table: `expense_receipts`)
+- **Functional Module:** Module 06 — FINANCE AND SPONSORSHIP
+- **Source Lines:** `schema.prisma` lines 1642-1657
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `expenseId` | `String` | `@map("expense_id"), @db.Uuid` |  |
+| `fileId` | `String?` | `@map("file_id"), @db.Uuid` |  |
+| `receiptNumber` | `String?` | `@map("receipt_number"), @db.VarChar(100)` |  |
+| `receiptUrl` | `String?` | `@map("receipt_url"), @db.Text` |  |
+| `notes` | `String?` | `@db.Text` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `expense` | `Expense` | `@relation(fields: [expenseId], references: [id], onDelete: Cascade)` | FK |
+| `file` | `File?` | `@relation("ExpenseReceiptFile", fields: [fileId], references: [id], onDelete: SetNull)` | FK |
+
+### 16.2.53 Model: `Sponsor` (Table: `sponsors`)
+- **Functional Module:** Module 06 — FINANCE AND SPONSORSHIP
+- **Source Lines:** `schema.prisma` lines 1659-1679
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(255)` |  |
+| `companyName` | `String?` | `@map("company_name"), @db.VarChar(255)` |  |
+| `contactPerson` | `String?` | `@map("contact_person"), @db.VarChar(255)` |  |
+| `email` | `String?` | `@db.VarChar(255)` |  |
+| `phone` | `String?` | `@db.VarChar(50)` |  |
+| `website` | `String?` | `@db.VarChar(255)` |  |
+| `logoUrl` | `String?` | `@map("logo_url"), @db.Text` |  |
+| `status` | `CommonStatus` | `@default(ACTIVE)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `sponsorships` | `Sponsorship[]` | `—` |  |
+
+### 16.2.54 Model: `SponsorshipPackage` (Table: `sponsorship_packages`)
+- **Functional Module:** Module 06 — FINANCE AND SPONSORSHIP
+- **Source Lines:** `schema.prisma` lines 1681-1701
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String?` | `@map("event_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(100)` |  |
+| `tier` | `String?` | `@db.VarChar(50)` |  |
+| `amountPaise` | `BigInt` | `@map("amount_paise")` |  |
+| `benefitsSummary` | `String?` | `@map("benefits_summary"), @db.Text` |  |
+| `maxSlots` | `Int?` | `@map("max_slots")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event?` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `sponsorships` | `Sponsorship[]` | `—` |  |
+
+### 16.2.55 Model: `Sponsorship` (Table: `sponsorships`)
+- **Functional Module:** Module 06 — FINANCE AND SPONSORSHIP
+- **Source Lines:** `schema.prisma` lines 1703-1725
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `sponsorId` | `String` | `@map("sponsor_id"), @db.Uuid` |  |
+| `sponsorshipPackageId` | `String?` | `@map("sponsorship_package_id"), @db.Uuid` |  |
+| `agreedAmountPaise` | `BigInt` | `@map("agreed_amount_paise")` |  |
+| `status` | `SponsorshipStatus` | `@default(PLEDGED)` |  |
+| `signedAt` | `DateTime?` | `@map("signed_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `sponsor` | `Sponsor` | `@relation(fields: [universityId, sponsorId], references: [universityId, id], onDelete: Restrict)` | FK |
+| `package` | `SponsorshipPackage?` | `@relation(fields: [universityId, sponsorshipPackageId], references: [universityId, id], onDelete: SetNull)` | FK |
+
+### 16.2.56 Model: `FinancialTransaction` (Table: `financial_transactions`)
+- **Functional Module:** Module 06 — FINANCE AND SPONSORSHIP
+- **Source Lines:** `schema.prisma` lines 1727-1750
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `transactionType` | `TransactionType` | `@map("transaction_type")` |  |
+| `sourceType` | `TransactionSourceType` | `@map("source_type")` |  |
+| `sourceId` | `String?` | `@map("source_id"), @db.Uuid` |  |
+| `amountPaise` | `BigInt` | `@map("amount_paise")` |  |
+| `currency` | `String` | `@default("INR"), @db.VarChar(10)` |  |
+| `referenceNumber` | `String?` | `@map("reference_number"), @db.VarChar(100)` |  |
+| `status` | `TransactionStatus` | `@default(COMPLETED)` |  |
+| `transactionTime` | `DateTime` | `@default(now()), @map("transaction_time")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+
+### 16.2.57 Model: `Venue` (Table: `venues`)
+- **Functional Module:** Module 07 — VENUE AND RESOURCE MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 1789-1815
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `campusId` | `String` | `@map("campus_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(255)` |  |
+| `code` | `String` | `@db.VarChar(50)` |  |
+| `venueType` | `VenueType` | `@default(AUDITORIUM), @map("venue_type")` |  |
+| `building` | `String?` | `@db.VarChar(100)` |  |
+| `floor` | `String?` | `@db.VarChar(50)` |  |
+| `capacity` | `Int` | `—` |  |
+| `facilities` | `Json?` | `—` |  |
+| `isBookable` | `Boolean` | `@default(true), @map("is_bookable")` |  |
+| `status` | `CommonStatus` | `@default(ACTIVE)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `deletedAt` | `DateTime?` | `@map("deleted_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `campus` | `Campus` | `@relation(fields: [universityId, campusId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `bookings` | `VenueBooking[]` | `—` |  |
+
+### 16.2.58 Model: `VenueBooking` (Table: `venue_bookings`)
+- **Functional Module:** Module 07 — VENUE AND RESOURCE MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 1817-1843
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `venueId` | `String` | `@map("venue_id"), @db.Uuid` |  |
+| `bookedByMembershipId` | `String` | `@map("booked_by_membership_id"), @db.Uuid` |  |
+| `startTime` | `DateTime` | `@map("start_time")` |  |
+| `endTime` | `DateTime` | `@map("end_time")` |  |
+| `status` | `BookingStatus` | `@default(PENDING)` |  |
+| `purpose` | `String?` | `@db.VarChar(255)` |  |
+| `setupNotes` | `String?` | `@map("setup_notes"), @db.Text` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `venue` | `Venue` | `@relation(fields: [universityId, venueId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `bookedBy` | `UniversityMembership` | `@relation(fields: [universityId, bookedByMembershipId], references: [universityId, id], onDelete: Restrict)` | FK |
+| `approvalSubjects` | `ApprovalSubject[]` | `—` |  |
+
+### 16.2.59 Model: `ResourceCategory` (Table: `resource_categories`)
+- **Functional Module:** Module 07 — VENUE AND RESOURCE MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 1845-1861
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(100)` |  |
+| `code` | `String` | `@db.VarChar(50)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `resources` | `Resource[]` | `—` |  |
+
+### 16.2.60 Model: `Resource` (Table: `resources`)
+- **Functional Module:** Module 07 — VENUE AND RESOURCE MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 1863-1890
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `campusId` | `String` | `@map("campus_id"), @db.Uuid` |  |
+| `categoryId` | `String` | `@map("category_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(255)` |  |
+| `assetTag` | `String` | `@unique, @map("asset_tag"), @db.VarChar(100)` | Unique |
+| `serialNumber` | `String?` | `@map("serial_number"), @db.VarChar(100)` |  |
+| `quantity` | `Int` | `@default(1)` |  |
+| `location` | `String?` | `@db.VarChar(255)` |  |
+| `maintenanceQuantity` | `Int` | `@default(0), @map("maintenance_quantity")` |  |
+| `isBookable` | `Boolean` | `@default(true), @map("is_bookable")` |  |
+| `status` | `ResourceStatus` | `@default(AVAILABLE)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `campus` | `Campus` | `@relation(fields: [universityId, campusId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `category` | `ResourceCategory` | `@relation(fields: [universityId, categoryId], references: [universityId, id], onDelete: Restrict)` | FK |
+| `bookings` | `ResourceBooking[]` | `—` |  |
+| `movements` | `ResourceInventoryMovement[]` | `—` |  |
+
+### 16.2.61 Model: `ResourceBooking` (Table: `resource_bookings`)
+- **Functional Module:** Module 07 — VENUE AND RESOURCE MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 1892-1921
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `resourceId` | `String` | `@map("resource_id"), @db.Uuid` |  |
+| `bookedByMembershipId` | `String` | `@map("booked_by_membership_id"), @db.Uuid` |  |
+| `quantity` | `Int` | `@default(1)` |  |
+| `checkedOutQuantity` | `Int` | `@default(0), @map("checked_out_quantity")` |  |
+| `returnedQuantity` | `Int` | `@default(0), @map("returned_quantity")` |  |
+| `startTime` | `DateTime` | `@map("start_time")` |  |
+| `endTime` | `DateTime` | `@map("end_time")` |  |
+| `status` | `BookingStatus` | `@default(PENDING)` |  |
+| `purpose` | `String?` | `@db.VarChar(255)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `resource` | `Resource` | `@relation(fields: [universityId, resourceId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `bookedBy` | `UniversityMembership` | `@relation(fields: [universityId, bookedByMembershipId], references: [universityId, id], onDelete: Restrict)` | FK |
+| `approvalSubjects` | `ApprovalSubject[]` | `—` |  |
+| `movements` | `ResourceInventoryMovement[]` | `—` |  |
+
+### 16.2.62 Model: `ResourceInventoryMovement` (Table: `resource_inventory_movements`)
+- **Functional Module:** Module 07 — VENUE AND RESOURCE MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 1923-1943
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `resourceId` | `String` | `@map("resource_id"), @db.Uuid` |  |
+| `bookingId` | `String?` | `@map("booking_id"), @db.Uuid` |  |
+| `movementType` | `InventoryMovementType` | `@map("movement_type")` |  |
+| `quantity` | `Int` | `—` |  |
+| `fromLocation` | `String?` | `@map("from_location"), @db.VarChar(255)` |  |
+| `toLocation` | `String?` | `@map("to_location"), @db.VarChar(255)` |  |
+| `handledByMembershipId` | `String` | `@map("handled_by_membership_id"), @db.Uuid` |  |
+| `notes` | `String?` | `@db.Text` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `resource` | `Resource` | `@relation(fields: [resourceId], references: [id], onDelete: Cascade)` | FK |
+| `booking` | `ResourceBooking?` | `@relation(fields: [bookingId], references: [id], onDelete: SetNull)` | FK |
+| `handledBy` | `UniversityMembership` | `@relation(fields: [handledByMembershipId], references: [id], onDelete: Restrict)` | FK |
+
+### 16.2.63 Model: `RegistrationForm` (Table: `registration_forms`)
+- **Functional Module:** Module 08 — REGISTRATION AND ATTENDANCE
+- **Source Lines:** `schema.prisma` lines 1995-2021
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `title` | `String` | `@db.VarChar(255)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `isPublished` | `Boolean` | `@default(true), @map("is_published")` |  |
+| `openAt` | `DateTime` | `@map("open_at")` |  |
+| `closeAt` | `DateTime` | `@map("close_at")` |  |
+| `maxRegistrations` | `Int?` | `@map("max_registrations")` |  |
+| `isGroupRegistrationAllowed` | `Boolean` | `@default(false), @map("is_group_registration_allowed")` |  |
+| `minGroupSize` | `Int` | `@default(1), @map("min_group_size")` |  |
+| `maxGroupSize` | `Int` | `@default(1), @map("max_group_size")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `questions` | `RegistrationQuestion[]` | `—` |  |
+| `registrations` | `Registration[]` | `—` |  |
+| `waitlistEntries` | `WaitlistEntry[]` | `—` |  |
+
+### 16.2.64 Model: `RegistrationQuestion` (Table: `registration_questions`)
+- **Functional Module:** Module 08 — REGISTRATION AND ATTENDANCE
+- **Source Lines:** `schema.prisma` lines 2023-2039
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `registrationFormId` | `String` | `@map("registration_form_id"), @db.Uuid` |  |
+| `questionText` | `String` | `@map("question_text"), @db.Text` |  |
+| `questionType` | `QuestionType` | `@default(TEXT), @map("question_type")` |  |
+| `isRequired` | `Boolean` | `@default(true), @map("is_required")` |  |
+| `sequenceOrder` | `Int` | `@default(0), @map("sequence_order")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `form` | `RegistrationForm` | `@relation(fields: [registrationFormId], references: [id], onDelete: Cascade)` | FK |
+| `options` | `RegistrationOption[]` | `—` |  |
+| `answers` | `RegistrationAnswer[]` | `—` |  |
+
+### 16.2.65 Model: `RegistrationOption` (Table: `registration_options`)
+- **Functional Module:** Module 08 — REGISTRATION AND ATTENDANCE
+- **Source Lines:** `schema.prisma` lines 2041-2053
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `registrationQuestionId` | `String` | `@map("registration_question_id"), @db.Uuid` |  |
+| `optionLabel` | `String` | `@map("option_label"), @db.VarChar(255)` |  |
+| `optionValue` | `String` | `@map("option_value"), @db.VarChar(255)` |  |
+| `sequenceOrder` | `Int` | `@default(0), @map("sequence_order")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `question` | `RegistrationQuestion` | `@relation(fields: [registrationQuestionId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.66 Model: `Registration` (Table: `registrations`)
+- **Functional Module:** Module 08 — REGISTRATION AND ATTENDANCE
+- **Source Lines:** `schema.prisma` lines 2055-2087
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `userId` | `String?` | `@map("user_id"), @db.Uuid` |  |
+| `universityMembershipId` | `String?` | `@map("university_membership_id"), @db.Uuid` |  |
+| `registrationFormId` | `String?` | `@map("registration_form_id"), @db.Uuid` |  |
+| `registrationNumber` | `String` | `@unique, @map("registration_number"), @db.VarChar(100)` | Unique |
+| `status` | `RegistrationStatus` | `@default(CONFIRMED)` |  |
+| `qrCode` | `String?` | `@map("qr_code"), @db.Text` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `user` | `User?` | `@relation(fields: [userId], references: [id], onDelete: SetNull)` | FK |
+| `membership` | `UniversityMembership?` | `@relation(fields: [universityId, universityMembershipId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `form` | `RegistrationForm?` | `@relation(fields: [universityId, registrationFormId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `answers` | `RegistrationAnswer[]` | `—` |  |
+| `tickets` | `Ticket[]` | `—` |  |
+| `waitlistEntries` | `WaitlistEntry[]` | `—` |  |
+| `attendanceRecords` | `AttendanceRecord[]` | `—` |  |
+| `groupMembership` | `RegistrationGroupMember?` | `—` |  |
+| `submissions` | `Submission[]` | `—` |  |
+
+### 16.2.67 Model: `RegistrationAnswer` (Table: `registration_answers`)
+- **Functional Module:** Module 08 — REGISTRATION AND ATTENDANCE
+- **Source Lines:** `schema.prisma` lines 2089-2104
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `registrationId` | `String` | `@map("registration_id"), @db.Uuid` |  |
+| `registrationQuestionId` | `String` | `@map("registration_question_id"), @db.Uuid` |  |
+| `answerText` | `String?` | `@map("answer_text"), @db.Text` |  |
+| `answerJson` | `Json?` | `@map("answer_json")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `registration` | `Registration` | `@relation(fields: [registrationId], references: [id], onDelete: Cascade)` | FK |
+| `question` | `RegistrationQuestion` | `@relation(fields: [registrationQuestionId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.68 Model: `Ticket` (Table: `tickets`)
+- **Functional Module:** Module 08 — REGISTRATION AND ATTENDANCE
+- **Source Lines:** `schema.prisma` lines 2106-2123
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `registrationId` | `String` | `@map("registration_id"), @db.Uuid` |  |
+| `ticketCode` | `String` | `@unique, @map("ticket_code"), @db.VarChar(100)` | Unique |
+| `ticketTier` | `String` | `@default("GENERAL"), @map("ticket_tier"), @db.VarChar(50)` |  |
+| `pricePaise` | `BigInt` | `@default(0), @map("price_paise")` |  |
+| `status` | `TicketStatus` | `@default(ACTIVE)` |  |
+| `qrCodeUrl` | `String?` | `@map("qr_code_url"), @db.Text` |  |
+| `checkedInAt` | `DateTime?` | `@map("checked_in_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `registration` | `Registration` | `@relation(fields: [registrationId], references: [id], onDelete: Cascade)` | FK |
+| `attendanceRecords` | `AttendanceRecord[]` | `—` |  |
+
+### 16.2.69 Model: `WaitlistEntry` (Table: `waitlist_entries`)
+- **Functional Module:** Module 08 — REGISTRATION AND ATTENDANCE
+- **Source Lines:** `schema.prisma` lines 2125-2154
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `userId` | `String?` | `@map("user_id"), @db.Uuid` |  |
+| `universityMembershipId` | `String?` | `@map("university_membership_id"), @db.Uuid` |  |
+| `registrationId` | `String?` | `@map("registration_id"), @db.Uuid` |  |
+| `registrationFormId` | `String?` | `@map("registration_form_id"), @db.Uuid` |  |
+| `position` | `Int` | `—` |  |
+| `status` | `WaitlistStatus` | `@default(WAITING)` |  |
+| `offeredAt` | `DateTime?` | `@map("offered_at")` |  |
+| `expiresAt` | `DateTime?` | `@map("expires_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `user` | `User?` | `@relation(fields: [userId], references: [id], onDelete: SetNull)` | FK |
+| `membership` | `UniversityMembership?` | `@relation(fields: [universityId, universityMembershipId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `registration` | `Registration?` | `@relation(fields: [registrationId], references: [id], onDelete: SetNull)` | FK |
+| `form` | `RegistrationForm?` | `@relation(fields: [universityId, registrationFormId], references: [universityId, id], onDelete: SetNull)` | FK |
+
+### 16.2.70 Model: `AttendanceRecord` (Table: `attendance_records`)
+- **Functional Module:** Module 08 — REGISTRATION AND ATTENDANCE
+- **Source Lines:** `schema.prisma` lines 2156-2191
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `eventSessionId` | `String?` | `@map("event_session_id"), @db.Uuid` |  |
+| `registrationId` | `String?` | `@map("registration_id"), @db.Uuid` |  |
+| `ticketId` | `String?` | `@map("ticket_id"), @db.Uuid` |  |
+| `participantUserId` | `String?` | `@map("participant_user_id"), @db.Uuid` |  |
+| `checkedInByMembershipId` | `String` | `@map("checked_in_by_membership_id"), @db.Uuid` |  |
+| `checkInTime` | `DateTime` | `@default(now()), @map("check_in_time")` |  |
+| `checkInMethod` | `CheckInMethod` | `@default(QR_SCAN), @map("check_in_method")` |  |
+| `status` | `AttendanceStatus` | `@default(ACTIVE), @map("status")` |  |
+| `locationNotes` | `String?` | `@map("location_notes"), @db.VarChar(255)` |  |
+| `invalidatedAt` | `DateTime?` | `@map("invalidated_at")` |  |
+| `invalidationReason` | `String?` | `@map("invalidation_reason"), @db.VarChar(255)` |  |
+| `invalidatedByMembershipId` | `String?` | `@map("invalidated_by_membership_id"), @db.Uuid` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `eventSession` | `EventSession?` | `@relation(fields: [eventSessionId], references: [id], onDelete: SetNull)` | FK |
+| `registration` | `Registration?` | `@relation(fields: [universityId, registrationId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `ticket` | `Ticket?` | `@relation(fields: [ticketId], references: [id], onDelete: SetNull)` | FK |
+| `participant` | `User?` | `@relation(fields: [participantUserId], references: [id], onDelete: SetNull)` | FK |
+| `checkedInBy` | `UniversityMembership` | `@relation("AttendanceChecker", fields: [universityId, checkedInByMembershipId], references: [universityId, id], onDelete: Restrict)` | FK |
+| `invalidatedBy` | `UniversityMembership?` | `@relation("AttendanceInvalidator", fields: [universityId, invalidatedByMembershipId], references: [universityId, id], onDelete: SetNull)` | FK |
+
+### 16.2.71 Model: `RegistrationGroup` (Table: `registration_groups`)
+- **Functional Module:** Module 08 — REGISTRATION AND ATTENDANCE
+- **Source Lines:** `schema.prisma` lines 2193-2213
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(255)` |  |
+| `joinCode` | `String` | `@unique, @map("join_code"), @db.VarChar(50)` | Unique |
+| `leaderMembershipId` | `String?` | `@map("leader_membership_id"), @db.Uuid` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `leader` | `UniversityMembership?` | `@relation("GroupLeader", fields: [universityId, leaderMembershipId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `members` | `RegistrationGroupMember[]` | `—` |  |
+| `submissions` | `Submission[]` | `—` |  |
+
+### 16.2.72 Model: `RegistrationGroupMember` (Table: `registration_group_members`)
+- **Functional Module:** Module 08 — REGISTRATION AND ATTENDANCE
+- **Source Lines:** `schema.prisma` lines 2215-2227
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `registrationGroupId` | `String` | `@map("registration_group_id"), @db.Uuid` |  |
+| `registrationId` | `String` | `@unique, @map("registration_id"), @db.Uuid` | Unique |
+| `role` | `String` | `@default("MEMBER"), @db.VarChar(50)` |  |
+| `joinedAt` | `DateTime` | `@default(now()), @map("joined_at")` |  |
+| `group` | `RegistrationGroup` | `@relation(fields: [registrationGroupId], references: [id], onDelete: Cascade)` | FK |
+| `registration` | `Registration` | `@relation(fields: [registrationId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.73 Model: `Announcement` (Table: `announcements`)
+- **Functional Module:** Module 09 — COMMUNICATION AND NOTIFICATIONS
+- **Source Lines:** `schema.prisma` lines 2276-2300
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String?` | `@map("event_id"), @db.Uuid` |  |
+| `templateId` | `String?` | `@map("template_id"), @db.Uuid` |  |
+| `title` | `String` | `@db.VarChar(255)` |  |
+| `content` | `String` | `@db.Text` |  |
+| `targetAudience` | `AnnouncementAudience` | `@default(ALL), @map("target_audience")` |  |
+| `priority` | `AnnouncementPriority` | `@default(NORMAL)` |  |
+| `publishedAt` | `DateTime?` | `@map("published_at")` |  |
+| `createdByMembershipId` | `String` | `@map("created_by_membership_id"), @db.Uuid` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event?` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `template` | `MessageTemplate?` | `@relation(fields: [universityId, templateId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `author` | `UniversityMembership` | `@relation("AnnouncementAuthor", fields: [universityId, createdByMembershipId], references: [universityId, id], onDelete: Restrict)` | FK |
+| `deliveries` | `AnnouncementDelivery[]` | `—` |  |
+
+### 16.2.74 Model: `AnnouncementDelivery` (Table: `announcement_deliveries`)
+- **Functional Module:** Module 09 — COMMUNICATION AND NOTIFICATIONS
+- **Source Lines:** `schema.prisma` lines 2302-2323
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `announcementId` | `String` | `@map("announcement_id"), @db.Uuid` |  |
+| `recipientUserId` | `String` | `@map("recipient_user_id"), @db.Uuid` |  |
+| `channel` | `DeliveryChannel` | `@default(IN_APP)` |  |
+| `status` | `DeliveryStatus` | `@default(PENDING)` |  |
+| `retryCount` | `Int` | `@default(0), @map("retry_count")` |  |
+| `sentAt` | `DateTime?` | `@map("sent_at")` |  |
+| `deliveredAt` | `DateTime?` | `@map("delivered_at")` |  |
+| `failedAt` | `DateTime?` | `@map("failed_at")` |  |
+| `errorMessage` | `String?` | `@map("error_message"), @db.Text` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `announcement` | `Announcement` | `@relation(fields: [announcementId], references: [id], onDelete: Cascade)` | FK |
+| `recipient` | `User` | `@relation(fields: [recipientUserId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.75 Model: `Notification` (Table: `notifications`)
+- **Functional Module:** Module 09 — COMMUNICATION AND NOTIFICATIONS
+- **Source Lines:** `schema.prisma` lines 2325-2342
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `userId` | `String` | `@map("user_id"), @db.Uuid` |  |
+| `title` | `String` | `@db.VarChar(255)` |  |
+| `message` | `String` | `@db.Text` |  |
+| `notificationType` | `NotificationType` | `@default(GENERAL), @map("notification_type")` |  |
+| `actionUrl` | `String?` | `@map("action_url"), @db.VarChar(500)` |  |
+| `metadata` | `Json?` | `—` |  |
+| `isRead` | `Boolean` | `@default(false), @map("is_read")` |  |
+| `readAt` | `DateTime?` | `@map("read_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `user` | `User` | `@relation(fields: [userId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.76 Model: `NotificationPreference` (Table: `notification_preferences`)
+- **Functional Module:** Module 09 — COMMUNICATION AND NOTIFICATIONS
+- **Source Lines:** `schema.prisma` lines 2344-2359
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `userId` | `String` | `@map("user_id"), @db.Uuid` |  |
+| `channel` | `DeliveryChannel` | `—` |  |
+| `eventReminders` | `Boolean` | `@default(true), @map("event_reminders")` |  |
+| `taskUpdates` | `Boolean` | `@default(true), @map("task_updates")` |  |
+| `approvalRequests` | `Boolean` | `@default(true), @map("approval_requests")` |  |
+| `generalAnnouncements` | `Boolean` | `@default(true), @map("general_announcements")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `user` | `User` | `@relation(fields: [userId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.77 Model: `MessageTemplate` (Table: `message_templates`)
+- **Functional Module:** Module 09 — COMMUNICATION AND NOTIFICATIONS
+- **Source Lines:** `schema.prisma` lines 2361-2379
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `templateKey` | `String` | `@map("template_key"), @db.VarChar(100)` |  |
+| `title` | `String` | `@db.VarChar(255)` |  |
+| `body` | `String` | `@db.Text` |  |
+| `channel` | `DeliveryChannel` | `@default(IN_APP)` |  |
+| `variables` | `Json?` | `—` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `announcements` | `Announcement[]` | `—` |  |
+
+### 16.2.78 Model: `EventReadinessChecklist` (Table: `event_readiness_checklists`)
+- **Functional Module:** Module 10 — LIVE EVENT OPERATIONS
+- **Source Lines:** `schema.prisma` lines 2417-2433
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(255)` |  |
+| `status` | `ReadinessStatus` | `@default(IN_PROGRESS)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `items` | `EventReadinessItem[]` | `—` |  |
+
+### 16.2.79 Model: `EventReadinessItem` (Table: `event_readiness_items`)
+- **Functional Module:** Module 10 — LIVE EVENT OPERATIONS
+- **Source Lines:** `schema.prisma` lines 2435-2454
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `checklistId` | `String` | `@map("checklist_id"), @db.Uuid` |  |
+| `title` | `String` | `@db.VarChar(255)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `category` | `String?` | `@db.VarChar(100)` |  |
+| `isMandatory` | `Boolean` | `@default(true), @map("is_mandatory")` |  |
+| `isCompleted` | `Boolean` | `@default(false), @map("is_completed")` |  |
+| `verifiedByMembershipId` | `String?` | `@map("verified_by_membership_id"), @db.Uuid` |  |
+| `verifiedAt` | `DateTime?` | `@map("verified_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `checklist` | `EventReadinessChecklist` | `@relation(fields: [checklistId], references: [id], onDelete: Cascade)` | FK |
+| `verifiedBy` | `UniversityMembership?` | `@relation(fields: [verifiedByMembershipId], references: [id], onDelete: SetNull)` | FK |
+
+### 16.2.80 Model: `Incident` (Table: `incidents`)
+- **Functional Module:** Module 10 — LIVE EVENT OPERATIONS
+- **Source Lines:** `schema.prisma` lines 2456-2480
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `reportedByMembershipId` | `String` | `@map("reported_by_membership_id"), @db.Uuid` |  |
+| `title` | `String` | `@db.VarChar(255)` |  |
+| `description` | `String` | `@db.Text` |  |
+| `severity` | `IncidentSeverity` | `@default(MEDIUM)` |  |
+| `status` | `IncidentStatus` | `@default(OPEN)` |  |
+| `resolvedAt` | `DateTime?` | `@map("resolved_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `reporter` | `UniversityMembership` | `@relation("IncidentReporter", fields: [universityId, reportedByMembershipId], references: [universityId, id], onDelete: Restrict)` | FK |
+| `updates` | `IncidentUpdate[]` | `—` |  |
+
+### 16.2.81 Model: `IncidentUpdate` (Table: `incident_updates`)
+- **Functional Module:** Module 10 — LIVE EVENT OPERATIONS
+- **Source Lines:** `schema.prisma` lines 2482-2497
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `incidentId` | `String` | `@map("incident_id"), @db.Uuid` |  |
+| `updatedByMembershipId` | `String` | `@map("updated_by_membership_id"), @db.Uuid` |  |
+| `updateNotes` | `String` | `@map("update_notes"), @db.Text` |  |
+| `previousStatus` | `IncidentStatus?` | `@map("previous_status")` |  |
+| `newStatus` | `IncidentStatus` | `@map("new_status")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `incident` | `Incident` | `@relation(fields: [incidentId], references: [id], onDelete: Cascade)` | FK |
+| `updatedBy` | `UniversityMembership` | `@relation("IncidentUpdater", fields: [updatedByMembershipId], references: [id], onDelete: Restrict)` | FK |
+
+### 16.2.82 Model: `EventStatusUpdate` (Table: `event_status_updates`)
+- **Functional Module:** Module 10 — LIVE EVENT OPERATIONS
+- **Source Lines:** `schema.prisma` lines 2499-2517
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `authorMembershipId` | `String` | `@map("author_membership_id"), @db.Uuid` |  |
+| `title` | `String` | `@db.VarChar(255)` |  |
+| `message` | `String` | `@db.Text` |  |
+| `updateType` | `LiveUpdateType` | `@default(GENERAL), @map("update_type")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `author` | `UniversityMembership` | `@relation("StatusUpdateAuthor", fields: [universityId, authorMembershipId], references: [universityId, id], onDelete: Restrict)` | FK |
+
+### 16.2.83 Model: `JudgingRubric` (Table: `judging_rubrics`)
+- **Functional Module:** Module 11 — JUDGING AND RESULTS
+- **Source Lines:** `schema.prisma` lines 2531-2552
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(255)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `maxScore` | `Float` | `@default(100.0), @map("max_score")` |  |
+| `isActive` | `Boolean` | `@default(true), @map("is_active")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `criteria` | `RubricCriterion[]` | `—` |  |
+| `assignments` | `JudgeAssignment[]` | `—` |  |
+| `scores` | `Score[]` | `—` |  |
+
+### 16.2.84 Model: `RubricCriterion` (Table: `rubric_criteria`)
+- **Functional Module:** Module 11 — JUDGING AND RESULTS
+- **Source Lines:** `schema.prisma` lines 2554-2570
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `rubricId` | `String` | `@map("rubric_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(255)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `maxPoints` | `Float` | `@map("max_points")` |  |
+| `weight` | `Float` | `@default(1.0)` |  |
+| `sequenceOrder` | `Int` | `@default(0), @map("sequence_order")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `rubric` | `JudgingRubric` | `@relation(fields: [rubricId], references: [id], onDelete: Cascade)` | FK |
+| `scoreItems` | `ScoreItem[]` | `—` |  |
+
+### 16.2.85 Model: `JudgeAssignment` (Table: `judge_assignments`)
+- **Functional Module:** Module 11 — JUDGING AND RESULTS
+- **Source Lines:** `schema.prisma` lines 2572-2594
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `judgeMembershipId` | `String` | `@map("judge_membership_id"), @db.Uuid` |  |
+| `rubricId` | `String?` | `@map("rubric_id"), @db.Uuid` |  |
+| `trackOrCategory` | `String?` | `@map("track_or_category"), @db.VarChar(100)` |  |
+| `status` | `CommonStatus` | `@default(ACTIVE)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `judge` | `UniversityMembership` | `@relation(fields: [universityId, judgeMembershipId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `rubric` | `JudgingRubric?` | `@relation(fields: [universityId, rubricId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `scores` | `Score[]` | `—` |  |
+
+### 16.2.86 Model: `Submission` (Table: `submissions`)
+- **Functional Module:** Module 11 — JUDGING AND RESULTS
+- **Source Lines:** `schema.prisma` lines 2596-2630
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `registrationId` | `String?` | `@map("registration_id"), @db.Uuid` |  |
+| `teamId` | `String?` | `@map("team_id"), @db.Uuid` |  |
+| `registrationGroupId` | `String?` | `@map("registration_group_id"), @db.Uuid` |  |
+| `title` | `String` | `@db.VarChar(255)` |  |
+| `abstract` | `String?` | `@db.Text` |  |
+| `repositoryUrl` | `String?` | `@map("repository_url"), @db.VarChar(500)` |  |
+| `liveDemoUrl` | `String?` | `@map("live_demo_url"), @db.VarChar(500)` |  |
+| `videoUrl` | `String?` | `@map("video_url"), @db.VarChar(500)` |  |
+| `status` | `SubmissionStatus` | `@default(SUBMITTED)` |  |
+| `submittedAt` | `DateTime` | `@default(now()), @map("submitted_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `registration` | `Registration?` | `@relation(fields: [universityId, registrationId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `team` | `Team?` | `@relation(fields: [universityId, teamId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `group` | `RegistrationGroup?` | `@relation(fields: [universityId, registrationGroupId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `files` | `SubmissionFile[]` | `—` |  |
+| `scores` | `Score[]` | `—` |  |
+| `results` | `Result[]` | `—` |  |
+
+### 16.2.87 Model: `SubmissionFile` (Table: `submission_files`)
+- **Functional Module:** Module 11 — JUDGING AND RESULTS
+- **Source Lines:** `schema.prisma` lines 2632-2647
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `submissionId` | `String` | `@map("submission_id"), @db.Uuid` |  |
+| `fileId` | `String?` | `@map("file_id"), @db.Uuid` |  |
+| `fileName` | `String` | `@map("file_name"), @db.VarChar(255)` |  |
+| `fileUrl` | `String` | `@map("file_url"), @db.Text` |  |
+| `fileType` | `String?` | `@map("file_type"), @db.VarChar(100)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `submission` | `Submission` | `@relation(fields: [submissionId], references: [id], onDelete: Cascade)` | FK |
+| `file` | `File?` | `@relation("SubmissionAttachmentFile", fields: [fileId], references: [id], onDelete: SetNull)` | FK |
+
+### 16.2.88 Model: `Score` (Table: `scores`)
+- **Functional Module:** Module 11 — JUDGING AND RESULTS
+- **Source Lines:** `schema.prisma` lines 2649-2671
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `rubricId` | `String` | `@map("rubric_id"), @db.Uuid` |  |
+| `judgeAssignmentId` | `String` | `@map("judge_assignment_id"), @db.Uuid` |  |
+| `submissionId` | `String` | `@map("submission_id"), @db.Uuid` |  |
+| `totalScore` | `Float` | `@default(0.0), @map("total_score")` |  |
+| `feedback` | `String?` | `@db.Text` |  |
+| `isFinalized` | `Boolean` | `@default(false), @map("is_finalized")` |  |
+| `submittedAt` | `DateTime?` | `@map("submitted_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `rubric` | `JudgingRubric` | `@relation(fields: [rubricId], references: [id], onDelete: Cascade)` | FK |
+| `assignment` | `JudgeAssignment` | `@relation(fields: [judgeAssignmentId], references: [id], onDelete: Cascade)` | FK |
+| `submission` | `Submission` | `@relation(fields: [submissionId], references: [id], onDelete: Cascade)` | FK |
+| `items` | `ScoreItem[]` | `—` |  |
+
+### 16.2.89 Model: `ScoreItem` (Table: `score_items`)
+- **Functional Module:** Module 11 — JUDGING AND RESULTS
+- **Source Lines:** `schema.prisma` lines 2673-2688
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `scoreId` | `String` | `@map("score_id"), @db.Uuid` |  |
+| `rubricCriterionId` | `String` | `@map("rubric_criterion_id"), @db.Uuid` |  |
+| `pointsAwarded` | `Float` | `@map("points_awarded")` |  |
+| `comments` | `String?` | `@db.Text` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `score` | `Score` | `@relation(fields: [scoreId], references: [id], onDelete: Cascade)` | FK |
+| `criterion` | `RubricCriterion` | `@relation(fields: [rubricCriterionId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.90 Model: `Result` (Table: `results`)
+- **Functional Module:** Module 11 — JUDGING AND RESULTS
+- **Source Lines:** `schema.prisma` lines 2690-2710
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `submissionId` | `String` | `@map("submission_id"), @db.Uuid` |  |
+| `rank` | `Int?` | `—` |  |
+| `awardTitle` | `String` | `@map("award_title"), @db.VarChar(100)` |  |
+| `prizePaise` | `BigInt` | `@default(0), @map("prize_paise")` |  |
+| `announcedAt` | `DateTime?` | `@map("announced_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `submission` | `Submission` | `@relation(fields: [universityId, submissionId], references: [universityId, id], onDelete: Cascade)` | FK |
+
+### 16.2.91 Model: `CertificateTemplate` (Table: `certificate_templates`)
+- **Functional Module:** Module 12 — POST-EVENT MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 2737-2755
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(255)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `layoutConfig` | `Json` | `@map("layout_config")` |  |
+| `backgroundFileId` | `String?` | `@map("background_file_id"), @db.Uuid` |  |
+| `status` | `CommonStatus` | `@default(ACTIVE)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `backgroundFile` | `File?` | `@relation("CertificateBackgroundFile", fields: [backgroundFileId], references: [id], onDelete: SetNull)` | FK |
+| `certificates` | `Certificate[]` | `—` |  |
+
+### 16.2.92 Model: `Certificate` (Table: `certificates`)
+- **Functional Module:** Module 12 — POST-EVENT MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 2757-2795
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `certificateTemplateId` | `String` | `@map("certificate_template_id"), @db.Uuid` |  |
+| `recipientUserId` | `String?` | `@map("recipient_user_id"), @db.Uuid` |  |
+| `recipientMembershipId` | `String?` | `@map("recipient_membership_id"), @db.Uuid` |  |
+| `recipientName` | `String` | `@map("recipient_name"), @db.VarChar(255)` |  |
+| `certificateNumber` | `String` | `@unique, @map("certificate_number"), @db.VarChar(100)` | Unique |
+| `certificateType` | `String` | `@default("PARTICIPATION"), @map("certificate_type"), @db.VarChar(50)` |  |
+| `status` | `String` | `@default("ISSUED"), @db.VarChar(50)` |  |
+| `verificationToken` | `String?` | `@unique, @map("verification_token"), @db.VarChar(255)` | Unique |
+| `revokedAt` | `DateTime?` | `@map("revoked_at")` |  |
+| `revocationReason` | `String?` | `@map("revocation_reason"), @db.Text` |  |
+| `revokedByMembershipId` | `String?` | `@map("revoked_by_membership_id"), @db.Uuid` |  |
+| `issueDate` | `DateTime` | `@default(now()), @map("issue_date")` |  |
+| `fileId` | `String?` | `@map("file_id"), @db.Uuid` |  |
+| `fileUrl` | `String?` | `@map("file_url"), @db.Text` |  |
+| `qrVerificationUrl` | `String?` | `@map("qr_verification_url"), @db.VarChar(500)` |  |
+| `metadata` | `Json?` | `—` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `template` | `CertificateTemplate` | `@relation(fields: [universityId, certificateTemplateId], references: [universityId, id], onDelete: Restrict)` | FK |
+| `user` | `User?` | `@relation(fields: [recipientUserId], references: [id], onDelete: SetNull)` | FK |
+| `membership` | `UniversityMembership?` | `@relation("CertificateRecipient", fields: [universityId, recipientMembershipId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `file` | `File?` | `@relation("IssuedCertificateFile", fields: [fileId], references: [id], onDelete: SetNull)` | FK |
+
+### 16.2.93 Model: `FeedbackForm` (Table: `feedback_forms`)
+- **Functional Module:** Module 12 — POST-EVENT MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 2797-2820
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `title` | `String` | `@db.VarChar(255)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `isActive` | `Boolean` | `@default(true), @map("is_active")` |  |
+| `isPublished` | `Boolean` | `@default(false), @map("is_published")` |  |
+| `isAnonymous` | `Boolean` | `@default(false), @map("is_anonymous")` |  |
+| `allowMultiple` | `Boolean` | `@default(false), @map("allow_multiple")` |  |
+| `publishedAt` | `DateTime?` | `@map("published_at")` |  |
+| `closedAt` | `DateTime?` | `@map("closed_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `questions` | `FeedbackQuestion[]` | `—` |  |
+| `responses` | `FeedbackResponse[]` | `—` |  |
+
+### 16.2.94 Model: `FeedbackQuestion` (Table: `feedback_questions`)
+- **Functional Module:** Module 12 — POST-EVENT MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 2822-2838
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `feedbackFormId` | `String` | `@map("feedback_form_id"), @db.Uuid` |  |
+| `questionText` | `String` | `@map("question_text"), @db.VarChar(500)` |  |
+| `questionType` | `FeedbackQuestionType` | `@default(RATING), @map("question_type")` |  |
+| `isRequired` | `Boolean` | `@default(true), @map("is_required")` |  |
+| `sequenceOrder` | `Int` | `@default(0), @map("sequence_order")` |  |
+| `options` | `Json?` | `—` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `form` | `FeedbackForm` | `@relation(fields: [feedbackFormId], references: [id], onDelete: Cascade)` | FK |
+| `answers` | `FeedbackAnswer[]` | `—` |  |
+
+### 16.2.95 Model: `FeedbackResponse` (Table: `feedback_responses`)
+- **Functional Module:** Module 12 — POST-EVENT MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 2840-2855
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `feedbackFormId` | `String` | `@map("feedback_form_id"), @db.Uuid` |  |
+| `userId` | `String?` | `@map("user_id"), @db.Uuid` |  |
+| `sentimentScore` | `Float?` | `@map("sentiment_score")` |  |
+| `submittedAt` | `DateTime` | `@default(now()), @map("submitted_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `form` | `FeedbackForm` | `@relation(fields: [feedbackFormId], references: [id], onDelete: Cascade)` | FK |
+| `user` | `User?` | `@relation(fields: [userId], references: [id], onDelete: SetNull)` | FK |
+| `answers` | `FeedbackAnswer[]` | `—` |  |
+
+### 16.2.96 Model: `FeedbackAnswer` (Table: `feedback_answers`)
+- **Functional Module:** Module 12 — POST-EVENT MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 2857-2873
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `feedbackResponseId` | `String` | `@map("feedback_response_id"), @db.Uuid` |  |
+| `feedbackQuestionId` | `String` | `@map("feedback_question_id"), @db.Uuid` |  |
+| `answerText` | `String?` | `@map("answer_text"), @db.Text` |  |
+| `ratingValue` | `Float?` | `@map("rating_value")` |  |
+| `selectedOptions` | `Json?` | `@map("selected_options")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `response` | `FeedbackResponse` | `@relation(fields: [feedbackResponseId], references: [id], onDelete: Cascade)` | FK |
+| `question` | `FeedbackQuestion` | `@relation(fields: [feedbackQuestionId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.97 Model: `EventReport` (Table: `event_reports`)
+- **Functional Module:** Module 12 — POST-EVENT MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 2875-2903
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `generatedByMembershipId` | `String?` | `@map("generated_by_membership_id"), @db.Uuid` |  |
+| `publishedByMembershipId` | `String?` | `@map("published_by_membership_id"), @db.Uuid` |  |
+| `summary` | `String` | `@db.Text` |  |
+| `participantCount` | `Int` | `@default(0), @map("participant_count")` |  |
+| `financialSummary` | `Json?` | `@map("financial_summary")` |  |
+| `challenges` | `String?` | `@db.Text` |  |
+| `recommendations` | `String?` | `@db.Text` |  |
+| `status` | `ReportStatus` | `@default(DRAFT)` |  |
+| `version` | `Int` | `@default(1)` |  |
+| `sourceSnapshot` | `Json?` | `@map("source_snapshot")` |  |
+| `publishedAt` | `DateTime?` | `@map("published_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `generatedBy` | `UniversityMembership?` | `@relation("ReportGenerator", fields: [universityId, generatedByMembershipId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `publishedBy` | `UniversityMembership?` | `@relation("ReportPublisher", fields: [universityId, publishedByMembershipId], references: [universityId, id], onDelete: SetNull)` | FK |
+
+### 16.2.98 Model: `EventMetric` (Table: `event_metrics`)
+- **Functional Module:** Module 12 — POST-EVENT MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 2905-2921
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@map("event_id"), @db.Uuid` |  |
+| `metricKey` | `String` | `@map("metric_key"), @db.VarChar(100)` |  |
+| `metricValue` | `Float` | `@map("metric_value")` |  |
+| `metricType` | `String?` | `@map("metric_type"), @db.VarChar(50)` |  |
+| `calculatedAt` | `DateTime` | `@default(now()), @map("calculated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+
+### 16.2.99 Model: `EventSettlement` (Table: `event_settlements`)
+- **Functional Module:** Module 12 — POST-EVENT MANAGEMENT
+- **Source Lines:** `schema.prisma` lines 2923-2952
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String` | `@unique, @map("event_id"), @db.Uuid` | Unique |
+| `settledByMembershipId` | `String?` | `@map("settled_by_membership_id"), @db.Uuid` |  |
+| `disputedByMembershipId` | `String?` | `@map("disputed_by_membership_id"), @db.Uuid` |  |
+| `totalIncomePaise` | `BigInt` | `@default(0), @map("total_income_paise")` |  |
+| `totalExpensePaise` | `BigInt` | `@default(0), @map("total_expense_paise")` |  |
+| `netBalancePaise` | `BigInt` | `@default(0), @map("net_balance_paise")` |  |
+| `settlementStatus` | `SettlementStatus` | `@default(DRAFT), @map("settlement_status")` |  |
+| `version` | `Int` | `@default(1)` |  |
+| `settledAt` | `DateTime?` | `@map("settled_at")` |  |
+| `disputedAt` | `DateTime?` | `@map("disputed_at")` |  |
+| `disputeReason` | `String?` | `@map("dispute_reason"), @db.Text` |  |
+| `notes` | `String?` | `@db.Text` |  |
+| `reconciliationSnapshot` | `Json?` | `@map("reconciliation_snapshot")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `settledBy` | `UniversityMembership?` | `@relation("SettlementOfficer", fields: [universityId, settledByMembershipId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `disputedBy` | `UniversityMembership?` | `@relation("SettlementDisputer", fields: [universityId, disputedByMembershipId], references: [universityId, id], onDelete: SetNull)` | FK |
+
+### 16.2.100 Model: `Conversation` (Table: `conversations`)
+- **Functional Module:** Module 13 — AI AGENT, WEB CHAT CONVERSATIONS & WORKFLOW ENGINE
+- **Source Lines:** `schema.prisma` lines 3052-3082
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `activeMembershipId` | `String?` | `@map("active_membership_id"), @db.Uuid` |  |
+| `eventId` | `String?` | `@map("event_id"), @db.Uuid` |  |
+| `title` | `String?` | `@db.VarChar(255)` |  |
+| `channelType` | `ChannelType` | `@default(WEB), @map("channel_type")` |  |
+| `externalChatId` | `String?` | `@map("external_chat_id"), @db.VarChar(255)` |  |
+| `rollingSummary` | `String?` | `@map("rolling_summary"), @db.Text` |  |
+| `isPinned` | `Boolean` | `@default(false), @map("is_pinned")` |  |
+| `lastMessageAt` | `DateTime` | `@default(now()), @map("last_message_at")` |  |
+| `status` | `CommonStatus` | `@default(ACTIVE)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `activeMembership` | `UniversityMembership?` | `@relation("ConversationActiveMembership", fields: [universityId, activeMembershipId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `event` | `Event?` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `participants` | `ConversationParticipant[]` | `—` |  |
+| `messages` | `Message[]` | `—` |  |
+| `agentRuns` | `AgentRun[]` | `—` |  |
+| `confirmations` | `AgentConfirmation[]` | `—` |  |
+
+### 16.2.101 Model: `ConversationParticipant` (Table: `conversation_participants`)
+- **Functional Module:** Module 13 — AI AGENT, WEB CHAT CONVERSATIONS & WORKFLOW ENGINE
+- **Source Lines:** `schema.prisma` lines 3084-3101
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `conversationId` | `String` | `@map("conversation_id"), @db.Uuid` |  |
+| `userId` | `String?` | `@map("user_id"), @db.Uuid` |  |
+| `universityMembershipId` | `String?` | `@map("university_membership_id"), @db.Uuid` |  |
+| `role` | `String` | `@default("USER"), @db.VarChar(50)` |  |
+| `joinedAt` | `DateTime` | `@default(now()), @map("joined_at")` |  |
+| `conversation` | `Conversation` | `@relation(fields: [conversationId], references: [id], onDelete: Cascade)` | FK |
+| `user` | `User?` | `@relation(fields: [userId], references: [id], onDelete: SetNull)` | FK |
+| `membership` | `UniversityMembership?` | `@relation(fields: [universityMembershipId], references: [id], onDelete: SetNull)` | FK |
+
+### 16.2.102 Model: `Message` (Table: `messages`)
+- **Functional Module:** Module 13 — AI AGENT, WEB CHAT CONVERSATIONS & WORKFLOW ENGINE
+- **Source Lines:** `schema.prisma` lines 3103-3129
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `conversationId` | `String` | `@map("conversation_id"), @db.Uuid` |  |
+| `replyToMessageId` | `String?` | `@map("reply_to_message_id"), @db.Uuid` |  |
+| `externalMessageId` | `String?` | `@map("external_message_id"), @db.VarChar(255)` |  |
+| `senderType` | `MessageSenderType` | `@default(USER), @map("sender_type")` |  |
+| `senderUserId` | `String?` | `@map("sender_user_id"), @db.Uuid` |  |
+| `senderMembershipId` | `String?` | `@map("sender_membership_id"), @db.Uuid` |  |
+| `content` | `String` | `@db.Text` |  |
+| `uiPayload` | `Json?` | `@map("ui_payload")` |  |
+| `messageMetadata` | `Json?` | `@map("message_metadata")` |  |
+| `tokensUsed` | `Int?` | `@map("tokens_used")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `conversation` | `Conversation` | `@relation(fields: [conversationId], references: [id], onDelete: Cascade)` | FK |
+| `replyTo` | `Message?` | `@relation("MessageThreadReplies", fields: [replyToMessageId], references: [id], onDelete: SetNull)` | FK |
+| `replies` | `Message[]` | `@relation("MessageThreadReplies")` | FK |
+| `user` | `User?` | `@relation(fields: [senderUserId], references: [id], onDelete: SetNull)` | FK |
+| `membership` | `UniversityMembership?` | `@relation(fields: [senderMembershipId], references: [id], onDelete: SetNull)` | FK |
+| `attachments` | `MessageAttachment[]` | `—` |  |
+
+### 16.2.103 Model: `MessageAttachment` (Table: `message_attachments`)
+- **Functional Module:** Module 13 — AI AGENT, WEB CHAT CONVERSATIONS & WORKFLOW ENGINE
+- **Source Lines:** `schema.prisma` lines 3131-3145
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `messageId` | `String` | `@map("message_id"), @db.Uuid` |  |
+| `fileId` | `String` | `@map("file_id"), @db.Uuid` |  |
+| `caption` | `String?` | `@db.VarChar(255)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `message` | `Message` | `@relation(fields: [messageId], references: [id], onDelete: Cascade)` | FK |
+| `file` | `File` | `@relation("ChatMessageAttachmentFile", fields: [fileId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.104 Model: `AgentRun` (Table: `agent_runs`)
+- **Functional Module:** Module 13 — AI AGENT, WEB CHAT CONVERSATIONS & WORKFLOW ENGINE
+- **Source Lines:** `schema.prisma` lines 3147-3187
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `conversationId` | `String?` | `@map("conversation_id"), @db.Uuid` |  |
+| `actorUserId` | `String?` | `@map("actor_user_id"), @db.Uuid` |  |
+| `actorMembershipId` | `String?` | `@map("actor_membership_id"), @db.Uuid` |  |
+| `triggerType` | `AgentRunTriggerType` | `@default(USER_MESSAGE), @map("trigger_type")` |  |
+| `agentType` | `String` | `@map("agent_type"), @db.VarChar(100)` |  |
+| `modelName` | `String` | `@map("model_name"), @db.VarChar(100)` |  |
+| `promptVersion` | `String?` | `@map("prompt_version"), @db.VarChar(50)` |  |
+| `toolsetVersion` | `String?` | `@map("toolset_version"), @db.VarChar(50)` |  |
+| `status` | `AgentRunStatus` | `@default(PENDING)` |  |
+| `promptTokens` | `Int?` | `@map("prompt_tokens")` |  |
+| `completionTokens` | `Int?` | `@map("completion_tokens")` |  |
+| `totalTokens` | `Int?` | `@map("total_tokens")` |  |
+| `executionTimeMs` | `Int?` | `@map("execution_time_ms")` |  |
+| `errorMessage` | `String?` | `@map("error_message"), @db.Text` |  |
+| `heartbeatAt` | `DateTime?` | `@map("heartbeat_at")` |  |
+| `startedAt` | `DateTime?` | `@map("started_at")` |  |
+| `completedAt` | `DateTime?` | `@map("completed_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `conversation` | `Conversation?` | `@relation(fields: [universityId, conversationId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `actorUser` | `User?` | `@relation("AgentRunActorUser", fields: [actorUserId], references: [id], onDelete: SetNull)` | FK |
+| `actorMembership` | `UniversityMembership?` | `@relation("AgentRunActorMembership", fields: [universityId, actorMembershipId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `plans` | `AgentPlan[]` | `—` |  |
+| `toolExecutions` | `ToolExecution[]` | `—` |  |
+| `confirmations` | `AgentConfirmation[]` | `—` |  |
+| `auditLogs` | `AuditLog[]` | `—` |  |
+| `statusHistories` | `EntityStatusHistory[]` | `—` |  |
+
+### 16.2.105 Model: `AgentPlan` (Table: `agent_plans`)
+- **Functional Module:** Module 13 — AI AGENT, WEB CHAT CONVERSATIONS & WORKFLOW ENGINE
+- **Source Lines:** `schema.prisma` lines 3189-3203
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `agentRunId` | `String` | `@map("agent_run_id"), @db.Uuid` |  |
+| `goal` | `String` | `@db.Text` |  |
+| `planSummary` | `String?` | `@map("plan_summary"), @db.Text` |  |
+| `status` | `PlanStatus` | `@default(DRAFT)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `agentRun` | `AgentRun` | `@relation(fields: [agentRunId], references: [id], onDelete: Cascade)` | FK |
+| `steps` | `AgentPlanStep[]` | `—` |  |
+
+### 16.2.106 Model: `AgentPlanStep` (Table: `agent_plan_steps`)
+- **Functional Module:** Module 13 — AI AGENT, WEB CHAT CONVERSATIONS & WORKFLOW ENGINE
+- **Source Lines:** `schema.prisma` lines 3205-3225
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `agentPlanId` | `String` | `@map("agent_plan_id"), @db.Uuid` |  |
+| `stepNumber` | `Int` | `@map("step_number")` |  |
+| `actionType` | `String` | `@map("action_type"), @db.VarChar(100)` |  |
+| `description` | `String` | `@db.Text` |  |
+| `inputParams` | `Json?` | `@map("input_params")` |  |
+| `outputResult` | `Json?` | `@map("output_result")` |  |
+| `status` | `StepStatus` | `@default(PENDING)` |  |
+| `executedAt` | `DateTime?` | `@map("executed_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `plan` | `AgentPlan` | `@relation(fields: [agentPlanId], references: [id], onDelete: Cascade)` | FK |
+| `toolExecutions` | `ToolExecution[]` | `—` |  |
+| `confirmations` | `AgentConfirmation[]` | `—` |  |
+
+### 16.2.107 Model: `AgentConfirmation` (Table: `agent_confirmations`)
+- **Functional Module:** Module 13 — AI AGENT, WEB CHAT CONVERSATIONS & WORKFLOW ENGINE
+- **Source Lines:** `schema.prisma` lines 3227-3257
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `conversationId` | `String` | `@map("conversation_id"), @db.Uuid` |  |
+| `agentRunId` | `String` | `@map("agent_run_id"), @db.Uuid` |  |
+| `stepId` | `String?` | `@map("step_id"), @db.Uuid` |  |
+| `toolName` | `String` | `@map("tool_name"), @db.VarChar(100)` |  |
+| `riskTier` | `RiskTier` | `@map("risk_tier")` |  |
+| `summary` | `Json` | `—` |  |
+| `toolPayload` | `Json` | `@map("tool_payload")` |  |
+| `payloadHash` | `String` | `@map("payload_hash"), @db.VarChar(128)` |  |
+| `confirmationToken` | `String` | `@unique, @map("confirmation_token"), @db.VarChar(255)` | Unique |
+| `status` | `ConfirmationStatus` | `@default(PENDING)` |  |
+| `decidedByMembershipId` | `String?` | `@map("decided_by_membership_id"), @db.Uuid` |  |
+| `decidedAt` | `DateTime?` | `@map("decided_at")` |  |
+| `expiresAt` | `DateTime` | `@map("expires_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `conversation` | `Conversation` | `@relation(fields: [universityId, conversationId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `agentRun` | `AgentRun` | `@relation(fields: [universityId, agentRunId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `step` | `AgentPlanStep?` | `@relation(fields: [stepId], references: [id], onDelete: SetNull)` | FK |
+| `decidedBy` | `UniversityMembership?` | `@relation("ConfirmationDecider", fields: [universityId, decidedByMembershipId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `toolExecutions` | `ToolExecution[]` | `—` |  |
+
+### 16.2.108 Model: `ToolExecution` (Table: `tool_executions`)
+- **Functional Module:** Module 13 — AI AGENT, WEB CHAT CONVERSATIONS & WORKFLOW ENGINE
+- **Source Lines:** `schema.prisma` lines 3259-3285
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `agentRunId` | `String` | `@map("agent_run_id"), @db.Uuid` |  |
+| `stepId` | `String?` | `@map("step_id"), @db.Uuid` |  |
+| `confirmationId` | `String?` | `@map("confirmation_id"), @db.Uuid` |  |
+| `idempotencyKey` | `String` | `@unique, @map("idempotency_key"), @db.VarChar(255)` | Unique |
+| `toolName` | `String` | `@map("tool_name"), @db.VarChar(100)` |  |
+| `riskTier` | `RiskTier` | `@default(T0), @map("risk_tier")` |  |
+| `toolInput` | `Json` | `@map("tool_input")` |  |
+| `toolOutput` | `Json?` | `@map("tool_output")` |  |
+| `isSuccess` | `Boolean` | `@default(true), @map("is_success")` |  |
+| `errorCode` | `String?` | `@map("error_code"), @db.VarChar(100)` |  |
+| `durationMs` | `Int?` | `@map("duration_ms")` |  |
+| `executedAt` | `DateTime` | `@default(now()), @map("executed_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `agentRun` | `AgentRun` | `@relation(fields: [universityId, agentRunId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `step` | `AgentPlanStep?` | `@relation(fields: [stepId], references: [id], onDelete: SetNull)` | FK |
+| `confirmation` | `AgentConfirmation?` | `@relation(fields: [confirmationId], references: [id], onDelete: SetNull)` | FK |
+
+### 16.2.109 Model: `AgentMemory` (Table: `agent_memories`)
+- **Functional Module:** Module 13 — AI AGENT, WEB CHAT CONVERSATIONS & WORKFLOW ENGINE
+- **Source Lines:** `schema.prisma` lines 3287-3312
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `membershipId` | `String?` | `@map("membership_id"), @db.Uuid` |  |
+| `scope` | `MemoryScope` | `@default(USER)` |  |
+| `agentType` | `String` | `@map("agent_type"), @db.VarChar(100)` |  |
+| `entityType` | `String?` | `@map("entity_type"), @db.VarChar(100)` |  |
+| `entityId` | `String?` | `@map("entity_id"), @db.Uuid` |  |
+| `memoryKey` | `String` | `@map("memory_key"), @db.VarChar(255)` |  |
+| `memoryValue` | `String` | `@map("memory_value"), @db.Text` |  |
+| `confidenceScore` | `Float?` | `@map("confidence_score")` |  |
+| `expiresAt` | `DateTime?` | `@map("expires_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `membership` | `UniversityMembership?` | `@relation(fields: [universityId, membershipId], references: [universityId, id], onDelete: Cascade)` | FK |
+| `sources` | `MemorySource[]` | `—` |  |
+
+### 16.2.110 Model: `MemorySource` (Table: `memory_sources`)
+- **Functional Module:** Module 13 — AI AGENT, WEB CHAT CONVERSATIONS & WORKFLOW ENGINE
+- **Source Lines:** `schema.prisma` lines 3314-3325
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `agentMemoryId` | `String` | `@map("agent_memory_id"), @db.Uuid` |  |
+| `sourceType` | `String` | `@map("source_type"), @db.VarChar(100)` |  |
+| `sourceId` | `String?` | `@map("source_id"), @db.VarChar(255)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `memory` | `AgentMemory` | `@relation(fields: [agentMemoryId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.111 Model: `TenantAiQuota` (Table: `tenant_ai_quotas`)
+- **Functional Module:** Module 13 — AI AGENT, WEB CHAT CONVERSATIONS & WORKFLOW ENGINE
+- **Source Lines:** `schema.prisma` lines 3327-3342
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@unique, @map("university_id"), @db.Uuid` | Unique |
+| `dailyTokenLimit` | `Int` | `@default(1000000), @map("daily_token_limit")` |  |
+| `dailySpendCapPaise` | `BigInt` | `@default(500000), @map("daily_spend_cap_paise")` |  |
+| `tokensUsedToday` | `Int` | `@default(0), @map("tokens_used_today")` |  |
+| `spendTodayPaise` | `BigInt` | `@default(0), @map("spend_today_paise")` |  |
+| `hardStopEnabled` | `Boolean` | `@default(true), @map("hard_stop_enabled")` |  |
+| `quotaResetAt` | `DateTime` | `@map("quota_reset_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.112 Model: `WorkflowDefinition` (Table: `workflow_definitions`)
+- **Functional Module:** Module 13 — AI AGENT, WEB CHAT CONVERSATIONS & WORKFLOW ENGINE
+- **Source Lines:** `schema.prisma` lines 3344-3361
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(255)` |  |
+| `code` | `String` | `@db.VarChar(100)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `triggerType` | `WorkflowTriggerType` | `@default(MANUAL), @map("trigger_type")` |  |
+| `isActive` | `Boolean` | `@default(true), @map("is_active")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `versions` | `WorkflowVersion[]` | `—` |  |
+
+### 16.2.113 Model: `WorkflowVersion` (Table: `workflow_versions`)
+- **Functional Module:** Module 13 — AI AGENT, WEB CHAT CONVERSATIONS & WORKFLOW ENGINE
+- **Source Lines:** `schema.prisma` lines 3363-3379
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `workflowDefinitionId` | `String` | `@map("workflow_definition_id"), @db.Uuid` |  |
+| `versionNumber` | `Int` | `@map("version_number")` |  |
+| `definitionGraph` | `Json` | `@map("definition_graph")` |  |
+| `isPublished` | `Boolean` | `@default(false), @map("is_published")` |  |
+| `publishedAt` | `DateTime?` | `@map("published_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `definition` | `WorkflowDefinition` | `@relation(fields: [workflowDefinitionId], references: [id], onDelete: Cascade)` | FK |
+| `instances` | `WorkflowInstance[]` | `—` |  |
+
+### 16.2.114 Model: `WorkflowInstance` (Table: `workflow_instances`)
+- **Functional Module:** Module 13 — AI AGENT, WEB CHAT CONVERSATIONS & WORKFLOW ENGINE
+- **Source Lines:** `schema.prisma` lines 3381-3404
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `workflowVersionId` | `String` | `@map("workflow_version_id"), @db.Uuid` |  |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `triggerEntityType` | `String?` | `@map("trigger_entity_type"), @db.VarChar(100)` |  |
+| `triggerEntityId` | `String?` | `@map("trigger_entity_id"), @db.Uuid` |  |
+| `status` | `WorkflowInstanceStatus` | `@default(PENDING)` |  |
+| `contextData` | `Json?` | `@map("context_data")` |  |
+| `startedAt` | `DateTime?` | `@map("started_at")` |  |
+| `completedAt` | `DateTime?` | `@map("completed_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `version` | `WorkflowVersion` | `@relation(fields: [workflowVersionId], references: [id], onDelete: Cascade)` | FK |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `steps` | `WorkflowStep[]` | `—` |  |
+| `events` | `WorkflowEvent[]` | `—` |  |
+
+### 16.2.115 Model: `WorkflowStep` (Table: `workflow_steps`)
+- **Functional Module:** Module 13 — AI AGENT, WEB CHAT CONVERSATIONS & WORKFLOW ENGINE
+- **Source Lines:** `schema.prisma` lines 3406-3426
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `workflowInstanceId` | `String` | `@map("workflow_instance_id"), @db.Uuid` |  |
+| `stepKey` | `String` | `@map("step_key"), @db.VarChar(100)` |  |
+| `stepName` | `String` | `@map("step_name"), @db.VarChar(255)` |  |
+| `stepType` | `String` | `@map("step_type"), @db.VarChar(50)` |  |
+| `status` | `StepStatus` | `@default(PENDING)` |  |
+| `inputPayload` | `Json?` | `@map("input_payload")` |  |
+| `outputPayload` | `Json?` | `@map("output_payload")` |  |
+| `startedAt` | `DateTime?` | `@map("started_at")` |  |
+| `completedAt` | `DateTime?` | `@map("completed_at")` |  |
+| `errorMessage` | `String?` | `@map("error_message"), @db.Text` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `instance` | `WorkflowInstance` | `@relation(fields: [workflowInstanceId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.116 Model: `WorkflowEvent` (Table: `workflow_events`)
+- **Functional Module:** Module 13 — AI AGENT, WEB CHAT CONVERSATIONS & WORKFLOW ENGINE
+- **Source Lines:** `schema.prisma` lines 3428-3439
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `workflowInstanceId` | `String` | `@map("workflow_instance_id"), @db.Uuid` |  |
+| `eventName` | `String` | `@map("event_name"), @db.VarChar(100)` |  |
+| `payload` | `Json?` | `—` |  |
+| `emittedAt` | `DateTime` | `@default(now()), @map("emitted_at")` |  |
+| `instance` | `WorkflowInstance` | `@relation(fields: [workflowInstanceId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.117 Model: `Automation` (Table: `automations`)
+- **Functional Module:** Module 13 — AI AGENT, WEB CHAT CONVERSATIONS & WORKFLOW ENGINE
+- **Source Lines:** `schema.prisma` lines 3441-3461
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `eventId` | `String?` | `@map("event_id"), @db.Uuid` |  |
+| `name` | `String` | `@db.VarChar(255)` |  |
+| `description` | `String?` | `@db.Text` |  |
+| `cronExpression` | `String?` | `@map("cron_expression"), @db.VarChar(100)` |  |
+| `triggerConfig` | `Json` | `@map("trigger_config")` |  |
+| `actionConfig` | `Json` | `@map("action_config")` |  |
+| `isEnabled` | `Boolean` | `@default(true), @map("is_enabled")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `event` | `Event?` | `@relation(fields: [universityId, eventId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `runs` | `AutomationRun[]` | `—` |  |
+
+### 16.2.118 Model: `AutomationRun` (Table: `automation_runs`)
+- **Functional Module:** Module 13 — AI AGENT, WEB CHAT CONVERSATIONS & WORKFLOW ENGINE
+- **Source Lines:** `schema.prisma` lines 3463-3476
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `automationId` | `String` | `@map("automation_id"), @db.Uuid` |  |
+| `status` | `AutomationRunStatus` | `@default(SUCCESS)` |  |
+| `triggerEvent` | `String?` | `@map("trigger_event"), @db.VarChar(100)` |  |
+| `executionLog` | `Json?` | `@map("execution_log")` |  |
+| `durationMs` | `Int?` | `@map("duration_ms")` |  |
+| `executedAt` | `DateTime` | `@default(now()), @map("executed_at")` |  |
+| `automation` | `Automation` | `@relation(fields: [automationId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.119 Model: `ChannelIdentity` (Table: `channel_identities`)
+- **Functional Module:** Module 14 — SECURITY, AUDIT, STATUS HISTORY & INFRASTRUCTURE
+- **Source Lines:** `schema.prisma` lines 3510-3530
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `userId` | `String` | `@map("user_id"), @db.Uuid` |  |
+| `universityId` | `String?` | `@map("university_id"), @db.Uuid` |  |
+| `channelType` | `ChannelType` | `@map("channel_type")` |  |
+| `externalUserId` | `String` | `@map("external_user_id"), @db.VarChar(255)` |  |
+| `handle` | `String?` | `@db.VarChar(100)` |  |
+| `isVerified` | `Boolean` | `@default(false), @map("is_verified")` |  |
+| `metadata` | `Json?` | `—` |  |
+| `verifiedAt` | `DateTime?` | `@map("verified_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `user` | `User` | `@relation(fields: [userId], references: [id], onDelete: Cascade)` | FK |
+| `university` | `University?` | `@relation(fields: [universityId], references: [id], onDelete: SetNull)` | FK |
+
+### 16.2.120 Model: `AuditLog` (Table: `audit_logs`)
+- **Functional Module:** Module 14 — SECURITY, AUDIT, STATUS HISTORY & INFRASTRUCTURE
+- **Source Lines:** `schema.prisma` lines 3532-3562
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String?` | `@map("university_id"), @db.Uuid` |  |
+| `userId` | `String?` | `@map("user_id"), @db.Uuid` |  |
+| `actorMembershipId` | `String?` | `@map("actor_membership_id"), @db.Uuid` |  |
+| `actorType` | `ActorType` | `@default(USER), @map("actor_type")` |  |
+| `agentRunId` | `String?` | `@map("agent_run_id"), @db.Uuid` |  |
+| `correlationId` | `String?` | `@map("correlation_id"), @db.VarChar(100)` |  |
+| `action` | `String` | `@db.VarChar(100)` |  |
+| `entityType` | `String` | `@map("entity_type"), @db.VarChar(100)` |  |
+| `entityId` | `String?` | `@map("entity_id"), @db.Uuid` |  |
+| `oldValues` | `Json?` | `@map("old_values")` |  |
+| `newValues` | `Json?` | `@map("new_values")` |  |
+| `ipAddress` | `String?` | `@map("ip_address"), @db.VarChar(50)` |  |
+| `userAgent` | `String?` | `@map("user_agent"), @db.VarChar(500)` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `university` | `University?` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `user` | `User?` | `@relation(fields: [userId], references: [id], onDelete: SetNull)` | FK |
+| `actorMembership` | `UniversityMembership?` | `@relation("AuditActorMembership", fields: [actorMembershipId], references: [id], onDelete: SetNull)` | FK |
+| `agentRun` | `AgentRun?` | `@relation(fields: [agentRunId], references: [id], onDelete: SetNull)` | FK |
+
+### 16.2.121 Model: `EntityStatusHistory` (Table: `entity_status_histories`)
+- **Functional Module:** Module 14 — SECURITY, AUDIT, STATUS HISTORY & INFRASTRUCTURE
+- **Source Lines:** `schema.prisma` lines 3564-3587
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `entityType` | `String` | `@map("entity_type"), @db.VarChar(100)` |  |
+| `entityId` | `String` | `@map("entity_id"), @db.Uuid` |  |
+| `fromStatus` | `String?` | `@map("from_status"), @db.VarChar(100)` |  |
+| `toStatus` | `String` | `@map("to_status"), @db.VarChar(100)` |  |
+| `actorType` | `ActorType` | `@default(USER), @map("actor_type")` |  |
+| `actorMembershipId` | `String?` | `@map("actor_membership_id"), @db.Uuid` |  |
+| `agentRunId` | `String?` | `@map("agent_run_id"), @db.Uuid` |  |
+| `reason` | `String?` | `@db.Text` |  |
+| `metadata` | `Json?` | `—` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `actorMembership` | `UniversityMembership?` | `@relation("StatusHistoryActor", fields: [universityId, actorMembershipId], references: [universityId, id], onDelete: SetNull)` | FK |
+| `agentRun` | `AgentRun?` | `@relation(fields: [universityId, agentRunId], references: [universityId, id], onDelete: SetNull)` | FK |
+
+### 16.2.122 Model: `IdempotencyKey` (Table: `idempotency_keys`)
+- **Functional Module:** Module 14 — SECURITY, AUDIT, STATUS HISTORY & INFRASTRUCTURE
+- **Source Lines:** `schema.prisma` lines 3589-3605
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `userId` | `String?` | `@map("user_id"), @db.Uuid` |  |
+| `idempotencyKey` | `String` | `@unique, @map("idempotency_key"), @db.VarChar(255)` | Unique |
+| `requestPath` | `String` | `@map("request_path"), @db.VarChar(255)` |  |
+| `requestParams` | `Json?` | `@map("request_params")` |  |
+| `responseStatus` | `Int?` | `@map("response_status")` |  |
+| `responseBody` | `Json?` | `@map("response_body")` |  |
+| `expiresAt` | `DateTime` | `@map("expires_at")` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `user` | `User?` | `@relation(fields: [userId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.123 Model: `File` (Table: `files`)
+- **Functional Module:** Module 14 — SECURITY, AUDIT, STATUS HISTORY & INFRASTRUCTURE
+- **Source Lines:** `schema.prisma` lines 3607-3638
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String` | `@map("university_id"), @db.Uuid` |  |
+| `fileName` | `String` | `@map("file_name"), @db.VarChar(255)` |  |
+| `fileKey` | `String` | `@unique, @map("file_key"), @db.VarChar(500)` | Unique |
+| `mimeType` | `String` | `@map("mime_type"), @db.VarChar(100)` |  |
+| `fileSizeBytes` | `BigInt` | `@map("file_size_bytes")` |  |
+| `storageProvider` | `StorageProvider` | `@default(LOCAL), @map("storage_provider")` |  |
+| `storagePath` | `String` | `@map("storage_path"), @db.Text` |  |
+| `bucketName` | `String?` | `@map("bucket_name"), @db.VarChar(100)` |  |
+| `checksum` | `String?` | `@db.VarChar(100)` |  |
+| `isPublic` | `Boolean` | `@default(false), @map("is_public")` |  |
+| `uploadedByUserId` | `String?` | `@map("uploaded_by_user_id"), @db.Uuid` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `updatedAt` | `DateTime` | `@updatedAt, @map("updated_at")` |  |
+| `university` | `University` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
+| `uploadedBy` | `User?` | `@relation("FileUploader", fields: [uploadedByUserId], references: [id], onDelete: SetNull)` | FK |
+| `accessGrants` | `FileAccessGrant[]` | `—` |  |
+| `messageAttachments` | `MessageAttachment[]` | `@relation("ChatMessageAttachmentFile")` | FK |
+| `eventDocuments` | `EventDocument[]` | `@relation("EventDocumentFile")` | FK |
+| `expenseReceipts` | `ExpenseReceipt[]` | `@relation("ExpenseReceiptFile")` | FK |
+| `submissionFiles` | `SubmissionFile[]` | `@relation("SubmissionAttachmentFile")` | FK |
+| `certificateTemplates` | `CertificateTemplate[]` | `@relation("CertificateBackgroundFile")` | FK |
+| `issuedCertificates` | `Certificate[]` | `@relation("IssuedCertificateFile")` | FK |
+
+### 16.2.124 Model: `FileAccessGrant` (Table: `file_access_grants`)
+- **Functional Module:** Module 14 — SECURITY, AUDIT, STATUS HISTORY & INFRASTRUCTURE
+- **Source Lines:** `schema.prisma` lines 3640-3657
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `fileId` | `String` | `@map("file_id"), @db.Uuid` |  |
+| `userId` | `String?` | `@map("user_id"), @db.Uuid` |  |
+| `universityMembershipId` | `String?` | `@map("university_membership_id"), @db.Uuid` |  |
+| `permission` | `FilePermission` | `@default(READ)` |  |
+| `grantedAt` | `DateTime` | `@default(now()), @map("granted_at")` |  |
+| `expiresAt` | `DateTime?` | `@map("expires_at")` |  |
+| `file` | `File` | `@relation(fields: [fileId], references: [id], onDelete: Cascade)` | FK |
+| `user` | `User?` | `@relation(fields: [userId], references: [id], onDelete: Cascade)` | FK |
+| `membership` | `UniversityMembership?` | `@relation(fields: [universityMembershipId], references: [id], onDelete: Cascade)` | FK |
+
+### 16.2.125 Model: `OutboxEvent` (Table: `outbox_events`)
+- **Functional Module:** Module 14 — SECURITY, AUDIT, STATUS HISTORY & INFRASTRUCTURE
+- **Source Lines:** `schema.prisma` lines 3659-3679
+
+| Field | Type | Attributes / Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `String` | `@id, @default(uuid()), @db.Uuid` | PK |
+| `universityId` | `String?` | `@map("university_id"), @db.Uuid` |  |
+| `aggregateType` | `String` | `@map("aggregate_type"), @db.VarChar(100)` |  |
+| `aggregateId` | `String` | `@map("aggregate_id"), @db.Uuid` |  |
+| `eventType` | `String` | `@map("event_type"), @db.VarChar(100)` |  |
+| `payload` | `Json` | `—` |  |
+| `status` | `OutboxStatus` | `@default(PENDING)` |  |
+| `retryCount` | `Int` | `@default(0), @map("retry_count")` |  |
+| `scheduledFor` | `DateTime` | `@default(now()), @map("scheduled_for")` |  |
+| `processedAt` | `DateTime?` | `@map("processed_at")` |  |
+| `errorMessage` | `String?` | `@map("error_message"), @db.Text` |  |
+| `createdAt` | `DateTime` | `@default(now()), @map("created_at")` |  |
+| `university` | `University?` | `@relation(fields: [universityId], references: [id], onDelete: Cascade)` | FK |
