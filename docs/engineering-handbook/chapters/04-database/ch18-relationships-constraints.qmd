@@ -1,0 +1,29 @@
+# Chapter 18: Database Relationships and Constraints
+
+## 18.1 Composite Foreign Key Enforcement
+A critical architectural pattern in EventFlow V3 is the use of composite foreign keys to guarantee multi-tenant referential integrity across sub-entities.
+
+For example, in `packages/db/prisma/schema.prisma` lines 779-785:
+```prisma
+model Event {
+  id           String @id @default(uuid()) @db.Uuid
+  universityId String @map("university_id") @db.Uuid
+  campusId     String? @map("campus_id") @db.Uuid
+  departmentId String? @map("department_id") @db.Uuid
+  clubId       String? @map("club_id") @db.Uuid
+  categoryId   String @map("category_id") @db.Uuid
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  campus     Campus? @relation(fields: [universityId, campusId], references: [universityId, id], onDelete: SetNull)
+  department Department? @relation(fields: [universityId, departmentId], references: [universityId, id], onDelete: SetNull)
+  club       Club? @relation(fields: [universityId, clubId], references: [universityId, id], onDelete: SetNull)
+  category   EventCategory @relation(fields: [universityId, categoryId], references: [universityId, id], onDelete: Restrict)
+}
+```
+By referencing `[universityId, campusId]` against `Campus [universityId, id]`, PostgreSQL prevents cross-tenant contamination: an event belonging to University A can never accidentally link to a campus or department belonging to University B.
+
+## 18.2 Unique Constraints & Business Invariants
+1. **Single Active Membership Session:** `user_sessions.session_token_hash` is globally unique.
+2. **Deterministic Event Slugs:** `@@unique([universityId, slug])` ensures clean public URLs scoped to each university.
+3. **No Duplicate Ticket Passes:** `tickets.ticket_code` is globally unique.
+4. **Single Settlement Seal:** `event_settlements.event_id` is unique (`1:1` relationship with `events`).
