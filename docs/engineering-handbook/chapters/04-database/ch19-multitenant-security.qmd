@@ -1,0 +1,87 @@
+# Chapter 19: Multi-Tenant Database Security
+
+## 19.1 PostgreSQL Row-Level Security Architecture
+PostgreSQL Row-Level Security (`RLS`) provides mathematical guarantees of data isolation. The database engine filters all `SELECT`, `INSERT`, `UPDATE`, and `DELETE` operations using the session setting `app.current_university_id`.
+
+![RLS Enforcement Flow](../../diagrams/security/sec_rls_tenant_enforcement.svg)
+
+## 19.2 Table-by-Table RLS Policy Matrix
+The migration history contains **75 authoritative RLS policies**:
+
+| Table Name | Policy Name | Command | Roles | Using / Check Expression | Migration |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `public.idempotency_keys` | `worker_expired_idempotency_cleanup` | `DELETE` | `eventflow_worker` | `expires_at <= now()...` | `0008_worker_idempotency_cleanup` |
+| `public.idempotency_keys` | `worker_expired_idempotency_visibility` | `SELECT` | `eventflow_worker` | `expires_at <= now()...` | `0009_worker_idempotency_cleanup_visibility` |
+| `public.event_readiness_items` | `event_readiness_items_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.event_readiness_checklists...` | `0027_live_ops_child_rls` |
+| `public.incident_updates` | `incident_updates_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.incidents i     WHERE i.id...` | `0027_live_ops_child_rls` |
+| `public.certificates` | `certificate_verify_capability_read` | `SELECT` | `eventflow_app` | `app.current_certificate_verify_token() IS NOT NULL   AND (  ...` | `0030_post_event_reports_settlement_and_security_hardening` |
+| `public.club_memberships` | `club_membership_tenant` | `ALL` | `eventflow_app` | `EXISTS (       SELECT 1 FROM public.clubs c       JOIN publi...` | `0012_organization_role_security` |
+| `public.committee_memberships` | `committee_membership_tenant` | `ALL` | `eventflow_app` | `EXISTS (       SELECT 1 FROM public.committees c       JOIN ...` | `0012_organization_role_security` |
+| `public.announcement_deliveries` | `announcement_delivery_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.announcements a     WHERE ...` | `0026_announcement_delivery_rls` |
+| `public.notifications` | `notification_recipient_select` | `SELECT` | `eventflow_app` | `user_id = app.current_user_id()   OR EXISTS (     SELECT 1 F...` | `0026_announcement_delivery_rls` |
+| `public.notifications` | `notification_recipient_update` | `UPDATE` | `eventflow_app` | `user_id = app.current_user_id()) WITH CHECK (user_id = app.c...` | `0026_announcement_delivery_rls` |
+| `public.notifications` | `notification_recipient_delete` | `DELETE` | `eventflow_app` | `user_id = app.current_user_id()...` | `0026_announcement_delivery_rls` |
+| `public.notification_preferences` | `notification_preference_select` | `SELECT` | `eventflow_app` | `user_id = app.current_user_id()   OR EXISTS (     SELECT 1 F...` | `0026_announcement_delivery_rls` |
+| `public.notification_preferences` | `notification_preference_write` | `ALL` | `eventflow_app` | `user_id = app.current_user_id()) WITH CHECK (user_id = app.c...` | `0026_announcement_delivery_rls` |
+| `public.team_members` | `team_member_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.teams t     WHERE t.id = t...` | `0022_event_teams_and_staff_rls` |
+| `public.event_staff_assignments` | `event_staff_tenant` | `ALL` | `eventflow_app` | `university_id = app.current_university_id())   WITH CHECK (u...` | `0022_event_teams_and_staff_rls` |
+| `public.files` | `file_tenant_write` | `ALL` | `eventflow_app` | `university_id = app.current_university_id())   WITH CHECK (u...` | `0004_signed_file_capability_rls` |
+| `public.files` | `file_signed_capability_read` | `SELECT` | `eventflow_app` | `id = app.current_file_id()...` | `0004_signed_file_capability_rls` |
+| `public.approval_policy_steps` | `approval_policy_step_tenant` | `ALL` | `eventflow_app` | `EXISTS (       SELECT 1 FROM public.approval_policies p     ...` | `0016_governance_child_tables_rls` |
+| `public.approval_request_steps` | `approval_request_step_tenant` | `ALL` | `eventflow_app` | `EXISTS (       SELECT 1 FROM public.approval_requests r     ...` | `0016_governance_child_tables_rls` |
+| `public.approval_decisions` | `approval_decision_tenant` | `ALL` | `eventflow_app` | `EXISTS (       SELECT 1 FROM public.approval_request_steps s...` | `0016_governance_child_tables_rls` |
+| `public.feedback_questions` | `feedback_questions_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.feedback_forms f     WHERE...` | `0029_post_event_certificates_and_feedback` |
+| `public.feedback_responses` | `feedback_responses_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.feedback_forms f     WHERE...` | `0029_post_event_certificates_and_feedback` |
+| `public.feedback_answers` | `feedback_answers_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.feedback_responses r     J...` | `0029_post_event_certificates_and_feedback` |
+| `public.certificates` | `public_certificate_verify_read` | `SELECT` | `eventflow_app` | `status IN ('ISSUED', 'REVOKED')...` | `0029_post_event_certificates_and_feedback` |
+| `public.universities` | `public_university_read` | `SELECT` | `eventflow_app` | `status::text = 'ACTIVE' AND deleted_at IS NULL...` | `0015_public_discovery_rls` |
+| `public.events` | `public_event_read` | `SELECT` | `eventflow_app` | `visibility::text = 'PUBLIC'     AND status::text IN ('PUBLIS...` | `0015_public_discovery_rls` |
+| `public.event_categories` | `public_category_read` | `SELECT` | `eventflow_app` | `true...` | `0015_public_discovery_rls` |
+| `public.clubs` | `public_club_read` | `SELECT` | `eventflow_app` | `status::text = 'ACTIVE' AND deleted_at IS NULL...` | `0015_public_discovery_rls` |
+| `public.venues` | `public_venue_read` | `SELECT` | `eventflow_app` | `status::text = 'ACTIVE' AND deleted_at IS NULL...` | `0015_public_discovery_rls` |
+| `public.campuses` | `public_campus_read` | `SELECT` | `eventflow_app` | `deleted_at IS NULL...` | `0015_public_discovery_rls` |
+| `public.event_schedule_items` | `public_schedule_item_read` | `SELECT` | `eventflow_app` | `EXISTS (       SELECT 1 FROM public.events e       WHERE e.i...` | `0015_public_discovery_rls` |
+| `public.event_sessions` | `public_session_read` | `SELECT` | `eventflow_app` | `EXISTS (       SELECT 1 FROM public.events e       WHERE e.i...` | `0015_public_discovery_rls` |
+| `public.resource_inventory_movements` | `resource_inventory_movement_tenant` | `ALL` | `eventflow_app` | `EXISTS (       SELECT 1 FROM public.resources r       WHERE ...` | `0018_resource_inventory_tracking` |
+| `public.agent_memories` | `agent_memory_scope` | `ALL` | `eventflow_app` | `university_id = app.current_university_id()     AND (       ...` | `0003_memory_scope_rls` |
+| `public.task_assignments` | `task_assignment_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.tasks t     WHERE t.id = t...` | `0023_task_child_rls` |
+| `public.task_comments` | `task_comment_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.tasks t     WHERE t.id = t...` | `0023_task_child_rls` |
+| `public.task_checklists` | `task_checklist_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.tasks t     WHERE t.id = t...` | `0023_task_child_rls` |
+| `public.task_dependencies` | `task_dependency_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.tasks t     WHERE t.id = t...` | `0023_task_child_rls` |
+| `public.event_tag_assignments` | `event_tag_assignment_tenant` | `ALL` | `eventflow_app` | `EXISTS (       SELECT 1 FROM public.events e       JOIN publ...` | `0013_event_tag_assignment_rls` |
+| `public.%I` | `tenant_isolation` | `ALL` | `eventflow_app` | `university_id = app.current_university_id()) WITH CHECK (uni...` | `0002_tenant_rls` |
+| `public.universities` | `university_tenant_read` | `SELECT` | `eventflow_app` | `id = app.current_university_id()...` | `0002_tenant_rls` |
+| `public.university_memberships` | `membership_tenant_or_self_read` | `SELECT` | `eventflow_app` | `university_id = app.current_university_id() OR user_id = app...` | `0002_tenant_rls` |
+| `public.university_memberships` | `membership_tenant_update` | `UPDATE` | `eventflow_app` | `university_id = app.current_university_id())   WITH CHECK (u...` | `0002_tenant_rls` |
+| `public.university_memberships` | `membership_tenant_delete` | `DELETE` | `eventflow_app` | `university_id = app.current_university_id()...` | `0002_tenant_rls` |
+| `public.conversation_participants` | `conversation_participant_tenant` | `ALL` | `eventflow_app` | `EXISTS (SELECT 1 FROM public.conversations c WHERE c.id = co...` | `0002_tenant_rls` |
+| `public.messages` | `message_tenant` | `ALL` | `eventflow_app` | `EXISTS (SELECT 1 FROM public.conversations c WHERE c.id = co...` | `0002_tenant_rls` |
+| `public.message_attachments` | `message_attachment_tenant` | `ALL` | `eventflow_app` | `EXISTS (SELECT 1 FROM public.messages m JOIN public.conversa...` | `0002_tenant_rls` |
+| `public.agent_plans` | `agent_plan_tenant` | `ALL` | `eventflow_app` | `EXISTS (SELECT 1 FROM public.agent_runs r WHERE r.id = agent...` | `0002_tenant_rls` |
+| `public.agent_plan_steps` | `agent_plan_step_tenant` | `ALL` | `eventflow_app` | `EXISTS (SELECT 1 FROM public.agent_plans p JOIN public.agent...` | `0002_tenant_rls` |
+| `public.memory_sources` | `memory_source_tenant` | `ALL` | `eventflow_app` | `EXISTS (SELECT 1 FROM public.agent_memories m WHERE m.id = a...` | `0002_tenant_rls` |
+| `public.file_access_grants` | `file_access_grant_tenant` | `ALL` | `eventflow_app` | `EXISTS (SELECT 1 FROM public.files f WHERE f.id = file_id AN...` | `0002_tenant_rls` |
+| `public.membership_roles` | `membership_role_tenant` | `ALL` | `eventflow_app` | `EXISTS (SELECT 1 FROM public.university_memberships m WHERE ...` | `0002_tenant_rls` |
+| `public.role_permissions` | `role_permission_tenant` | `ALL` | `eventflow_app` | `EXISTS (SELECT 1 FROM public.roles r WHERE r.id = role_id AN...` | `0002_tenant_rls` |
+| `public.user_profiles` | `user_profile_private` | `ALL` | `eventflow_app` | `user_id = app.current_user_id()) WITH CHECK (user_id = app.c...` | `0002_tenant_rls` |
+| `public.notifications` | `notification_private` | `ALL` | `eventflow_app` | `user_id = app.current_user_id()) WITH CHECK (user_id = app.c...` | `0002_tenant_rls` |
+| `public.notification_preferences` | `notification_preference_private` | `ALL` | `eventflow_app` | `user_id = app.current_user_id()) WITH CHECK (user_id = app.c...` | `0002_tenant_rls` |
+| `public.idempotency_keys` | `idempotency_key_private` | `ALL` | `eventflow_app` | `user_id = app.current_user_id()) WITH CHECK (user_id = app.c...` | `0002_tenant_rls` |
+| `public.%I` | `deny_unclassified_tenant_access` | `ALL` | `eventflow_app` | `false) WITH CHECK (false)', protected_table...` | `0002_tenant_rls` |
+| `public.tickets` | `ticket_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.registrations r     WHERE ...` | `0020_ticket_and_waitlist_enhancements` |
+| `public.rubric_criteria` | `rubric_criteria_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.judging_rubrics r     WHER...` | `0028_judging_child_rls` |
+| `public.submission_files` | `submission_files_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.submissions s     WHERE s....` | `0028_judging_child_rls` |
+| `public.scores` | `scores_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.submissions s     WHERE s....` | `0028_judging_child_rls` |
+| `public.score_items` | `score_items_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.scores sc     JOIN public....` | `0028_judging_child_rls` |
+| `public.agent_runs` | `worker_job_discovery` | `SELECT` | `eventflow_worker` | `true...` | `0007_worker_discovery_role` |
+| `public.agent_confirmations` | `worker_job_discovery` | `SELECT` | `eventflow_worker` | `true...` | `0007_worker_discovery_role` |
+| `public.expense_receipts` | `expense_receipt_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.expenses e     WHERE e.id ...` | `0025_expense_and_receipt_rls` |
+| `public.registration_questions` | `registration_question_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.registration_forms f     W...` | `0019_registration_child_rls` |
+| `public.registration_options` | `registration_option_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.registration_questions q  ...` | `0019_registration_child_rls` |
+| `public.registration_answers` | `registration_answer_owner_read` | `SELECT` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.registrations r     WHERE ...` | `0019_registration_child_rls` |
+| `public.registration_group_members` | `registration_group_member_owner` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.registration_groups g     ...` | `0019_registration_child_rls` |
+| `public.proposal_versions` | `proposal_version_tenant` | `ALL` | `eventflow_app` | `EXISTS (       SELECT 1 FROM public.event_proposals p       ...` | `0014_proposal_child_tables_rls` |
+| `public.proposal_comments` | `proposal_comment_tenant` | `ALL` | `eventflow_app` | `EXISTS (       SELECT 1 FROM public.event_proposals p       ...` | `0014_proposal_child_tables_rls` |
+| `public.budget_items` | `budget_item_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.budgets b     WHERE b.id =...` | `0024_budget_child_rls` |
+| `public.budget_revisions` | `budget_revision_tenant` | `ALL` | `eventflow_app` | `EXISTS (     SELECT 1 FROM public.budgets b     WHERE b.id =...` | `0024_budget_child_rls` |
+| `public.agent_memories` | `agent_memory_scope` | `ALL` | `eventflow_app` | `university_id = app.current_university_id()     AND (       ...` | `0005_active_membership_memory_rls` |
