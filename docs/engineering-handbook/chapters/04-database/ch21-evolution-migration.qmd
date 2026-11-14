@@ -1,0 +1,16 @@
+# Chapter 21: Database Evolution and Migration
+
+## 21.1 Migration History & Sequencing
+EventFlow V3 maintains 30 sequential SQL migrations in `packages/db/prisma/migrations/`:
+
+| Migration | Focus Area | Security & Architecture Milestones |
+| :--- | :--- | :--- |
+| `0001_init` | Core Models | Initial schema creation across 14 modules. |
+| `0002_tenant_rls` | Multi-Tenancy | Initial RLS policies on university, campus, department tables. |
+| `0006_restricted_auth_bootstrap` | Identity | Hardened unauthenticated auth bootstrap privileges. |
+| `0012_organization_role_security` | RBAC | Role permission joins and membership role scopes. |
+| `0017_venue_booking_concurrency_exclusion` | Logistics | PostgreSQL exclusion constraints preventing venue overlapping. |
+| `0020_ticket_and_waitlist_enhancements` | Ticketing | Ticket QR hash codes and FIFO waitlist positions. |
+| `0024_budget_child_rls` | Finance | RLS isolation on budget items and budget revisions. |
+| `0025_expense_and_receipt_rls` | Expenses | RLS policies on expense requests, receipts, and ledger debits. |
+| `0030_post_event_reports_settlement_and_security_hardening` | Settlement | Final institutional settlement model and security hardening. |
