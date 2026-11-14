@@ -1,0 +1,14 @@
+# Chapter 36: Security Architecture
+
+## 36.1 Trust Boundaries & Defense in Depth
+EventFlow V3 enforces security across four discrete isolation tiers:
+
+![Trust Boundaries Architecture](../../diagrams/security/sec_trust_boundaries.svg)
+
+### OWASP ASVS Alignment
+The security architecture maps directly to **OWASP Application Security Verification Standard (ASVS 4.0) Level 2**:
+1. **V2 Authentication:** Password hashing using bcrypt with work factor 12; session tokens hashed with SHA-256 in `user_sessions`.
+2. **V3 Session Management:** HTTP-only, Secure, SameSite=Lax signed session cookies; server-side session revocation.
+3. **V4 Access Control:** Multi-tier RBAC enforced at controller entry; PostgreSQL Row-Level Security (`RLS`) kernel filtering.
+4. **V5 Validation & Encoding:** 100% of mutation inputs validated by Zod schemas before touching service layers.
+5. **V8 Cryptography:** AES-256 for sensitive config; HMAC-SHA256 for QR verification tokens.
