@@ -1,0 +1,35 @@
+# Chapter 20: Transactions and Data Consistency
+
+## 20.1 Concurrency Hotspots
+Campus event management experiences extreme concurrency during two specific operational phases:
+1. **The Registration Rush:** 1,000+ students attempting to register for 100 auditorium seats simultaneously within 60 seconds of registration opening.
+2. **Financial Settlement Seal:** Simultaneous ledger debit entries colliding with final settlement reconciliation.
+
+## 20.2 Registration Capacity Enforcement
+To prevent overselling event seats, EventFlow uses pessimistic row locking:
+```typescript
+// Verified in apps/api/src/modules/08-registration/registration.service.ts
+await prisma.$transaction(async (tx) => {
+  // 1. Acquire exclusive row lock on the target event
+  const [event] = await tx.$queryRaw<Array<{ id: string; max_capacity: number | null }>>`
+    SELECT id, max_capacity FROM public.events
+    WHERE id = ${eventId}::uuid AND university_id = ${universityId}::uuid
+    FOR UPDATE
+  `;
+
+  // 2. Count existing confirmed registrations under lock
+  const currentCount = await tx.registration.count({
+    where: { eventId, status: "CONFIRMED" }
+  });
+
+  // 3. Enforce capacity boundary
+  if (event.max_capacity !== null && currentCount >= event.max_capacity) {
+    // Route to waitlist FIFO queue
+    return tx.waitlistEntry.create({ ... });
+  }
+
+  // 4. Create confirmed registration & ticket
+  return tx.registration.create({ ... });
+});
+```
+This guarantees zero overselling regardless of concurrent request volume.
