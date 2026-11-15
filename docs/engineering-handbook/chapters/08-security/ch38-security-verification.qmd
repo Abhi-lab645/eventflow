@@ -1,0 +1,7 @@
+# Chapter 38: Security Verification
+
+## 38.1 Automated Security & RLS Test Suites
+Security controls are verified by automated test suites executed on every git commit:
+- `apps/api/test/modules/auth.service.test.ts`: Verifies credential verification, brute-force lockout, and session revocation.
+- `apps/api/test/modules/post-event-reports.service.test.ts`: Validates that `organizerPrincipal` is rejected with 403 when attempting financial settlement.
+- `apps/api/test/modules/post-event-reports.concurrency.test.ts`: Confirms race-free row-locking during settlement reconciliation.
