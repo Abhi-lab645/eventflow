@@ -1,0 +1,15 @@
+# Chapter 37: Threat Modeling and Risk Assessment
+
+## 37.1 STRIDE Threat Analysis
+Every architectural boundary has been audited using the **STRIDE** methodology:
+
+![STRIDE Threat Model & Mitigations](../../diagrams/security/sec_threat_model_stride.svg)
+
+| Threat ID | Threat Class | Threat Scenario | Implemented Control | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **THR-01** | **Spoofing** | Attacker crafts synthetic session cookie to impersonate a Dean. | Signed cookies verified against `user_sessions.session_token_hash`. | **VERIFIED** |
+| **THR-02** | **Tampering** | Student tampers with QR ticket payload to enter sold-out event. | QR pass embeds cryptographically signed verification token verified against DB. | **VERIFIED** |
+| **THR-03** | **Repudiation** | Finance officer denies authorizing ₹50,000 disbursement. | Immutable `audit_logs` record capturing user, IP, timestamp, and old/new values. | **VERIFIED** |
+| **THR-04** | **Information Disclosure** | University A requests event report belonging to University B. | PostgreSQL RLS filters rows by `app.current_university_id`. | **VERIFIED** |
+| **THR-05** | **Denial of Service** | Bot script exhausts ticket capacity in sub-second burst. | Rate limiting + transactional row-level locks on `public.events`. | **VERIFIED** |
+| **THR-06** | **Elevation of Privilege** | Student organizer calls `/settlement/finalize` endpoint. | Strict RBAC check rejecting non-finance roles with 403 `UnauthorizedPostEventActionError`. | **VERIFIED** |
