@@ -1,0 +1,29 @@
+# Chapter 29: Frontend-to-Backend Data Flow
+
+## 29.1 Transactional Data Lifecycle
+Data travels from client form inputs to PostgreSQL persistence through strict validation boundaries:
+
+```
+[User Interaction]
+       |
+       v
+[Client Component Validation] ---------> Pre-validates types & required fields
+       |
+       v
+[Next.js Fetch Wrapper] ---------------> Automatically attaches credentials: 'include'
+       |                                 Injects 'x-correlation-id'
+       v
+[Express API Controller] --------------> Validates shared Zod DTO (@eventflow/shared)
+       |
+       v
+[Domain Service + withTenantContext] --> Enforces RLS & row locks (SELECT FOR UPDATE)
+       |
+       v
+[PostgreSQL Database] -----------------> Atomically commits transaction
+       |
+       v
+[Authoritative Response] --------------> Returns 200/201 JSON DTO to UI
+       |
+       v
+[UI State Transition] -----------------> Renders durable success card (zero fake states)
+```

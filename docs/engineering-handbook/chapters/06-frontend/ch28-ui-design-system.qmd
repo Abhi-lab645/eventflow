@@ -1,0 +1,27 @@
+# Chapter 28: User Interface and Design System
+
+## 28.1 EventFlow Soft Modern Workspace Specification
+As codified in `DESIGN.md` and `apps/web/src/styles/eventflow-v3-tokens.css`, EventFlow enforces a strict, publication-grade design system:
+
+| Token Name | Hex Code | Purpose / Application |
+| :--- | :--- | :--- |
+| `--color-surface-canvas` | `#F6F8F9` | Neutral background canvas |
+| `--color-surface-card` | `#FFFFFF` | Primary card and workspace surface |
+| `--color-brand-primary` | `#176B63` | Deep Teal primary brand controls and active buttons |
+| `--color-brand-hover` | `#12574F` | Hover state for primary interactive elements |
+| `--color-nav-selected-bg` | `#DCEEE5` | Soft Sage active navigation chip background |
+| `--color-nav-selected-text`| `#245C4B` | High-contrast selected navigation typography |
+| `--color-text-primary` | `#202A35` | Charcoal high-legibility primary text |
+| `--color-text-muted` | `#627080` | Muted secondary metadata text |
+| `--color-accent-coral` | `#E05828` | Sunset Coral for Governance & Approval badges |
+| `--color-accent-plum` | `#71357B` | Royal Plum for Event Management highlights |
+| `--color-accent-periwinkle`| `#4C52A3` | Periwinkle for Team & Task Kanban tags |
+
+## 28.2 Permanent Light-Only Architecture
+Dark mode toggles and theme listeners are explicitly removed. The stylesheet enforces:
+```css
+:root {
+  color-scheme: light;
+}
+```
+This guarantees predictable contrast ratios (WCAG 2.2 AA $\ge 4.5:1$) across all presentation devices.

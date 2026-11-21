@@ -1,0 +1,25 @@
+# Chapter 27: Frontend Architecture
+
+## 27.1 Next.js 15 App Router Structure
+The frontend web application (`apps/web/`) is built on **Next.js 15.5.29** utilizing the App Router architecture. It comprises **107 route files** and **118 reusable React components**:
+
+![C4 Level 3: Web Components Architecture](../../diagrams/c4/c4_level3_web_components.svg)
+
+### Routing Structure Highlights
+- `/dashboard`: Institutional and role-personalized landing hub.
+- `/events`: Public and internal event catalog with multi-facet category filters.
+- `/events/[eventId]`: Master event workspace featuring sub-navigation tabs:
+  - `/overview`: High-level event briefing and metrics.
+  - `/schedule`: Chronological agenda and session timelines.
+  - `/sessions`: Speaker rosters and track allocations.
+  - `/proposal`: Versioned proposal submission and review status.
+  - `/teams`: Volunteer assignments and role delegations.
+  - `/tasks`: Interactive Kanban board with drag-and-drop mechanics.
+  - `/budget`: Category budget tables and allocation adjustments.
+  - `/expenses`: Verified expense records and receipt inspection.
+  - `/live`: Command center for checklists and incident management.
+  - `/judging`: Rubric scoring, submissions, and live leaderboards.
+  - `/reports`: Post-event executive report builder and PDF export.
+  - `/finance/reconciliation`: Institutional ledger settlement and seal.
+- `/my-tickets`: Personal QR passes with downloadable mobile pass cards.
+- `/verify/:token`: Public cryptographic certificate verification route.
