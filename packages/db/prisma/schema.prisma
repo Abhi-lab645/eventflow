@@ -56,11 +56,43 @@ enum InvitationStatus {
   REVOKED
 }
 
+enum RoleAccessStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  WITHDRAWN
+}
+
 enum VerificationPurpose {
   EMAIL_VERIFY
   LOGIN_OTP
   PASSWORD_RESET
   CHANNEL_LINK
+}
+
+enum InstitutionApplicationStatus {
+  SUBMITTED
+  NEEDS_INFORMATION
+  VERIFIED
+  REJECTED
+  PROVISIONED
+}
+
+enum AuthProvider {
+  GOOGLE
+}
+
+enum OAuthTransactionPurpose {
+  LOGIN
+  SIGNUP
+  LINK
+}
+
+enum OAuthTransactionStatus {
+  PENDING
+  CONSUMED
+  LINK_REQUIRED
+  EXPIRED
 }
 
 model University {
@@ -86,6 +118,9 @@ model University {
   calendarEvents    AcademicCalendarEvent[]
   memberships       UniversityMembership[]
   invitations       UserInvitation[]
+  roleAccessRequests RoleAccessRequest[]
+  originatingApplication InstitutionApplication? @relation("ProvisionedInstitution")
+  publicProfile InstitutionPublicProfile?
 
   // Module 02 relations
   roles      Role[]
@@ -304,17 +339,25 @@ model User {
   fullName      String        @map("full_name") @db.VarChar(255)
   avatarUrl     String?       @map("avatar_url") @db.Text
   accountStatus AccountStatus @default(ACTIVE) @map("account_status")
+  emailVerifiedAt DateTime? @map("email_verified_at")
   isSuperadmin  Boolean       @default(false) @map("is_superadmin")
   lastLoginAt   DateTime?     @map("last_login_at")
   createdAt     DateTime      @default(now()) @map("created_at")
   updatedAt     DateTime      @updatedAt @map("updated_at")
   deletedAt     DateTime?     @map("deleted_at")
 
-  profile            UserProfile?
-  sessions           UserSession[]
-  verificationTokens VerificationToken[]
-  channelIdentities  ChannelIdentity[]
-  memberships        UniversityMembership[]
+  profile                UserProfile?
+  sessions               UserSession[]
+  verificationTokens     VerificationToken[]
+  externalAuthIdentities ExternalAuthIdentity[]
+  oauthTransactions      OAuthTransaction[]
+  channelIdentities      ChannelIdentity[]
+  memberships            UniversityMembership[]
+  roleAccessRequests     RoleAccessRequest[]
+  institutionApplications InstitutionApplication[] @relation("InstitutionApplicant")
+  institutionReviews InstitutionApplication[] @relation("InstitutionReviewer")
+  institutionReviewEntries InstitutionApplicationReview[]
+  institutionApplicationDraft InstitutionApplicationDraft?
 
   // Module 08 relations
   registrations   Registration[]
@@ -381,6 +424,57 @@ model VerificationToken {
   @@map("verification_tokens")
 }
 
+model ExternalAuthIdentity {
+  id              String       @id @default(uuid()) @db.Uuid
+  userId          String       @map("user_id") @db.Uuid
+  provider        AuthProvider
+  providerSubject String       @map("provider_subject") @db.VarChar(255)
+  providerEmail   String?      @map("provider_email") @db.VarChar(255)
+  hostedDomain    String?      @map("hosted_domain") @db.VarChar(255)
+  emailVerified   Boolean      @default(false) @map("email_verified")
+  linkedAt        DateTime     @default(now()) @map("linked_at")
+  lastUsedAt      DateTime?    @map("last_used_at")
+  createdAt       DateTime     @default(now()) @map("created_at")
+  updatedAt       DateTime     @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerSubject])
+  @@unique([userId, provider])
+  @@index([userId])
+  @@index([providerEmail])
+  @@map("external_auth_identities")
+}
+
+model OAuthTransaction {
+  id                   String                  @id @default(uuid()) @db.Uuid
+  provider             AuthProvider
+  purpose              OAuthTransactionPurpose @default(LOGIN)
+  status               OAuthTransactionStatus  @default(PENDING)
+  stateHash            String                  @unique @map("state_hash") @db.VarChar(128)
+  nonce                String                  @db.VarChar(128)
+  codeVerifier         String                  @map("code_verifier") @db.VarChar(255)
+  browserBindingHash   String?                 @map("browser_binding_hash") @db.VarChar(128)
+  returnTo             String                  @default("/dashboard") @map("return_to") @db.VarChar(500)
+  initiatingUserId     String?                 @map("initiating_user_id") @db.Uuid
+  pendingSubject       String?                 @map("pending_subject") @db.VarChar(255)
+  pendingEmail         String?                 @map("pending_email") @db.VarChar(255)
+  pendingHostedDomain  String?                 @map("pending_hosted_domain") @db.VarChar(255)
+  pendingFullName      String?                 @map("pending_full_name") @db.VarChar(255)
+  pendingAvatarUrl     String?                 @map("pending_avatar_url") @db.Text
+  pendingEmailVerified Boolean                 @default(false) @map("pending_email_verified")
+  linkChallengeHash    String?                 @unique @map("link_challenge_hash") @db.VarChar(128)
+  expiresAt            DateTime                @map("expires_at")
+  consumedAt           DateTime?               @map("consumed_at")
+  createdAt            DateTime                @default(now()) @map("created_at")
+
+  initiatingUser User? @relation(fields: [initiatingUserId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+  @@index([initiatingUserId])
+  @@map("oauth_transactions")
+}
+
 model UniversityMembership {
   id               String           @id @default(uuid()) @db.Uuid
   universityId     String           @map("university_id") @db.Uuid
@@ -389,6 +483,7 @@ model UniversityMembership {
   departmentId     String?          @map("department_id") @db.Uuid
   membershipNumber String?          @map("membership_number") @db.VarChar(100)
   membershipStatus MembershipStatus @default(ACTIVE) @map("membership_status")
+  isExternalParticipant Boolean     @default(false) @map("is_external_participant")
   joinedAt         DateTime         @default(now()) @map("joined_at")
   leftAt           DateTime?        @map("left_at")
   createdAt        DateTime         @default(now()) @map("created_at")
@@ -399,6 +494,7 @@ model UniversityMembership {
   campus         Campus?          @relation(fields: [universityId, campusId], references: [universityId, id], onDelete: SetNull)
   department     Department?      @relation(fields: [universityId, departmentId], references: [universityId, id], onDelete: SetNull)
   invitations    UserInvitation[] @relation("InvitedByMembership")
+  roleAccessReviews RoleAccessRequest[] @relation("RoleAccessReviewer")
   activeSessions UserSession[]    @relation("SessionActiveMembership")
 
   // Module 02 relations
@@ -507,6 +603,113 @@ model UserInvitation {
   @@index([universityId])
   @@index([email])
   @@map("user_invitations")
+}
+
+model RoleAccessRequest {
+  id                     String           @id @default(uuid()) @db.Uuid
+  universityId           String           @map("university_id") @db.Uuid
+  userId                 String           @map("user_id") @db.Uuid
+  roleCode               String           @map("role_code") @db.VarChar(50)
+  status                 RoleAccessStatus @default(PENDING)
+  requestNote            String?          @map("request_note") @db.VarChar(1000)
+  reviewNote             String?          @map("review_note") @db.VarChar(1000)
+  reviewedByMembershipId String?          @map("reviewed_by_membership_id") @db.Uuid
+  reviewedAt             DateTime?        @map("reviewed_at")
+  createdAt              DateTime         @default(now()) @map("created_at")
+  updatedAt              DateTime         @updatedAt @map("updated_at")
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reviewer UniversityMembership? @relation("RoleAccessReviewer", fields: [universityId, reviewedByMembershipId], references: [universityId, id], onDelete: SetNull)
+
+  @@index([universityId, status, createdAt])
+  @@index([userId, createdAt])
+  @@map("role_access_requests")
+}
+
+model InstitutionApplication {
+  id                 String @id @default(uuid()) @db.Uuid
+  applicantId        String @map("applicant_id") @db.Uuid
+  reservedUniversityId String @unique @map("reserved_university_id") @db.Uuid
+  officialName       String @map("official_name") @db.VarChar(255)
+  normalizedName     String @map("normalized_name") @db.VarChar(255)
+  slug               String @db.VarChar(100)
+  website            String @db.VarChar(255)
+  contactEmail       String @map("contact_email") @db.VarChar(255)
+  claimedDomain      String @map("claimed_domain") @db.VarChar(255)
+  domainChallenge    String @unique @map("domain_challenge") @db.VarChar(64)
+  country            String @db.VarChar(100)
+  region             String? @db.VarChar(100)
+  city               String? @db.VarChar(100)
+  address            String? @db.Text
+  timezone           String @default("Asia/Kolkata") @db.VarChar(50)
+  applicantTitle     String @map("applicant_title") @db.VarChar(150)
+  authorityExplanation String @map("authority_explanation") @db.Text
+  status             InstitutionApplicationStatus @default(SUBMITTED)
+  reviewNote         String? @map("review_note") @db.Text
+  reviewerId         String? @map("reviewer_id") @db.Uuid
+  domainVerifiedAt   DateTime? @map("domain_verified_at")
+  authorityVerifiedAt DateTime? @map("authority_verified_at")
+  reviewedAt         DateTime? @map("reviewed_at")
+  provisionedUniversityId String? @unique @map("provisioned_university_id") @db.Uuid
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  applicant User @relation("InstitutionApplicant", fields: [applicantId], references: [id])
+  reviewer User? @relation("InstitutionReviewer", fields: [reviewerId], references: [id])
+  university University? @relation("ProvisionedInstitution", fields: [provisionedUniversityId], references: [id])
+  reviews InstitutionApplicationReview[]
+
+  @@index([applicantId, createdAt])
+  @@index([status, createdAt])
+  @@map("institution_applications")
+}
+
+model InstitutionApplicationReview {
+  id String @id @default(uuid()) @db.Uuid
+  applicationId String @map("application_id") @db.Uuid
+  reviewerId String @map("reviewer_id") @db.Uuid
+  decision String @db.VarChar(30)
+  note String @db.Text
+  domainVerified Boolean @map("domain_verified")
+  authorityVerified Boolean @map("authority_verified")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  application InstitutionApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  reviewer User @relation(fields: [reviewerId], references: [id])
+
+  @@index([applicationId, createdAt])
+  @@map("institution_application_reviews")
+}
+
+model InstitutionApplicationDraft {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @unique @map("user_id") @db.Uuid
+  content Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("institution_application_drafts")
+}
+
+model InstitutionPublicProfile {
+  id String @id @default(uuid()) @db.Uuid
+  universityId String @unique @map("university_id") @db.Uuid
+  displayName String @map("display_name") @db.VarChar(255)
+  description String? @db.Text
+  website String? @db.VarChar(255)
+  logoUrl String? @map("logo_url") @db.Text
+  bannerUrl String? @map("banner_url") @db.Text
+  publicAddress String? @map("public_address") @db.Text
+  publishedAt DateTime? @map("published_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  university University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@map("institution_public_profiles")
 }
 
 model UserProfile {

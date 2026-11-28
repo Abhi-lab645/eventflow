@@ -4,6 +4,8 @@ import React from "react";
 import Link from "next/link";
 import { Calendar, MapPin, Users, ArrowRight } from "lucide-react";
 import { StatusBadge, type EventStatusType } from "./StatusBadge";
+import { useOptionalAuth } from "../../contexts/AuthContext";
+import { canManageEventCard } from "../../lib/auth/capabilities";
 import { cn } from "../../lib/utils";
 
 export interface EventCardData {
@@ -25,10 +27,16 @@ export interface EventCardData {
 
 interface EventCardProps {
   event: EventCardData;
+  canManage?: boolean;
   className?: string;
 }
 
-export function EventCard({ event, className }: EventCardProps) {
+export function EventCard({ event, canManage, className }: EventCardProps) {
+  const auth = useOptionalAuth();
+  const isManageable =
+    typeof canManage === "boolean"
+      ? canManage
+      : canManageEventCard(event, auth?.principal ?? null);
   const startDate = new Date(event.startTime);
   const formattedDate = startDate.toLocaleDateString("en-US", {
     month: "short",
@@ -71,24 +79,24 @@ export function EventCard({ event, className }: EventCardProps) {
   return (
     <div
       className={cn(
-        "group bg-ef-surface border border-ef-border rounded-[18px] overflow-hidden flex flex-col justify-between shadow-[0_2px_8px_rgba(32,42,53,0.04)] hover:shadow-[0_8px_24px_rgba(32,42,53,0.08)] transition-all duration-200",
+        "group bg-ef-surface border border-ef-border rounded-[18px] overflow-hidden flex flex-col justify-between shadow-[0_1px_3px_rgba(32,42,53,0.04)] hover:border-ef-controlBorder hover:shadow-[0_6px_20px_rgba(32,42,53,0.07)] transition-[border-color,box-shadow] duration-150",
         className,
       )}
     >
       {/* 16:10 Banner Container */}
-      <div className="relative aspect-[16/10] w-full bg-ef-surfaceSecondary overflow-hidden">
+      <div className="relative aspect-[16/10] w-full bg-ef-surfaceSecondary overflow-hidden border-b border-ef-border/60">
         {bannerSrc ? (
           <img
             src={bannerSrc}
             alt={event.title}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            className="w-full h-full object-cover"
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-ef-surfaceSecondary">
             <div className="w-10 h-10 rounded-full bg-ef-border flex items-center justify-center mb-2">
               <Calendar className="w-5 h-5 text-ef-textMuted" />
             </div>
-            <span className="text-ef-textMuted text-xs font-semibold tracking-wide uppercase">
+            <span className="text-ef-textMuted text-xs font-medium">
               {event.category?.name || "Campus Event"}
             </span>
           </div>
@@ -99,7 +107,7 @@ export function EventCard({ event, className }: EventCardProps) {
           <div className="absolute top-3 left-3">
             <span
               className={cn(
-                "px-2.5 py-1 rounded-full text-[11px] font-semibold backdrop-blur-md shadow-xs border border-white/20",
+                "px-2.5 py-1 rounded-full text-[11px] font-medium shadow-xs border border-white/40",
                 categoryPillClass,
               )}
             >
@@ -115,14 +123,14 @@ export function EventCard({ event, className }: EventCardProps) {
           <div className="flex items-center justify-between gap-2">
             <StatusBadge status={event.status} size="sm" />
             {event.maxCapacity && (
-              <span className="text-[11px] text-ef-textMuted flex items-center gap-1 font-medium">
+              <span className="text-[11px] text-ef-textMuted flex items-center gap-1 font-medium tabular-nums">
                 <Users className="w-3 h-3" />
                 {event.maxCapacity} attendees capacity
               </span>
             )}
           </div>
 
-          <h3 className="font-display font-bold text-base sm:text-lg text-ef-text leading-snug line-clamp-2 group-hover:text-ef-teal transition-colors">
+          <h3 className="font-display font-semibold text-base text-ef-text leading-snug line-clamp-2 group-hover:text-ef-teal transition-colors">
             {event.title}
           </h3>
 
@@ -135,7 +143,7 @@ export function EventCard({ event, className }: EventCardProps) {
 
         {/* Footer Meta & Action */}
         <div className="pt-3 border-t border-ef-border/60 space-y-2">
-          <div className="flex items-center gap-2 text-xs text-ef-textMuted">
+          <div className="flex items-center gap-2 text-xs text-ef-textMuted tabular-nums">
             <Calendar className="w-3.5 h-3.5 text-ef-teal shrink-0" />
             <span>
               {formattedDate} • {formattedTime}
@@ -152,7 +160,7 @@ export function EventCard({ event, className }: EventCardProps) {
               href={`/events/${event.id}`}
               className="inline-flex items-center gap-1 font-semibold text-ef-teal hover:underline shrink-0"
             >
-              <span>Manage Event</span>
+              <span>{isManageable ? "Manage Event" : "View Event"}</span>
               <ArrowRight className="w-3 h-3" />
             </Link>
           </div>

@@ -22,6 +22,7 @@ import {
 import { useAuth } from "../../../../contexts/AuthContext";
 import { eventsClient, type EventDetailItem } from "../../../../lib/events/client";
 import { liveOpsClient } from "../../../../lib/live-ops/client";
+import { AppShell } from "../../../../components/layout/AppShell";
 import { EventWorkspaceHeader } from "../../../../components/events/EventWorkspaceHeader";
 import {
   IncidentSeverity,
@@ -219,8 +220,8 @@ export default function EventIncidentsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F8F9] text-[#202A35]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <AppShell title={event ? `Incidents: ${event.title}` : "Operational Incidents"}>
+      <div className="max-w-7xl mx-auto space-y-6 pb-8">
         {/* Workspace Navigation Header */}
         {event && (
           <EventWorkspaceHeader
@@ -589,6 +590,6 @@ export default function EventIncidentsPage() {
           </div>
         )}
       </div>
-    </div>
+    </AppShell>
   );
 }

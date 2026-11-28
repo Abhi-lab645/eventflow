@@ -1,0 +1,27 @@
+digraph dep_04 {
+  rankdir=TB; nodesep=0.35; ranksep=0.5;
+  labelloc="t"; label=<<b>Figure 26.3 — Physical Artifact &amp; Runtime AI Exclusion Boundary</b><br/><font point-size="9" color="#64748B">Multi-Layer Isolation: Repo Preservation vs Non-AI Bundle vs Middleware &amp; 404 Stubs</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  subgraph cluster_repo {
+    label="Source Git Repository (Abhi-lab645/eventflow main)"; color="#475569"; bgcolor="#FAFAFA";
+    R_N [label="Non-AI Application Code
+server.non-ai.ts, non-ai-server.ts", fillcolor="#E7F1EA", color="#176B63"];
+    R_AI [label="Preserved Frozen AI Code
+agent-runtime.ts, modules/13-agent, /chat", fillcolor="#F0EEF5", color="#6B5B95", style="rounded,filled,dashed"];
+  }
+  Build [label="Deploy Snapshot &amp; esbuild Gate
+(deploy repo excludes ~102 AI files +
+build-non-ai.mjs fails if any AI import leaks)", fillcolor="#F8E7E7", color="#B91C1C"];
+  Art [label="Production Docker Artifact
+dist/server.non-ai.mjs (132 files)
+0 LLM Adapters | 0 AgentRuntime", fillcolor="#E7F1EA", color="#176B63"];
+  Run [label="Hosted Cloud Runtime
+API: 404 AI_SUBSYSTEM_DISABLED
+Web middleware.ts: /chat -&gt; 307 /dashboard", fillcolor="#E8EEF6", color="#315A91"];
+
+  R_N -> Build -> Art -> Run;
+  R_AI -> Build [label="blocked / stripped", style="dashed", color="#B91C1C"];
+}

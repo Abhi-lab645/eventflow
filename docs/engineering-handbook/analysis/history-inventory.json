@@ -1,0 +1,365 @@
+{
+  "commitCount": 60,
+  "commits": [
+    {
+      "sha": "0b1518c963f6128a1a46c1dfb2192c59764889e7",
+      "shortSha": "0b1518c",
+      "date": "2026-11-28",
+      "subject": "fix(web): inline process.env.NEXT_PUBLIC_AI_ENABLED statically to prevent SSR hydration mismatch"
+    },
+    {
+      "sha": "038f755f5612fcc32ce71d22f588247904fee194",
+      "shortSha": "038f755",
+      "date": "2026-11-28",
+      "subject": "docs(deploy): record live Neon, GitHub deploy, and Vercel URLs"
+    },
+    {
+      "sha": "56fd868f48d3a98a02fe47faaa6886806d18049f",
+      "shortSha": "56fd868",
+      "date": "2026-11-28",
+      "subject": "chore(gitignore): ignore .vercel local link metadata"
+    },
+    {
+      "sha": "bb81f52da56bc223069313965ddd3299f2261f53",
+      "shortSha": "bb81f52",
+      "date": "2026-11-28",
+      "subject": "chore(deploy): exclude demo personas from prod bundle and document Neon pre-migration role"
+    },
+    {
+      "sha": "d8f8cc2f8897c488ce7a24fac76630dd5a806bf0",
+      "shortSha": "d8f8cc2",
+      "date": "2026-11-28",
+      "subject": "chore(deploy): harden production demo gate and document release blockers"
+    },
+    {
+      "sha": "be4cdb8465d4185353f82da61bcb8b6c280cd909",
+      "shortSha": "be4cdb8",
+      "date": "2026-11-28",
+      "subject": "chore(deploy): add EventFlow V3 non-AI cloud deployment configs and stabilization"
+    },
+    {
+      "sha": "25c9c6906a73f81318efaab354170f920bc9cd44",
+      "shortSha": "25c9c69",
+      "date": "2026-11-27",
+      "subject": "test(v3): validate complete university event lifecycle and resolve integration defects"
+    },
+    {
+      "sha": "f0bdd3e1caae44a75f91bd0f87b312b9452c24ab",
+      "shortSha": "f0bdd3e",
+      "date": "2026-11-26",
+      "subject": "feat(auth): implement secure Google OAuth2 OIDC sign-in for EventFlow"
+    },
+    {
+      "sha": "f0466381c0ea783c88f06496891d53453469d537",
+      "shortSha": "f046638",
+      "date": "2026-11-19",
+      "subject": "chore(v3): full-platform integration audit and production hardening (Prompt 86)"
+    },
+    {
+      "sha": "1e51e66a14582ce41e88371fabddeeea018d18f9",
+      "shortSha": "1e51e66",
+      "date": "2026-11-19",
+      "subject": "feat(v3): implement post-event reports, analytics and settlement (Prompt 85)"
+    },
+    {
+      "sha": "026e7d1e47965f8857867141c4fd817e63e5ae48",
+      "shortSha": "026e7d1",
+      "date": "2026-11-19",
+      "subject": "feat(v3): implement verifiable digital certificates, templates and participant feedback (Prompt 84)"
+    },
+    {
+      "sha": "f2d8c941c4001a9bba1da164ec503b4c17a62905",
+      "shortSha": "f2d8c94",
+      "date": "2026-11-18",
+      "subject": "feat(v3): implement competition submissions judging and results (Prompt 83)"
+    },
+    {
+      "sha": "a9a2bf6db2f1694597d8edfdb68cf48a90e4f021",
+      "shortSha": "a9a2bf6",
+      "date": "2026-11-18",
+      "subject": "feat(v3): implement event readiness incidents and live operations (Prompt 82)"
+    },
+    {
+      "sha": "81a243adbb2dc4848c7703e2eb2fc2e4814f7f0f",
+      "shortSha": "81a243a",
+      "date": "2026-11-18",
+      "subject": "feat(v3): implement campus announcements and in-app notifications (Prompt 81)"
+    },
+    {
+      "sha": "e6b019c085c50392288ae13d956ce528fe55621b",
+      "shortSha": "e6b019c",
+      "date": "2026-11-18",
+      "subject": "docs(v3): update codebase context and database access inventory for Prompt 80"
+    },
+    {
+      "sha": "fae8901514502c5f3e66add36d101b68cc123d74",
+      "shortSha": "fae8901",
+      "date": "2026-11-18",
+      "subject": "feat(v3): implement expense requests, institutional approvals, receipts and financial ledger (Prompt 80)"
+    },
+    {
+      "sha": "7e554adef2a06cbb51e4850cd48b698c5881bca9",
+      "shortSha": "7e554ad",
+      "date": "2026-11-18",
+      "subject": "feat(v3): implement event budgets, category allocations, budget revisions & institutional approvals (Prompt 79)"
+    },
+    {
+      "sha": "e002189d0d3bd54fd8f332c50af43a2310415c2c",
+      "shortSha": "e002189",
+      "date": "2026-11-18",
+      "subject": "feat(v3): implement task management, interactive kanban, checklists, comments & dependencies (Prompt 78)"
+    },
+    {
+      "sha": "cc72c08e447012c9293cf1f80cc80b6b7183d6fb",
+      "shortSha": "cc72c08",
+      "date": "2026-11-18",
+      "subject": "feat(v3): implement event teams and volunteer staff management (Prompt 77)"
+    },
+    {
+      "sha": "d8d6ceb7d97b3499f02958fccd52534be4cb2053",
+      "shortSha": "d8d6ceb",
+      "date": "2026-11-18",
+      "subject": "feat(v3): implement qr attendance and multi-session check-in (Prompt 76)"
+    },
+    {
+      "sha": "d59def0908aed92297d90b4dcfc1ef83014c4909",
+      "shortSha": "d59def0",
+      "date": "2026-11-18",
+      "subject": "feat(v3): implement qr tickets and waitlist seat promotion (Prompt 75)"
+    },
+    {
+      "sha": "1b73994238ad58e37c5075fc96fcfe85ba04ea6f",
+      "shortSha": "1b73994",
+      "date": "2026-11-18",
+      "subject": "feat(v3): implement participant registration and dynamic forms (Prompt 74)"
+    },
+    {
+      "sha": "235c8be0702aee95708330d8e911695c788f57c6",
+      "shortSha": "235c8be",
+      "date": "2026-11-17",
+      "subject": "fix(v3): resolve resource maintenance route collision and validate UUID params (Prompt 74 Preflight A)"
+    },
+    {
+      "sha": "2ac830a4bf13b28106bd84c519132a738f9d27d8",
+      "shortSha": "2ac830a",
+      "date": "2026-11-17",
+      "subject": "feat(v3): implement equipment asset inventory and reservations (Prompt 73)"
+    },
+    {
+      "sha": "6a2c9678f1ec07a5deb13c4b1d3f7165bbdd4e3e",
+      "shortSha": "6a2c967",
+      "date": "2026-11-16",
+      "subject": "feat(v3): implement university venue management and conflict-free reservations (prompt 72)"
+    },
+    {
+      "sha": "d51c13cdf073daa53dad977cc01cf20c423d2863",
+      "shortSha": "d51c13c",
+      "date": "2026-11-16",
+      "subject": "feat(v3): implement administrative governance and multi-stage approvals (Prompt 71)"
+    },
+    {
+      "sha": "c3648d8f27f34f9de5108eccccf7f996155c0079",
+      "shortSha": "c3648d8",
+      "date": "2026-11-16",
+      "subject": "feat(v3): implement event proposal management and organizer submission workspace (Prompt 70)"
+    },
+    {
+      "sha": "8d3630c99e234f33d9dc3c7453b8c729bff6668a",
+      "shortSha": "8d3630c",
+      "date": "2026-11-16",
+      "subject": "feat(v3): establish website-first architecture and freeze ai development"
+    },
+    {
+      "sha": "a5804ad37f9be71649503bc088db87640dee28cb",
+      "shortSha": "a5804ad",
+      "date": "2026-11-16",
+      "subject": "feat(v3): implement university calendar and academic scheduling"
+    },
+    {
+      "sha": "b14413e103a94964d8a530523e08cbf3eb317149",
+      "shortSha": "b14413e",
+      "date": "2026-11-16",
+      "subject": "feat(v3): implement light-only event workspace and agenda management"
+    },
+    {
+      "sha": "dd6f825b48aa262afe9e362b271fae722c0562f5",
+      "shortSha": "dd6f825",
+      "date": "2026-11-16",
+      "subject": "feat(v3): migrate soft modern workspace and implement role-based dashboards"
+    },
+    {
+      "sha": "1e152947280303928085b1c6fa177581012e319b",
+      "shortSha": "1e15294",
+      "date": "2026-11-16",
+      "subject": "feat(v3): implement public website and event discovery through prompt 66"
+    },
+    {
+      "sha": "35a296f7cc2ce76ee8937fdddd0c39eb0bee81c6",
+      "shortSha": "35a296f",
+      "date": "2026-11-16",
+      "subject": "feat(web): integrate cultural and hackathon photograph banners for event cards"
+    },
+    {
+      "sha": "69ced085d44eb7db55a8601d746bbd54ce84fa57",
+      "shortSha": "69ced08",
+      "date": "2026-11-16",
+      "subject": "fix(web): resolve dark mode surface and contrast styling in event cards and filter bar"
+    },
+    {
+      "sha": "3749e5d0b4095a69b4737a78864c5b8902b7ab47",
+      "shortSha": "3749e5d",
+      "date": "2026-11-16",
+      "subject": "feat(v3): establish website-first mono workspace foundation"
+    },
+    {
+      "sha": "6dc1b1973bf8db5a0cf3ea7f5f1c9bd9183bfc6e",
+      "shortSha": "6dc1b19",
+      "date": "2026-11-16",
+      "subject": "feat(chat): synchronize persistent active event context through prompt 65"
+    },
+    {
+      "sha": "242f477df520df8d0b25b1ffa159b1814cc091c6",
+      "shortSha": "242f477",
+      "date": "2026-11-16",
+      "subject": "fix(agent): close remaining prompt 64 acceptance gaps"
+    },
+    {
+      "sha": "5df0c256cc39a34a819da4f03425857b81f055c9",
+      "shortSha": "5df0c25",
+      "date": "2026-11-16",
+      "subject": "feat(agent): register secure event management tools through prompt 64"
+    },
+    {
+      "sha": "23f77401865ce2b50f8a8fb39084629d95016f81",
+      "shortSha": "23f7740",
+      "date": "2026-11-15",
+      "subject": "feat(reasoning): implement historical event benchmarks through prompt 63"
+    },
+    {
+      "sha": "73d90e3d6508be0f05e275231f920740cd0cc6e6",
+      "shortSha": "73d90e3",
+      "date": "2026-11-15",
+      "subject": "feat(reasoning): implement date and venue feasibility engine through prompt 62"
+    },
+    {
+      "sha": "894fdc3bb9c99cc94dd2700a8b5281f49ddc595b",
+      "shortSha": "894fdc3",
+      "date": "2026-11-15",
+      "subject": "feat(events): implement versioned event proposal service through prompt 61"
+    },
+    {
+      "sha": "a3f3fc9fe72326b44cb9029d2c8a4da67b0171b1",
+      "shortSha": "a3f3fc9",
+      "date": "2026-11-15",
+      "subject": "feat(events): implement secure event schedule service through prompt 60"
+    },
+    {
+      "sha": "d8f07dd7b637e5f6e96f46008a198a059ec9f56c",
+      "shortSha": "d8f07dd",
+      "date": "2026-11-15",
+      "subject": "feat(events): implement secure event domain service through prompt 59"
+    },
+    {
+      "sha": "0deca56025f38ab86cd5ec442727088aa51df211",
+      "shortSha": "0deca56",
+      "date": "2026-11-15",
+      "subject": "test(agent): complete phase 3 foundation acceptance through prompt 58"
+    },
+    {
+      "sha": "d9b2b2305a073790a5169913e62d25aac927c06d",
+      "shortSha": "d9b2b23",
+      "date": "2026-11-15",
+      "subject": "test(agent): add onboarding and directory golden conversation through prompt 57"
+    },
+    {
+      "sha": "d48b94a61b95aeecf7c52a953ad7cb55a1340b4e",
+      "shortSha": "d48b94a",
+      "date": "2026-11-15",
+      "subject": "test(agent): verify identity and organization tool contracts through prompt 56"
+    },
+    {
+      "sha": "e4850b34dcdb482377c6184e46f7cb1b1ee54300",
+      "shortSha": "e4850b3",
+      "date": "2026-11-15",
+      "subject": "fix(agent): harden run inspector telemetry and authorization"
+    },
+    {
+      "sha": "a067d6e4e5e1325a3a36e3b1332bff2b8a93e2ac",
+      "shortSha": "a067d6e",
+      "date": "2026-11-15",
+      "subject": "feat(agent): implement secure run inspector through prompt 55"
+    },
+    {
+      "sha": "e517e251be02f4bd9e84cdf4689808577380db0e",
+      "shortSha": "e517e25",
+      "date": "2026-11-15",
+      "subject": "fix(agent): close remaining prompt 54 acceptance gaps"
+    },
+    {
+      "sha": "8bed9b9e6aa1e7640f672aa909b9615cefbb419d",
+      "shortSha": "8bed9b9",
+      "date": "2026-11-15",
+      "subject": "fix(agent): stabilize local inference and complete prompt 54 acceptance"
+    },
+    {
+      "sha": "9932bb34a1d75e770191f63087ee99411b7af8fb",
+      "shortSha": "9932bb3",
+      "date": "2026-11-15",
+      "subject": "feat(agent): connect live streaming and confirmation runtime through prompt 54"
+    },
+    {
+      "sha": "bb3d07c7ada164df3efd980cc1bd3e302bb7f5a3",
+      "shortSha": "bb3d07c",
+      "date": "2026-11-14",
+      "subject": "feat(agent): implement secure entity resolver through prompt 53"
+    },
+    {
+      "sha": "fdad02f1935c9490ca0294a67fc860ac0d9bdc31",
+      "shortSha": "fdad02f",
+      "date": "2026-11-14",
+      "subject": "feat(agent): register identity and organization tools through prompt 52"
+    },
+    {
+      "sha": "9c5860fffad538c2fc67e7cb1253724a84690515",
+      "shortSha": "9c5860f",
+      "date": "2026-11-14",
+      "subject": "chore(graphify): add deterministic Prisma schema index"
+    },
+    {
+      "sha": "0965f5fac94c15833dc90e83c242116a6a2481d7",
+      "shortSha": "0965f5f",
+      "date": "2026-11-14",
+      "subject": "chore(tooling): integrate Graphify codebase intelligence"
+    },
+    {
+      "sha": "44741cc27c92c524b8d5894247fab2cff0bbc8bc",
+      "shortSha": "44741cc",
+      "date": "2026-11-14",
+      "subject": "feat(organization): implement organization role service through prompt 51"
+    },
+    {
+      "sha": "8e12b34f91bbc189899737b33059d35280ff3667",
+      "shortSha": "8e12b34",
+      "date": "2026-11-14",
+      "subject": "feat(identity): implement university identity service through prompt 50"
+    },
+    {
+      "sha": "cd71d80f355d9078943eb91963df52474742f135",
+      "shortSha": "cd71d80",
+      "date": "2026-11-14",
+      "subject": "fix: complete restricted runtime integration through prompt 49.3"
+    },
+    {
+      "sha": "e246c38eba3a14822889b4b60c2ff6c18e3e1370",
+      "shortSha": "e246c38",
+      "date": "2026-11-14",
+      "subject": "fix: scope authentication bootstrap runtime access"
+    },
+    {
+      "sha": "1cc6eae26748aaa3fd5a109490e023cf3bd0285f",
+      "shortSha": "1cc6eae",
+      "date": "2026-11-14",
+      "subject": "chore: establish EventFlow baseline through foundation stabilization"
+    }
+  ]
+}

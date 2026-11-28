@@ -16,15 +16,17 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import { AppShell } from "../../../components/layout/AppShell";
+import { AccessDeniedCard } from "../../../components/auth/AccessDeniedCard";
 import { useAuth } from "../../../hooks/useAuth";
 import { expenseClient } from "../../../lib/expense/client";
+import { canAccessUniversityExpenses } from "../../../lib/auth/capabilities";
 import {
   formatPaiseCurrency,
   type ExpenseDto,
 } from "@eventflow/shared";
 
 export default function UniversityExpensesPage() {
-  const { principal } = useAuth();
+  const { principal, status: authStatus } = useAuth();
   const [expenses, setExpenses] = useState<ExpenseDto[]>([]);
   const [totalCount, setTotalCount] = useState(0);
   const [page, setPage] = useState(1);
@@ -32,17 +34,14 @@ export default function UniversityExpensesPage() {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const isFinanceOfficer = useMemo(() => {
-    if (!principal) return false;
-    return (
-      principal.isSuperadmin ||
-      principal.roles.some((r: string) =>
-        ["FINANCE_OFFICER", "UNIVERSITY_ADMIN"].includes(r)
-      )
-    );
-  }, [principal]);
+  const authReady = authStatus !== "initializing";
+  const isFinanceOfficer = useMemo(
+    () => canAccessUniversityExpenses(principal),
+    [principal],
+  );
 
   const loadExpenses = async () => {
+    if (!authReady) return;
     if (!isFinanceOfficer) {
       setLoading(false);
       return;
@@ -66,34 +65,25 @@ export default function UniversityExpensesPage() {
 
   useEffect(() => {
     loadExpenses();
-  }, [isFinanceOfficer, page, statusFilter]);
+  }, [authReady, isFinanceOfficer, page, statusFilter]);
 
-  if (!isFinanceOfficer && !loading) {
+  if (authReady && !isFinanceOfficer && !loading) {
     return (
-      <AppShell>
-        <div className="max-w-4xl mx-auto px-4 py-12">
-          <div className="bg-red-50 border border-red-200 rounded-xl p-8 text-center max-w-md mx-auto">
-            <ShieldAlert className="w-12 h-12 text-red-600 mx-auto mb-3" />
-            <h2 className="text-base font-bold text-red-900 mb-1">Access Denied</h2>
-            <p className="text-xs text-red-700 mb-4">
-              Institutional finance workspaces are restricted to authorized Finance Officers and
-              University Administrators.
-            </p>
-            <Link
-              href="/events"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-red-200 text-xs font-semibold text-red-800 rounded-lg hover:bg-red-100 transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Catalog</span>
-            </Link>
-          </div>
-        </div>
+      <AppShell title="University Expenses">
+        <AccessDeniedCard
+          title="Institutional Finance Restricted"
+          description="University-wide expense verification and disbursement tools are restricted to authorized Finance Officers and University Administrators."
+          returnHref="/dashboard"
+          returnLabel="Return to Dashboard"
+          secondaryHref="/events"
+          secondaryLabel="Browse Events"
+        />
       </AppShell>
     );
   }
 
   return (
-    <AppShell>
+    <AppShell title="University Expenses">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
         {/* Page Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -112,7 +102,7 @@ export default function UniversityExpensesPage() {
 
           <div className="flex items-center gap-2">
             <Link
-              href="/finance/budgets"
+              href="/budgets"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-ef-border text-xs font-semibold text-ef-text hover:bg-ef-surfaceSecondary rounded-lg transition-colors shadow-xs"
             >
               <Wallet className="w-3.5 h-3.5 text-ef-teal" />
@@ -212,23 +202,23 @@ export default function UniversityExpensesPage() {
                         {formatPaiseCurrency(exp.amountPaise)}
                       </td>
                       <td className="py-3 px-4 text-ef-textMuted">
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-ef-surfaceSecondary text-ef-text">
-                          {exp.paymentMode}
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-ef-surfaceSecondary text-ef-text capitalize">
+                          {exp.paymentMode.replace(/_/g, " ").toLowerCase()}
                         </span>
                       </td>
                       <td className="py-3 px-4">
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                             exp.status === "SETTLED"
-                              ? "bg-emerald-100 text-emerald-800"
+                              ? "bg-ef-sage text-ef-mint"
                               : exp.status === "RECORDED"
-                              ? "bg-blue-100 text-blue-800"
+                              ? "bg-ef-powder text-ef-periwinkle"
                               : exp.status === "DISPUTED"
-                              ? "bg-amber-100 text-amber-800"
-                              : "bg-red-100 text-red-800"
+                              ? "bg-ef-warmCream text-ef-golden"
+                              : "bg-ef-coralSubtle text-ef-coral"
                           }`}
                         >
-                          {exp.status}
+                          {exp.status.replace(/_/g, " ")}
                         </span>
                       </td>
                       <td className="py-3 px-4 font-mono text-[11px] text-ef-textMuted">

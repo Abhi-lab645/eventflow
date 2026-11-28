@@ -10,14 +10,7 @@
  * Works in both SSR (server components) and client components.
  */
 
-const getApiBaseUrl = (): string => {
-  if (typeof window !== "undefined") {
-    // Client-side: use relative URL if proxied or window.location.origin
-    return process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
-  }
-  // Server-side
-  return process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
-};
+import { getApiBaseUrl } from "../api-base";
 
 // =============================================================
 // TYPES

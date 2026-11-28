@@ -1,0 +1,124 @@
+{
+  "title": "Figure 11.1 \u2014 Account Registration & Email Verification Sequence",
+  "subtitle": "Source: auth.routes.ts, auth.service.ts, notification/Resend HTTP API",
+  "participants": [
+    {
+      "id": "usr",
+      "label": "Browser / User",
+      "role": "Client",
+      "kind": "frontend"
+    },
+    {
+      "id": "web",
+      "label": "Next.js Proxy",
+      "role": "Same-Origin /api",
+      "kind": "frontend"
+    },
+    {
+      "id": "api",
+      "label": "auth.routes.ts",
+      "role": "Express Router",
+      "kind": "backend"
+    },
+    {
+      "id": "svc",
+      "label": "AuthService",
+      "role": "Domain Logic",
+      "kind": "backend"
+    },
+    {
+      "id": "db",
+      "label": "PostgreSQL",
+      "role": "eventflow_auth",
+      "kind": "database"
+    },
+    {
+      "id": "mail",
+      "label": "Resend API",
+      "role": "External HTTPS",
+      "kind": "external"
+    }
+  ],
+  "frames": [
+    {
+      "label": "Rate Limit & Origin Guard",
+      "from": "api",
+      "to": "svc",
+      "startIdx": 1,
+      "endIdx": 2,
+      "kind": "security"
+    },
+    {
+      "label": "Tx: User + Token Create",
+      "from": "svc",
+      "to": "db",
+      "startIdx": 4,
+      "endIdx": 6,
+      "kind": "database"
+    }
+  ],
+  "steps": [
+    {
+      "from": "usr",
+      "to": "web",
+      "label": "Submit fullName, email, password (/register)"
+    },
+    {
+      "from": "web",
+      "to": "api",
+      "label": "POST /api/auth/register + Origin header"
+    },
+    {
+      "from": "api",
+      "to": "svc",
+      "label": "RegisterInputSchema.parse + IP rate limit (15/min)"
+    },
+    {
+      "from": "svc",
+      "to": "svc",
+      "label": "Hash password via crypto.scrypt (16B salt, N=16384)"
+    },
+    {
+      "from": "svc",
+      "to": "db",
+      "label": "Check existing email + INSERT users (PENDING_VERIFICATION)"
+    },
+    {
+      "from": "svc",
+      "to": "db",
+      "label": "INSERT verification_tokens (SHA-256 OTP/token, 15m TTL)"
+    },
+    {
+      "from": "svc",
+      "to": "db",
+      "label": "INSERT audit_logs (account.registered)"
+    },
+    {
+      "from": "svc",
+      "to": "mail",
+      "label": "POST https://api.resend.com/emails (verification link/OTP)"
+    },
+    {
+      "from": "svc",
+      "to": "usr",
+      "label": "201 Created { onboardingRequired: true } + session_token cookie",
+      "type": "return"
+    },
+    {
+      "from": "usr",
+      "to": "svc",
+      "label": "POST /api/auth/otp/verify (code, purpose=EMAIL_VERIFICATION)"
+    },
+    {
+      "from": "svc",
+      "to": "db",
+      "label": "Verify token hash, mark emailVerifiedAt & AccountStatus.ACTIVE"
+    },
+    {
+      "from": "svc",
+      "to": "usr",
+      "label": "200 OK { verified: true }",
+      "type": "return"
+    }
+  ]
+}

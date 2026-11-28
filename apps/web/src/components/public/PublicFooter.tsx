@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { ShieldCheck, Heart, ExternalLink } from "lucide-react";
 
 export function PublicFooter() {
   return (
@@ -16,20 +15,12 @@ export function PublicFooter() {
                 EF
               </div>
               <span className="font-display font-extrabold text-lg tracking-tight text-ef-text">
-                EventFlow V3
+                EventFlow
               </span>
             </div>
             <p className="text-sm text-ef-textMuted leading-relaxed max-w-sm">
-              The premier website-first university event management platform. Discover campus symposiums, hackathons, and cultural fests with deterministic security and real-time operations.
+              Find events, register, and stay connected to campus communities. Institutions use a separate workspace to plan and host their events.
             </p>
-            <div className="flex items-center gap-2 text-xs text-ef-textMuted">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ef-successBg text-ef-success font-medium">
-                <span className="h-1.5 w-1.5 rounded-full bg-ef-success animate-pulse" />
-                All Systems Operational
-              </span>
-              <span className="text-ef-border">•</span>
-              <span>PostgreSQL RLS Protected</span>
-            </div>
           </div>
 
           {/* Column 1: Discovery */}
@@ -68,64 +59,51 @@ export function PublicFooter() {
             </h4>
             <ul className="space-y-2 text-sm text-ef-textMuted">
               <li>
-                <Link href="/dashboard" className="hover:text-ef-text transition-colors">
-                  Organizer Workspace
+                <Link href="/" className="hover:text-ef-text transition-colors">
+                  EventFlow Home
                 </Link>
               </li>
               <li>
-                <Link href="/events/new" className="hover:text-ef-text transition-colors">
-                  Create Event
+                <Link href="/for-institutions" className="hover:text-ef-text transition-colors">
+                  For Institutions
                 </Link>
               </li>
               <li>
-                <Link href="/chat" className="hover:text-ef-text transition-colors">
-                  AI Copilot
+                <Link href="/get-started" className="hover:text-ef-text transition-colors">
+                  Get Started
                 </Link>
               </li>
               <li>
-                <Link href="/design-system" className="hover:text-ef-text transition-colors">
-                  Design System (Tokens)
+                <Link href="/management/access" className="hover:text-ef-text transition-colors">
+                  Management Access
+                </Link>
+              </li>
+              <li>
+                <Link href="/account" className="hover:text-ef-text transition-colors">
+                  Personal Account
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Governance & Security */}
+          {/* Column 3: Account and support */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-ef-text">
-              Governance
+              Your account
             </h4>
             <ul className="space-y-2 text-sm text-ef-textMuted">
-              <li className="flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-ef-accent" />
-                <span>Risk Tiers T0–T3</span>
-              </li>
-              <li>
-                <span className="text-xs text-ef-textMuted">
-                  Tenant-Isolated Data
-                </span>
-              </li>
-              <li>
-                <span className="text-xs text-ef-textMuted">
-                  Dual-Signed Approval Invariants
-                </span>
-              </li>
-              <li>
-                <span className="text-xs text-ef-textMuted">
-                  WCAG 2.2 AA Compliant
-                </span>
-              </li>
+              <li><Link href="/account" className="hover:text-ef-text">Personal account</Link></li>
+              <li><Link href="/verify-email" className="hover:text-ef-text">Verify email</Link></li>
+              <li><Link href="/settings/security" className="hover:text-ef-text">Account security</Link></li>
             </ul>
           </div>
         </div>
 
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-ef-border flex flex-col sm:flex-row items-center justify-between text-xs text-ef-textMuted gap-4">
-          <p>© 2026 EventFlow. Built with Google Antigravity & Open-Source Software.</p>
+          <p>© 2026 EventFlow.</p>
           <div className="flex items-center gap-6">
-            <span>Mono Workspace Design</span>
-            <span>•</span>
-            <Link href="/login" className="hover:text-ef-text transition-colors">
+            <Link href="/management/access" className="hover:text-ef-text transition-colors">
               Staff Portal
             </Link>
           </div>

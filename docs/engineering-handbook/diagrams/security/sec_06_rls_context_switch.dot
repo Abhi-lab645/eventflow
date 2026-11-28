@@ -1,0 +1,18 @@
+digraph sec_06 {
+  rankdir=TB; nodesep=0.3; ranksep=0.42;
+  labelloc="t"; label=<<b>Figure 13.3 — Transaction-Local Context Variable Evaluation (Pool-Safe RLS)</b><br/><font point-size="9" color="#64748B">Source: packages/db/src/rls.ts &amp; migrations/0002_tenant_rls (fail-closed app.current_*)</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  Open [label="Prisma acquires pooled connection
+Default role: eventflow_auth", fillcolor="#EEEEEE", color="#475569"];
+  Begin [label="BEGIN; SET LOCAL ROLE eventflow_app", fillcolor="#E7F1EA", color="#176B63"];
+  Set [label="SELECT set_config('app.university_id', uuid, true)
++ optional app.user_id / app.file_id", fillcolor="#F4EBD9", color="#9A680C"];
+  Exec [label="SQL evaluates app.current_university_id()
+Invalid/empty -&gt; EXCEPTION -&gt; RETURN NULL (Fail Closed)", fillcolor="#F8E7E7", color="#B91C1C"];
+  End [label="COMMIT / ROLLBACK
+SET LOCAL &amp; GUC state automatically cleared before pool return", fillcolor="#E7F1EA", color="#176B63"];
+  Open -> Begin -> Set -> Exec -> End;
+}

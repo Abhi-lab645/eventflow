@@ -14,6 +14,7 @@ import {
   Calendar,
   Lock,
 } from "lucide-react";
+import { AppShell } from "@/components/layout/AppShell";
 import { eventsClient, type EventDetailItem } from "@/lib/events/client";
 import { postEventClient } from "@/lib/post-event/client";
 import type { FeedbackFormDto, SubmitFeedbackAnswer } from "@eventflow/shared";
@@ -155,126 +156,135 @@ export default function ParticipantFeedbackRespondPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F6F8F9] p-6 flex items-center justify-center">
-        <div className="flex items-center gap-3 text-[#627080]">
-          <RefreshCw className="w-5 h-5 animate-spin text-[#176B63]" />
-          <span>Loading Survey...</span>
+      <AppShell title="Event Feedback">
+        <div className="p-12 flex items-center justify-center">
+          <div className="flex items-center gap-3 text-ef-textMuted">
+            <RefreshCw className="w-5 h-5 animate-spin text-ef-teal" />
+            <span>Loading Survey...</span>
+          </div>
         </div>
-      </div>
+      </AppShell>
     );
   }
 
   if (!event || !form) {
     return (
-      <div className="min-h-screen bg-[#F6F8F9] p-6 text-center text-[#202A35]">
-        <div className="max-w-md mx-auto bg-white p-8 rounded-xl border border-[#E2E7EB] shadow-sm space-y-4">
-          <MessageSquare className="w-10 h-10 text-[#627080] mx-auto opacity-40" />
-          <h3 className="text-base font-bold">Survey Not Available</h3>
-          <p className="text-xs text-[#627080]">
+      <AppShell title="Event Feedback">
+        <div className="max-w-md mx-auto bg-ef-surface p-8 rounded-2xl border border-ef-border shadow-xs space-y-4 text-center">
+          <MessageSquare className="w-10 h-10 text-ef-textMuted/40 mx-auto" />
+          <h3 className="font-display text-base font-semibold text-ef-text">Survey Not Available</h3>
+          <p className="text-xs text-ef-textMuted">
             The organizer has not published a feedback survey for this event yet.
           </p>
           <Link
             href={`/events/${eventId}`}
-            className="inline-block px-4 py-2 text-xs font-semibold rounded-lg bg-[#176B63] text-white"
+            className="inline-block px-4 py-2 text-xs font-semibold rounded-xl bg-ef-primary text-ef-primaryText"
           >
             Return to Event
           </Link>
         </div>
-      </div>
+      </AppShell>
     );
   }
 
   // Already submitted state
   if (hasSubmitted && !form.allowMultiple && !submittedSuccessfully) {
     return (
-      <div className="min-h-screen bg-[#F6F8F9] py-12 px-4 flex items-center justify-center">
-        <div className="max-w-md w-full bg-white rounded-2xl border border-[#E2E7EB] p-8 text-center shadow-sm space-y-4">
-          <div className="w-12 h-12 rounded-full bg-[#DCEEE5] text-[#1B6E4A] flex items-center justify-center mx-auto">
-            <CheckCircle2 className="w-6 h-6" />
-          </div>
-          <h2 className="text-lg font-bold text-[#202A35]">Response Already Recorded</h2>
-          <p className="text-xs text-[#627080] leading-relaxed">
-            Thank you! You have already submitted feedback for <strong>{event.title}</strong>. Single submissions are enforced by the organizer.
-          </p>
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link
-              href={`/events/${eventId}`}
-              className="w-full sm:w-auto px-4 py-2 text-xs font-semibold rounded-lg border border-[#E2E7EB] text-[#202A35] hover:bg-[#F6F8F9]"
-            >
-              Return to Event
-            </Link>
-            <Link
-              href="/my-certificates"
-              className="w-full sm:w-auto px-4 py-2 text-xs font-semibold rounded-lg bg-[#176B63] text-white hover:bg-[#12574F]"
-            >
-              View My Certificates
-            </Link>
+      <AppShell title="Event Feedback">
+        <div className="py-12 px-4 flex items-center justify-center">
+          <div className="max-w-md w-full bg-ef-surface rounded-2xl border border-ef-border p-8 text-center shadow-sm space-y-4">
+            <div className="w-12 h-12 rounded-full bg-ef-sage text-ef-mint flex items-center justify-center mx-auto">
+              <CheckCircle2 className="w-6 h-6" />
+            </div>
+            <h1 className="text-lg font-bold text-ef-text">Response Already Recorded</h1>
+            <p className="text-xs text-ef-textMuted leading-relaxed">
+              Thank you! You have already submitted feedback for <strong>{event.title}</strong>. Single submissions are enforced by the organizer.
+            </p>
+            <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Link
+                href={`/events/${eventId}`}
+                className="w-full sm:w-auto px-4 py-2 text-xs font-semibold rounded-lg border border-ef-border text-ef-text hover:bg-ef-surfaceSecondary"
+              >
+                Return to Event
+              </Link>
+              <Link
+                href="/my-certificates"
+                className="w-full sm:w-auto px-4 py-2 text-xs font-semibold rounded-lg bg-ef-primary text-ef-primaryText hover:bg-ef-primaryHover"
+              >
+                View My Certificates
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
+      </AppShell>
     );
   }
 
   // Success state after submitting
   if (submittedSuccessfully) {
     return (
-      <div className="min-h-screen bg-[#F6F8F9] py-12 px-4 flex items-center justify-center">
-        <div className="max-w-md w-full bg-white rounded-2xl border border-[#E2E7EB] p-8 text-center shadow-sm space-y-4">
-          <div className="w-14 h-14 rounded-full bg-[#DCEEE5] text-[#1B6E4A] flex items-center justify-center mx-auto">
-            <CheckCircle2 className="w-7 h-7" />
-          </div>
-          <h2 className="text-xl font-bold text-[#202A35]">Feedback Submitted!</h2>
-          <p className="text-xs text-[#627080] leading-relaxed">
-            Thank you for taking the time to review <strong>{event.title}</strong>. Your feedback has been recorded into the official event metrics.
-          </p>
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link
-              href={`/events/${eventId}`}
-              className="w-full sm:w-auto px-4 py-2 text-xs font-semibold rounded-lg border border-[#E2E7EB] text-[#202A35] hover:bg-[#F6F8F9]"
-            >
-              Back to Event
-            </Link>
-            <Link
-              href="/my-certificates"
-              className="w-full sm:w-auto px-4 py-2 text-xs font-semibold rounded-lg bg-[#176B63] text-white hover:bg-[#12574F]"
-            >
-              Check My Certificates
-            </Link>
+      <AppShell title="Event Feedback">
+        <div className="py-12 px-4 flex items-center justify-center">
+          <div className="max-w-md w-full bg-ef-surface rounded-2xl border border-ef-border p-8 text-center shadow-sm space-y-4">
+            <div className="w-14 h-14 rounded-full bg-ef-sage text-ef-mint flex items-center justify-center mx-auto">
+              <CheckCircle2 className="w-7 h-7" />
+            </div>
+            <h1 className="text-xl font-bold text-ef-text">Feedback Submitted</h1>
+            <p className="text-xs text-ef-textMuted leading-relaxed">
+              Thank you for taking the time to review <strong>{event.title}</strong>. Your feedback has been recorded into the official event metrics.
+            </p>
+            <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Link
+                href={`/events/${eventId}`}
+                className="w-full sm:w-auto px-4 py-2 text-xs font-semibold rounded-lg border border-ef-border text-ef-text hover:bg-ef-surfaceSecondary"
+              >
+                Back to Event
+              </Link>
+              <Link
+                href="/my-certificates"
+                className="w-full sm:w-auto px-4 py-2 text-xs font-semibold rounded-lg bg-ef-primary text-ef-primaryText hover:bg-ef-primaryHover"
+              >
+                Check My Certificates
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
+      </AppShell>
     );
   }
 
   // Survey is closed state
   if (!form.isActive || !form.isPublished) {
     return (
-      <div className="min-h-screen bg-[#F6F8F9] py-12 px-4 flex items-center justify-center">
-        <div className="max-w-md w-full bg-white rounded-2xl border border-[#E2E7EB] p-8 text-center shadow-sm space-y-4">
-          <div className="w-12 h-12 rounded-full bg-[#FEF5F0] text-[#E05828] flex items-center justify-center mx-auto">
-            <Lock className="w-6 h-6" />
+      <AppShell title="Event Feedback">
+        <div className="py-12 px-4 flex items-center justify-center">
+          <div className="max-w-md w-full bg-ef-surface rounded-2xl border border-ef-border p-8 text-center shadow-sm space-y-4">
+            <div className="w-12 h-12 rounded-full bg-ef-warmCream text-ef-coral flex items-center justify-center mx-auto">
+              <Lock className="w-6 h-6" />
+            </div>
+            <h1 className="text-lg font-bold text-ef-text">Survey Closed</h1>
+            <p className="text-xs text-ef-textMuted leading-relaxed">
+              This survey is currently closed to new participant submissions.
+            </p>
+            <Link
+              href={`/events/${eventId}`}
+              className="inline-block px-4 py-2 text-xs font-semibold rounded-lg bg-ef-primary text-ef-primaryText hover:bg-ef-primaryHover"
+            >
+              Return to Event
+            </Link>
           </div>
-          <h2 className="text-lg font-bold text-[#202A35]">Survey Closed</h2>
-          <p className="text-xs text-[#627080] leading-relaxed">
-            This survey is currently closed to new participant submissions.
-          </p>
-          <Link
-            href={`/events/${eventId}`}
-            className="inline-block px-4 py-2 text-xs font-semibold rounded-lg bg-[#176B63] text-white"
-          >
-            Return to Event
-          </Link>
         </div>
-      </div>
+      </AppShell>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F8F9] py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-2xl mx-auto space-y-6">
-        {/* Navigation Breadcrumb */}
-        <Link
-          href={`/events/${eventId}`}
+    <AppShell title="Event Feedback">
+      <div className="py-4">
+        <div className="max-w-2xl mx-auto space-y-6">
+          {/* Navigation Breadcrumb */}
+          <Link
+            href={`/events/${eventId}`}
           className="inline-flex items-center gap-1.5 text-xs text-[#627080] hover:text-[#176B63] font-medium"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -467,6 +477,7 @@ export default function ParticipantFeedbackRespondPage() {
           </form>
         </div>
       </div>
-    </div>
+      </div>
+    </AppShell>
   );
 }

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 772 620" width="772" height="620" font-family="Helvetica, Arial, sans-serif">
+<defs>
+<marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/></marker>
+<marker id="arrow-ret" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 2 L 9 5 L 1 8" fill="none" stroke="#64748B" stroke-width="1.5"/></marker>
+<marker id="arrow-sec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="772" height="620" fill="#FFFFFF"/>
+<text x="386.0" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#171717">Figure 18.2 — Concurrent Registration Capacity Lock &amp; Seat Allocation</text>
+<text x="386.0" y="41" text-anchor="middle" font-size="9.5" fill="#64748B">Source: registration.service.ts (PostgreSQL SELECT ... FOR UPDATE serialization)</text>
+<rect x="400.0" y="168.0" width="322.0" height="376.0" rx="4" fill="#F4EBD9" fill-opacity="0.32" stroke="#9A680C" stroke-width="1.1"/>
+<rect x="400.0" y="168.0" width="248.0" height="16" rx="2" fill="#9A680C"/>
+<text x="406.0" y="179.5" font-size="8.2" font-weight="700" fill="#FFFFFF">Pessimistic Event Row Lock Serialization</text>
+<line x1="123.5" y1="110" x2="123.5" y2="578" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="47.0" y="58" width="153.0" height="52" rx="5" fill="#E8EEF6" stroke="#315A91" stroke-width="1.4"/>
+<text x="123.5" y="81" text-anchor="middle" font-size="9.8" font-weight="700" fill="#171717">Student A</text>
+<text x="123.5" y="101" text-anchor="middle" font-size="7.8" fill="#475569">Last Seat Request</text>
+<rect x="61.0" y="578" width="125.0" height="22" rx="4" fill="#E8EEF6" stroke="#315A91" stroke-width="1"/>
+<text x="123.5" y="592" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Student A</text>
+<line x1="298.5" y1="110" x2="298.5" y2="578" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="222.0" y="58" width="153.0" height="52" rx="5" fill="#E8EEF6" stroke="#315A91" stroke-width="1.4"/>
+<text x="298.5" y="81" text-anchor="middle" font-size="9.8" font-weight="700" fill="#171717">Student B</text>
+<text x="298.5" y="101" text-anchor="middle" font-size="7.8" fill="#475569">Concurrent Request</text>
+<rect x="236.0" y="578" width="125.0" height="22" rx="4" fill="#E8EEF6" stroke="#315A91" stroke-width="1"/>
+<text x="298.5" y="592" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Student B</text>
+<line x1="473.5" y1="110" x2="473.5" y2="578" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="397.0" y="58" width="153.0" height="52" rx="5" fill="#E7F1EA" stroke="#176B63" stroke-width="1.4"/>
+<text x="473.5" y="81" text-anchor="middle" font-size="9.8" font-weight="700" fill="#171717">RegistrationSvc</text>
+<text x="473.5" y="101" text-anchor="middle" font-size="7.8" fill="#475569">Mod 08 Service</text>
+<rect x="411.0" y="578" width="125.0" height="22" rx="4" fill="#E7F1EA" stroke="#176B63" stroke-width="1"/>
+<text x="473.5" y="592" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">RegistrationSvc</text>
+<line x1="648.5" y1="110" x2="648.5" y2="578" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="572.0" y="58" width="153.0" height="52" rx="5" fill="#F4EBD9" stroke="#9A680C" stroke-width="1.4"/>
+<text x="648.5" y="81" text-anchor="middle" font-size="9.8" font-weight="700" fill="#171717">PostgreSQL</text>
+<text x="648.5" y="101" text-anchor="middle" font-size="7.8" fill="#475569">Row-Lock + RLS</text>
+<rect x="586.0" y="578" width="125.0" height="22" rx="4" fill="#F4EBD9" stroke="#9A680C" stroke-width="1"/>
+<text x="648.5" y="592" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">PostgreSQL</text>
+<line x1="123.5" y1="154" x2="469.5" y2="154" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="174.6" y="139.0" width="247.7" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="298.5" y="148.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">1. POST /api/events/:id/register (1 seat remaining)</text>
+<line x1="298.5" y1="200" x2="469.5" y2="200" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="306.8" y="176.0" width="158.4" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="386.0" y="185.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">2. POST /api/events/:id/register</text>
+<rect x="330.3" y="186.5" width="111.4" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="386.0" y="195.5" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">(arrives concurrently)</text>
+<line x1="473.5" y1="246" x2="644.5" y2="246" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="470.1" y="222.0" width="181.9" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="561.0" y="231.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">3. Tx A: SELECT id FROM public.events</text>
+<rect x="505.3" y="232.5" width="111.4" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="561.0" y="241.5" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">WHERE id=$1 FOR UPDATE</text>
+<line x1="473.5" y1="292" x2="644.5" y2="292" stroke="#B91C1C" stroke-width="1.35" marker-end="url(#arrow-sec)"/>
+<rect x="467.7" y="268.0" width="186.6" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="561.0" y="277.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#B91C1C">4. Tx B: SELECT ... FOR UPDATE (blocks</text>
+<rect x="507.6" y="278.5" width="106.7" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="561.0" y="287.5" text-anchor="middle" font-size="8.1" font-weight="600" fill="#B91C1C">waiting on Tx A lock)</text>
+<line x1="473.5" y1="338" x2="644.5" y2="338" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="495.9" y="314.0" width="130.2" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="561.0" y="323.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">5. Tx A: Count CONFIRMED +</text>
+<rect x="474.8" y="324.5" width="172.5" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="561.0" y="333.5" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">PENDING_PAYMENT (cap=100, count=99)</text>
+<line x1="473.5" y1="384" x2="644.5" y2="384" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="491.2" y="360.0" width="139.6" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="561.0" y="369.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">6. Tx A: INSERT registration</text>
+<rect x="474.8" y="370.5" width="172.5" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="561.0" y="379.5" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">(CONFIRMED) + issue Ticket + COMMIT</text>
+<line x1="473.5" y1="430" x2="127.5" y2="430" stroke="#64748B" stroke-width="1.35" stroke-dasharray="5,3" marker-end="url(#arrow-ret)"/>
+<rect x="191.1" y="415.0" width="214.8" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="298.5" y="424.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">7. 201 Created { status: CONFIRMED, ticket }</text>
+<line x1="473.5" y1="476" x2="644.5" y2="476" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="465.4" y="452.0" width="191.3" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="561.0" y="461.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">8. Tx B acquires lock: re-counts active</text>
+<rect x="493.6" y="462.5" width="134.9" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="561.0" y="471.5" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">registrations -&gt; count=100!</text>
+<line x1="473.5" y1="522" x2="302.5" y2="522" stroke="#B91C1C" stroke-width="1.35" marker-end="url(#arrow-sec)"/>
+<rect x="290.4" y="498.0" width="191.3" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="386.0" y="507.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#B91C1C">9. 409 Conflict CAPACITY_FULL (prevents</text>
+<rect x="309.1" y="508.5" width="153.7" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="386.0" y="517.5" text-anchor="middle" font-size="8.1" font-weight="600" fill="#B91C1C">overselling) -&gt; prompt Waitlist</text>
+</svg>

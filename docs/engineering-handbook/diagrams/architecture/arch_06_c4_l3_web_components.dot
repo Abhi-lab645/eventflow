@@ -1,0 +1,36 @@
+digraph arch_06 {
+  rankdir=TB; nodesep=0.35; ranksep=0.55;
+  labelloc="t"; label=<<b>Figure 9.1 — C4 Level 3: Frontend Next.js 15 Application Architecture</b><br/><font point-size="9" color="#64748B">apps/web/src/ — Soft Modern Workspace Tokens, Auth Context, Same-Origin /api/* Rewrite</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  MW [label="middleware.ts
+Blocks /chat* -&gt; 307 /dashboard
+when NEXT_PUBLIC_AI_ENABLED=false", fillcolor="#F8E7E7", color="#B91C1C"];
+  subgraph cluster_routes {
+    label="App Router Pages (136 page.tsx routes)"; style="solid"; color="#315A91"; bgcolor="#F8FAFC";
+    R_PUB [label="Marketing &amp; Discover
+/, /discover, /universities,
+/verify/certificate/[credential]", fillcolor="#E8EEF6", color="#315A91"];
+    R_AUTH [label="Auth &amp; Onboarding
+/management, /login, /register,
+/onboarding/institution/[stage]", fillcolor="#E8EEF6", color="#315A91"];
+    R_APP [label="Institutional Workspace
+/dashboard, /events/[id]/*,
+/approvals, /venues, /budgets", fillcolor="#E7F1EA", color="#176B63"];
+    R_CHAT [label="/chat [Preserved Frozen Route]
+Unreachable behind middleware", fillcolor="#F0EEF5", color="#6B5B95", style="rounded,filled,dashed"];
+  }
+  SH [label="Shared Providers &amp; Design System
+AuthContext (useAuth.ts), WorkspaceShell,
+eventflow-v3-tokens.css (Light Only #176B63)", fillcolor="#F5F5F5", color="#475569"];
+  CLI [label="Domain API Clients + lib/api-base.ts
+Same-origin '' base -&gt; /api/* rewrite", fillcolor="#E7F1EA", color="#176B63"];
+  PRX [label="next.config.mjs rewrites()
+/api/:path* -&gt; $API_URL/api/:path*", fillcolor="#EEEEEE", color="#475569"];
+
+  MW -> R_APP; MW -> R_CHAT [style="dashed"];
+  R_PUB -> SH; R_AUTH -> SH; R_APP -> SH;
+  SH -> CLI -> PRX;
+}

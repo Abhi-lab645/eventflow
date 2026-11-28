@@ -263,6 +263,20 @@ export class EventReportService {
     });
   }
 
+  /**
+   * Sanitizes text for pdf-lib StandardFonts (WinAnsi encoding) so symbols like ₹ or Unicode
+   * arrows never trigger WinAnsi encoding crashes during PDF export.
+   */
+  private sanitizePdfText(text: string): string {
+    return text
+      .replace(/₹\s*/g, "Rs. ")
+      .replace(/[→⇒]/g, "->")
+      .replace(/[—–]/g, "-")
+      .replace(/[“”]/g, '"')
+      .replace(/[‘’]/g, "'")
+      .replace(/[^\x20-\x7E\xA0-\xFF\n\r\t]/g, "?");
+  }
+
   async generatePdfReport(
     reportId: string,
     principal: SessionPrincipal
@@ -313,7 +327,7 @@ export class EventReportService {
       });
 
       // University Name & EventFlow Seal
-      page.drawText(report.university.name.toUpperCase(), {
+      page.drawText(this.sanitizePdfText(report.university.name.toUpperCase()), {
         x: 40,
         y: height - 40,
         size: 11,
@@ -329,7 +343,7 @@ export class EventReportService {
         color: darkCharcoal,
       });
 
-      page.drawText(`Event: ${report.event.title}`, {
+      page.drawText(this.sanitizePdfText(`Event: ${report.event.title}`), {
         x: 40,
         y: height - 82,
         size: 12,
@@ -358,7 +372,9 @@ export class EventReportService {
       currentY -= 20;
 
       // Summary text
-      const summaryText = report.summary || "No executive summary provided.";
+      const summaryText = this.sanitizePdfText(
+        report.summary || "No executive summary provided."
+      );
       page.drawText(summaryText.substring(0, 400), {
         x: 40,
         y: currentY,
@@ -457,7 +473,7 @@ export class EventReportService {
           color: darkCharcoal,
         });
         currentY -= 15;
-        page.drawText(report.challenges.substring(0, 300), {
+        page.drawText(this.sanitizePdfText(report.challenges).substring(0, 300), {
           x: 40,
           y: currentY,
           size: 9,
@@ -478,7 +494,7 @@ export class EventReportService {
           color: darkCharcoal,
         });
         currentY -= 15;
-        page.drawText(report.recommendations.substring(0, 300), {
+        page.drawText(this.sanitizePdfText(report.recommendations).substring(0, 300), {
           x: 40,
           y: currentY,
           size: 9,
@@ -499,8 +515,8 @@ export class EventReportService {
         color: rgb(226 / 255, 231 / 255, 235 / 255),
       });
 
-      const genName = report.generatedBy?.user?.fullName || "Lead Organizer";
-      const pubName = report.publishedBy?.user?.fullName || "Dean of Academic Events";
+      const genName = this.sanitizePdfText(report.generatedBy?.user?.fullName || "Lead Organizer");
+      const pubName = this.sanitizePdfText(report.publishedBy?.user?.fullName || "Dean of Academic Events");
 
       page.drawText(`Compiled by: ${genName}`, {
         x: 40,

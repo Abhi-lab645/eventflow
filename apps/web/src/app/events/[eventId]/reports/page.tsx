@@ -22,6 +22,7 @@ import {
   Scale,
   Users,
 } from "lucide-react";
+import { AppShell } from "@/components/layout/AppShell";
 import { EventWorkspaceHeader } from "@/components/events/EventWorkspaceHeader";
 import { eventsClient, type EventDetailItem } from "@/lib/events/client";
 import { postEventClient } from "@/lib/post-event/client";
@@ -171,29 +172,33 @@ export default function EventReportsPage() {
 
   if (loading && !event) {
     return (
-      <div className="min-h-screen bg-[#F6F8F9] p-6 flex items-center justify-center">
-        <div className="flex items-center gap-3 text-[#627080]">
-          <RefreshCw className="w-5 h-5 animate-spin text-[#176B63]" />
-          <span className="font-medium text-sm">Loading Executive Reports...</span>
+      <AppShell title="Executive Reports">
+        <div className="p-12 flex items-center justify-center">
+          <div className="flex items-center gap-3 text-ef-textMuted">
+            <RefreshCw className="w-5 h-5 animate-spin text-ef-teal" />
+            <span className="font-medium text-sm">Loading Executive Reports...</span>
+          </div>
         </div>
-      </div>
+      </AppShell>
     );
   }
 
   if (!event) {
     return (
-      <div className="min-h-screen bg-[#F6F8F9] p-6 text-center text-[#202A35]">
-        <p>Event not found.</p>
-        <Link href="/events" className="text-[#176B63] underline mt-4 inline-block text-sm">
-          Return to Events
-        </Link>
-      </div>
+      <AppShell title="Executive Reports">
+        <div className="p-8 text-center text-ef-text bg-ef-surface border border-ef-border rounded-2xl max-w-md mx-auto">
+          <p className="text-sm font-semibold">Event not found.</p>
+          <Link href="/events" className="text-xs text-ef-teal hover:underline mt-3 inline-block font-semibold">
+            Return to Events
+          </Link>
+        </div>
+      </AppShell>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F8F9] pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+    <AppShell title={`Reports: ${event.title}`}>
+      <div className="max-w-7xl mx-auto space-y-6 pb-8">
         {/* Event Workspace Header */}
         <EventWorkspaceHeader event={event} activeTab="reports" canEdit={isOrganizer} />
 
@@ -616,6 +621,6 @@ export default function EventReportsPage() {
           </div>
         )}
       </div>
-    </div>
+    </AppShell>
   );
 }

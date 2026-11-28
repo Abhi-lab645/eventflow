@@ -4,13 +4,11 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Calendar,
   Compass,
   GraduationCap,
   Menu,
   X,
   ArrowRight,
-  User,
   LayoutDashboard,
 } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
@@ -23,9 +21,14 @@ export function PublicNavbar() {
   const navLinks = [
     { label: "Discover", href: "/discover", icon: Compass },
     { label: "Universities", href: "/universities", icon: GraduationCap },
+    { label: "For Institutions", href: "/for-institutions", icon: GraduationCap },
   ];
 
   const isAuthenticated = status === "authenticated" && !!user;
+  const workspaceHref = !principal ? "/account" :
+    principal.isExternalParticipant ? "/my-registrations" : "/dashboard";
+  const workspaceLabel = !principal ? "My Account" :
+    principal.isExternalParticipant ? "My Registrations" : "Dashboard";
 
   return (
     <header className="sticky top-0 z-50 w-full bg-ef-surface/90 backdrop-blur-md border-b border-ef-border transition-colors">
@@ -77,11 +80,11 @@ export function PublicNavbar() {
           {isAuthenticated ? (
             <div className="flex items-center gap-2">
               <Link
-                href="/dashboard"
+                href={workspaceHref}
                 className="flex items-center gap-2 px-4 py-2 rounded-xl bg-ef-primary text-ef-primaryText hover:bg-ef-primaryHover text-sm font-semibold transition-all shadow-xs"
               >
                 <LayoutDashboard className="h-4 w-4" />
-                <span>Dashboard</span>
+                <span>{workspaceLabel}</span>
               </Link>
               <div className="h-8 w-8 rounded-full bg-ef-accentSoft text-ef-accentInk flex items-center justify-center text-xs font-bold border border-ef-border">
                 {user?.fullName?.slice(0, 2).toUpperCase() || "EF"}
@@ -90,16 +93,16 @@ export function PublicNavbar() {
           ) : (
             <div className="flex items-center gap-2">
               <Link
-                href="/login"
+                href="/login?role=student"
                 className="px-3.5 py-2 text-sm font-medium text-ef-textMuted hover:text-ef-text transition-colors"
               >
                 Sign In
               </Link>
               <Link
-                href="/login"
+                href="/discover"
                 className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ef-primary text-ef-primaryText hover:bg-ef-primaryHover text-sm font-semibold transition-all shadow-xs"
               >
-                <span>Get Started</span>
+                <span>Explore Events</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -149,28 +152,28 @@ export function PublicNavbar() {
           <div className="pt-3 border-t border-ef-border flex flex-col gap-2">
             {isAuthenticated ? (
               <Link
-                href="/dashboard"
+                href={workspaceHref}
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-ef-primary text-ef-primaryText text-sm font-semibold"
               >
                 <LayoutDashboard className="h-4 w-4" />
-                <span>Go to Dashboard</span>
+                <span>{workspaceLabel}</span>
               </Link>
             ) : (
               <>
                 <Link
-                  href="/login"
+                  href="/login?role=student"
                   onClick={() => setMobileMenuOpen(false)}
                   className="w-full text-center px-4 py-2 rounded-xl border border-ef-border text-sm font-medium text-ef-text"
                 >
                   Sign In
                 </Link>
                 <Link
-                  href="/login"
+                  href="/discover"
                   onClick={() => setMobileMenuOpen(false)}
                   className="w-full flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-ef-primary text-ef-primaryText text-sm font-semibold"
                 >
-                  <span>Get Started</span>
+                  <span>Explore Events</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </>

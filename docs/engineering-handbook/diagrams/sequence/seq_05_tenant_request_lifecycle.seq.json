@@ -1,0 +1,100 @@
+{
+  "title": "Figure 7.2 \u2014 Authenticated API Request & PostgreSQL RLS Execution Pipeline",
+  "subtitle": "Source: non-ai-server.ts, http-origin.ts, identity.resolver.ts, policy-engine.ts, packages/db/src/rls.ts",
+  "participants": [
+    {
+      "id": "cli",
+      "label": "Browser / Web",
+      "role": "Client Cookie",
+      "kind": "frontend"
+    },
+    {
+      "id": "mw",
+      "label": "Express Pipeline",
+      "role": "CORS + Origin + ID",
+      "kind": "backend"
+    },
+    {
+      "id": "id",
+      "label": "IdentityResolver",
+      "role": "SessionPrincipal",
+      "kind": "backend"
+    },
+    {
+      "id": "pol",
+      "label": "PolicyEngine",
+      "role": "8-Step Guard",
+      "kind": "security"
+    },
+    {
+      "id": "rls",
+      "label": "withTenantContext",
+      "role": "Prisma $transaction",
+      "kind": "database"
+    }
+  ],
+  "frames": [
+    {
+      "label": "Transaction-Local RLS Sandbox",
+      "from": "rls",
+      "to": "rls",
+      "startIdx": 5,
+      "endIdx": 8,
+      "kind": "database"
+    }
+  ],
+  "steps": [
+    {
+      "from": "cli",
+      "to": "mw",
+      "label": "POST /api/events (Cookie: session_token, Header: Origin)"
+    },
+    {
+      "from": "mw",
+      "to": "mw",
+      "label": "Assign x-correlation-id + requireTrustedMutationOrigin()"
+    },
+    {
+      "from": "mw",
+      "to": "id",
+      "label": "SHA-256(session_token) -> resolve SessionPrincipal & grants"
+    },
+    {
+      "from": "id",
+      "to": "pol",
+      "label": "PolicyEngine.evaluate(principal, perm, scope, state, riskTier)"
+    },
+    {
+      "from": "pol",
+      "to": "rls",
+      "label": "Authorized -> invoke EventService inside withTenantContext()"
+    },
+    {
+      "from": "rls",
+      "to": "rls",
+      "label": "BEGIN; SET LOCAL ROLE eventflow_app"
+    },
+    {
+      "from": "rls",
+      "to": "rls",
+      "label": "SELECT set_config('app.university_id', $1, true)"
+    },
+    {
+      "from": "rls",
+      "to": "rls",
+      "label": "Execute tenant-scoped SQL (PG evaluates USING policy)"
+    },
+    {
+      "from": "rls",
+      "to": "mw",
+      "label": "COMMIT (SET LOCAL auto-clears before pool reuse)",
+      "type": "return"
+    },
+    {
+      "from": "mw",
+      "to": "cli",
+      "label": "201 Created JSON + X-Correlation-Id",
+      "type": "return"
+    }
+  ]
+}

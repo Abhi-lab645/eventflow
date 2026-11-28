@@ -15,15 +15,28 @@ import {
   Sparkles,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
+import { AccessDeniedCard } from "@/components/auth/AccessDeniedCard";
+import { useAuth } from "@/hooks/useAuth";
+import { canAccessMyTeams } from "@/lib/auth/capabilities";
 import { teamsClient } from "@/lib/teams/client";
 import type { MyEventTeamDto } from "@eventflow/shared";
 
 export default function MyEventTeamsPage() {
+  const { principal, status: authStatus } = useAuth();
   const [teams, setTeams] = useState<MyEventTeamDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  const authReady = authStatus !== "initializing";
+  const allowTeams = canAccessMyTeams(principal);
+
   const loadMyTeams = async () => {
+    if (!authReady) return;
+    if (!allowTeams) {
+      setTeams([]);
+      setLoading(false);
+      return;
+    }
     try {
       setLoading(true);
       setErrorMsg(null);
@@ -37,8 +50,21 @@ export default function MyEventTeamsPage() {
   };
 
   useEffect(() => {
-    loadMyTeams();
-  }, []);
+    if (authReady) {
+      loadMyTeams();
+    }
+  }, [authReady, allowTeams]);
+
+  if (authReady && !allowTeams) {
+    return (
+      <AppShell title="My Event Teams">
+        <AccessDeniedCard
+          title="Teams & Staff Duties Restricted"
+          description="Operational team assignments and staff duties are shown only to event volunteers, organizers, and assigned team members."
+        />
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell title="My Event Teams & Operational Duties">

@@ -1,0 +1,95 @@
+{
+  "title": "Figure 16.2 \u2014 Event Proposal Submission & Multi-Stage Approval Decision Flow",
+  "subtitle": "Source: proposal.service.ts, governance.service.ts, state-machines.ts",
+  "participants": [
+    {
+      "id": "org",
+      "label": "Organizer",
+      "role": "Event Owner",
+      "kind": "frontend"
+    },
+    {
+      "id": "prp",
+      "label": "ProposalService",
+      "role": "Mod 03",
+      "kind": "backend"
+    },
+    {
+      "id": "gov",
+      "label": "GovernanceService",
+      "role": "Mod 04",
+      "kind": "backend"
+    },
+    {
+      "id": "apr",
+      "label": "HOD / Admin",
+      "role": "Independent Approver",
+      "kind": "security"
+    },
+    {
+      "id": "db",
+      "label": "PostgreSQL",
+      "role": "State + Audit + Outbox",
+      "kind": "database"
+    }
+  ],
+  "steps": [
+    {
+      "from": "org",
+      "to": "prp",
+      "label": "POST /api/proposals (create DRAFT ProposalVersion v1)"
+    },
+    {
+      "from": "org",
+      "to": "prp",
+      "label": "POST /api/proposals/:id/submit"
+    },
+    {
+      "from": "prp",
+      "to": "gov",
+      "label": "Match ApprovalPolicy (EVENT_PROPOSAL + amount threshold)"
+    },
+    {
+      "from": "gov",
+      "to": "db",
+      "label": "Create ApprovalRequest (IN_REVIEW) + ordered ApprovalRequestSteps"
+    },
+    {
+      "from": "gov",
+      "to": "db",
+      "label": "Transition Event (DRAFT -> PROPOSED -> UNDER_REVIEW) + OutboxEvent"
+    },
+    {
+      "from": "apr",
+      "to": "gov",
+      "label": "GET /api/approvals/inbox -> review submitted dossier"
+    },
+    {
+      "from": "apr",
+      "to": "gov",
+      "label": "POST /api/approvals/steps/:stepId/decide { APPROVE, remarks }"
+    },
+    {
+      "from": "gov",
+      "to": "gov",
+      "label": "Enforce SelfApprovalForbiddenError + role/delegation check",
+      "type": "security"
+    },
+    {
+      "from": "gov",
+      "to": "db",
+      "label": "Record ApprovalDecision -> advance step or finalize APPROVED"
+    },
+    {
+      "from": "gov",
+      "to": "db",
+      "label": "Transition EventProposal & Event -> APPROVED + AuditLog"
+    },
+    {
+      "from": "gov",
+      "to": "apr",
+      "label": "200 OK { requestStatus: APPROVED }",
+      "type": "return"
+    }
+  ]
+}

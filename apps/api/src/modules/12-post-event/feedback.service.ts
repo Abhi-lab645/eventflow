@@ -15,6 +15,11 @@ import type {
   FeedbackAnalyticsDto,
 } from "@eventflow/shared";
 import {
+  assertEventOrganizerScope,
+  hasEventScopeAuthority,
+  isSuperAdminPrincipal,
+} from "./event-scope.helper";
+import {
   FeedbackFormNotFoundError,
   FeedbackFormClosedError,
   DuplicateFeedbackResponseError,
@@ -27,12 +32,22 @@ export class FeedbackService {
   // PERMISSIONS HELPER
   // =============================================================
   public static canManageFeedback(principal: SessionPrincipal): boolean {
+    const roles = principal.roles ?? [];
+    const permissions = principal.permissions ?? [];
     return (
-      principal.roles.includes("SUPER_ADMIN") ||
-      principal.roles.includes("ADMIN") ||
-      principal.roles.includes("ORGANIZER") ||
-      principal.permissions.includes("event.manage") ||
-      principal.permissions.includes("event.update")
+      isSuperAdminPrincipal(principal) ||
+      roles.includes("SUPERADMIN") ||
+      roles.includes("SUPER_ADMIN") ||
+      roles.includes("UNIVERSITY_ADMIN") ||
+      roles.includes("ADMIN") ||
+      roles.includes("CAMPUS_ADMIN") ||
+      roles.includes("ORGANIZER") ||
+      roles.includes("ORGANIZER_LEAD") ||
+      permissions.includes("event.manage") ||
+      permissions.includes("event.manage_all") ||
+      permissions.includes("event.update") ||
+      permissions.includes("EVENT_MANAGE") ||
+      permissions.includes("FEEDBACK_MANAGE")
     );
   }
 
@@ -50,12 +65,12 @@ export class FeedbackService {
     }
 
     return withTenantContext(principal.universityId, async (tx) => {
-      const event = await tx.event.findUnique({
-        where: { id: eventId },
-      });
-      if (!event || event.universityId !== principal.universityId) {
-        throw new UnauthorizedPostEventActionError("manage feedback for this event");
-      }
+      await assertEventOrganizerScope(
+        tx,
+        eventId,
+        principal,
+        "manage feedback for this event"
+      );
 
       const form = await tx.feedbackForm.create({
         data: {
@@ -96,27 +111,39 @@ export class FeedbackService {
     eventId: string
   ): Promise<FeedbackFormDto | null> {
     return withTenantContext(principal.universityId, async (tx) => {
+      const event = await tx.event.findFirst({
+        where: { id: eventId, universityId: principal.universityId, deletedAt: null },
+        select: { id: true, universityId: true, clubId: true, departmentId: true },
+      });
+      if (!event) return null;
+
+      const isScopedManager =
+        this.canManageFeedback(principal) &&
+        (await hasEventScopeAuthority(tx, event, principal));
+
       const form = await tx.feedbackForm.findFirst({
         where: {
           universityId: principal.universityId,
           eventId,
           isActive: true,
+          ...(isScopedManager ? {} : { isPublished: true }),
         },
         include: {
           questions: { orderBy: { sequenceOrder: "asc" } },
           event: true,
-          _count: { select: { responses: true } },
+          ...(isScopedManager ? { _count: { select: { responses: true } } } : {}),
         },
       });
 
       if (!form) return null;
-      return this.serializeForm(form, form._count.responses);
+      return this.serializeForm(form, isScopedManager ? (form as any)._count?.responses : undefined);
     });
   }
 
   static async getForm(
     principal: SessionPrincipal,
-    formId: string
+    formId: string,
+    eventId?: string
   ): Promise<FeedbackFormDto> {
     return withTenantContext(principal.universityId, async (tx) => {
       const form = await tx.feedbackForm.findUnique({
@@ -128,11 +155,24 @@ export class FeedbackService {
         },
       });
 
-      if (!form || form.universityId !== principal.universityId) {
+      if (
+        !form ||
+        form.universityId !== principal.universityId ||
+        (eventId && form.eventId !== eventId)
+      ) {
         throw new FeedbackFormNotFoundError(formId);
       }
 
-      return this.serializeForm(form, form._count.responses);
+      const isScopedManager =
+        this.canManageFeedback(principal) &&
+        form.event &&
+        (await hasEventScopeAuthority(tx, form.event, principal));
+
+      if (!form.isPublished && !isScopedManager) {
+        throw new UnauthorizedPostEventActionError("view unpublished feedback form");
+      }
+
+      return this.serializeForm(form, isScopedManager ? form._count.responses : undefined);
     });
   }
 
@@ -147,11 +187,13 @@ export class FeedbackService {
     }
 
     return withTenantContext(principal.universityId, async (tx) => {
+      await assertEventOrganizerScope(tx, eventId, principal, "update feedback forms for this event");
+
       const form = await tx.feedbackForm.findUnique({
         where: { id: formId },
       });
 
-      if (!form || form.universityId !== principal.universityId) {
+      if (!form || form.universityId !== principal.universityId || form.eventId !== eventId) {
         throw new FeedbackFormNotFoundError(formId);
       }
 
@@ -185,11 +227,13 @@ export class FeedbackService {
     }
 
     return withTenantContext(principal.universityId, async (tx) => {
+      await assertEventOrganizerScope(tx, eventId, principal, "publish feedback forms for this event");
+
       const form = await tx.feedbackForm.findUnique({
         where: { id: formId },
       });
 
-      if (!form || form.universityId !== principal.universityId) {
+      if (!form || form.universityId !== principal.universityId || form.eventId !== eventId) {
         throw new FeedbackFormNotFoundError(formId);
       }
 
@@ -221,11 +265,13 @@ export class FeedbackService {
     }
 
     return withTenantContext(principal.universityId, async (tx) => {
+      await assertEventOrganizerScope(tx, eventId, principal, "close feedback forms for this event");
+
       const form = await tx.feedbackForm.findUnique({
         where: { id: formId },
       });
 
-      if (!form || form.universityId !== principal.universityId) {
+      if (!form || form.universityId !== principal.universityId || form.eventId !== eventId) {
         throw new FeedbackFormNotFoundError(formId);
       }
 
@@ -261,12 +307,14 @@ export class FeedbackService {
     }
 
     return withTenantContext(principal.universityId, async (tx) => {
+      await assertEventOrganizerScope(tx, eventId, principal, "add feedback questions for this event");
+
       const form = await tx.feedbackForm.findUnique({
         where: { id: formId },
         include: { _count: { select: { responses: true } } },
       });
 
-      if (!form || form.universityId !== principal.universityId) {
+      if (!form || form.universityId !== principal.universityId || form.eventId !== eventId) {
         throw new FeedbackFormNotFoundError(formId);
       }
 
@@ -300,12 +348,14 @@ export class FeedbackService {
     }
 
     return withTenantContext(principal.universityId, async (tx) => {
+      await assertEventOrganizerScope(tx, eventId, principal, "delete feedback questions for this event");
+
       const form = await tx.feedbackForm.findUnique({
         where: { id: formId },
         include: { _count: { select: { responses: true } } },
       });
 
-      if (!form || form.universityId !== principal.universityId) {
+      if (!form || form.universityId !== principal.universityId || form.eventId !== eventId) {
         throw new FeedbackFormNotFoundError(formId);
       }
 
@@ -313,9 +363,12 @@ export class FeedbackService {
         throw new QuestionImmutableError();
       }
 
-      await tx.feedbackQuestion.delete({
-        where: { id: questionId },
+      const deleted = await tx.feedbackQuestion.deleteMany({
+        where: { id: questionId, feedbackFormId: formId },
       });
+      if (deleted.count === 0) {
+        throw new FeedbackFormNotFoundError(questionId);
+      }
 
       return { success: true };
     });
@@ -338,7 +391,7 @@ export class FeedbackService {
         include: { questions: true },
       });
 
-      if (!form || form.universityId !== principal.universityId) {
+      if (!form || form.universityId !== principal.universityId || form.eventId !== eventId) {
         throw new FeedbackFormNotFoundError(formId);
       }
 
@@ -449,6 +502,8 @@ export class FeedbackService {
     }
 
     return withTenantContext(principal.universityId, async (tx) => {
+      await assertEventOrganizerScope(tx, eventId, principal, "view feedback analytics for this event");
+
       const form = await tx.feedbackForm.findUnique({
         where: { id: formId },
         include: {
@@ -459,7 +514,7 @@ export class FeedbackService {
         },
       });
 
-      if (!form || form.universityId !== principal.universityId) {
+      if (!form || form.universityId !== principal.universityId || form.eventId !== eventId) {
         throw new FeedbackFormNotFoundError(formId);
       }
 
@@ -606,6 +661,8 @@ export class FeedbackService {
     }
 
     return withTenantContext(principal.universityId, async (tx) => {
+      await assertEventOrganizerScope(tx, eventId, principal, "view feedback responses for this event");
+
       const form: any = await tx.feedbackForm.findUnique({
         where: { id: formId },
         include: {
@@ -626,7 +683,7 @@ export class FeedbackService {
         },
       });
 
-      if (!form || form.universityId !== principal.universityId) {
+      if (!form || form.universityId !== principal.universityId || form.eventId !== eventId) {
         throw new FeedbackFormNotFoundError(formId);
       }
 

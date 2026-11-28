@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { AppSidebar } from "@/components/layout/AppSidebar";
+import { AppShell } from "@/components/layout/AppShell";
 import { ProposalStatusBadge } from "@/components/proposals/ProposalStatusBadge";
 import { ProposalReadinessChecklist } from "@/components/proposals/ProposalReadinessChecklist";
 import { ProposalVersionTimeline } from "@/components/proposals/ProposalVersionTimeline";
@@ -117,34 +117,32 @@ export default function ProposalDetailPage() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen bg-[#F6F8F9] text-[#202A35]">
-        <AppSidebar />
-        <main className="flex-1 p-8 text-center flex flex-col items-center justify-center">
-          <div className="w-8 h-8 border-2 border-[#71357B]/30 border-t-[#71357B] rounded-full animate-spin mb-3" />
-          <p className="text-xs text-[#627080] font-medium">Loading proposal details...</p>
-        </main>
-      </div>
+      <AppShell title="Event Proposal">
+        <div className="p-12 text-center flex flex-col items-center justify-center">
+          <div className="w-8 h-8 border-2 border-ef-plum/30 border-t-ef-plum rounded-full animate-spin mb-3" />
+          <p className="text-xs text-ef-textMuted font-medium">Loading proposal details...</p>
+        </div>
+      </AppShell>
     );
   }
 
   if (error || !proposal) {
     return (
-      <div className="flex min-h-screen bg-[#F6F8F9] text-[#202A35]">
-        <AppSidebar />
-        <main className="flex-1 p-8 text-center flex flex-col items-center justify-center">
-          <div className="max-w-md bg-white p-6 rounded-2xl border border-[#E2E7EB] shadow-xs">
-            <h2 className="text-sm font-bold text-[#202A35] mb-1">Proposal Not Found</h2>
-            <p className="text-xs text-[#627080] mb-4">{error || "The requested proposal could not be loaded."}</p>
+      <AppShell title="Event Proposal">
+        <div className="p-8 text-center flex flex-col items-center justify-center">
+          <div className="max-w-md bg-ef-surface p-6 rounded-2xl border border-ef-border shadow-xs">
+            <h2 className="text-sm font-semibold text-ef-text mb-1">Proposal Not Found</h2>
+            <p className="text-xs text-ef-textMuted mb-4">{error || "The requested proposal could not be loaded."}</p>
             <Link
               href="/proposals"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#71357B] text-white text-xs font-semibold rounded-lg"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-ef-plum text-white text-xs font-semibold rounded-lg"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Proposals</span>
             </Link>
           </div>
-        </main>
-      </div>
+        </div>
+      </AppShell>
     );
   }
 
@@ -152,10 +150,8 @@ export default function ProposalDetailPage() {
     proposal.status === "DRAFT" || proposal.status === "CHANGES_REQUESTED";
 
   return (
-    <div className="flex min-h-screen bg-[#F6F8F9] text-[#202A35]">
-      <AppSidebar />
-
-      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
+    <AppShell title={proposal.title}>
+      <div className="max-w-7xl mx-auto">
         {/* Breadcrumb Navigation */}
         <div className="flex items-center gap-2 text-xs text-[#627080] mb-4">
           <Link href="/proposals" className="hover:text-[#202A35] transition-colors">
@@ -491,7 +487,7 @@ export default function ProposalDetailPage() {
             </div>
           </div>
         )}
-      </main>
-    </div>
+      </div>
+    </AppShell>
   );
 }

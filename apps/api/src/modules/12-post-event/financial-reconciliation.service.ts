@@ -5,6 +5,8 @@ import {
   ReconciliationDiscrepancyDto,
   SessionPrincipal,
 } from "@eventflow/shared";
+import { EventSettlementService } from "./event-settlement.service";
+import { SettlementNotFoundError } from "./post-event.errors";
 
 export class FinancialReconciliationService {
   constructor(private readonly prisma: PrismaClient) {}
@@ -14,6 +16,25 @@ export class FinancialReconciliationService {
     principal: SessionPrincipal
   ): Promise<FinancialReconciliationDto> {
     return withTenantContext(principal.universityId, async (tx) => {
+      const event = await tx.event.findFirst({
+        where: {
+          id: eventId,
+          universityId: principal.universityId,
+          deletedAt: null,
+        },
+        select: {
+          id: true,
+          universityId: true,
+          clubId: true,
+          departmentId: true,
+        },
+      });
+
+      if (!event) {
+        throw new SettlementNotFoundError(eventId);
+      }
+
+      await EventSettlementService.assertSettlementAccess(tx, event, principal, "READ");
       return this.reconcileEventFinancesWithTx(eventId, principal.universityId, tx);
     });
   }
@@ -24,11 +45,11 @@ export class FinancialReconciliationService {
     tx: any
   ): Promise<FinancialReconciliationDto> {
     const event = await tx.event.findFirst({
-      where: { id: eventId, universityId },
+      where: { id: eventId, universityId, deletedAt: null },
     });
 
     if (!event) {
-      throw new Error(`Event '${eventId}' not found.`);
+      throw new SettlementNotFoundError(eventId);
     }
 
     // 1. Budget and Items

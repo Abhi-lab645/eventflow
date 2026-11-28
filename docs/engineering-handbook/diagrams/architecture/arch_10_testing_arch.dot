@@ -1,0 +1,25 @@
+digraph arch_10 {
+  rankdir=LR; nodesep=0.35; ranksep=0.55;
+  labelloc="t"; label=<<b>Figure 28.2 — Test Execution &amp; Restricted Runtime Isolation Architecture</b><br/><font point-size="9" color="#64748B">Explaining Web jsdom Mocks vs Restricted-Role DB Integration Tests</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  WV [label="Vitest (@eventflow/web)
+jsdom + Testing Library
+70 files / 394 tests (PASS)", fillcolor="#E8EEF6", color="#315A91"];
+  AV_N [label="Vitest Non-AI Guard
+ai-exclusion.non-ai-server.test.ts
+3 tests (PASS without DB)", fillcolor="#E7F1EA", color="#176B63"];
+  AV_I [label="Vitest API Integration Suites
+Supertest + Real PG RLS
+Tests cross-tenant 403/42501", fillcolor="#F8E7E7", color="#B91C1C"];
+  DB_O [label="Local PG (Owner / Migrated DB)
+Required for test setup
+seed &amp; cleanup", fillcolor="#F4EBD9", color="#9A680C"];
+  DB_R [label="Restricted Runtime DB
+(eventflow_runtime)
+Blocks unscoped setup SQL!", fillcolor="#F8E7E7", color="#B91C1C"];
+  AV_I -> DB_O [label="passes when clean &amp; seeded"];
+  AV_I -> DB_R [label="fails without fixture bypass", style="dashed"];
+}

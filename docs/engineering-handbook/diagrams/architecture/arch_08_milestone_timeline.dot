@@ -1,0 +1,14 @@
+digraph arch_08 {
+  rankdir=LR; nodesep=0.3; ranksep=0.45;
+  labelloc="t"; label=<<b>Figure 2.1 — Verified Repository Evolution Timeline (Git Commits 1cc6eae .. 0b1518c)</b><br/><font point-size="9" color="#64748B">Reconstructed Strictly from Actual Git History &amp; Migration Sequence (Nov 2026)</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  T1 [label=<<b>Phase A: Foundation &amp; AI</b><br/><font point-size="8">Nov 13-16, 2026 | M0001-0010<br/>PG RLS roles, Core Identity,<br/>AgentRuntime &amp; 24 AI tools</font>>, fillcolor="#F0EEF5", color="#6B5B95"];
+  T2 [label=<<b>Phase B: AI Freeze Pivot</b><br/><font point-size="8">Nov 16 (8d3630c) | AGENTS.md<br/>Website-First V3 Decision;<br/>Freeze AI, hide /chat nav</font>>, fillcolor="#F8E7E7", color="#B91C1C"];
+  T3 [label=<<b>Phase C: Domain SaaS</b><br/><font point-size="8">Nov 16-19 (c3648d8..1e51e66)<br/>Prompts 69-85: Calendar, Proposals,<br/>Venues, Finance, QR, Judging, Certs</font>>, fillcolor="#E7F1EA", color="#176B63"];
+  T4 [label=<<b>Phase D: Hardening &amp; OAuth</b><br/><font point-size="8">Nov 19-27 (f046638..25c9c69)<br/>Prompt 86 Audit, Google OIDC PKCE,<br/>Institution Onboarding (M0031-0043)</font>>, fillcolor="#E8EEF6", color="#315A91"];
+  T5 [label=<<b>Phase E: Non-AI Cloud</b><br/><font point-size="8">Nov 28 (be4cdb8..0b1518c)<br/>server.non-ai.mjs, Neon, Render,<br/>Vercel, Demo Persona Stripping</font>>, fillcolor="#F4EBD9", color="#9A680C"];
+  T1 -> T2 -> T3 -> T4 -> T5;
+}

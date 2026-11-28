@@ -18,8 +18,11 @@ import {
   Sparkles,
 } from "lucide-react";
 import { EventWorkspaceHeader } from "@/components/events/EventWorkspaceHeader";
+import { AppShell } from "@/components/layout/AppShell";
+import { AccessDeniedCard } from "@/components/auth/AccessDeniedCard";
 import { eventsClient, type EventDetailItem } from "@/lib/events/client";
 import { judgingClient } from "@/lib/judging/client";
+import { resolveEventCapabilities } from "@/lib/auth/capabilities";
 import type { CompetitionOverviewDto, JudgingRubricDto } from "@eventflow/shared";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -27,42 +30,54 @@ export default function EventCompetitionHubPage() {
   const params = useParams();
   const router = useRouter();
   const eventId = String(params.eventId);
-  const { principal } = useAuth();
+  const { principal, status: authStatus } = useAuth();
 
   const [event, setEvent] = useState<EventDetailItem | null>(null);
   const [overview, setOverview] = useState<CompetitionOverviewDto | null>(null);
   const [rubrics, setRubrics] = useState<JudgingRubricDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [accessDenied, setAccessDenied] = useState(false);
 
-  const isOrganizer =
-    principal?.roles?.includes("ORGANIZER") ||
-    principal?.roles?.includes("ADMIN") ||
-    principal?.roles?.includes("UNIVERSITY_ADMIN") ||
-    principal?.permissions?.includes("event.update");
+  const authReady = authStatus !== "initializing";
+  const caps = resolveEventCapabilities(event, principal);
+  const isOrganizer = caps.canManageCompetition;
 
   useEffect(() => {
+    if (!authReady) return;
     async function loadData() {
       try {
         setLoading(true);
-        const [eventData, overviewData, rubricsData] = await Promise.all([
-          eventsClient.getEvent(eventId),
+        setAccessDenied(false);
+        const eventData = await eventsClient.getEvent(eventId);
+        setEvent(eventData);
+
+        const resolvedCaps = resolveEventCapabilities(eventData, principal);
+        if (!resolvedCaps.canManageCompetition) {
+          setAccessDenied(true);
+          return;
+        }
+
+        const [overviewData, rubricsData] = await Promise.all([
           judgingClient.getCompetitionOverview(eventId),
           judgingClient.listRubrics(eventId).catch(() => []),
         ]);
-        setEvent(eventData);
         setOverview(overviewData);
         setRubrics(rubricsData);
       } catch (err: any) {
-        setError(err.message || "Failed to load competition workspace");
+        if (err?.status === 403 || err?.status === 401) {
+          setAccessDenied(true);
+        } else {
+          setError(err.message || "Failed to load competition workspace");
+        }
       } finally {
         setLoading(false);
       }
     }
     loadData();
-  }, [eventId]);
+  }, [authReady, eventId, principal]);
 
-  if (loading) {
+  if (loading || !authReady) {
     return (
       <div className="min-h-screen bg-ef-canvas p-6 flex items-center justify-center">
         <div className="flex items-center gap-3 text-sm text-ef-textMuted font-medium">
@@ -70,6 +85,19 @@ export default function EventCompetitionHubPage() {
           Loading Competition Workspace...
         </div>
       </div>
+    );
+  }
+
+  if (accessDenied) {
+    return (
+      <AppShell title="Competition Restricted">
+        <AccessDeniedCard
+          title="Competition Administration Restricted"
+          description="Managing competition rules, rubrics, and judge panels is restricted to authorized event organizers and university administrators."
+          returnHref={`/events/${eventId}`}
+          returnLabel="Return to Event"
+        />
+      </AppShell>
     );
   }
 

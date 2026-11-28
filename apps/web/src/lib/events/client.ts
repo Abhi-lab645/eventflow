@@ -27,6 +27,34 @@ export interface DepartmentItem {
   code: string;
 }
 
+export interface EventCapabilities {
+  isOrganizer: boolean;
+  canEdit: boolean;
+  canManageEvent: boolean;
+  canPublishEvent?: boolean;
+  canViewProposals: boolean;
+  canViewTeams: boolean;
+  canManageTeams: boolean;
+  canViewTasks: boolean;
+  canManageTasks: boolean;
+  canViewLogistics: boolean;
+  canBookLogistics: boolean;
+  canMarkAttendance: boolean;
+  canViewLiveOps: boolean;
+  canViewBudgets: boolean;
+  canManageFinance: boolean;
+  canSendAnnouncements: boolean;
+  canManageCompetition: boolean;
+  canJudge: boolean;
+  canViewResults: boolean;
+  canAccessPostEvent: boolean;
+  canViewReconciliation: boolean;
+  isAssignedStaff: boolean;
+  isAssignedJudge: boolean;
+  isTeamMember: boolean;
+  isRegisteredParticipant: boolean;
+}
+
 export interface EventListItem {
   id: string;
   title: string;
@@ -47,10 +75,12 @@ export interface EventListItem {
   club?: { id: string; name: string; slug: string } | null;
   campus?: CampusItem | null;
   department?: DepartmentItem | null;
+  isOrganizer?: boolean;
 }
 
 export interface EventDetailItem extends EventListItem {
   fullDescription?: string | null;
+  capabilities?: EventCapabilities;
 }
 
 export interface EventReferenceMetadata {
@@ -336,6 +366,24 @@ export const eventsClient = {
       method: "PATCH",
       body: JSON.stringify(payload),
     });
+    return res.event;
+  },
+
+  /**
+   * POST /api/events/:id/lifecycle-status
+   */
+  async transitionLifecycleStatus(
+    idOrSlug: string,
+    targetStatus: "PUBLISHED" | "REGISTRATION_OPEN" | "REGISTRATION_CLOSED" | "ONGOING" | "COMPLETED",
+    reason?: string,
+  ): Promise<EventDetailItem> {
+    const res = await fetchEventsApi<{ event: EventDetailItem }>(
+      `/api/events/${encodeURIComponent(idOrSlug)}/lifecycle-status`,
+      {
+        method: "POST",
+        body: JSON.stringify({ targetStatus, ...(reason ? { reason } : {}) }),
+      },
+    );
     return res.event;
   },
 

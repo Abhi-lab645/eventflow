@@ -20,9 +20,12 @@ import {
   Clock,
   Sparkles,
 } from "lucide-react";
+import { AppShell } from "@/components/layout/AppShell";
+import { AccessDeniedCard } from "@/components/auth/AccessDeniedCard";
 import { EventWorkspaceHeader } from "@/components/events/EventWorkspaceHeader";
 import { eventsClient, type EventDetailItem } from "@/lib/events/client";
 import { postEventClient } from "@/lib/post-event/client";
+import { resolveEventCapabilities } from "@/lib/auth/capabilities";
 import type {
   FeedbackFormDto,
   FeedbackQuestionDto,
@@ -33,7 +36,7 @@ import { useAuth } from "@/contexts/AuthContext";
 export default function EventFeedbackBuilderPage() {
   const params = useParams();
   const eventId = String(params.eventId);
-  const { principal } = useAuth();
+  const { principal, status: authStatus } = useAuth();
 
   const [event, setEvent] = useState<EventDetailItem | null>(null);
   const [form, setForm] = useState<FeedbackFormDto | null>(null);
@@ -60,11 +63,9 @@ export default function EventFeedbackBuilderPage() {
   const [publishing, setPublishing] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
 
-  const isOrganizer =
-    principal?.roles?.includes("ORGANIZER") ||
-    principal?.roles?.includes("ADMIN") ||
-    principal?.roles?.includes("UNIVERSITY_ADMIN") ||
-    principal?.permissions?.includes("event.update");
+  const authReady = authStatus !== "initializing";
+  const eventCaps = resolveEventCapabilities(event, principal);
+  const isOrganizer = eventCaps.canManageEvent;
 
   const loadData = async () => {
     try {
@@ -242,25 +243,47 @@ export default function EventFeedbackBuilderPage() {
     setTimeout(() => setCopiedLink(false), 2500);
   };
 
-  if (loading && !event) {
+  if ((loading && !event) || !authReady) {
     return (
-      <div className="min-h-screen bg-[#F6F8F9] p-6 flex items-center justify-center">
-        <div className="flex items-center gap-3 text-[#627080]">
-          <RefreshCw className="w-5 h-5 animate-spin text-[#176B63]" />
-          <span>Loading Survey Builder...</span>
+      <AppShell title="Event Feedback Survey">
+        <div className="p-12 flex items-center justify-center">
+          <div className="flex items-center gap-3 text-xs text-ef-textMuted">
+            <RefreshCw className="w-5 h-5 animate-spin text-ef-teal" />
+            <span>Loading Feedback Workspace...</span>
+          </div>
         </div>
-      </div>
+      </AppShell>
     );
   }
 
   if (!event) {
     return (
-      <div className="min-h-screen bg-[#F6F8F9] p-6 text-center text-[#202A35]">
-        <p>Event not found.</p>
-        <Link href="/events" className="text-[#176B63] underline mt-4 inline-block">
-          Return to Events
-        </Link>
-      </div>
+      <AppShell title="Event Feedback Survey">
+        <div className="p-8 text-center text-ef-text bg-ef-surface border border-ef-border rounded-2xl max-w-md mx-auto">
+          <p className="text-sm font-semibold">Event not found.</p>
+          <Link href="/events" className="text-xs text-ef-teal hover:underline mt-3 inline-block font-semibold">
+            Return to Events
+          </Link>
+        </div>
+      </AppShell>
+    );
+  }
+
+  if (!isOrganizer) {
+    return (
+      <AppShell title={`Feedback: ${event.title}`}>
+        <div className="max-w-5xl mx-auto space-y-6">
+          <EventWorkspaceHeader event={event} activeTab="feedback" canEdit={false} />
+          <AccessDeniedCard
+            title="Survey Builder Restricted"
+            description="Feedback survey creation and analytics are restricted to authorized event organizers and department administrators."
+            returnHref={`/events/${eventId}/feedback/respond`}
+            returnLabel="Complete Participant Survey"
+            secondaryHref={`/events/${eventId}`}
+            secondaryLabel="Return to Event Overview"
+          />
+        </div>
+      </AppShell>
     );
   }
 
@@ -268,19 +291,20 @@ export default function EventFeedbackBuilderPage() {
   const hasResponses = responsesCount > 0;
 
   return (
-    <div className="min-h-screen bg-[#F6F8F9] pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+    <AppShell title={`Feedback: ${event.title}`}>
+      <div className="max-w-7xl mx-auto space-y-6 pb-8">
         {/* Event Workspace Header */}
         <EventWorkspaceHeader event={event} activeTab="feedback" canEdit={isOrganizer} />
 
         {/* Alerts */}
         {error && (
-          <div className="bg-[#FEF2F2] border border-[#FCA5A5] rounded-xl p-4 flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-[#DC2626] shrink-0 mt-0.5" />
-            <div className="flex-1 text-sm text-[#991B1B]">{error}</div>
+          <div role="alert" className="bg-ef-dangerBg border border-ef-danger/30 rounded-xl p-4 flex items-start gap-3">
+            <AlertCircle className="w-5 h-5 text-ef-danger shrink-0 mt-0.5" />
+            <div className="flex-1 text-sm text-ef-danger">{error}</div>
             <button
+              type="button"
               onClick={() => setError(null)}
-              className="text-[#DC2626] hover:text-[#991B1B] text-sm font-semibold"
+              className="text-ef-danger hover:underline text-xs font-semibold"
             >
               Dismiss
             </button>
@@ -288,12 +312,13 @@ export default function EventFeedbackBuilderPage() {
         )}
 
         {successMessage && (
-          <div className="bg-[#DCEEE5] border border-[#B9E0CE] rounded-xl p-4 flex items-start gap-3">
-            <CheckCircle2 className="w-5 h-5 text-[#1B6E4A] shrink-0 mt-0.5" />
-            <div className="flex-1 text-sm text-[#1B6E4A] font-medium">{successMessage}</div>
+          <div className="bg-ef-sage border border-ef-teal/25 rounded-xl p-4 flex items-start gap-3">
+            <CheckCircle2 className="w-5 h-5 text-ef-teal shrink-0 mt-0.5" />
+            <div className="flex-1 text-sm text-ef-sageFg font-medium">{successMessage}</div>
             <button
+              type="button"
               onClick={() => setSuccessMessage(null)}
-              className="text-[#1B6E4A] hover:text-[#12574F] text-sm font-semibold"
+              className="text-ef-sageFg hover:underline text-xs font-semibold"
             >
               Dismiss
             </button>
@@ -301,11 +326,11 @@ export default function EventFeedbackBuilderPage() {
         )}
 
         {/* Sub-navigation Pills */}
-        <div className="bg-white border border-[#E2E7EB] rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
+        <div className="bg-ef-surface border border-ef-border rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-2 flex-wrap">
             <Link
               href={`/events/${eventId}/feedback`}
-              className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-[#176B63] text-white shadow-sm flex items-center gap-1.5"
+              className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-ef-primary text-ef-primaryText flex items-center gap-1.5"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>Form Builder</span>
@@ -313,12 +338,12 @@ export default function EventFeedbackBuilderPage() {
 
             <Link
               href={`/events/${eventId}/feedback/responses`}
-              className="px-4 py-1.5 text-xs font-semibold rounded-lg border border-[#E2E7EB] bg-white text-[#202A35] hover:bg-[#F6F8F9] shadow-sm flex items-center gap-1.5"
+              className="px-4 py-1.5 text-xs font-semibold rounded-lg border border-ef-border bg-ef-surface text-ef-text hover:bg-ef-surfaceSecondary flex items-center gap-1.5 transition-colors"
             >
-              <BarChart3 className="w-3.5 h-3.5 text-[#71357B]" />
-              <span>Responses & Analytics</span>
+              <BarChart3 className="w-3.5 h-3.5 text-ef-plum" />
+              <span>Responses &amp; Analytics</span>
               {responsesCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full bg-[#DCE4F8] text-[#4C52A3] text-[10px] font-bold">
+                <span className="px-1.5 py-0.5 rounded-full bg-ef-periwinkleSubtle text-ef-periwinkle text-[10px] font-bold tabular-nums">
                   {responsesCount}
                 </span>
               )}
@@ -327,30 +352,32 @@ export default function EventFeedbackBuilderPage() {
             <Link
               href={`/events/${eventId}/feedback/respond`}
               target="_blank"
-              className="px-4 py-1.5 text-xs font-semibold rounded-lg border border-[#E2E7EB] bg-white text-[#202A35] hover:bg-[#F6F8F9] shadow-sm flex items-center gap-1.5"
+              className="px-4 py-1.5 text-xs font-semibold rounded-lg border border-ef-border bg-ef-surface text-ef-text hover:bg-ef-surfaceSecondary flex items-center gap-1.5 transition-colors"
             >
-              <Eye className="w-3.5 h-3.5 text-[#627080]" />
+              <Eye className="w-3.5 h-3.5 text-ef-textMuted" />
               <span>Participant Preview</span>
             </Link>
           </div>
 
           {form && (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 flex-wrap">
               <button
+                type="button"
                 onClick={handleCopySurveyLink}
-                className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#E2E7EB] bg-white text-[#202A35] hover:bg-[#F6F8F9] flex items-center gap-1.5 shadow-sm"
+                className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-ef-border bg-ef-surface text-ef-text hover:bg-ef-surfaceSecondary flex items-center gap-1.5 transition-colors"
               >
-                {copiedLink ? <CheckCircle2 className="w-3.5 h-3.5 text-[#1B6E4A]" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copiedLink ? "Link Copied!" : "Copy Survey Link"}</span>
+                {copiedLink ? <CheckCircle2 className="w-3.5 h-3.5 text-ef-teal" /> : <Copy className="w-3.5 h-3.5" />}
+                <span>{copiedLink ? "Link Copied" : "Copy Survey Link"}</span>
               </button>
 
               <button
+                type="button"
                 onClick={handleTogglePublish}
                 disabled={publishing}
-                className={`px-4 py-1.5 text-xs font-semibold rounded-lg text-white transition-all shadow-sm flex items-center gap-1.5 ${
+                className={`px-4 py-1.5 text-xs font-semibold rounded-lg text-white transition-colors flex items-center gap-1.5 ${
                   form.isPublished && form.isActive
-                    ? "bg-[#E05828] hover:bg-[#C8491C]"
-                    : "bg-[#1B6E4A] hover:bg-[#12574F]"
+                    ? "bg-ef-coral hover:opacity-90"
+                    : "bg-ef-primary hover:bg-ef-primaryHover"
                 }`}
               >
                 {publishing ? (
@@ -651,18 +678,20 @@ export default function EventFeedbackBuilderPage() {
                 </label>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#E2E7EB]">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-ef-border">
                 <button
+                  type="button"
                   onClick={() => setShowAddQuestionModal(false)}
                   disabled={addingQuestion}
-                  className="px-4 py-1.5 text-xs font-semibold rounded-lg border border-[#E2E7EB] text-[#627080] hover:text-[#202A35]"
+                  className="px-4 py-1.5 text-xs font-semibold rounded-lg border border-ef-border text-ef-textMuted hover:text-ef-text"
                 >
                   Cancel
                 </button>
                 <button
+                  type="button"
                   onClick={handleAddQuestion}
                   disabled={addingQuestion || !newQuestionText.trim()}
-                  className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-[#176B63] text-white hover:bg-[#12574F] disabled:opacity-50 transition-all flex items-center gap-1.5 shadow-sm"
+                  className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-ef-primary text-ef-primaryText hover:bg-ef-primaryHover disabled:opacity-50 transition-colors flex items-center gap-1.5 shadow-xs"
                 >
                   {addingQuestion ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
                   <span>Add Question</span>
@@ -672,6 +701,6 @@ export default function EventFeedbackBuilderPage() {
           </div>
         )}
       </div>
-    </div>
+    </AppShell>
   );
 }

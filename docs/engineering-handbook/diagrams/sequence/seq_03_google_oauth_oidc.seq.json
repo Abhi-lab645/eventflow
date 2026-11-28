@@ -1,0 +1,113 @@
+{
+  "title": "Figure 11.3 \u2014 Google OAuth 2.0 + OIDC Authorization Code & PKCE Flow",
+  "subtitle": "Source: google-oauth.service.ts, auth.routes.ts (Verified with google-auth-library v11.3)",
+  "participants": [
+    {
+      "id": "usr",
+      "label": "Browser",
+      "role": "User Agent",
+      "kind": "frontend"
+    },
+    {
+      "id": "web",
+      "label": "Vercel /api Proxy",
+      "role": "eventflow-web",
+      "kind": "frontend"
+    },
+    {
+      "id": "api",
+      "label": "Express Auth",
+      "role": "google-oauth.svc",
+      "kind": "backend"
+    },
+    {
+      "id": "db",
+      "label": "PostgreSQL",
+      "role": "oauth_transactions",
+      "kind": "database"
+    },
+    {
+      "id": "goo",
+      "label": "Google OIDC",
+      "role": "accounts.google.com",
+      "kind": "external"
+    }
+  ],
+  "frames": [
+    {
+      "label": "PKCE S256 + State + Nonce Bind",
+      "from": "api",
+      "to": "db",
+      "startIdx": 1,
+      "endIdx": 2,
+      "kind": "security"
+    },
+    {
+      "label": "Verify & Replay-Guard Exchange",
+      "from": "api",
+      "to": "goo",
+      "startIdx": 5,
+      "endIdx": 8,
+      "kind": "security"
+    }
+  ],
+  "steps": [
+    {
+      "from": "usr",
+      "to": "web",
+      "label": "Click Continue with Google -> GET /api/v1/auth/google?purpose=signin"
+    },
+    {
+      "from": "api",
+      "to": "api",
+      "label": "Generate 32B PKCE code_verifier (S256), state, nonce, txToken"
+    },
+    {
+      "from": "api",
+      "to": "db",
+      "label": "INSERT oauth_transactions (SHA-256 hashes, 10m TTL)"
+    },
+    {
+      "from": "api",
+      "to": "usr",
+      "label": "302 Redirect -> Google Auth + Set-Cookie ef_oauth_tx (HttpOnly)",
+      "type": "return"
+    },
+    {
+      "from": "usr",
+      "to": "goo",
+      "label": "Authenticate & grant openid email profile consent"
+    },
+    {
+      "from": "goo",
+      "to": "web",
+      "label": "302 Callback -> /api/v1/auth/google/callback?code=...&state=..."
+    },
+    {
+      "from": "api",
+      "to": "db",
+      "label": "Atomic consume oauth_transactions (blocks replay / CSRF)"
+    },
+    {
+      "from": "api",
+      "to": "goo",
+      "label": "OAuth2Client.getToken({ code, codeVerifier }) (10s timeout)"
+    },
+    {
+      "from": "api",
+      "to": "api",
+      "label": "verifyIdToken(): check iss, aud, exp/iat(60s skew), nonce, email_verified"
+    },
+    {
+      "from": "api",
+      "to": "db",
+      "label": "Lookup external_auth_identities (sub) or link existing email"
+    },
+    {
+      "from": "api",
+      "to": "usr",
+      "label": "302 -> /auth/callback?next=/dashboard (or /auth/link-google if pw exists)",
+      "type": "return"
+    }
+  ]
+}

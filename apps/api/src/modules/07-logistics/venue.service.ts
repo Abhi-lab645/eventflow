@@ -114,14 +114,43 @@ export class VenueService {
       include: { steps: { orderBy: { stepOrder: "asc" } } },
     });
 
-    if (existing) return existing;
-
-    // Look for Faculty Advisor or University Admin role
-    const adminRole = await tx.role.findFirst({
+    // Look for institutional venue approver roles explicitly scoped to this university
+    const candidateRoles = await tx.role.findMany({
       where: {
-        name: { in: ["FACULTY_ADVISOR", "UNIVERSITY_ADMIN", "VENUE_MANAGER"] },
+        universityId,
+        OR: [
+          { code: { in: ["VENUE_MANAGER", "UNIVERSITY_ADMIN", "HOD", "FACULTY_ADVISOR"] } },
+          { name: { in: ["Venue Manager", "University Administrator", "Head of Department", "Faculty Advisor"] } },
+        ],
       },
     });
+    const priorityOrder = ["VENUE_MANAGER", "UNIVERSITY_ADMIN", "HOD", "FACULTY_ADVISOR"];
+    const adminRole =
+      priorityOrder
+        .map((code) => candidateRoles.find((r) => r.code === code))
+        .find(Boolean) ??
+      candidateRoles[0] ??
+      null;
+
+    if (existing) {
+      // Repair unconfigured default policy steps left behind by prior missing-role lookups
+      if (adminRole) {
+        const orphanedSteps = existing.steps.filter(
+          (s) => !s.approverRoleId && !s.specificMembershipId,
+        );
+        if (orphanedSteps.length > 0) {
+          await tx.approvalPolicyStep.updateMany({
+            where: { id: { in: orphanedSteps.map((s) => s.id) } },
+            data: { approverRoleId: adminRole.id },
+          });
+          return tx.approvalPolicy.findFirst({
+            where: { id: existing.id },
+            include: { steps: { orderBy: { stepOrder: "asc" } } },
+          });
+        }
+      }
+      return existing;
+    }
 
     const policy = await tx.approvalPolicy.create({
       data: {

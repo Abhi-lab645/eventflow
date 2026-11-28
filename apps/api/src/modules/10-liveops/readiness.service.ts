@@ -503,9 +503,9 @@ export class ReadinessService {
         }
 
         const mandatoryCompletionPercent =
-          totalMandatory > 0 ? Math.round((completedMandatory / totalMandatory) * 100) : 100;
+          totalMandatory > 0 ? Math.round((completedMandatory / totalMandatory) * 100) : 0;
         const overallCompletionPercent =
-          totalItems > 0 ? Math.round((completedItems / totalItems) * 100) : 100;
+          totalItems > 0 ? Math.round((completedItems / totalItems) * 100) : 0;
 
         // 2. Cross-Module: Tasks Integration
         const tasks = await tx.task.findMany({
@@ -622,11 +622,19 @@ export class ReadinessService {
         }
 
         // Event is officially ready ONLY IF:
-        // - All mandatory checklist items are verified
-        // - No CRITICAL incidents are active
+        // - At least one checklist verification item exists (empty readiness plans are never 100% ready)
+        // - All mandatory items are verified (or all items verified if checklists contain only optional items)
+        // - No CRITICAL/HIGH incidents are active
         // - Venue is confirmed (if venue is assigned)
+        const hasChecklistItems = totalItems > 0;
+        const checklistRequirementsMet =
+          hasChecklistItems &&
+          (totalMandatory > 0
+            ? completedMandatory === totalMandatory
+            : completedItems === totalItems);
+
         const isReady =
-          (totalMandatory === 0 || completedMandatory === totalMandatory) &&
+          checklistRequirementsMet &&
           criticalIncidents.length === 0 &&
           venueConfirmed;
 

@@ -7,7 +7,8 @@ const localBrowserOrigins = [
 
 /** Cookie-authenticated mutations need an approved browser Origin. */
 export function requireTrustedMutationOrigin(req: Request, res: Response, next: NextFunction): void {
-  const cookie = (req as Request & { cookies?: Record<string, string> }).cookies?.session_token;
+  const cookies = (req as Request & { cookies?: Record<string, string> }).cookies;
+  const cookie = cookies?.session_token || cookies?.ef_google_link;
   if (!cookie || req.headers.authorization || req.headers["x-session-token"]) {
     next();
     return;

@@ -1,0 +1,79 @@
+{
+  "title": "Figure 19.2 \u2014 Signed QR Ticket Verification & Multi-Session Attendance Check-In",
+  "subtitle": "Source: ticket.service.ts, attendance.service.ts, attendance.routes.ts",
+  "participants": [
+    {
+      "id": "op",
+      "label": "Staff / Volunteer",
+      "role": "Check-In Operator",
+      "kind": "frontend"
+    },
+    {
+      "id": "att",
+      "label": "AttendanceService",
+      "role": "Mod 08 Service",
+      "kind": "backend"
+    },
+    {
+      "id": "tkt",
+      "label": "TicketService",
+      "role": "HMAC-SHA256",
+      "kind": "security"
+    },
+    {
+      "id": "db",
+      "label": "PostgreSQL",
+      "role": "tickets / attendance",
+      "kind": "database"
+    }
+  ],
+  "steps": [
+    {
+      "from": "op",
+      "to": "att",
+      "label": "POST /api/events/:id/attendance/check-in { qrPayload, sessionId }"
+    },
+    {
+      "from": "att",
+      "to": "db",
+      "label": "assertAttendanceOperator(): Organizer, ClubAdmin, or CHECK_IN_OPERATOR"
+    },
+    {
+      "from": "att",
+      "to": "tkt",
+      "label": "verifyQrPayload(): parse 8-part v1 payload + timingSafeEqual HMAC"
+    },
+    {
+      "from": "tkt",
+      "to": "att",
+      "label": "Claims verified (ticketId, eventId, universityId, nonce)",
+      "type": "return"
+    },
+    {
+      "from": "att",
+      "to": "db",
+      "label": "SELECT Ticket WHERE id & eventId & universityId match"
+    },
+    {
+      "from": "att",
+      "to": "db",
+      "label": "Check existing AttendanceRecord for (registrationId, sessionId)"
+    },
+    {
+      "from": "att",
+      "to": "db",
+      "label": "INSERT attendance_records (PRESENT, QR_SCAN) + Ticket -> USED (if general)"
+    },
+    {
+      "from": "att",
+      "to": "db",
+      "label": "INSERT audit_logs (attendance.checked_in)"
+    },
+    {
+      "from": "att",
+      "to": "op",
+      "label": "200 OK { checkedIn: true, participant, duplicate: false }",
+      "type": "return"
+    }
+  ]
+}

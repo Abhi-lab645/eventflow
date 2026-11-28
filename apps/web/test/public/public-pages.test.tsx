@@ -1,9 +1,10 @@
 import React from "react";
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import { PublicNavbar } from "../../src/components/public/PublicNavbar";
 import { PublicFooter } from "../../src/components/public/PublicFooter";
 import { PublicEventCard } from "../../src/components/public/PublicEventCard";
+import PublicHomePage from "../../src/app/page";
 import { type PublicEventSummary } from "../../src/lib/public/client";
 
 // Mock next/navigation
@@ -28,6 +29,12 @@ vi.mock("../../src/hooks/useAuth", () => ({
     status: "unauthenticated",
   }),
 }));
+vi.mock("../../src/lib/public/client", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../src/lib/public/client")>()),
+  fetchFeaturedEvents: vi.fn().mockResolvedValue([]),
+  fetchPublicUniversities: vi.fn().mockResolvedValue({ universities: [] }),
+  fetchPublicCategories: vi.fn().mockResolvedValue([]),
+}));
 
 // Mock useTheme
 vi.mock("../../src/components/theme-provider", () => ({
@@ -37,7 +44,18 @@ vi.mock("../../src/components/theme-provider", () => ({
   }),
 }));
 
-describe("Public Website Components & Pages (Prompt 66)", () => {
+describe("Public Website Components & Pages (Prompt 66 & Landing Reconstruction)", () => {
+  it("presents EventFlow as institutional software connected to Discover and onboarding without unsupported third-party sync claims", async () => {
+    await act(async () => { render(<PublicHomePage />); });
+    expect(screen.getByRole("heading", { name: /every event\.\s*one connected platform\./i })).toBeDefined();
+    expect(screen.getByRole("heading", { name: /everything you need to manage every event\./i })).toBeDefined();
+    expect(screen.getAllByRole("link", { name: /join eventflow|get started/i }).some((link) =>
+      link.getAttribute("href") === "/management?intent=join")).toBe(true);
+    expect(screen.getAllByRole("link", { name: /discover events/i }).some((link) =>
+      link.getAttribute("href") === "/discover")).toBe(true);
+    expect(screen.queryByText(/Autonomous Planning Copilot/i)).toBeNull();
+    expect(screen.queryByText(/Unstop API|Eventbrite|EventFlow Connect/i)).toBeNull();
+  });
   const mockPublicEvent: PublicEventSummary = {
     id: "evt-pub-101",
     slug: "annual-hackathon-2026",
@@ -80,7 +98,8 @@ describe("Public Website Components & Pages (Prompt 66)", () => {
       expect(screen.getByText("Discover")).toBeDefined();
       expect(screen.getByText("Universities")).toBeDefined();
       expect(screen.getByText("Sign In")).toBeDefined();
-      expect(screen.getByText("Get Started")).toBeDefined();
+      expect(screen.getByRole("link", { name: /explore events/i }).getAttribute("href"))
+        .toBe("/discover");
     });
 
     it("enforces light-only navigation without obsolete theme toggles", () => {
@@ -91,16 +110,16 @@ describe("Public Website Components & Pages (Prompt 66)", () => {
   });
 
   describe("PublicFooter Component", () => {
-    it("renders platform description, links, operational status, and copyright", () => {
+    it("renders distinct public and institutional links without unsupported claims", () => {
       render(<PublicFooter />);
 
-      expect(screen.getByText("EventFlow V3")).toBeDefined();
-      expect(screen.getByText(/All Systems Operational/i)).toBeDefined();
-      expect(screen.getByText(/PostgreSQL RLS Protected/i)).toBeDefined();
+      expect(screen.getByText("EventFlow")).toBeDefined();
       expect(screen.getByText("Discovery")).toBeDefined();
       expect(screen.getByText("Platform")).toBeDefined();
-      expect(screen.getByText("Governance")).toBeDefined();
-      expect(screen.getByText(/Built with Google Antigravity/i)).toBeDefined();
+      expect(screen.getByText("Your account")).toBeDefined();
+      expect(screen.getByRole("link", { name: "For Institutions" }).getAttribute("href"))
+        .toBe("/for-institutions");
+      expect(screen.queryByText(/All Systems Operational|WCAG 2.2 AA Compliant/i)).toBeNull();
     });
   });
 

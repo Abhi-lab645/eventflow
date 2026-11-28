@@ -23,7 +23,7 @@ export default function RegistrationFormBuilderPage() {
   const [form, setForm] = useState<RegistrationFormDto | null>(null);
   const [title, setTitle] = useState("Event Registration");
   const [description, setDescription] = useState("");
-  const [openAt, setOpenAt] = useState(localDateTime());
+  const [openAt, setOpenAt] = useState(localDateTime(Date.now() - 60_000));
   const [closeAt, setCloseAt] = useState(localDateTime(Date.now() + 86_400_000));
   const [capacity, setCapacity] = useState("");
   const [question, setQuestion] = useState<DraftQuestion>({ questionText: "", questionType: "TEXT", isRequired: true, options: "" });

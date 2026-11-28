@@ -323,6 +323,8 @@ acceptance("Prompt 84 restricted-runtime post-event security acceptance", () => 
     expect(verifyValid.valid).toBe(true);
     expect(verifyValid.certificateNumber).toBe(certNumber);
     expect(verifyValid.status).toBe("ISSUED");
+    expect(verifyValid.eventTitle).toBe(`Restricted Post-Event A ${suffix}`);
+    expect(verifyValid.universityName).toBeTruthy();
 
     // 4. Invalid token returns invalid response without leaking rows
     const verifyInvalid = await CertificateService.verifyPublicCertificate("INVALID_TOKEN_RANDOM_XYZ");

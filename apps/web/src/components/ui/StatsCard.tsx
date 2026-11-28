@@ -56,14 +56,14 @@ export function StatsCard({
   return (
     <div
       className={cn(
-        "bg-ef-surface border border-ef-border rounded-[18px] p-5 sm:p-6 shadow-[0_2px_8px_rgba(32,42,53,0.04)] flex flex-col justify-between transition-all duration-150 hover:shadow-[0_4px_16px_rgba(32,42,53,0.08)]",
+        "bg-ef-surface border border-ef-border rounded-[16px] p-5 shadow-[0_1px_2px_rgba(32,42,53,0.04)] flex flex-col justify-between transition-[border-color,box-shadow] duration-150 hover:border-ef-controlBorder hover:shadow-[0_4px_12px_rgba(32,42,53,0.06)]",
         className,
       )}
     >
       <div className="flex items-center justify-between mb-3">
         <div
           className={cn(
-            "w-10 h-10 rounded-full flex items-center justify-center transition-colors",
+            "w-9 h-9 rounded-xl flex items-center justify-center transition-colors",
             ICON_VARIANTS[iconVariant],
           )}
         >
@@ -72,10 +72,10 @@ export function StatsCard({
       </div>
 
       <div>
-        <div className="font-display font-bold text-2xl sm:text-3xl text-ef-text tabular-nums tracking-tight">
+        <div className="font-display font-semibold text-2xl sm:text-[26px] text-ef-text tabular-nums tracking-tight leading-tight">
           {value}
         </div>
-        <div className="text-xs sm:text-sm font-medium text-ef-textMuted mt-0.5">
+        <div className="text-xs sm:text-[13px] font-medium text-ef-textMuted mt-1">
           {label}
         </div>
       </div>

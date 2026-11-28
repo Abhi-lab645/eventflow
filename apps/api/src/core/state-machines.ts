@@ -11,6 +11,7 @@ import {
   ExpenseStatus,
   IncidentStatus,
   SettlementStatus,
+  UniversityStatus,
 } from "@eventflow/db";
 
 // =============================================================
@@ -281,7 +282,15 @@ export const SettlementStatusTransitions: Record<SettlementStatus, readonly Sett
 // CENTRALIZED STATE MACHINE REGISTRY
 // =============================================================
 
+export const UniversityStatusTransitions: Record<UniversityStatus, readonly UniversityStatus[]> = {
+  [UniversityStatus.PENDING]: [UniversityStatus.ACTIVE, UniversityStatus.ARCHIVED],
+  [UniversityStatus.ACTIVE]: [UniversityStatus.SUSPENDED, UniversityStatus.ARCHIVED],
+  [UniversityStatus.SUSPENDED]: [UniversityStatus.ACTIVE, UniversityStatus.ARCHIVED],
+  [UniversityStatus.ARCHIVED]: [],
+};
+
 export const StateMachineRegistry = {
+  UniversityStatus: UniversityStatusTransitions,
   EventStatus: EventStatusTransitions,
   ProposalStatus: ProposalStatusTransitions,
   ApprovalRequestStatus: ApprovalRequestStatusTransitions,
@@ -299,7 +308,9 @@ export const StateMachineRegistry = {
 export type StateMachineEnumName = keyof typeof StateMachineRegistry;
 
 // Mapping helper to extract state types per machine
-export type StateMachineType<K extends StateMachineEnumName> = K extends "EventStatus"
+export type StateMachineType<K extends StateMachineEnumName> = K extends "UniversityStatus"
+  ? UniversityStatus
+  : K extends "EventStatus"
   ? EventStatus
   : K extends "ProposalStatus"
     ? ProposalStatus

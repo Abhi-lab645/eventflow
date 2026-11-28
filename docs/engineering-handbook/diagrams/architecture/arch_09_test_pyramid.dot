@@ -1,0 +1,17 @@
+digraph arch_09 {
+  rankdir=TB; nodesep=0.2; ranksep=0.35;
+  labelloc="t"; label=<<b>Figure 28.1 — Verification Test Pyramid (239 Test Files / 1,978 Static Test Declarations)</b><br/><font point-size="9" color="#64748B">Measured Across apps/api/test &amp; apps/web/test at Commit 0b1518c</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  E2E [label="Hosted Smoke &amp; Browser Verification (Manual / Scripted Chromium 390/1440px)
+Login, OAuth Redirect, Discover Catalog, /chat -&gt; 307", fillcolor="#F4EBD9", color="#9A680C", width=3.8];
+  WEB [label="Web UI &amp; Client Tests (@eventflow/web — Vitest + React Testing Library)
+70 files / 394 runtime assertions PASSED (2026-11-28)", fillcolor="#E8EEF6", color="#315A91", width=5.0];
+  API [label="API Domain, Auth, RLS Isolation &amp; Concurrency (@eventflow/api — Vitest + Supertest)
+Non-AI Server Exclusion (3/3 passed) + Full PG Integration Suites (Owner DB required)", fillcolor="#E7F1EA", color="#176B63", width=6.2];
+  AIF [label="Frozen AI Suites (agent-runtime, intent-router, memory, ollama benchmark)
+283 test declarations preserved intact; not executed for cloud deploy", fillcolor="#F0EEF5", color="#6B5B95", style="rounded,filled,dashed", width=6.2];
+  E2E -> WEB -> API -> AIF [style="invis"];
+}

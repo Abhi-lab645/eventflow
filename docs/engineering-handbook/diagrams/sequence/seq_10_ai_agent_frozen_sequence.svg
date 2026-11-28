@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1002 666" width="1002" height="666" font-family="Helvetica, Arial, sans-serif">
+<defs>
+<marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/></marker>
+<marker id="arrow-ret" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 2 L 9 5 L 1 8" fill="none" stroke="#64748B" stroke-width="1.5"/></marker>
+<marker id="arrow-sec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="1002" height="666" fill="#FFFFFF"/>
+<text x="501.0" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#171717">Figure 24.3 — [FROZEN] AgentRuntime Plan-and-Execute &amp; T2/T3 Confirmation Flow</text>
+<text x="501.0" y="41" text-anchor="middle" font-size="9.5" fill="#64748B">Source: agent-runtime.ts, intent-router.ts, tool-registry.ts (EXCLUDED from Cloud Hosting via AI_ENABLED=false)</text>
+<rect x="48.4" y="122.0" width="595.2" height="468.0" rx="4" fill="#F0EEF5" fill-opacity="0.32" stroke="#6B5B95" stroke-width="1.1" stroke-dasharray="5,3"/>
+<rect x="48.4" y="122.0" width="253.8" height="16" rx="2" fill="#6B5B95"/>
+<text x="54.4" y="133.5" font-size="8.2" font-weight="700" fill="#FFFFFF">FROZEN SUBSYSTEM (HTTP 404 in Production)</text>
+<line x1="113.5" y1="110" x2="113.5" y2="624" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="47.0" y="58" width="133.0" height="52" rx="5" fill="#F0EEF5" stroke="#6B5B95" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="113.5" y="81" text-anchor="middle" font-size="9.8" font-weight="700" fill="#171717">Copilot UI [Frozen]</text>
+<text x="113.5" y="101" text-anchor="middle" font-size="7.8" fill="#475569">/chat SSE Client</text>
+<rect x="61.0" y="624" width="105.0" height="22" rx="4" fill="#F0EEF5" stroke="#6B5B95" stroke-width="1" stroke-dasharray="5,3"/>
+<text x="113.5" y="638" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Copilot UI [Frozen]</text>
+<line x1="268.5" y1="110" x2="268.5" y2="624" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="202.0" y="58" width="133.0" height="52" rx="5" fill="#F0EEF5" stroke="#6B5B95" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="268.5" y="81" text-anchor="middle" font-size="9.8" font-weight="700" fill="#171717">AgentRuntime</text>
+<text x="268.5" y="101" text-anchor="middle" font-size="7.8" fill="#475569">45s Deadline Loop</text>
+<rect x="216.0" y="624" width="105.0" height="22" rx="4" fill="#F0EEF5" stroke="#6B5B95" stroke-width="1" stroke-dasharray="5,3"/>
+<text x="268.5" y="638" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">AgentRuntime</text>
+<line x1="423.5" y1="110" x2="423.5" y2="624" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="357.0" y="58" width="133.0" height="52" rx="5" fill="#F0EEF5" stroke="#6B5B95" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="423.5" y="81" text-anchor="middle" font-size="9.8" font-weight="700" fill="#171717">IntentRouter &amp; Ctx</text>
+<text x="423.5" y="101" text-anchor="middle" font-size="7.8" fill="#475569">FAST Model + Memory</text>
+<rect x="371.0" y="624" width="105.0" height="22" rx="4" fill="#F0EEF5" stroke="#6B5B95" stroke-width="1" stroke-dasharray="5,3"/>
+<text x="423.5" y="638" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">IntentRouter &amp; Ctx</text>
+<line x1="578.5" y1="110" x2="578.5" y2="624" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="512.0" y="58" width="133.0" height="52" rx="5" fill="#F0EEF5" stroke="#6B5B95" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="578.5" y="81" text-anchor="middle" font-size="9.8" font-weight="700" fill="#171717">LlmGateway</text>
+<text x="578.5" y="101" text-anchor="middle" font-size="7.8" fill="#475569">Ollama/Gemini/OR</text>
+<rect x="526.0" y="624" width="105.0" height="22" rx="4" fill="#F0EEF5" stroke="#6B5B95" stroke-width="1" stroke-dasharray="5,3"/>
+<text x="578.5" y="638" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">LlmGateway</text>
+<line x1="733.5" y1="110" x2="733.5" y2="624" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="667.0" y="58" width="133.0" height="52" rx="5" fill="#F8E7E7" stroke="#B91C1C" stroke-width="1.4"/>
+<text x="733.5" y="81" text-anchor="middle" font-size="9.8" font-weight="700" fill="#171717">ToolRegistry+Policy</text>
+<text x="733.5" y="101" text-anchor="middle" font-size="7.8" fill="#475569">T0-T3 Enforcement</text>
+<rect x="681.0" y="624" width="105.0" height="22" rx="4" fill="#F8E7E7" stroke="#B91C1C" stroke-width="1"/>
+<text x="733.5" y="638" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">ToolRegistry+Policy</text>
+<line x1="888.5" y1="110" x2="888.5" y2="624" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="822.0" y="58" width="133.0" height="52" rx="5" fill="#F4EBD9" stroke="#9A680C" stroke-width="1.4"/>
+<text x="888.5" y="81" text-anchor="middle" font-size="9.8" font-weight="700" fill="#171717">PostgreSQL</text>
+<text x="888.5" y="101" text-anchor="middle" font-size="7.8" fill="#475569">agent_runs / confs</text>
+<rect x="836.0" y="624" width="105.0" height="22" rx="4" fill="#F4EBD9" stroke="#9A680C" stroke-width="1"/>
+<text x="888.5" y="638" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">PostgreSQL</text>
+<line x1="113.5" y1="154" x2="264.5" y2="154" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="170.6" y="121.0" width="40.9" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="191.0" y="130.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">1. POST</text>
+<rect x="109.5" y="131.5" width="163.1" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="191.0" y="140.5" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">/api/conversations/:id/messages +</text>
+<rect x="161.2" y="142.0" width="59.7" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="191.0" y="151.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">SSE /stream</text>
+<line x1="268.5" y1="200" x2="884.5" y2="200" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="431.1" y="185.0" width="294.7" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="578.5" y="194.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">2. Acquire conversation run lock + persist AgentRun (RUNNING)</text>
+<line x1="268.5" y1="246" x2="419.5" y2="246" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="273.9" y="213.0" width="144.3" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="346.0" y="222.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">3. IntentRouter classifies -&gt;</text>
+<rect x="297.4" y="223.5" width="97.3" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="346.0" y="232.5" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">select Specialist +</text>
+<rect x="302.1" y="234.0" width="87.9" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="346.0" y="243.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">wrapUntrustedData</text>
+<line x1="268.5" y1="292" x2="574.5" y2="292" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="290.2" y="277.0" width="266.5" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="423.5" y="286.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">4. Stream reasoning / toolCalls from REASONING provider</text>
+<line x1="578.5" y1="338" x2="272.5" y2="338" stroke="#64748B" stroke-width="1.35" stroke-dasharray="5,3" marker-end="url(#arrow-ret)"/>
+<rect x="292.6" y="323.0" width="261.8" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="423.5" y="332.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">5. Propose toolCall (e.g., publish_event, riskTier=T2)</text>
+<line x1="268.5" y1="384" x2="729.5" y2="384" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="356.0" y="369.0" width="290.0" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="501.0" y="378.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">6. Validate Zod input + PolicyEngine 8-step check + riskTier</text>
+<line x1="733.5" y1="430" x2="884.5" y2="430" stroke="#B91C1C" stroke-width="1.35" marker-end="url(#arrow-sec)"/>
+<rect x="724.8" y="406.0" width="172.5" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="811.0" y="415.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#B91C1C">7. T2/T3: pause execution -&gt; create</text>
+<rect x="743.5" y="416.5" width="134.9" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="811.0" y="425.5" text-anchor="middle" font-size="8.1" font-weight="600" fill="#B91C1C">AgentConfirmation (PENDING)</text>
+<line x1="268.5" y1="476" x2="117.5" y2="476" stroke="#64748B" stroke-width="1.35" stroke-dasharray="5,3" marker-end="url(#arrow-ret)"/>
+<rect x="104.8" y="452.0" width="172.5" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="191.0" y="461.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">8. SSE event: confirmation_required</text>
+<rect x="132.9" y="462.5" width="116.1" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="191.0" y="471.5" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">card (no mutation yet!)</text>
+<line x1="113.5" y1="522" x2="729.5" y2="522" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="273.8" y="507.0" width="299.4" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="423.5" y="516.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">9. Human clicks Confirm -&gt; POST /api/confirmations/:tok/decide</text>
+<line x1="733.5" y1="568" x2="884.5" y2="568" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="734.1" y="544.0" width="153.7" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="811.0" y="553.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">10. Consume single-use token -&gt;</text>
+<rect x="724.8" y="554.5" width="172.5" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="811.0" y="563.5" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">execute tool in withTenantContext()</text>
+</svg>

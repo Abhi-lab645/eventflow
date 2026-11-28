@@ -1,6 +1,7 @@
 import React from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
+import { AuthBrandPanel } from "../../src/components/auth/AuthBrandPanel";
 import { LoginForm } from "../../src/components/auth/LoginForm";
 import { OtpFlow } from "../../src/components/auth/OtpFlow";
 import { DemoPersonaSwitcher, DEMO_PERSONAS } from "../../src/components/auth/DemoPersonaSwitcher";
@@ -32,7 +33,7 @@ describe("Login UI Components (Prompt 29)", () => {
         <LoginForm onSwitchToOtp={() => {}} onSuccess={() => {}} />
       );
 
-      expect(screen.getByLabelText("University Email")).toBeDefined();
+      expect(screen.getByLabelText("Email Address")).toBeDefined();
       expect(screen.getByLabelText("Password")).toBeDefined();
       expect(screen.getByRole("button", { name: "Sign in" })).toBeDefined();
     });
@@ -64,8 +65,8 @@ describe("Login UI Components (Prompt 29)", () => {
         fireEvent.click(submitBtn);
       });
 
-      expect(screen.getByText("University Email")).toBeDefined();
-      expect(screen.getByText("University email is required.")).toBeDefined();
+      expect(screen.getByText("Email Address")).toBeDefined();
+      expect(screen.getByText("Email address is required.")).toBeDefined();
     });
   });
 
@@ -83,7 +84,7 @@ describe("Login UI Components (Prompt 29)", () => {
       );
 
       expect(screen.getByText("Sign in with Email OTP")).toBeDefined();
-      const emailInput = screen.getByLabelText("University Email");
+      const emailInput = screen.getByLabelText("Email Address");
 
       await act(async () => {
         fireEvent.change(emailInput, { target: { value: "student@iitb.ac.in" } });
@@ -118,6 +119,35 @@ describe("Login UI Components (Prompt 29)", () => {
       expect(
         screen.getByRole("button", { name: /Quick Demo Persona Switcher/i })
       ).toBeDefined();
+    });
+
+    it("hides demo personas in production even if the public demo flag is enabled", async () => {
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("NEXT_PUBLIC_DEMO_AUTH_ENABLED", "true");
+      try {
+        await renderWithProviders(<DemoPersonaSwitcher onSuccess={() => {}} />);
+        expect(screen.queryByRole("button", { name: /Quick Demo Persona Switcher/i })).toBeNull();
+      } finally {
+        vi.unstubAllEnvs();
+      }
+    });
+  });
+
+  describe("AuthBrandPanel Component (Fix 001)", () => {
+    it("highlights website-first EventFlow capabilities without legacy AI-first or unverified WCAG claims", () => {
+      const { container } = render(<AuthBrandPanel />);
+      const text = container.textContent ?? "";
+
+      expect(text).toContain("Event Management & Registration");
+      expect(text).toContain("Institutional Approvals & Governance");
+      expect(text).toContain("Team Collaboration & Financial Management");
+      expect(text).toContain("attendance");
+
+      expect(text).not.toContain("Autonomous Event Operations");
+      expect(text).not.toContain("Conversation-first operating system");
+      expect(text).not.toContain("autonomous AI coordinator");
+      expect(text).not.toContain("Campus AI");
+      expect(text).not.toContain("WCAG 2.2 AA Verified");
     });
   });
 });

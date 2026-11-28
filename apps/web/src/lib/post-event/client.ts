@@ -24,8 +24,9 @@ import {
   type DisputeSettlementInput,
   type PostEventSummaryDto,
 } from "@eventflow/shared";
+import { getApiBaseUrl } from "../api-base";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+const API_BASE = getApiBaseUrl();
 
 class PostEventClient {
   private getHeaders(): HeadersInit {
@@ -42,7 +43,9 @@ class PostEventClient {
         if (token) {
           headers["Authorization"] = `Bearer ${token}`;
         }
-      } catch {}
+      } catch {
+        // Ignore browser storage access errors
+      }
     }
 
     return headers;
@@ -64,8 +67,12 @@ class PostEventClient {
       try {
         const body = await res.json();
         errorMsg = body.message || body.error?.message || errorMsg;
-      } catch {}
-      throw new Error(errorMsg);
+      } catch {
+        // Ignore non-JSON error payloads
+      }
+      const err = new Error(errorMsg) as Error & { status?: number };
+      err.status = res.status;
+      throw err;
     }
 
     const json = await res.json();

@@ -294,7 +294,7 @@ export default function EventRegistrationPage() {
                 className={`rounded-xl px-5 py-3 text-sm font-bold shadow-sm transition disabled:opacity-50 ${
                   isCapacityFull
                     ? "bg-amber-600 text-white hover:bg-amber-700"
-                    : "bg-[var(--color-accent-teal)] text-white hover:opacity-95"
+                    : "bg-ef-primary text-ef-primaryText hover:bg-ef-primaryHover"
                 }`}
               >
                 {busy ? (

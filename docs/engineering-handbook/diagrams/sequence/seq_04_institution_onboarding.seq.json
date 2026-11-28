@@ -1,0 +1,112 @@
+{
+  "title": "Figure 12.2 \u2014 Institutional Application, Review & Atomic Workspace Provisioning",
+  "subtitle": "Source: institution-application.routes.ts, institution-application.service.ts",
+  "participants": [
+    {
+      "id": "app",
+      "label": "Applicant Admin",
+      "role": "Authenticated User",
+      "kind": "frontend"
+    },
+    {
+      "id": "api",
+      "label": "Onboarding API",
+      "role": "Expr Routes",
+      "kind": "backend"
+    },
+    {
+      "id": "svc",
+      "label": "InstitutionAppSvc",
+      "role": "Domain Service",
+      "kind": "backend"
+    },
+    {
+      "id": "rev",
+      "label": "Platform Reviewer",
+      "role": "isSuperadmin: true",
+      "kind": "security"
+    },
+    {
+      "id": "db",
+      "label": "PostgreSQL",
+      "role": "Atomic Tx + RLS",
+      "kind": "database"
+    }
+  ],
+  "frames": [
+    {
+      "label": "T3 Two-Step Review Confirmation",
+      "from": "rev",
+      "to": "db",
+      "startIdx": 3,
+      "endIdx": 5,
+      "kind": "security"
+    },
+    {
+      "label": "Atomic Provisioning Transaction",
+      "from": "svc",
+      "to": "db",
+      "startIdx": 7,
+      "endIdx": 10,
+      "kind": "database"
+    }
+  ],
+  "steps": [
+    {
+      "from": "app",
+      "to": "api",
+      "label": "PUT /api/institution-applications/draft (persist wizard state)"
+    },
+    {
+      "from": "app",
+      "to": "svc",
+      "label": "POST /api/institution-applications (check slug/domain uniqueness)"
+    },
+    {
+      "from": "svc",
+      "to": "db",
+      "label": "INSERT institution_applications (status=SUBMITTED, reservedUnivId)"
+    },
+    {
+      "from": "rev",
+      "to": "svc",
+      "label": "POST .../review/preview -> issues 64-hex confirmationToken (5m TTL)"
+    },
+    {
+      "from": "rev",
+      "to": "svc",
+      "label": "POST .../review/confirm (blocks applicantId === reviewerId!)"
+    },
+    {
+      "from": "svc",
+      "to": "db",
+      "label": "Consume idempotency key, mark VERIFIED + authorityVerifiedAt"
+    },
+    {
+      "from": "app",
+      "to": "api",
+      "label": "POST /api/institution-applications/:id/provision"
+    },
+    {
+      "from": "svc",
+      "to": "db",
+      "label": "CREATE universities (status=ACTIVE) using reservedUniversityId"
+    },
+    {
+      "from": "svc",
+      "to": "db",
+      "label": "CREATE 9 system roles + 44 RolePermission links"
+    },
+    {
+      "from": "svc",
+      "to": "db",
+      "label": "CREATE university_membership (UNIVERSITY_ADMIN) + link activeMembershipId"
+    },
+    {
+      "from": "api",
+      "to": "app",
+      "label": "201 Provisioned { universityId } -> Launch /institution setup",
+      "type": "return"
+    }
+  ]
+}

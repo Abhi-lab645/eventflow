@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState, useRef, useCallback } from "react";
+import type { PendingInvitationDto } from "@eventflow/shared";
 import {
   authClient,
   type AuthenticatedUser,
@@ -16,10 +17,14 @@ export interface AuthContextValue {
   user: AuthenticatedUser | null;
   principal: SessionPrincipal | null;
   memberships: UniversityMembershipItem[];
+  pendingInvitations: PendingInvitationDto[];
+  onboardingRequired: boolean;
+  hasInactiveMemberships: boolean;
   status: AuthStatus;
   error: string | null;
   token: string | null;
   login: (input: { email: string; password: string }) => Promise<void>;
+  register: (input: { email: string; fullName: string; password: string }) => Promise<{ onboardingRequired: boolean }>;
   requestOtp: (input: { email: string }) => Promise<OtpRequestResponse>;
   verifyOtp: (input: { email: string; code: string }) => Promise<void>;
   logout: () => Promise<void>;
@@ -28,24 +33,28 @@ export interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-const SESSION_TOKEN_KEY = "eventflow_session_token";
+const LEGACY_SESSION_TOKEN_KEY = "eventflow_session_token";
+
+function clearLegacyLocalStorageToken(): void {
+  if (typeof window !== "undefined") {
+    try {
+      localStorage.removeItem(LEGACY_SESSION_TOKEN_KEY);
+      sessionStorage.removeItem(LEGACY_SESSION_TOKEN_KEY);
+    } catch {
+      // Ignore storage access restrictions
+    }
+  }
+}
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthenticatedUser | null>(null);
   const [principal, setPrincipal] = useState<SessionPrincipal | null>(null);
   const [memberships, setMemberships] = useState<UniversityMembershipItem[]>([]);
+  const [pendingInvitations, setPendingInvitations] = useState<PendingInvitationDto[]>([]);
+  const [onboardingRequired, setOnboardingRequired] = useState<boolean>(false);
+  const [hasInactiveMemberships, setHasInactiveMemberships] = useState<boolean>(false);
   const [status, setStatus] = useState<AuthStatus>("initializing");
   const [error, setError] = useState<string | null>(null);
-  const [token, setToken] = useState<string | null>(() => {
-    if (typeof window !== "undefined") {
-      try {
-        return localStorage.getItem(SESSION_TOKEN_KEY);
-      } catch {
-        return null;
-      }
-    }
-    return null;
-  });
 
   const refreshPromiseRef = useRef<Promise<void> | null>(null);
 
@@ -56,13 +65,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const task = (async () => {
       try {
-        const storedToken =
-          token ||
-          (typeof window !== "undefined" ? localStorage.getItem(SESSION_TOKEN_KEY) : null);
-        const me = await authClient.getMe(storedToken || undefined);
+        clearLegacyLocalStorageToken();
+        const me = await authClient.getMe();
         setUser(me.user);
-        setPrincipal(me.principal);
+        setPrincipal(me.principal ?? null);
         setMemberships(me.memberships || []);
+        setPendingInvitations(me.pendingInvitations || []);
+        setOnboardingRequired(Boolean(me.onboardingRequired ?? !me.principal));
+        setHasInactiveMemberships(Boolean(me.hasInactiveMemberships));
         setStatus("authenticated");
         setError(null);
       } catch (err: any) {
@@ -70,16 +80,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setUser(null);
           setPrincipal(null);
           setMemberships([]);
-          setToken(null);
-          if (typeof window !== "undefined") {
-            try {
-              localStorage.removeItem(SESSION_TOKEN_KEY);
-              sessionStorage.removeItem(SESSION_TOKEN_KEY);
-            } catch {}
-          }
+          setPendingInvitations([]);
+          setOnboardingRequired(false);
+          setHasInactiveMemberships(false);
+          clearLegacyLocalStorageToken();
           setStatus("unauthenticated");
         } else {
-          // If the server is unreachable or offline, do not claim user is permanently unauthenticated
           setStatus((prev) => (prev === "initializing" ? "unauthenticated" : prev));
           setError(err.message || "Failed to reach identity service");
         }
@@ -90,7 +96,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     refreshPromiseRef.current = task;
     return task;
-  }, [token]);
+  }, []);
 
   useEffect(() => {
     refreshSession();
@@ -98,27 +104,57 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = async (input: { email: string; password: string }): Promise<void> => {
     setError(null);
+    clearLegacyLocalStorageToken();
     try {
       const res = await authClient.login(input);
-      setToken(res.token);
-      if (typeof window !== "undefined") {
-        try {
-          localStorage.setItem(SESSION_TOKEN_KEY, res.token);
-        } catch {}
-      }
       setUser(res.user);
       setPrincipal(res.principal);
+      setOnboardingRequired(Boolean(res.onboardingRequired ?? !res.principal));
       setStatus("authenticated");
 
-      // Fetch full memberships list via me
       try {
-        const me = await authClient.getMe(res.token);
+        const me = await authClient.getMe();
         setMemberships(me.memberships || []);
+        setPendingInvitations(me.pendingInvitations || []);
+        setOnboardingRequired(Boolean(me.onboardingRequired ?? !me.principal));
+        setHasInactiveMemberships(Boolean(me.hasInactiveMemberships));
       } catch {
         // Fallback to basic state from login response
       }
     } catch (err: any) {
       const message = err.message || "Invalid credentials or account inactive";
+      setError(message);
+      throw err;
+    }
+  };
+
+  const register = async (input: {
+    email: string;
+    fullName: string;
+    password: string;
+  }): Promise<{ onboardingRequired: boolean }> => {
+    setError(null);
+    clearLegacyLocalStorageToken();
+    try {
+      const res = await authClient.register(input);
+      setUser(res.user);
+      setPrincipal(res.principal ?? null);
+      const needsOnboarding = Boolean(res.onboardingRequired ?? !res.principal);
+      setOnboardingRequired(needsOnboarding);
+      setStatus("authenticated");
+
+      try {
+        const me = await authClient.getMe();
+        setMemberships(me.memberships || []);
+        setPendingInvitations(me.pendingInvitations || []);
+        setOnboardingRequired(Boolean(me.onboardingRequired ?? !me.principal));
+        setHasInactiveMemberships(Boolean(me.hasInactiveMemberships));
+      } catch {
+        // Ignore secondary refresh error
+      }
+      return { onboardingRequired: needsOnboarding };
+    } catch (err: any) {
+      const message = err.message || "Unable to create account";
       setError(message);
       throw err;
     }
@@ -137,21 +173,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const verifyOtp = async (input: { email: string; code: string }): Promise<void> => {
     setError(null);
+    clearLegacyLocalStorageToken();
     try {
       const res = await authClient.verifyOtp(input);
-      setToken(res.token);
-      if (typeof window !== "undefined") {
-        try {
-          localStorage.setItem(SESSION_TOKEN_KEY, res.token);
-        } catch {}
-      }
       setUser(res.user);
       setPrincipal(res.principal);
+      setOnboardingRequired(Boolean(res.onboardingRequired ?? !res.principal));
       setStatus("authenticated");
 
       try {
-        const me = await authClient.getMe(res.token);
+        const me = await authClient.getMe();
         setMemberships(me.memberships || []);
+        setPendingInvitations(me.pendingInvitations || []);
+        setOnboardingRequired(Boolean(me.onboardingRequired ?? !me.principal));
+        setHasInactiveMemberships(Boolean(me.hasInactiveMemberships));
       } catch {
         // Fallback
       }
@@ -164,20 +199,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = async (): Promise<void> => {
     try {
-      await authClient.logout(token || undefined);
+      await authClient.logout();
     } catch {
       // Clean up client state regardless of server reachability
     } finally {
       setUser(null);
       setPrincipal(null);
       setMemberships([]);
-      setToken(null);
-      if (typeof window !== "undefined") {
-        try {
-          localStorage.removeItem(SESSION_TOKEN_KEY);
-          sessionStorage.removeItem(SESSION_TOKEN_KEY);
-        } catch {}
-      }
+      setPendingInvitations([]);
+      setOnboardingRequired(false);
+      setHasInactiveMemberships(false);
+      clearLegacyLocalStorageToken();
       setStatus("unauthenticated");
       setError(null);
     }
@@ -189,10 +221,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         user,
         principal,
         memberships,
+        pendingInvitations,
+        onboardingRequired,
+        hasInactiveMemberships,
         status,
         error,
-        token,
+        token: null,
         login,
+        register,
         requestOtp,
         verifyOtp,
         logout,
@@ -216,4 +252,3 @@ export function useOptionalAuth(): AuthContextValue | null {
   const context = useContext(AuthContext);
   return context ?? null;
 }
-

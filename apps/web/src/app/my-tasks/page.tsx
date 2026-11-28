@@ -21,7 +21,9 @@ import {
   Send,
 } from "lucide-react";
 import { AppShell } from "../../components/layout/AppShell";
+import { AccessDeniedCard } from "../../components/auth/AccessDeniedCard";
 import { useAuth } from "../../hooks/useAuth";
+import { canAccessMyTasks } from "../../lib/auth/capabilities";
 import { tasksClient } from "../../lib/tasks/client";
 import {
   TaskStatus,
@@ -30,10 +32,13 @@ import {
 } from "@eventflow/shared";
 
 export default function MyTasksPage() {
-  const { principal } = useAuth();
+  const { principal, status: authStatus } = useAuth();
   const [tasks, setTasks] = useState<MyTaskDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const authReady = authStatus !== "initializing";
+  const allowTasks = canAccessMyTasks(principal);
 
   // Filters
   const [search, setSearch] = useState("");
@@ -45,6 +50,12 @@ export default function MyTasksPage() {
   const [actionError, setActionError] = useState<string | null>(null);
 
   const loadTasks = async () => {
+    if (!authReady) return;
+    if (!allowTasks) {
+      setTasks([]);
+      setLoading(false);
+      return;
+    }
     try {
       setLoading(true);
       setErrorMsg(null);
@@ -59,8 +70,10 @@ export default function MyTasksPage() {
   };
 
   useEffect(() => {
-    loadTasks();
-  }, []);
+    if (authReady) {
+      loadTasks();
+    }
+  }, [authReady, allowTasks]);
 
   const handleQuickStatusChange = async (item: MyTaskDto, newStatus: TaskStatus) => {
     try {
@@ -198,6 +211,17 @@ export default function MyTasksPage() {
         );
     }
   };
+
+  if (authReady && !allowTasks) {
+    return (
+      <AppShell title="My Assigned Tasks">
+        <AccessDeniedCard
+          title="Assigned Tasks Restricted"
+          description="Operational task tracking is limited to volunteers, organizers, and team members assigned to event preparation duties."
+        />
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell title="My Assigned Tasks">

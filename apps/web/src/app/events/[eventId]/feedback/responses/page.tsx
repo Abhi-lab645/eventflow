@@ -20,42 +20,49 @@ import {
   Meh,
   ThumbsDown,
 } from "lucide-react";
+import { AppShell } from "@/components/layout/AppShell";
+import { AccessDeniedCard } from "@/components/auth/AccessDeniedCard";
 import { EventWorkspaceHeader } from "@/components/events/EventWorkspaceHeader";
 import { eventsClient, type EventDetailItem } from "@/lib/events/client";
 import { postEventClient } from "@/lib/post-event/client";
+import { resolveEventCapabilities } from "@/lib/auth/capabilities";
 import type { FeedbackFormDto, FeedbackAnalyticsDto } from "@eventflow/shared";
 import { useAuth } from "@/contexts/AuthContext";
 
 export default function EventFeedbackResponsesPage() {
   const params = useParams();
   const eventId = String(params.eventId);
-  const { principal } = useAuth();
+  const { principal, status: authStatus } = useAuth();
 
   const [event, setEvent] = useState<EventDetailItem | null>(null);
   const [form, setForm] = useState<FeedbackFormDto | null>(null);
   const [analytics, setAnalytics] = useState<FeedbackAnalyticsDto | null>(null);
   const [responses, setResponses] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [accessDenied, setAccessDenied] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   // Active Tab: 'ANALYTICS' | 'RESPONSES'
   const [activeTab, setActiveTab] = useState<"ANALYTICS" | "RESPONSES">("ANALYTICS");
 
-  const isOrganizer =
-    principal?.roles?.includes("ORGANIZER") ||
-    principal?.roles?.includes("ADMIN") ||
-    principal?.roles?.includes("UNIVERSITY_ADMIN") ||
-    principal?.permissions?.includes("event.update");
+  const authReady = authStatus !== "initializing";
+  const isOrganizer = resolveEventCapabilities(event, principal).canManageEvent;
 
   const loadData = async () => {
+    if (!authReady) return;
     try {
       setLoading(true);
       setError(null);
-      const [ev, feedbackForm] = await Promise.all([
-        eventsClient.getEvent(eventId),
-        postEventClient.getEventFeedbackForm(eventId),
-      ]);
+      setAccessDenied(false);
+      const ev = await eventsClient.getEvent(eventId);
       setEvent(ev);
+
+      if (!resolveEventCapabilities(ev, principal).canManageEvent) {
+        setAccessDenied(true);
+        return;
+      }
+
+      const feedbackForm = await postEventClient.getEventFeedbackForm(eventId);
       setForm(feedbackForm);
 
       if (feedbackForm) {
@@ -67,7 +74,11 @@ export default function EventFeedbackResponsesPage() {
         setResponses(resps);
       }
     } catch (err: any) {
-      setError(err.message || "Failed to load responses");
+      if (err?.status === 403 || err?.status === 401) {
+        setAccessDenied(true);
+      } else {
+        setError(err.message || "Failed to load responses");
+      }
     } finally {
       setLoading(false);
     }
@@ -75,7 +86,7 @@ export default function EventFeedbackResponsesPage() {
 
   useEffect(() => {
     loadData();
-  }, [eventId]);
+  }, [eventId, authReady]);
 
   const handleExportCSV = () => {
     if (!form || responses.length === 0) {
@@ -114,34 +125,54 @@ export default function EventFeedbackResponsesPage() {
     document.body.removeChild(link);
   };
 
-  if (loading && !event) {
+  if ((loading && !event) || !authReady) {
     return (
-      <div className="min-h-screen bg-[#F6F8F9] p-6 flex items-center justify-center">
-        <div className="flex items-center gap-3 text-[#627080]">
-          <RefreshCw className="w-5 h-5 animate-spin text-[#176B63]" />
-          <span>Loading Analytics...</span>
+      <AppShell title="Feedback Responses & Analytics">
+        <div className="p-12 flex items-center justify-center">
+          <div className="flex items-center gap-3 text-xs text-ef-textMuted">
+            <RefreshCw className="w-5 h-5 animate-spin text-ef-teal" />
+            <span>Loading Analytics...</span>
+          </div>
         </div>
-      </div>
+      </AppShell>
+    );
+  }
+
+  if (accessDenied && event) {
+    return (
+      <AppShell title={`Feedback Analytics: ${event.title}`}>
+        <div className="max-w-5xl mx-auto space-y-6">
+          <EventWorkspaceHeader event={event} activeTab="feedback" canEdit={false} />
+          <AccessDeniedCard
+            title="Feedback Analytics Restricted"
+            description="Individual feedback responses and organizer analytics are restricted to authorized event organizers and department administrators."
+            returnHref={`/events/${eventId}/feedback/respond`}
+            returnLabel="Open Participant Survey"
+            secondaryHref={`/events/${eventId}`}
+            secondaryLabel="Return to Event"
+          />
+        </div>
+      </AppShell>
     );
   }
 
   if (!event || !form) {
     return (
-      <div className="min-h-screen bg-[#F6F8F9] p-6 text-center text-[#202A35]">
-        <div className="max-w-md mx-auto bg-white p-8 rounded-xl border border-[#E2E7EB] shadow-sm space-y-4">
-          <MessageSquare className="w-10 h-10 text-[#627080] mx-auto opacity-40" />
-          <h3 className="text-base font-bold">No Feedback Survey Found</h3>
-          <p className="text-xs text-[#627080]">
+      <AppShell title="Feedback Responses & Analytics">
+        <div className="max-w-md mx-auto bg-ef-surface p-8 rounded-2xl border border-ef-border shadow-xs space-y-4 text-center">
+          <MessageSquare className="w-10 h-10 text-ef-textMuted/40 mx-auto" />
+          <h3 className="font-display text-base font-semibold text-ef-text">No Feedback Survey Found</h3>
+          <p className="text-xs text-ef-textMuted">
             Please create and publish a feedback survey for this event first.
           </p>
           <Link
             href={`/events/${eventId}/feedback`}
-            className="inline-block px-4 py-2 text-xs font-semibold rounded-lg bg-[#176B63] text-white"
+            className="inline-block px-4 py-2 text-xs font-semibold rounded-xl bg-ef-primary text-ef-primaryText"
           >
             Go to Survey Builder
           </Link>
         </div>
-      </div>
+      </AppShell>
     );
   }
 
@@ -151,8 +182,8 @@ export default function EventFeedbackResponsesPage() {
   const npsBreakdown = analytics?.npsBreakdown;
 
   return (
-    <div className="min-h-screen bg-[#F6F8F9] pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+    <AppShell title={`Feedback Analytics: ${event.title}`}>
+      <div className="max-w-7xl mx-auto space-y-6 pb-8">
         {/* Event Workspace Header */}
         <EventWorkspaceHeader event={event} activeTab="feedback" canEdit={isOrganizer} />
 
@@ -451,6 +482,6 @@ export default function EventFeedbackResponsesPage() {
           </div>
         )}
       </div>
-    </div>
+    </AppShell>
   );
 }

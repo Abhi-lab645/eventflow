@@ -64,7 +64,7 @@ export default function EventSessionsPage() {
 
   const canEdit =
     Boolean(event) &&
-    event?.status === "DRAFT" &&
+    (event?.status === "DRAFT" || event?.status === "APPROVED") &&
     (principal?.permissions?.includes("event.update") ||
       principal?.roles?.some((r) => ["ORGANIZER", "ADMIN", "SUPERADMIN"].includes(r.toUpperCase())));
 
@@ -92,11 +92,22 @@ export default function EventSessionsPage() {
   }, [eventIdOrSlug]);
 
   // Session Types list for filter pills
-  const availableTypes = ["ALL", "WORKSHOP", "KEYNOTE", "PANEL", "TECH_TALK", "DEMO", "PRESENTATION"];
+  const CORE_SESSION_TYPES = ["WORKSHOP", "KEYNOTE", "PANEL", "TECH_TALK", "DEMO", "PRESENTATION"];
+  const hasOtherSessionTypes = sessions.some((sess) => {
+    const normalized = (sess.sessionType || "").trim().toUpperCase();
+    return !normalized || !CORE_SESSION_TYPES.includes(normalized);
+  });
+  const availableTypes = hasOtherSessionTypes
+    ? ["ALL", ...CORE_SESSION_TYPES, "OTHER"]
+    : ["ALL", ...CORE_SESSION_TYPES];
 
   const filteredSessions = sessions.filter((sess) => {
     if (selectedType === "ALL") return true;
-    return (sess.sessionType || "").toUpperCase() === selectedType;
+    const normalized = (sess.sessionType || "").trim().toUpperCase();
+    if (selectedType === "OTHER") {
+      return !normalized || !CORE_SESSION_TYPES.includes(normalized);
+    }
+    return normalized === selectedType;
   });
 
   // Open Add Session Modal

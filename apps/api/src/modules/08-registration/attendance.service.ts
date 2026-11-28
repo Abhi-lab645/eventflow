@@ -53,7 +53,11 @@ async function assertAttendanceOperator(
   }
 
   const isOrganizer =
-    (principal.hasPermission("event.manage") && principal.hasRole("ORGANIZER")) ||
+    (principal.hasRole("ORGANIZER") &&
+      (principal.hasPermission("event.manage") ||
+        principal.hasPermission("event.update") ||
+        principal.hasPermission("attendance.read") ||
+        principal.hasPermission("attendance.mark"))) ||
     (event.clubId ? principal.isClubAdmin(event.clubId) : false);
 
   if (isOrganizer) {
@@ -767,7 +771,7 @@ export class AttendanceService {
         );
         const eventCheckInPercentage =
           totalConfirmed > 0
-            ? Math.round((totalEventCheckedIn / totalConfirmed) * 100)
+            ? Math.round((totalEventCheckedIn / totalConfirmed) * 1000) / 10
             : 0;
 
         const activeSessions = sessions.map((s, idx) => ({

@@ -1,0 +1,27 @@
+digraph beh_09 {
+  rankdir=TB; nodesep=0.3; ranksep=0.45;
+  labelloc="t"; label=<<b>Figure 18.3 — Waitlist FIFO Promotion &amp; Stale Offer Expiry Flow</b><br/><font point-size="9" color="#64748B">Source: waitlist.service.ts inside withTenantContext() + lockEvent()</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  A [label="Trigger: Registration Cancelled
+or Waitlist Sweep / Join", fillcolor="#E8EEF6", color="#315A91"];
+  B [label="Acquire PG Row Lock on events (FOR UPDATE)
++ expireStaleOffersInTx()", fillcolor="#F4EBD9", color="#9A680C"];
+  C [label="Available Capacity &gt; 0?", shape=diamond, fillcolor="#F5F5F5", color="#475569"];
+  D [label="Pick earliest WAITING entry
+(ORDER BY position ASC, createdAt ASC)", fillcolor="#E7F1EA", color="#176B63"];
+  E [label="Transition WaitlistEntry -&gt; OFFERED
+Set offerExpiresAt + Notification", fillcolor="#E7F1EA", color="#176B63"];
+  F [label="Waitlist stays WAITING", fillcolor="#EEEEEE", color="#475569"];
+  G [label="Student accepts before expiry?
+POST /waitlist/offers/:id/accept", shape=diamond, fillcolor="#F5F5F5", color="#475569"];
+  H [label="Confirm Registration +
+Issue Signed QR Ticket", fillcolor="#E7F1EA", color="#176B63"];
+
+  A -> B -> C;
+  C -> D [label="Yes"]; C -> F [label="No"];
+  D -> E -> G;
+  G -> H [label="Accepted"]; G -> B [label="Expired -&gt; Next FIFO", style="dashed"];
+}

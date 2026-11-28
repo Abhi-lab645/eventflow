@@ -1,0 +1,32 @@
+digraph beh_02 {
+  rankdir=TB; nodesep=0.3; ranksep=0.45;
+  labelloc="t"; label=<<b>Figure 12.1 — Institutional Onboarding &amp; Membership Joining Flowchart</b><br/><font point-size="9" color="#64748B">Distinguishing New College Provisioning vs Joining an Existing College</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  Start [label="Verified User Account
+(Email Verified or Google OIDC)", fillcolor="#E8EEF6", color="#315A91"];
+  Choice [label="Create New Institution
+or Join Existing?", shape=diamond, fillcolor="#F5F5F5", color="#475569"];
+  Draft [label="Save Wizard Draft
+PUT /institution-applications/draft", fillcolor="#E7F1EA", color="#176B63"];
+  Submit [label="Submit Application
+POST /institution-applications
+(Reserve UnivUUID + DNS Challenge)", fillcolor="#E7F1EA", color="#176B63"];
+  Review [label="Platform Superadmin Review
+Preview (Token) -&gt; Confirm VERIFIED", fillcolor="#F8E7E7", color="#B91C1C"];
+  Prov [label="Atomic Workspace Provisioning
+POST .../provision
+(University + 9 Roles + 44 Perms + Admin)", fillcolor="#F4EBD9", color="#9A680C"];
+  Join [label="Accept Invite (/accept-invitation)
+or Request Role Access", fillcolor="#E7F1EA", color="#176B63"];
+  Launch [label="Launch Institutional Workspace
+/institution &amp; /dashboard", fillcolor="#E7F1EA", color="#176B63"];
+
+  Start -> Choice;
+  Choice -> Draft [label="Set up new college"];
+  Choice -> Join [label="Join existing"];
+  Draft -> Submit -> Review -> Prov -> Launch;
+  Join -> Launch [label="Approved / Accepted"];
+}

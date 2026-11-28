@@ -1,26 +1,54 @@
 /**
  * EventFlow Authentication API Client
  * Wires strictly to backend endpoints mounted at /api/auth
+ * Relies on HTTP-only session cookies via credentials: "include" (zero localStorage token persistence).
  */
+
+import type {
+  AuthSecurityMethodsDto,
+  GoogleLinkChallengeInfoDto,
+  GoogleOAuthStatusDto,
+  PendingInvitationDto,
+} from "@eventflow/shared";
 
 export interface AuthenticatedUser {
   id: string;
   email: string;
   fullName: string;
   phone?: string | null;
+  avatarUrl?: string | null;
   accountStatus: string;
   isSuperadmin: boolean;
 }
 
 export interface SessionPrincipal {
   userId: string;
-  activeUniversityId: string;
+  activeUniversityId?: string;
+  universityId?: string;
   activeCampusId?: string | null;
+  campusId?: string | null;
   activeDepartmentId?: string | null;
-  activeMembershipId: string;
-  isSuperadmin: boolean;
+  departmentId?: string | null;
+  activeMembershipId?: string;
+  membershipId?: string;
+  isSuperadmin?: boolean;
+  isSuperAdmin?: boolean;
+  isExternalParticipant?: boolean;
   roles: string[];
   permissions: string[];
+  clubMemberships?: Array<{
+    id: string;
+    clubId: string;
+    role: string;
+    status: string;
+  }>;
+  teamIds?: string[];
+  delegations?: Array<{
+    id: string;
+    delegatorMembershipId: string;
+    startTime: string;
+    endTime: string;
+  }>;
 }
 
 export interface UniversityMembershipItem {
@@ -31,6 +59,7 @@ export interface UniversityMembershipItem {
   departmentId?: string | null;
   membershipNumber?: string | null;
   membershipStatus: string;
+  isExternalParticipant?: boolean;
   university: {
     id: string;
     name: string;
@@ -59,14 +88,18 @@ export interface AuthSuccessResponse {
   token: string;
   bearerHeader: string;
   user: AuthenticatedUser;
-  principal: SessionPrincipal;
+  principal: SessionPrincipal | null;
+  onboardingRequired?: boolean;
 }
 
 export interface MeResponse {
   status: "ok";
   user: AuthenticatedUser;
-  principal: SessionPrincipal;
+  principal: SessionPrincipal | null;
   memberships: UniversityMembershipItem[];
+  pendingInvitations?: PendingInvitationDto[];
+  onboardingRequired?: boolean;
+  hasInactiveMemberships?: boolean;
 }
 
 export interface OtpRequestResponse {
@@ -100,25 +133,16 @@ export class AuthApiError extends Error {
 }
 
 /**
- * Base fetcher sending cookies with credentials: "include"
+ * Base fetcher sending cookies with credentials: "include" (cookie-first session security).
  */
 async function fetchAuth<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
-  const url = endpoint.startsWith("http") ? endpoint : endpoint;
+  const url = endpoint;
 
   const headers = new Headers(options.headers || {});
   if (!headers.has("Content-Type") && options.body) {
     headers.set("Content-Type", "application/json");
   }
   headers.set("Accept", "application/json");
-
-  if (typeof window !== "undefined" && !headers.has("Authorization")) {
-    try {
-      const storedToken = localStorage.getItem("eventflow_session_token");
-      if (storedToken) {
-        headers.set("Authorization", `Bearer ${storedToken}`);
-      }
-    } catch {}
-  }
 
   const response = await fetch(url, {
     ...options,
@@ -141,7 +165,8 @@ async function fetchAuth<T>(endpoint: string, options: RequestInit = {}): Promis
     const errorPayload = data?.error;
     const message = errorPayload?.message || response.statusText || "Authentication request failed";
     const code = errorPayload?.code || `HTTP_${response.status}`;
-    const correlationId = errorPayload?.correlationId || response.headers.get("x-correlation-id") || undefined;
+    const correlationId =
+      errorPayload?.correlationId || response.headers.get("x-correlation-id") || undefined;
     throw new AuthApiError(message, code, response.status, correlationId);
   }
 
@@ -154,6 +179,21 @@ export const authClient = {
    */
   async login(input: { email: string; password: string; ttlSeconds?: number }): Promise<AuthSuccessResponse> {
     return fetchAuth<AuthSuccessResponse>("/api/auth/login", {
+      method: "POST",
+      body: JSON.stringify(input),
+    });
+  },
+
+  /**
+   * POST /api/auth/register
+   */
+  async register(input: {
+    email: string;
+    fullName: string;
+    password: string;
+    ttlSeconds?: number;
+  }): Promise<AuthSuccessResponse> {
+    return fetchAuth<AuthSuccessResponse>("/api/auth/register", {
       method: "POST",
       body: JSON.stringify(input),
     });
@@ -206,5 +246,147 @@ export const authClient = {
       headers,
     });
   },
-};
 
+  /**
+   * POST /api/auth/switch-university
+   */
+  async switchUniversity(universityId: string): Promise<{ status: "ok"; activeMembershipId: string }> {
+    return fetchAuth<{ status: "ok"; activeMembershipId: string }>("/api/auth/switch-university", {
+      method: "POST",
+      body: JSON.stringify({ universityId }),
+    });
+  },
+
+  /**
+   * POST /api/auth/invitations/accept
+   */
+  async acceptInvitation(input: { token: string }): Promise<{
+    status: "ok";
+    message: string;
+    activeMembershipId: string | null;
+  }> {
+    return fetchAuth<{ status: "ok"; message: string; activeMembershipId: string | null }>(
+      "/api/auth/invitations/accept",
+      {
+        method: "POST",
+        body: JSON.stringify(input),
+      },
+    );
+  },
+
+  /**
+   * GET /api/auth/google/status
+   */
+  async getGoogleStatus(): Promise<GoogleOAuthStatusDto> {
+    const res = await fetchAuth<{ status: "ok"; google: GoogleOAuthStatusDto }>("/api/auth/google/status", {
+      method: "GET",
+    });
+    return res.google;
+  },
+
+  /**
+   * GET /api/auth/google/link-challenge
+   */
+  async getGoogleLinkChallenge(): Promise<GoogleLinkChallengeInfoDto> {
+    const res = await fetchAuth<{ status: "ok"; challenge: GoogleLinkChallengeInfoDto }>(
+      "/api/auth/google/link-challenge",
+      {
+        method: "GET",
+      },
+    );
+    return res.challenge;
+  },
+
+  /**
+   * POST /api/auth/google/link/complete
+   */
+  async completeGoogleLink(input: {
+    password?: string;
+    otpCode?: string;
+    consentConfirmed: true;
+  }): Promise<{
+    status: "ok";
+    destinationPath: string;
+    user: AuthenticatedUser | null;
+    principal: SessionPrincipal | null;
+    onboardingRequired?: boolean;
+  }> {
+    return fetchAuth("/api/auth/google/link/complete", {
+      method: "POST",
+      body: JSON.stringify(input),
+    });
+  },
+
+  /**
+   * POST /api/auth/google/link/cancel
+   */
+  async cancelGoogleLink(): Promise<{ status: "ok"; message: string }> {
+    return fetchAuth("/api/auth/google/link/cancel", {
+      method: "POST",
+      body: JSON.stringify({}),
+    });
+  },
+
+  /**
+   * GET /api/auth/security/methods
+   */
+  async getSecurityMethods(): Promise<AuthSecurityMethodsDto> {
+    const res = await fetchAuth<{ status: "ok"; methods: AuthSecurityMethodsDto }>(
+      "/api/auth/security/methods",
+      {
+        method: "GET",
+      },
+    );
+    return res.methods;
+  },
+
+  /**
+   * POST /api/auth/reauthenticate
+   */
+  async reauthenticate(input: { password?: string; otpCode?: string }): Promise<{
+    status: "ok";
+    expiresAt: string;
+  }> {
+    return fetchAuth("/api/auth/reauthenticate", {
+      method: "POST",
+      body: JSON.stringify(input),
+    });
+  },
+
+  /**
+   * POST /api/auth/google/link
+   */
+  async startGoogleLink(input: { password?: string; otpCode?: string }): Promise<{
+    status: "ok";
+    startUrl: string;
+  }> {
+    return fetchAuth("/api/auth/google/link", {
+      method: "POST",
+      body: JSON.stringify(input),
+    });
+  },
+
+  /**
+   * DELETE /api/auth/google/link
+   */
+  async unlinkGoogle(input: { password?: string; otpCode?: string }): Promise<{
+    status: "ok";
+    message: string;
+    methods: AuthSecurityMethodsDto;
+  }> {
+    return fetchAuth("/api/auth/google/link", {
+      method: "DELETE",
+      body: JSON.stringify(input),
+    });
+  },
+
+  /**
+   * POST /api/auth/set-password
+   */
+  async setInitialPassword(input: { newPassword: string }): Promise<{ status: "ok"; message: string }> {
+    return fetchAuth("/api/auth/set-password", {
+      method: "POST",
+      body: JSON.stringify(input),
+    });
+  },
+};

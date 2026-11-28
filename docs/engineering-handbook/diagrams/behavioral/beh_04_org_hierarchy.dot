@@ -1,0 +1,29 @@
+digraph beh_04 {
+  rankdir=TB; nodesep=0.35; ranksep=0.55;
+  labelloc="t"; label=<<b>Figure 14.1 — Institutional Organization Hierarchy &amp; Scope Affiliations</b><br/><font point-size="9" color="#64748B">Domain 02 Organization Entities &amp; Scope Ownership</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  Univ [label="University (Tenant Root)
+slug, timezone, currency", fillcolor="#F4EBD9", color="#9A680C"];
+  Camp [label="Campus (1..N)
+Multi-campus locations", fillcolor="#E7F1EA", color="#176B63"];
+  Dept [label="Department (0..N)
+Academic units (per campus or univ)", fillcolor="#E7F1EA", color="#176B63"];
+  Club [label="Club (0..N)
+Student societies + ClubMemberships", fillcolor="#E8EEF6", color="#315A91"];
+  Comm [label="Committee (0..N)
+Faculty / Institutional Committees", fillcolor="#E8EEF6", color="#315A91"];
+  Term [label="AcademicTerm &amp;
+AcademicCalendar", fillcolor="#F5F5F5", color="#475569"];
+  Ev [label="Event
+Scoped to Campus, Dept, Club", fillcolor="#F4EBD9", color="#71357B"];
+  Ven [label="Venue
+Physical / Virtual Spaces", fillcolor="#E7F1EA", color="#1B6E4A"];
+
+  Univ -> Camp; Univ -> Dept; Univ -> Club; Univ -> Comm; Univ -> Term;
+  Camp -> Dept [style="dashed"]; Camp -> Ven;
+  Dept -> Club [style="dashed"];
+  Club -> Ev [label="hosts"]; Dept -> Ev [label="sponsors"]; Camp -> Ev [label="locates"];
+}

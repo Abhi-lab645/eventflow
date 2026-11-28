@@ -104,6 +104,16 @@ const STATUS_CONFIG: Record<string, { bg: string; text: string; defaultLabel: st
     text: "text-ef-peachFg",
     defaultLabel: "Postponed",
   },
+  WAITLISTED: {
+    bg: "bg-ef-lavender",
+    text: "text-ef-lavenderFg",
+    defaultLabel: "Waitlisted",
+  },
+  PENDING_PAYMENT: {
+    bg: "bg-ef-warningBg",
+    text: "text-ef-warning",
+    defaultLabel: "Pending Payment",
+  },
   COMPLETED: {
     bg: "bg-ef-completedBg",
     text: "text-ef-completed",

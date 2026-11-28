@@ -145,12 +145,20 @@ export class ResourceService {
 
     if (existing) return existing;
 
-    const approverRole = await tx.role.findFirst({
+    const approverRoles = await tx.role.findMany({
       where: {
         universityId,
-        name: { in: ["University Administrator", "Faculty Advisor", "Logistics Coordinator"] },
+        OR: [
+          { code: { in: ["UNIVERSITY_ADMIN", "HOD", "FACULTY_ADVISOR"] } },
+          { name: { in: ["University Administrator", "Faculty Advisor", "Logistics Coordinator"] } },
+        ],
       },
     });
+    const priority = ["UNIVERSITY_ADMIN", "HOD", "FACULTY_ADVISOR"];
+    const approverRole =
+      priority.map((code) => approverRoles.find((r) => r.code === code)).find(Boolean) ??
+      approverRoles[0] ??
+      null;
 
     const policy = await tx.approvalPolicy.create({
       data: {

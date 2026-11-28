@@ -23,9 +23,11 @@ import {
   ThumbsUp,
   Scale,
 } from "lucide-react";
+import { AppShell } from "@/components/layout/AppShell";
 import { EventWorkspaceHeader } from "@/components/events/EventWorkspaceHeader";
 import { eventsClient, type EventDetailItem } from "@/lib/events/client";
 import { postEventClient } from "@/lib/post-event/client";
+import { canReadEventReconciliation } from "@/lib/post-event/permissions";
 import {
   formatPaiseCurrency,
   type EventMetricsDto,
@@ -88,23 +90,27 @@ export default function EventAnalyticsPage() {
 
   if (loading && !event) {
     return (
-      <div className="min-h-screen bg-[#F6F8F9] p-6 flex items-center justify-center">
-        <div className="flex items-center gap-3 text-[#627080]">
-          <RefreshCw className="w-5 h-5 animate-spin text-[#176B63]" />
-          <span className="font-medium text-sm">Loading Event Analytics...</span>
+      <AppShell title="Event Analytics">
+        <div className="p-12 flex items-center justify-center">
+          <div className="flex items-center gap-3 text-ef-textMuted">
+            <RefreshCw className="w-5 h-5 animate-spin text-ef-teal" />
+            <span className="font-medium text-sm">Loading Event Analytics...</span>
+          </div>
         </div>
-      </div>
+      </AppShell>
     );
   }
 
   if (!event) {
     return (
-      <div className="min-h-screen bg-[#F6F8F9] p-6 text-center text-[#202A35]">
-        <p>Event not found.</p>
-        <Link href="/events" className="text-[#176B63] underline mt-4 inline-block text-sm">
-          Return to Events
-        </Link>
-      </div>
+      <AppShell title="Event Analytics">
+        <div className="p-8 text-center text-ef-text bg-ef-surface border border-ef-border rounded-2xl max-w-md mx-auto">
+          <p className="text-sm font-semibold">Event not found.</p>
+          <Link href="/events" className="text-xs text-ef-teal hover:underline mt-3 inline-block font-semibold">
+            Return to Events
+          </Link>
+        </div>
+      </AppShell>
     );
   }
 
@@ -115,8 +121,8 @@ export default function EventAnalyticsPage() {
   const nps = metrics?.feedback.npsScore ?? null;
 
   return (
-    <div className="min-h-screen bg-[#F6F8F9] pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+    <AppShell title={`Analytics: ${event.title}`}>
+      <div className="max-w-7xl mx-auto space-y-6 pb-8">
         {/* Event Workspace Header */}
         <EventWorkspaceHeader event={event} activeTab="analytics" canEdit={isOrganizer} />
 
@@ -425,13 +431,15 @@ export default function EventAnalyticsPage() {
                 <p className="text-xs text-[#627080]">Comparison of allocated budget versus actual ledger expenses</p>
               </div>
             </div>
-            <Link
-              href={`/events/${eventId}/finance/reconciliation`}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#9A680C]/10 text-[#9A680C] text-xs font-semibold hover:bg-[#9A680C]/20 transition-colors"
-            >
-              <span>Full Financial Reconciliation</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            {canReadEventReconciliation(principal) && (
+              <Link
+                href={`/events/${eventId}/finance/reconciliation`}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#9A680C]/10 text-[#9A680C] text-xs font-semibold hover:bg-[#9A680C]/20 transition-colors"
+              >
+                <span>Full Financial Reconciliation</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            )}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -456,15 +464,15 @@ export default function EventAnalyticsPage() {
               </span>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#F6F8F9] border border-[#E2E7EB]">
-              <span className="text-xs text-[#627080] block">Budget Utilization</span>
-              <span className="text-xl font-bold font-display text-[#176B63] mt-1 block">
+            <div className="p-4 rounded-xl bg-ef-surfaceSecondary border border-ef-border">
+              <span className="text-xs text-ef-textMuted block">Budget Utilization</span>
+              <span className="text-xl font-semibold font-display text-ef-teal mt-1 block tabular-nums">
                 {budgetRate}%
               </span>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </AppShell>
   );
 }

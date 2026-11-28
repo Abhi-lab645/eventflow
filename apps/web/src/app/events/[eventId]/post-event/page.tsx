@@ -27,9 +27,15 @@ import {
   Receipt,
   Award,
 } from "lucide-react";
+import { AppShell } from "@/components/layout/AppShell";
+import { AccessDeniedCard } from "@/components/auth/AccessDeniedCard";
 import { EventWorkspaceHeader } from "@/components/events/EventWorkspaceHeader";
 import { eventsClient, type EventDetailItem } from "@/lib/events/client";
 import { postEventClient } from "@/lib/post-event/client";
+import {
+  canReadEventReconciliation,
+  hasPostEventHubAccess,
+} from "@/lib/post-event/permissions";
 import {
   formatPaiseCurrency,
   type PostEventSummaryDto,
@@ -43,7 +49,7 @@ export default function EventPostEventHubPage() {
   const params = useParams();
   const router = useRouter();
   const eventId = String(params.eventId);
-  const { principal } = useAuth();
+  const { principal, status: authStatus } = useAuth();
 
   const [event, setEvent] = useState<EventDetailItem | null>(null);
   const [summary, setSummary] = useState<PostEventSummaryDto | null>(null);
@@ -52,7 +58,12 @@ export default function EventPostEventHubPage() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [accessDenied, setAccessDenied] = useState(false);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+
+  const authReady = authStatus !== "initializing";
+  const hasHubAccess = hasPostEventHubAccess(principal);
+  const canSettleAccess = canReadEventReconciliation(principal);
 
   const isOrganizer =
     principal?.roles?.some((r: string) =>
@@ -60,25 +71,42 @@ export default function EventPostEventHubPage() {
     ) || principal?.permissions?.includes("event.update");
 
   const loadData = useCallback(async () => {
+    if (!authReady) return;
     try {
       setLoading(true);
       setError(null);
-      const [ev, sum, met, setl] = await Promise.all([
-        eventsClient.getEvent(eventId),
+      const ev = await eventsClient.getEvent(eventId);
+      setEvent(ev);
+
+      if (!hasHubAccess) {
+        setAccessDenied(true);
+        setSummary(null);
+        setMetrics(null);
+        setSettlement(null);
+        return;
+      }
+
+      setAccessDenied(false);
+      const [sum, met, setl] = await Promise.all([
         postEventClient.getSummary(eventId).catch(() => null),
         postEventClient.getMetrics(eventId).catch(() => null),
-        postEventClient.getSettlement(eventId).catch(() => null),
+        canSettleAccess
+          ? postEventClient.getSettlement(eventId).catch(() => null)
+          : Promise.resolve(null),
       ]);
-      setEvent(ev);
       setSummary(sum);
       setMetrics(met);
       setSettlement(setl);
     } catch (err: any) {
-      setError(err.message || "Failed to load post-event data");
+      if (err?.status === 403) {
+        setAccessDenied(true);
+      } else {
+        setError(err.message || "Failed to load post-event data");
+      }
     } finally {
       setLoading(false);
     }
-  }, [eventId]);
+  }, [authReady, canSettleAccess, eventId, hasHubAccess]);
 
   useEffect(() => {
     loadData();
@@ -114,12 +142,14 @@ export default function EventPostEventHubPage() {
 
   if (!event) {
     return (
-      <div className="min-h-screen bg-[#F6F8F9] p-6 text-center text-[#202A35]">
-        <p>Event not found.</p>
-        <Link href="/events" className="text-[#176B63] underline mt-4 inline-block text-sm">
-          Return to Events
-        </Link>
-      </div>
+      <AppShell title="Post-Event Hub">
+        <div className="p-8 text-center text-ef-text bg-ef-surface border border-ef-border rounded-2xl max-w-md mx-auto">
+          <p className="text-sm font-semibold">Event not found.</p>
+          <Link href="/events" className="text-xs text-ef-teal hover:underline mt-3 inline-block font-semibold">
+            Return to Events
+          </Link>
+        </div>
+      </AppShell>
     );
   }
 
@@ -129,8 +159,8 @@ export default function EventPostEventHubPage() {
   const discrepanciesCount = summary?.reconciliation?.discrepancies?.length ?? 0;
 
   return (
-    <div className="min-h-screen bg-[#F6F8F9] pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+    <AppShell title={`Post-Event: ${event.title}`}>
+      <div className="max-w-7xl mx-auto space-y-6 pb-8">
         {/* Event Workspace Header */}
         <EventWorkspaceHeader event={event} activeTab="post-event" canEdit={isOrganizer} />
 
@@ -154,6 +184,18 @@ export default function EventPostEventHubPage() {
             <div className="flex-1 text-sm text-[#15803D]">{successMsg}</div>
           </div>
         )}
+
+        {accessDenied ? (
+          <AccessDeniedCard
+            title="Post-Event Operations Restricted"
+            description="Institutional closure analytics, financial reconciliation, and settlement tools are restricted to Event Organizers, Department Approvers, Finance Officers, and University Administrators."
+            returnHref={`/events/${eventId}`}
+            returnLabel="Back to Event Overview"
+            secondaryHref={`/events/${eventId}/certificates`}
+            secondaryLabel="Event Certificates"
+          />
+        ) : (
+          <>
 
         {/* Executive Banner & Next Recommended Action */}
         <div className="bg-white rounded-2xl border border-[#E2E7EB] p-6 shadow-xs space-y-4">
@@ -227,7 +269,9 @@ export default function EventPostEventHubPage() {
               <div className="flex items-center gap-2 shrink-0">
                 <Link
                   href={
-                    summary.nextRecommendedAction.includes("settlement") || summary.nextRecommendedAction.includes("discrepancy")
+                    canSettleAccess &&
+                    (summary.nextRecommendedAction.includes("settlement") ||
+                      summary.nextRecommendedAction.includes("discrepancy"))
                       ? `/events/${eventId}/finance/reconciliation`
                       : summary.nextRecommendedAction.includes("report")
                       ? `/events/${eventId}/reports`
@@ -341,61 +385,63 @@ export default function EventPostEventHubPage() {
           </div>
 
           {/* Card 3: Financial Reconciliation */}
-          <div className="bg-white rounded-2xl border border-[#E2E7EB] p-5 shadow-xs flex flex-col justify-between hover:border-[#9A680C] transition-colors">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-[#9A680C]/10 text-[#9A680C] flex items-center justify-center">
-                  <Scale className="w-5 h-5" />
-                </div>
-                <span
-                  className={cn(
-                    "text-xs font-semibold px-2 py-0.5 rounded-md border",
-                    discrepanciesCount === 0
-                      ? "bg-[#1B6E4A]/10 text-[#1B6E4A] border-[#1B6E4A]/20"
-                      : "bg-[#FEF2F2] text-[#DC2626] border-[#FCA5A5]"
-                  )}
-                >
-                  {discrepanciesCount === 0 ? "Reconciled" : `${discrepanciesCount} Discrepancies`}
-                </span>
-              </div>
-              <div>
-                <h3 className="font-bold text-base text-[#202A35]">Reconciliation & Settlement</h3>
-                <p className="text-xs text-[#627080] mt-1 line-clamp-2">
-                  Institutional balance sheet, ledger integrity, budget variance, and final audit lock.
-                </p>
-              </div>
-              <div className="pt-2 border-t border-[#E2E7EB] space-y-1.5 text-xs text-[#627080]">
-                <div className="flex justify-between">
-                  <span>Net Balance:</span>
-                  <span className="font-semibold text-[#202A35]">
-                    {summary?.reconciliation
-                      ? formatPaiseCurrency(summary.reconciliation.netBalancePaise)
-                      : "—"}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Discrepancies:</span>
+          {canSettleAccess && (
+            <div className="bg-white rounded-2xl border border-[#E2E7EB] p-5 shadow-xs flex flex-col justify-between hover:border-[#9A680C] transition-colors">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-xl bg-[#9A680C]/10 text-[#9A680C] flex items-center justify-center">
+                    <Scale className="w-5 h-5" />
+                  </div>
                   <span
                     className={cn(
-                      "font-semibold",
-                      discrepanciesCount > 0 ? "text-[#DC2626]" : "text-[#16A34A]"
+                      "text-xs font-semibold px-2 py-0.5 rounded-md border",
+                      discrepanciesCount === 0
+                        ? "bg-[#1B6E4A]/10 text-[#1B6E4A] border-[#1B6E4A]/20"
+                        : "bg-[#FEF2F2] text-[#DC2626] border-[#FCA5A5]"
                     )}
                   >
-                    {discrepanciesCount}
+                    {discrepanciesCount === 0 ? "Reconciled" : `${discrepanciesCount} Discrepancies`}
                   </span>
                 </div>
+                <div>
+                  <h3 className="font-bold text-base text-[#202A35]">Reconciliation & Settlement</h3>
+                  <p className="text-xs text-[#627080] mt-1 line-clamp-2">
+                    Institutional balance sheet, ledger integrity, budget variance, and final audit lock.
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-[#E2E7EB] space-y-1.5 text-xs text-[#627080]">
+                  <div className="flex justify-between">
+                    <span>Net Balance:</span>
+                    <span className="font-semibold text-[#202A35]">
+                      {summary?.reconciliation
+                        ? formatPaiseCurrency(summary.reconciliation.netBalancePaise)
+                        : "—"}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Discrepancies:</span>
+                    <span
+                      className={cn(
+                        "font-semibold",
+                        discrepanciesCount > 0 ? "text-[#DC2626]" : "text-[#16A34A]"
+                      )}
+                    >
+                      {discrepanciesCount}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div className="pt-4 mt-3 border-t border-[#F0F3F5]">
+                <Link
+                  href={`/events/${eventId}/finance/reconciliation`}
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#9A680C]/10 text-[#9A680C] text-xs font-semibold hover:bg-[#9A680C]/20 transition-colors"
+                >
+                  <span>Reconcile & Settle</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             </div>
-            <div className="pt-4 mt-3 border-t border-[#F0F3F5]">
-              <Link
-                href={`/events/${eventId}/finance/reconciliation`}
-                className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#9A680C]/10 text-[#9A680C] text-xs font-semibold hover:bg-[#9A680C]/20 transition-colors"
-              >
-                <span>Reconcile & Settle</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
+          )}
 
           {/* Card 4: Credentials & Feedback */}
           <div className="bg-white rounded-2xl border border-[#E2E7EB] p-5 shadow-xs flex flex-col justify-between hover:border-[#176B63] transition-colors">
@@ -509,9 +555,8 @@ export default function EventPostEventHubPage() {
           </div>
         </div>
 
-        {/* Settlement Status & Audit Card */}
-        {settlement && (
-          <div className="bg-white rounded-2xl border border-[#E2E7EB] p-6 shadow-xs space-y-4">
+            {settlement && canSettleAccess && (
+              <div className="bg-white rounded-2xl border border-[#E2E7EB] p-6 shadow-xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E2E7EB] pb-4">
               <div className="flex items-center gap-2.5">
                 <ShieldCheck className="w-5 h-5 text-[#176B63]" />
@@ -582,7 +627,9 @@ export default function EventPostEventHubPage() {
             )}
           </div>
         )}
+          </>
+        )}
       </div>
-    </div>
+    </AppShell>
   );
 }

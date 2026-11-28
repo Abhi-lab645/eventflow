@@ -267,6 +267,14 @@ export class SubmissionService {
     return withTenantContext(
       principal.universityId,
       async (tx) => {
+        const event = await tx.event.findFirst({
+          where: { id: eventId, universityId: principal.universityId, deletedAt: null },
+          select: { id: true },
+        });
+        if (!event) {
+          throw new SubmissionNotFoundError(`event:${eventId}`);
+        }
+
         const submissions = await tx.submission.findMany({
           where: {
             universityId: principal.universityId,

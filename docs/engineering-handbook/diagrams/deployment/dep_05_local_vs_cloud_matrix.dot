@@ -1,0 +1,11 @@
+digraph dep_05 {
+  rankdir=LR; nodesep=0.3; ranksep=0.55;
+  labelloc="t"; label=<<b>Figure 25.2 — Local Docker Development vs Cloud Non-AI Topology Delta</b><br/><font point-size="9" color="#64748B">Documenting Genuine Architectural Differences Without Misleading Claims</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  L [label=<<b>Local Development</b><br/><font point-size="8">- Docker Compose PG16 + Redis container<br/>- API: tsx watch src/server.ts (AI optional)<br/>- Login: Demo Persona Switcher visible<br/>- File Disk: Persistent local .storage/<br/>- Email: Local console / test stub or Resend</font>>, fillcolor="#E8EEF6", color="#315A91"];
+  C [label=<<b>Hosted Free Cloud (Live)</b><br/><font point-size="8">- Neon PG Serverless (No Redis provisioned)<br/>- API: Docker server.non-ai.mjs (AI stripped)<br/>- Login: Demo Persona Switcher stripped in prod<br/>- File Disk: Ephemeral Render container disk<br/>- Email: Resend HTTPS API (verified/sandbox)</font>>, fillcolor="#E7F1EA", color="#176B63"];
+  L -> C [label="stabilized &amp; isolated"];
+}

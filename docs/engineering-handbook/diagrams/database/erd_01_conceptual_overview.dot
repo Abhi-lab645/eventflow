@@ -1,0 +1,61 @@
+digraph "erd_01_conceptual_overview" {
+  graph [rankdir=LR, splines=polyline, nodesep=0.25, ranksep=0.55, pad="0.2", bgcolor="#FFFFFF", fontname="Helvetica", labelloc="t",
+    label=<<B><FONT POINT-SIZE="13" COLOR="#171717">ERD 01 — EventFlow Conceptual Database Architecture (132 Models / 16 Domain Clusters)</FONT></B><BR/><FONT POINT-SIZE="9" COLOR="#64748B">Verified against packages/db/prisma/schema.prisma (128 RLS-enforced tables + 4 global auth/catalog tables)</FONT>>];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9, margin="0.14,0.09"];
+  edge [fontname="Helvetica", fontsize=7.5, color="#64748B"];
+
+  subgraph cluster_tenant {
+    label="Identity, Tenancy & Organization (27)";
+    style="dashed"; color="#176B63"; bgcolor="#F9FBFA";
+    D01A [label=<<b>01A Auth &amp; Identity (7)</b><br/><font point-size="7.5" color="#475569">User, UserSession, VerificationToken,<br/>ExternalAuthIdentity, OAuthTransaction</font>>, fillcolor="#E8EEF6", color="#315A91"];
+    D01B [label=<<b>01B Institutions (6)</b><br/><font point-size="7.5" color="#475569">University (Root), InstitutionApplication,<br/>InstitutionPublicProfile, Draft/Review</font>>, fillcolor="#E7F1EA", color="#176B63"];
+    D01C [label=<<b>01C Membership &amp; RBAC (7)</b><br/><font point-size="7.5" color="#475569">UniversityMembership, Role, Permission,<br/>MembershipRole, UserInvitation</font>>, fillcolor="#E7F1EA", color="#176B63"];
+    D02  [label=<<b>02 Organization (7)</b><br/><font point-size="7.5" color="#475569">Campus, Department, Club,<br/>Committee, AcademicTerm</font>>, fillcolor="#E7F1EA", color="#1B6E4A"];
+  }
+
+  subgraph cluster_core {
+    label="Core Event Lifecycle & Execution (45)";
+    style="solid"; color="#71357B"; bgcolor="#FCFAFD";
+    D03 [label=<<b>03 Events &amp; Calendar (11)</b><br/><font point-size="7.5" color="#475569">Event (Hub), EventSession, ScheduleItem,<br/>EventDocument, AcademicCalendar</font>>, fillcolor="#F4EBD9", color="#71357B"];
+    D04 [label=<<b>04 Governance (10)</b><br/><font point-size="7.5" color="#475569">EventProposal, ApprovalPolicy,<br/>ApprovalRequest, Decision, Delegation</font>>, fillcolor="#F8E7E7", color="#B91C1C"];
+    D05 [label=<<b>05 Teams &amp; Tasks (8)</b><br/><font point-size="7.5" color="#475569">Team, TeamMember, StaffAssignment,<br/>Task, Checklist, Dependency</font>>, fillcolor="#E8EEF6", color="#4C52A3"];
+    D06 [label=<<b>06 Finance (10)</b><br/><font point-size="7.5" color="#475569">Budget, ExpenseRequest, Expense,<br/>Receipt, Sponsor, Sponsorship</font>>, fillcolor="#F4EBD9", color="#9A680C"];
+    D07 [label=<<b>07 Venues &amp; Logistics (6)</b><br/><font point-size="7.5" color="#475569">Venue, VenueBooking (GiST),<br/>Resource, ResourceBooking, Movement</font>>, fillcolor="#E7F1EA", color="#1B6E4A"];
+  }
+
+  subgraph cluster_audience {
+    label="Audience, Judging & Post-Event (36)";
+    style="solid"; color="#238A91"; bgcolor="#F8FCFC";
+    D08 [label=<<b>08 Reg &amp; Attendance (10)</b><br/><font point-size="7.5" color="#475569">RegistrationForm, Registration,<br/>Ticket, Waitlist, AttendanceRecord</font>>, fillcolor="#E8EEF6", color="#238A91"];
+    D09 [label=<<b>09 Communications (5)</b><br/><font point-size="7.5" color="#475569">Announcement, Delivery,<br/>Notification, MessageTemplate</font>>, fillcolor="#F5F5F5", color="#475569"];
+    D10 [label=<<b>10 Live Ops (5)</b><br/><font point-size="7.5" color="#475569">ReadinessChecklist, Incident,<br/>IncidentUpdate, StatusUpdate</font>>, fillcolor="#F8E7E7", color="#9C3310"];
+    D11 [label=<<b>11 Judging (8)</b><br/><font point-size="7.5" color="#475569">Rubric, Criterion, Judge,<br/>Submission, Score, Result</font>>, fillcolor="#F4EBD9", color="#71357B"];
+    D12 [label=<<b>12 Certs &amp; Settlement (8)</b><br/><font point-size="7.5" color="#475569">Certificate, FeedbackForm,<br/>EventReport, EventSettlement</font>>, fillcolor="#F4EBD9", color="#A13460"];
+  }
+
+  subgraph cluster_platform {
+    label="Infra & Frozen AI (24)";
+    style="dashed"; color="#64748B"; bgcolor="#FAFAFA";
+    D14 [label=<<b>14 Audit, Files &amp; Workflows (13)</b><br/><font point-size="7.5" color="#475569">AuditLog, File, FileAccessGrant,<br/>IdempotencyKey, OutboxEvent, Workflow</font>>, fillcolor="#EEEEEE", color="#475569"];
+    D13 [label=<<b>13 AI Subsystem [FROZEN] (11)</b><br/><font point-size="7.5" color="#475569">Conversation, Message, AgentRun,<br/>AgentPlan, ToolExecution, AgentMemory</font>>, fillcolor="#F0EEF5", color="#6B5B95", style="rounded,filled,dashed"];
+  }
+
+  D01A -> D01C [label="userId"];
+  D01B -> D01C [label="universityId"];
+  D01B -> D02  [label="hierarchy"];
+  D01C -> D03  [label="organizes"];
+  D02  -> D03  [label="hosts"];
+  D03  -> D04  [label="approvals"];
+  D03  -> D05  [label="tasks"];
+  D03  -> D06  [label="finance"];
+  D03  -> D07  [label="bookings"];
+  D03  -> D08  [label="regs"];
+  D03  -> D09  [label="comms"];
+  D03  -> D10  [label="live ops"];
+  D03  -> D11  [label="judging"];
+  D03  -> D12  [label="certs"];
+  D08  -> D12  [label="attendance"];
+  D06  -> D12  [label="settlement"];
+  D01C -> D14  [label="audit & files"];
+  D01C -> D13  [label="frozen ref", style="dashed"];
+}

@@ -176,8 +176,7 @@ export default function ExpenseDetailPage() {
       if (receiptFile) {
         const formData = new FormData();
         formData.append("file", receiptFile);
-        const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
-        const uploadRes = await fetch(`${API_BASE}/api/files/upload`, {
+        const uploadRes = await fetch(`/api/files/upload`, {
           method: "POST",
           credentials: "include",
           body: formData,

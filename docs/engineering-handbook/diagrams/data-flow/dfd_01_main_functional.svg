@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 680" width="1020" height="680" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="dfd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/></marker></defs>
+<rect width="1020" height="680" fill="#FFFFFF"/>
+<text x="510.0" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#171717">Figure 22.2 — DFD Level 1: Core Operational Processes &amp; Principal Data Stores</text>
+<text x="510.0" y="41" text-anchor="middle" font-size="9.5" fill="#64748B">Balanced decomposition of Process 0 (Non-AI Institutional Management &amp; Public Discovery)</text>
+<line x1="158.4" y1="136.2" x2="266.4" y2="121.1" stroke="#64748B" stroke-width="1.3" marker-end="url(#dfd-arrow)"/>
+<path d="M 287.0 152.5 Q 262.2 336.1 109.7 441.1" fill="none" stroke="#64748B" stroke-width="1.3" marker-end="url(#dfd-arrow)"/>
+<path d="M 354.0 113.5 Q 579.4 60.5 808.0 97.5" fill="none" stroke="#64748B" stroke-width="1.3" marker-end="url(#dfd-arrow)"/>
+<path d="M 353.6 121.1 Q 573.9 204.5 808.7 185.0" fill="none" stroke="#64748B" stroke-width="1.3" marker-end="url(#dfd-arrow)"/>
+<line x1="146.9" y1="182.4" x2="274.3" y2="274.3" stroke="#64748B" stroke-width="1.3" marker-end="url(#dfd-arrow)"/>
+<path d="M 353.3 292.0 Q 573.6 208.7 809.2 208.0" fill="none" stroke="#64748B" stroke-width="1.3" marker-end="url(#dfd-arrow)"/>
+<path d="M 354.0 299.6 Q 580.3 222.6 808.0 295.6" fill="none" stroke="#64748B" stroke-width="1.3" marker-end="url(#dfd-arrow)"/>
+<line x1="345.9" y1="274.5" x2="534.1" y2="140.5" stroke="#64748B" stroke-width="1.3" marker-end="url(#dfd-arrow)"/>
+<path d="M 608.1 137.1 Q 698.8 222.2 817.7 258.8" fill="none" stroke="#64748B" stroke-width="1.3" marker-end="url(#dfd-arrow)"/>
+<line x1="570.0" y1="159.0" x2="570.0" y2="256.0" stroke="#64748B" stroke-width="1.3" marker-end="url(#dfd-arrow)"/>
+<path d="M 155.8 164.9 Q 328.0 268.4 528.2 286.4" fill="none" stroke="#64748B" stroke-width="1.3" marker-end="url(#dfd-arrow)"/>
+<path d="M 612.1 312.9 Q 708.1 354.9 811.2 373.9" fill="none" stroke="#64748B" stroke-width="1.3" marker-end="url(#dfd-arrow)"/>
+<line x1="570.0" y1="344.0" x2="570.0" y2="431.0" stroke="#64748B" stroke-width="1.3" marker-end="url(#dfd-arrow)"/>
+<path d="M 612.6 464.0 Q 714.9 452.1 810.3 413.0" fill="none" stroke="#64748B" stroke-width="1.3" marker-end="url(#dfd-arrow)"/>
+<line x1="612.7" y1="485.7" x2="807.3" y2="534.3" stroke="#64748B" stroke-width="1.3" marker-end="url(#dfd-arrow)"/>
+<line x1="310.0" y1="344.0" x2="310.0" y2="431.0" stroke="#64748B" stroke-width="1.3" marker-end="url(#dfd-arrow)"/>
+<line x1="349.4" y1="494.7" x2="505.6" y2="572.8" stroke="#64748B" stroke-width="1.3" marker-end="url(#dfd-arrow)"/>
+<line x1="807.0" y1="554.2" x2="640.4" y2="589.9" stroke="#64748B" stroke-width="1.3" marker-end="url(#dfd-arrow)"/>
+<rect x="31.0" y="121.0" width="128" height="48" rx="2" fill="#E8EEF6" stroke="#315A91" stroke-width="1.5"/>
+<text x="95" y="141" text-anchor="middle" font-size="9.2" font-weight="700" fill="#171717">Campus &amp; Public</text>
+<text x="95" y="153" text-anchor="middle" font-size="9.2" font-weight="700" fill="#171717">Actors</text>
+<rect x="31.0" y="441.0" width="128" height="48" rx="2" fill="#EEEEEE" stroke="#475569" stroke-width="1.5"/>
+<text x="95" y="469" text-anchor="middle" font-size="9.2" font-weight="700" fill="#171717">Google / Resend</text>
+<circle cx="310" cy="115" r="42" fill="#E7F1EA" stroke="#176B63" stroke-width="1.5"/>
+<text x="310" y="99" text-anchor="middle" font-size="8.2" font-weight="700" fill="#176B63">1.0</text>
+<line x1="282" y1="103" x2="338" y2="103" stroke="#176B63" stroke-width="0.8"/>
+<text x="310" y="116" text-anchor="middle" font-size="8.6" font-weight="600" fill="#171717">Identity &amp;</text>
+<text x="310" y="127" text-anchor="middle" font-size="8.6" font-weight="600" fill="#171717">Onboarding</text>
+<circle cx="570" cy="115" r="42" fill="#E7F1EA" stroke="#176B63" stroke-width="1.5"/>
+<text x="570" y="99" text-anchor="middle" font-size="8.2" font-weight="700" fill="#176B63">3.0</text>
+<line x1="542" y1="103" x2="598" y2="103" stroke="#176B63" stroke-width="0.8"/>
+<text x="570" y="116" text-anchor="middle" font-size="8.6" font-weight="600" fill="#171717">Proposals &amp;</text>
+<text x="570" y="127" text-anchor="middle" font-size="8.6" font-weight="600" fill="#171717">Approvals</text>
+<circle cx="310" cy="300" r="42" fill="#E7F1EA" stroke="#176B63" stroke-width="1.5"/>
+<text x="310" y="284" text-anchor="middle" font-size="8.2" font-weight="700" fill="#176B63">2.0</text>
+<line x1="282" y1="288" x2="338" y2="288" stroke="#176B63" stroke-width="0.8"/>
+<text x="310" y="301" text-anchor="middle" font-size="8.6" font-weight="600" fill="#171717">Event &amp; Org</text>
+<text x="310" y="312" text-anchor="middle" font-size="8.6" font-weight="600" fill="#171717">Setup</text>
+<circle cx="570" cy="300" r="42" fill="#E7F1EA" stroke="#176B63" stroke-width="1.5"/>
+<text x="570" y="284" text-anchor="middle" font-size="8.2" font-weight="700" fill="#176B63">4.0</text>
+<line x1="542" y1="288" x2="598" y2="288" stroke="#176B63" stroke-width="0.8"/>
+<text x="570" y="301" text-anchor="middle" font-size="8.6" font-weight="600" fill="#171717">Discover &amp;</text>
+<text x="570" y="312" text-anchor="middle" font-size="8.6" font-weight="600" fill="#171717">Registration</text>
+<circle cx="310" cy="475" r="42" fill="#E7F1EA" stroke="#176B63" stroke-width="1.5"/>
+<text x="310" y="459" text-anchor="middle" font-size="8.2" font-weight="700" fill="#176B63">6.0</text>
+<line x1="282" y1="463" x2="338" y2="463" stroke="#176B63" stroke-width="0.8"/>
+<text x="310" y="476" text-anchor="middle" font-size="8.6" font-weight="600" fill="#171717">Finance &amp;</text>
+<text x="310" y="487" text-anchor="middle" font-size="8.6" font-weight="600" fill="#171717">Logistics</text>
+<circle cx="570" cy="475" r="42" fill="#E7F1EA" stroke="#176B63" stroke-width="1.5"/>
+<text x="570" y="459" text-anchor="middle" font-size="8.2" font-weight="700" fill="#176B63">5.0</text>
+<line x1="542" y1="463" x2="598" y2="463" stroke="#176B63" stroke-width="0.8"/>
+<text x="570" y="476" text-anchor="middle" font-size="8.6" font-weight="600" fill="#171717">Ticketing &amp;</text>
+<text x="570" y="487" text-anchor="middle" font-size="8.6" font-weight="600" fill="#171717">Attendance</text>
+<circle cx="850" cy="545" r="42" fill="#E7F1EA" stroke="#176B63" stroke-width="1.5"/>
+<text x="850" y="529" text-anchor="middle" font-size="8.2" font-weight="700" fill="#176B63">7.0</text>
+<line x1="822" y1="533" x2="878" y2="533" stroke="#176B63" stroke-width="0.8"/>
+<text x="850" y="546" text-anchor="middle" font-size="8.6" font-weight="600" fill="#171717">Certs &amp;</text>
+<text x="850" y="557" text-anchor="middle" font-size="8.6" font-weight="600" fill="#171717">Settlement</text>
+<rect x="808.0" y="74.0" width="144" height="42" fill="#F4EBD9" stroke="none"/>
+<line x1="808.0" y1="74.0" x2="952.0" y2="74.0" stroke="#9A680C" stroke-width="1.5"/>
+<line x1="808.0" y1="116.0" x2="952.0" y2="116.0" stroke="#9A680C" stroke-width="1.5"/>
+<line x1="808.0" y1="74.0" x2="808.0" y2="116.0" stroke="#9A680C" stroke-width="1.5"/>
+<line x1="836.0" y1="74.0" x2="836.0" y2="116.0" stroke="#9A680C" stroke-width="1.2"/>
+<text x="822.0" y="98.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9A680C">D1</text>
+<text x="894" y="92" text-anchor="middle" font-size="8.5" font-weight="600" fill="#171717">Users, Sessions &amp;</text>
+<text x="894" y="103" text-anchor="middle" font-size="8.5" font-weight="600" fill="#171717">RBAC</text>
+<rect x="808.0" y="174.0" width="144" height="42" fill="#F4EBD9" stroke="none"/>
+<line x1="808.0" y1="174.0" x2="952.0" y2="174.0" stroke="#9A680C" stroke-width="1.5"/>
+<line x1="808.0" y1="216.0" x2="952.0" y2="216.0" stroke="#9A680C" stroke-width="1.5"/>
+<line x1="808.0" y1="174.0" x2="808.0" y2="216.0" stroke="#9A680C" stroke-width="1.5"/>
+<line x1="836.0" y1="174.0" x2="836.0" y2="216.0" stroke="#9A680C" stroke-width="1.2"/>
+<text x="822.0" y="198.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9A680C">D2</text>
+<text x="894" y="192" text-anchor="middle" font-size="8.5" font-weight="600" fill="#171717">Universities &amp;</text>
+<text x="894" y="203" text-anchor="middle" font-size="8.5" font-weight="600" fill="#171717">Orgs</text>
+<rect x="808.0" y="274.0" width="144" height="42" fill="#F4EBD9" stroke="none"/>
+<line x1="808.0" y1="274.0" x2="952.0" y2="274.0" stroke="#9A680C" stroke-width="1.5"/>
+<line x1="808.0" y1="316.0" x2="952.0" y2="316.0" stroke="#9A680C" stroke-width="1.5"/>
+<line x1="808.0" y1="274.0" x2="808.0" y2="316.0" stroke="#9A680C" stroke-width="1.5"/>
+<line x1="836.0" y1="274.0" x2="836.0" y2="316.0" stroke="#9A680C" stroke-width="1.2"/>
+<text x="822.0" y="298.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9A680C">D3</text>
+<text x="894" y="292" text-anchor="middle" font-size="8.5" font-weight="600" fill="#171717">Events &amp;</text>
+<text x="894" y="303" text-anchor="middle" font-size="8.5" font-weight="600" fill="#171717">Approvals</text>
+<rect x="808.0" y="374.0" width="144" height="42" fill="#F4EBD9" stroke="none"/>
+<line x1="808.0" y1="374.0" x2="952.0" y2="374.0" stroke="#9A680C" stroke-width="1.5"/>
+<line x1="808.0" y1="416.0" x2="952.0" y2="416.0" stroke="#9A680C" stroke-width="1.5"/>
+<line x1="808.0" y1="374.0" x2="808.0" y2="416.0" stroke="#9A680C" stroke-width="1.5"/>
+<line x1="836.0" y1="374.0" x2="836.0" y2="416.0" stroke="#9A680C" stroke-width="1.2"/>
+<text x="822.0" y="398.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9A680C">D4</text>
+<text x="894" y="392" text-anchor="middle" font-size="8.5" font-weight="600" fill="#171717">Regs, Tickets,</text>
+<text x="894" y="403" text-anchor="middle" font-size="8.5" font-weight="600" fill="#171717">Attendance</text>
+<rect x="498.0" y="584.0" width="144" height="42" fill="#F4EBD9" stroke="none"/>
+<line x1="498.0" y1="584.0" x2="642.0" y2="584.0" stroke="#9A680C" stroke-width="1.5"/>
+<line x1="498.0" y1="626.0" x2="642.0" y2="626.0" stroke="#9A680C" stroke-width="1.5"/>
+<line x1="498.0" y1="584.0" x2="498.0" y2="626.0" stroke="#9A680C" stroke-width="1.5"/>
+<line x1="526.0" y1="584.0" x2="526.0" y2="626.0" stroke="#9A680C" stroke-width="1.2"/>
+<text x="512.0" y="608.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9A680C">D5</text>
+<text x="584" y="602" text-anchor="middle" font-size="8.5" font-weight="600" fill="#171717">Audit, Files &amp;</text>
+<text x="584" y="613" text-anchor="middle" font-size="8.5" font-weight="600" fill="#171717">Outbox</text>
+<rect x="156.7" y="109.6" width="111.4" height="14.0" rx="2" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="212.4" y="119.6" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Credentials / App form</text>
+<rect x="171.0" y="309.4" width="78.5" height="14.0" rx="2" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="210.3" y="319.4" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">OIDC / OTP mail</text>
+<rect x="531.6" y="68.0" width="97.3" height="14.0" rx="2" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="580.2" y="78.0" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">UserSession + Roles</text>
+<rect x="554.5" y="179.8" width="102.0" height="14.0" rx="2" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="605.5" y="189.8" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Provision University</text>
+<rect x="147.0" y="233.3" width="97.3" height="14.0" rx="2" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="195.6" y="243.3" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Event &amp; form inputs</text>
+<rect x="521.7" y="214.4" width="111.4" height="14.0" rx="2" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="577.4" y="224.4" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Read campus/club scope</text>
+<rect x="543.8" y="233.6" width="73.8" height="25.0" rx="2" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="580.7" y="243.6" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Draft Events +</text>
+<text x="580.7" y="254.6" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Schedules</text>
+<rect x="368.7" y="188.5" width="92.6" height="14.0" rx="2" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="415.0" y="198.5" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Submitted proposal</text>
+<rect x="686.0" y="197.6" width="59.7" height="25.0" rx="2" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="715.9" y="207.6" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Approvals &amp;</text>
+<text x="715.9" y="218.6" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">transitions</text>
+<rect x="554.8" y="200.5" width="78.5" height="14.0" rx="2" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="594.0" y="210.5" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Published state</text>
+<rect x="284.0" y="258.0" width="102.0" height="14.0" rx="2" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="335.0" y="268.0" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Registration answers</text>
+<rect x="654.2" y="342.1" width="111.4" height="14.0" rx="2" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="709.9" y="352.1" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Confirmed / Waitlisted</text>
+<rect x="516.6" y="380.5" width="106.7" height="14.0" rx="2" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="570.0" y="390.5" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Seat &amp; Ticket trigger</text>
+<rect x="659.8" y="438.3" width="106.7" height="14.0" rx="2" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="713.2" y="448.3" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Signed QR &amp; Check-ins</text>
+<rect x="661.4" y="517.0" width="97.3" height="14.0" rx="2" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="710.0" y="527.0" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Verified attendance</text>
+<rect x="259.0" y="380.5" width="102.0" height="14.0" rx="2" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="310.0" y="390.5" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Venue &amp; budget needs</text>
+<rect x="353.8" y="536.7" width="111.4" height="14.0" rx="2" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="409.5" y="546.7" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Receipts &amp; ledger logs</text>
+<rect x="677.4" y="579.1" width="92.6" height="14.0" rx="2" fill="#FFFFFF" fill-opacity="0.93" stroke="#E2E8F0" stroke-width="0.6"/>
+<text x="723.7" y="589.1" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Cert PDFs &amp; audits</text>
+<text x="20" y="662" font-size="8" fill="#64748B">Yourdon-DeMarco DFD Notation:  [Square] External Entity   (Circle) Process   [D# | Open Bar] Data Store   ---&gt; Labeled Data Flow</text>
+</svg>

@@ -1,0 +1,317 @@
+{
+  "status": "FROZEN_AND_EXCLUDED_FROM_CLOUD_DEPLOYMENT",
+  "specialistCount": 9,
+  "specialists": [
+    {
+      "id": "planner",
+      "name": "Event Planning Specialist",
+      "listedToolCount": 13,
+      "listedTools": [
+        "get_historical_event_benchmarks",
+        "analyze_date_and_venue_feasibility",
+        "search_events",
+        "get_event",
+        "focus_event",
+        "clear_active_event",
+        "create_event",
+        "update_event",
+        "add_schedule_item",
+        "add_event_session",
+        "attach_event_document",
+        "publish_event",
+        "cancel_or_postpone_event"
+      ]
+    },
+    {
+      "id": "governance",
+      "name": "Approval & Governance Specialist",
+      "listedToolCount": 4,
+      "listedTools": [
+        "list_my_pending_approvals",
+        "get_approval_status",
+        "decide_approval",
+        "delegate_approval"
+      ]
+    },
+    {
+      "id": "work",
+      "name": "Work & Task Coordination Specialist",
+      "listedToolCount": 6,
+      "listedTools": [
+        "create_team",
+        "add_member",
+        "create_task",
+        "assign_task",
+        "update_task_status",
+        "list_my_tasks"
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "Finance & Sponsorship Specialist",
+      "listedToolCount": 7,
+      "listedTools": [
+        "get_budget_summary",
+        "create_budget",
+        "request_budget_revision",
+        "create_expense_request",
+        "record_expense",
+        "manage_sponsorship",
+        "financial_report"
+      ]
+    },
+    {
+      "id": "logistics",
+      "name": "Venue & Logistics Specialist",
+      "listedToolCount": 7,
+      "listedTools": [
+        "check_venue_availability",
+        "book_venue",
+        "check_resource_availability",
+        "book_resource",
+        "get_venue_status",
+        "get_resource_status",
+        "move_inventory"
+      ]
+    },
+    {
+      "id": "audience",
+      "name": "Audience & Participation Specialist",
+      "listedToolCount": 10,
+      "listedTools": [
+        "get_registration_form",
+        "register_for_event",
+        "cancel_registration",
+        "get_my_ticket",
+        "mark_attendance",
+        "attendance_summary",
+        "manage_waitlist",
+        "draft_announcement",
+        "send_announcement",
+        "set_notification_prefs"
+      ]
+    },
+    {
+      "id": "liveops",
+      "name": "Live Event Operations Specialist",
+      "listedToolCount": 7,
+      "listedTools": [
+        "update_readiness_item",
+        "report_incident",
+        "update_incident",
+        "post_live_update",
+        "assign_judges",
+        "submit_score",
+        "publish_results"
+      ]
+    },
+    {
+      "id": "postevent",
+      "name": "Post-Event Wrap-Up Specialist",
+      "listedToolCount": 4,
+      "listedTools": [
+        "issue_certificates",
+        "send_feedback_form",
+        "generate_event_report",
+        "create_settlement"
+      ]
+    },
+    {
+      "id": "admin",
+      "name": "University Administration Specialist",
+      "listedToolCount": 13,
+      "listedTools": [
+        "whoami",
+        "list_memberships",
+        "switch_university",
+        "find_people",
+        "check_academic_calendar",
+        "invite_user",
+        "assign_role",
+        "list_clubs",
+        "get_club",
+        "create_automation",
+        "start_workflow",
+        "remember_fact",
+        "forget_fact"
+      ]
+    }
+  ],
+  "registeredTools": [
+    {
+      "name": "whoami",
+      "specialist": "admin",
+      "permissionCode": null,
+      "riskTier": "T0",
+      "file": "apps/api/src/specialists/tools/mod01-02.tools.ts"
+    },
+    {
+      "name": "list_memberships",
+      "specialist": "admin",
+      "permissionCode": null,
+      "riskTier": "T0",
+      "file": "apps/api/src/specialists/tools/mod01-02.tools.ts"
+    },
+    {
+      "name": "switch_university",
+      "specialist": "admin",
+      "permissionCode": null,
+      "riskTier": "T0",
+      "file": "apps/api/src/specialists/tools/mod01-02.tools.ts"
+    },
+    {
+      "name": "find_people",
+      "specialist": "admin",
+      "permissionCode": "directory.read",
+      "riskTier": "T0",
+      "file": "apps/api/src/specialists/tools/mod01-02.tools.ts"
+    },
+    {
+      "name": "check_academic_calendar",
+      "specialist": "admin",
+      "permissionCode": null,
+      "riskTier": "T0",
+      "file": "apps/api/src/specialists/tools/mod01-02.tools.ts"
+    },
+    {
+      "name": "invite_user",
+      "specialist": "admin",
+      "permissionCode": "user.invite",
+      "riskTier": "T2",
+      "file": "apps/api/src/specialists/tools/mod01-02.tools.ts"
+    },
+    {
+      "name": "assign_role",
+      "specialist": "admin",
+      "permissionCode": "role.assign",
+      "riskTier": "T3",
+      "file": "apps/api/src/specialists/tools/mod01-02.tools.ts"
+    },
+    {
+      "name": "list_clubs",
+      "specialist": "admin",
+      "permissionCode": "club.read",
+      "riskTier": "T0",
+      "file": "apps/api/src/specialists/tools/mod01-02.tools.ts"
+    },
+    {
+      "name": "get_club",
+      "specialist": "admin",
+      "permissionCode": "club.read",
+      "riskTier": "T0",
+      "file": "apps/api/src/specialists/tools/mod01-02.tools.ts"
+    },
+    {
+      "name": "search_events",
+      "specialist": "planner",
+      "permissionCode": "event.read",
+      "riskTier": "T0",
+      "file": "apps/api/src/specialists/tools/mod03-events.tools.ts"
+    },
+    {
+      "name": "get_event",
+      "specialist": "planner",
+      "permissionCode": "event.read",
+      "riskTier": "T0",
+      "file": "apps/api/src/specialists/tools/mod03-events.tools.ts"
+    },
+    {
+      "name": "focus_event",
+      "specialist": "planner",
+      "permissionCode": "event.read",
+      "riskTier": "T0",
+      "file": "apps/api/src/specialists/tools/mod03-events.tools.ts"
+    },
+    {
+      "name": "clear_active_event",
+      "specialist": "planner",
+      "permissionCode": "event.read",
+      "riskTier": "T0",
+      "file": "apps/api/src/specialists/tools/mod03-events.tools.ts"
+    },
+    {
+      "name": "create_event",
+      "specialist": "planner",
+      "permissionCode": "event.create",
+      "riskTier": "T1",
+      "file": "apps/api/src/specialists/tools/mod03-events.tools.ts"
+    },
+    {
+      "name": "update_event",
+      "specialist": "planner",
+      "permissionCode": "event.update",
+      "riskTier": "T1",
+      "file": "apps/api/src/specialists/tools/mod03-events.tools.ts"
+    },
+    {
+      "name": "add_schedule_item",
+      "specialist": "planner",
+      "permissionCode": "event.update",
+      "riskTier": "T1",
+      "file": "apps/api/src/specialists/tools/mod03-events.tools.ts"
+    },
+    {
+      "name": "add_event_session",
+      "specialist": "planner",
+      "permissionCode": "event.update",
+      "riskTier": "T1",
+      "file": "apps/api/src/specialists/tools/mod03-events.tools.ts"
+    },
+    {
+      "name": "attach_event_document",
+      "specialist": "planner",
+      "permissionCode": "event.update",
+      "riskTier": "T1",
+      "file": "apps/api/src/specialists/tools/mod03-events.tools.ts"
+    },
+    {
+      "name": "publish_event",
+      "specialist": "planner",
+      "permissionCode": "event.publish",
+      "riskTier": "T2",
+      "file": "apps/api/src/specialists/tools/mod03-events.tools.ts"
+    },
+    {
+      "name": "cancel_or_postpone_event",
+      "specialist": "planner",
+      "permissionCode": "event.cancel",
+      "riskTier": "T3",
+      "file": "apps/api/src/specialists/tools/mod03-events.tools.ts"
+    },
+    {
+      "name": "remember_fact",
+      "specialist": "admin",
+      "permissionCode": "user.memory.manage",
+      "riskTier": "T1",
+      "file": "apps/api/src/specialists/tools/mod13-memory.tools.ts"
+    },
+    {
+      "name": "forget_fact",
+      "specialist": "admin",
+      "permissionCode": "user.memory.manage",
+      "riskTier": "T1",
+      "file": "apps/api/src/specialists/tools/mod13-memory.tools.ts"
+    },
+    {
+      "name": "get_historical_event_benchmarks",
+      "specialist": "planner",
+      "permissionCode": "event.read",
+      "riskTier": "T0",
+      "file": "apps/api/src/specialists/tools/reasoning-benchmarks.tool.ts"
+    },
+    {
+      "name": "analyze_date_and_venue_feasibility",
+      "specialist": "planner",
+      "permissionCode": "event.read",
+      "riskTier": "T0",
+      "file": "apps/api/src/specialists/tools/reasoning-feasibility.tool.ts"
+    }
+  ],
+  "toolFiles": [
+    "apps/api/src/specialists/tools/mod01-02.tools.ts",
+    "apps/api/src/specialists/tools/mod03-events.tools.ts",
+    "apps/api/src/specialists/tools/mod13-memory.tools.ts",
+    "apps/api/src/specialists/tools/reasoning-benchmarks.tool.ts",
+    "apps/api/src/specialists/tools/reasoning-feasibility.tool.ts"
+  ]
+}

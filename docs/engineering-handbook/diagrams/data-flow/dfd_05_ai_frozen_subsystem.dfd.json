@@ -1,0 +1,135 @@
+{
+  "title": "Figure 24.4 \u2014 [FROZEN] DFD: ContextBuilder, IntentRouter, ToolRegistry & Memory",
+  "subtitle": "Frozen AI Subsystem Data Flow \u2014 Excluded from Cloud Hosting via AI_ENABLED=false",
+  "width": 960,
+  "height": 470,
+  "boundary": {
+    "x": 185,
+    "y": 62,
+    "w": 575,
+    "h": 365,
+    "label": "FROZEN BOUNDARY (Not Mounted When AI_ENABLED=false)",
+    "kind": "ai"
+  },
+  "nodes": [
+    {
+      "id": "USR",
+      "shape": "entity",
+      "label": "Chat User (/chat)",
+      "x": 90,
+      "y": 235,
+      "kind": "ai"
+    },
+    {
+      "id": "P81",
+      "shape": "process",
+      "code": "AI.1",
+      "label": "IntentRouter (FAST)",
+      "x": 310,
+      "y": 145,
+      "kind": "ai"
+    },
+    {
+      "id": "P82",
+      "shape": "process",
+      "code": "AI.2",
+      "label": "ContextBuilder",
+      "x": 310,
+      "y": 325,
+      "kind": "ai"
+    },
+    {
+      "id": "P83",
+      "shape": "process",
+      "code": "AI.3",
+      "label": "AgentRuntime Loop",
+      "x": 540,
+      "y": 235,
+      "kind": "ai"
+    },
+    {
+      "id": "P84",
+      "shape": "process",
+      "code": "AI.4",
+      "label": "ToolRegistry + Policy",
+      "x": 680,
+      "y": 145,
+      "kind": "security"
+    },
+    {
+      "id": "LLM",
+      "shape": "entity",
+      "label": "Ollama / Gemini / OR",
+      "x": 865,
+      "y": 135,
+      "kind": "external"
+    },
+    {
+      "id": "DM",
+      "shape": "store",
+      "code": "D13",
+      "label": "AgentRuns & Memories",
+      "x": 865,
+      "y": 325,
+      "kind": "database"
+    }
+  ],
+  "flows": [
+    {
+      "from": "USR",
+      "to": "P81",
+      "label": "User prompt + context",
+      "dashed": true
+    },
+    {
+      "from": "P81",
+      "to": "P83",
+      "label": "Selected specialist",
+      "dashed": true
+    },
+    {
+      "from": "DM",
+      "to": "P82",
+      "label": "Scoped AgentMemory",
+      "dashed": true
+    },
+    {
+      "from": "P82",
+      "to": "P83",
+      "label": "Sanitized system prompt",
+      "dashed": true
+    },
+    {
+      "from": "P83",
+      "to": "LLM",
+      "label": "Messages + tool schemas",
+      "dashed": true
+    },
+    {
+      "from": "LLM",
+      "to": "P83",
+      "label": "Stream tokens / tool call",
+      "curve": 20,
+      "dashed": true
+    },
+    {
+      "from": "P83",
+      "to": "P84",
+      "label": "Execute registered tool",
+      "dashed": true
+    },
+    {
+      "from": "P84",
+      "to": "DM",
+      "label": "ToolExecution + Confirm",
+      "dashed": true
+    },
+    {
+      "from": "P83",
+      "to": "USR",
+      "label": "SSE tokens & UI cards",
+      "curve": 25,
+      "dashed": true
+    }
+  ]
+}

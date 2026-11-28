@@ -13,6 +13,7 @@ export interface FilterBarProps {
   onCategoryChange: (categoryId: string) => void;
   categories?: Array<{ id: string; name: string }>;
   showMyEventsFilter?: boolean;
+  showDraftsFilter?: boolean;
   className?: string;
 }
 
@@ -25,13 +26,14 @@ export function FilterBar({
   onCategoryChange,
   categories = [],
   showMyEventsFilter = true,
+  showDraftsFilter = true,
   className,
 }: FilterBarProps) {
   const statusChips = [
     { id: "ALL", label: "All Events" },
     ...(showMyEventsFilter ? [{ id: "MY_EVENTS", label: "My Events" }] : []),
     { id: "UPCOMING", label: "Upcoming" },
-    { id: "DRAFT", label: "Drafts" },
+    ...(showDraftsFilter ? [{ id: "DRAFT", label: "Drafts" }] : []),
   ];
 
   return (

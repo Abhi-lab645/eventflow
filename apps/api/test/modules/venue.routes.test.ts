@@ -228,11 +228,12 @@ describe("University Venue Management REST API Tests (Prompt 72)", () => {
       expect(res.body.booking.venue.name).toBeTruthy();
       expect(res.body.booking.approvalWorkflow).toBeDefined();
       expect(res.body.booking.approvalWorkflow.steps.length).toBeGreaterThan(0);
+      expect(res.body.booking.approvalWorkflow.steps[0].assignedRoleName).toBeTruthy();
     });
 
     it("GET /api/venue-bookings - lists bookings filtered by user and status", async () => {
       const res = await request(app)
-        .get("/api/venue-bookings?myBookingsOnly=true")
+        .get("/api/venue-bookings?myBookingsOnly=true&limit=100")
         .set("Authorization", `Bearer ${organizerToken}`);
 
       expect(res.status).toBe(200);

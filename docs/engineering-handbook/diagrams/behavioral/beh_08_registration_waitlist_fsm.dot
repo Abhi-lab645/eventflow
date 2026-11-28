@@ -1,0 +1,39 @@
+digraph beh_08 {
+  rankdir=LR; nodesep=0.35; ranksep=0.55;
+  labelloc="t"; label=<<b>Figure 18.1 — Registration, Ticket &amp; Waitlist State Machines</b><br/><font point-size="9" color="#64748B">Exact Transition Maps Verified in apps/api/src/core/state-machines.ts:163-209</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  subgraph cluster_reg {
+    label="RegistrationStatus"; style="solid"; color="#315A91"; bgcolor="#F8FAFC";
+    R_PP [label="PENDING_PAYMENT", fillcolor="#F4EBD9", color="#9A680C"];
+    R_WL [label="WAITLISTED", fillcolor="#F4EBD9", color="#9A680C"];
+    R_CF [label="CONFIRMED", fillcolor="#E7F1EA", color="#176B63"];
+    R_CN [label="CANCELLED", fillcolor="#EEEEEE", color="#475569", peripheries=2];
+    R_RJ [label="REJECTED", fillcolor="#F8E7E7", color="#B91C1C", peripheries=2];
+    R_PP -> R_CF; R_PP -> R_WL; R_PP -> R_CN; R_PP -> R_RJ;
+    R_WL -> R_PP; R_WL -> R_CF; R_WL -> R_CN; R_WL -> R_RJ;
+    R_CF -> R_CN;
+  }
+  subgraph cluster_wl {
+    label="WaitlistStatus"; style="solid"; color="#9A680C"; bgcolor="#FCF9F4";
+    W_WT [label="WAITING", fillcolor="#F5F5F5", color="#475569"];
+    W_OF [label="OFFERED", fillcolor="#E8EEF6", color="#315A91"];
+    W_AC [label="ACCEPTED", fillcolor="#E7F1EA", color="#176B63", peripheries=2];
+    W_EX [label="EXPIRED", fillcolor="#F4EBD9", color="#9A680C"];
+    W_CN [label="CANCELLED", fillcolor="#EEEEEE", color="#475569", peripheries=2];
+    W_WT -> W_OF; W_WT -> W_CN;
+    W_OF -> W_AC; W_OF -> W_EX; W_OF -> W_CN;
+    W_EX -> W_WT; W_EX -> W_CN;
+  }
+  subgraph cluster_tk {
+    label="TicketStatus"; style="solid"; color="#176B63"; bgcolor="#F7FBF9";
+    T_ACT [label="ACTIVE", fillcolor="#E7F1EA", color="#176B63"];
+    T_TRN [label="TRANSFERRED", fillcolor="#E8EEF6", color="#315A91"];
+    T_USE [label="USED", fillcolor="#EEEEEE", color="#475569", peripheries=2];
+    T_CAN [label="CANCELLED", fillcolor="#F8E7E7", color="#B91C1C", peripheries=2];
+    T_ACT -> T_USE; T_ACT -> T_CAN; T_ACT -> T_TRN;
+    T_TRN -> T_USE; T_TRN -> T_CAN;
+  }
+}

@@ -328,6 +328,44 @@ eventRouter.patch(
   },
 );
 
+const LifecycleStatusBodySchema = z.object({
+  targetStatus: z.enum([
+    "PUBLISHED",
+    "REGISTRATION_OPEN",
+    "REGISTRATION_CLOSED",
+    "ONGOING",
+    "COMPLETED",
+  ]),
+  reason: z.string().trim().max(500).optional(),
+});
+
+/**
+ * POST /api/events/:id/lifecycle-status
+ * Transitions an approved/active event along the guarded EventStatus state machine.
+ */
+eventRouter.post(
+  "/:id/lifecycle-status",
+  requireTrustedMutationOrigin,
+  IdentityResolver.authMiddleware(),
+  async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const principal = (req as any).principal as SessionPrincipal;
+      const event = await EventService.getEventBySlugOrName(principal, String(req.params.id));
+      const parsedBody = LifecycleStatusBodySchema.parse(req.body);
+
+      const updated = await EventService.transitionLifecycleStatus(principal, {
+        eventId: event.id,
+        targetStatus: parsedBody.targetStatus,
+        reason: parsedBody.reason,
+      });
+
+      res.json({ event: updated });
+    } catch (err) {
+      next(err);
+    }
+  },
+);
+
 // =============================================================
 // SCHEDULE ITEM ROUTES (Prompt 68)
 // =============================================================

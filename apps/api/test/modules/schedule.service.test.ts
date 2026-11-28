@@ -1066,5 +1066,44 @@ describe("EventScheduleService (Prompt 60)", () => {
         }),
       ).rejects.toThrow(PolicyDenialError);
     });
+
+    it("allows schedule modifications when event is APPROVED and locks once PUBLISHED", async () => {
+      const approvedEv = await EventService.createEvent(organizerPrincipal, {
+        title: `Approved Schedule Lock Test ${suffix}`,
+        categoryId: categoryA.id,
+        clubId: clubA.id,
+        startTime: draftEventA.startTime,
+        endTime: draftEventA.endTime,
+      });
+      ids.events.push(approvedEv.id);
+
+      await prisma.event.update({
+        where: { id: approvedEv.id },
+        data: { status: EventStatus.APPROVED },
+      });
+
+      const approvedItem = await EventScheduleService.addScheduleItem(organizerPrincipal, {
+        eventId: approvedEv.id,
+        title: "Approved Planning Keynote",
+        startTime: draftEventA.startTime,
+        endTime: new Date(draftEventA.startTime.getTime() + 3600000),
+      });
+      ids.scheduleItems.push(approvedItem.id);
+      expect(approvedItem.title).toBe("Approved Planning Keynote");
+
+      await prisma.event.update({
+        where: { id: approvedEv.id },
+        data: { status: EventStatus.PUBLISHED },
+      });
+
+      await expect(
+        EventScheduleService.addScheduleItem(organizerPrincipal, {
+          eventId: approvedEv.id,
+          title: "Post-Publication Agenda Edit",
+          startTime: new Date(draftEventA.startTime.getTime() + 3600000),
+          endTime: new Date(draftEventA.startTime.getTime() + 7200000),
+        }),
+      ).rejects.toThrow(ScheduleLifecycleError);
+    });
   });
 });

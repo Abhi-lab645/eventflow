@@ -1,0 +1,251 @@
+{
+  "title": "Figure 22.2 \u2014 DFD Level 1: Core Operational Processes & Principal Data Stores",
+  "subtitle": "Balanced decomposition of Process 0 (Non-AI Institutional Management & Public Discovery)",
+  "width": 1020,
+  "height": 680,
+  "nodes": [
+    {
+      "id": "EA",
+      "shape": "entity",
+      "label": "Campus & Public Actors",
+      "x": 95,
+      "y": 145,
+      "kind": "frontend"
+    },
+    {
+      "id": "EB",
+      "shape": "entity",
+      "label": "Google / Resend",
+      "x": 95,
+      "y": 465,
+      "kind": "external"
+    },
+    {
+      "id": "P1",
+      "shape": "process",
+      "code": "1.0",
+      "label": "Identity & Onboarding",
+      "x": 310,
+      "y": 115,
+      "kind": "backend"
+    },
+    {
+      "id": "P3",
+      "shape": "process",
+      "code": "3.0",
+      "label": "Proposals & Approvals",
+      "x": 570,
+      "y": 115,
+      "kind": "backend"
+    },
+    {
+      "id": "P2",
+      "shape": "process",
+      "code": "2.0",
+      "label": "Event & Org Setup",
+      "x": 310,
+      "y": 300,
+      "kind": "backend"
+    },
+    {
+      "id": "P4",
+      "shape": "process",
+      "code": "4.0",
+      "label": "Discover & Registration",
+      "x": 570,
+      "y": 300,
+      "kind": "backend"
+    },
+    {
+      "id": "P6",
+      "shape": "process",
+      "code": "6.0",
+      "label": "Finance & Logistics",
+      "x": 310,
+      "y": 475,
+      "kind": "backend"
+    },
+    {
+      "id": "P5",
+      "shape": "process",
+      "code": "5.0",
+      "label": "Ticketing & Attendance",
+      "x": 570,
+      "y": 475,
+      "kind": "backend"
+    },
+    {
+      "id": "P7",
+      "shape": "process",
+      "code": "7.0",
+      "label": "Certs & Settlement",
+      "x": 850,
+      "y": 545,
+      "kind": "backend"
+    },
+    {
+      "id": "D1",
+      "shape": "store",
+      "code": "D1",
+      "label": "Users, Sessions & RBAC",
+      "x": 880,
+      "y": 95,
+      "kind": "database"
+    },
+    {
+      "id": "D2",
+      "shape": "store",
+      "code": "D2",
+      "label": "Universities & Orgs",
+      "x": 880,
+      "y": 195,
+      "kind": "database"
+    },
+    {
+      "id": "D3",
+      "shape": "store",
+      "code": "D3",
+      "label": "Events & Approvals",
+      "x": 880,
+      "y": 295,
+      "kind": "database"
+    },
+    {
+      "id": "D4",
+      "shape": "store",
+      "code": "D4",
+      "label": "Regs, Tickets, Attendance",
+      "x": 880,
+      "y": 395,
+      "kind": "database"
+    },
+    {
+      "id": "D5",
+      "shape": "store",
+      "code": "D5",
+      "label": "Audit, Files & Outbox",
+      "x": 570,
+      "y": 605,
+      "kind": "database"
+    }
+  ],
+  "flows": [
+    {
+      "from": "EA",
+      "to": "P1",
+      "label": "Credentials / App form",
+      "labelDy": -12
+    },
+    {
+      "from": "P1",
+      "to": "EB",
+      "label": "OIDC / OTP mail",
+      "curve": -75,
+      "labelDx": -20
+    },
+    {
+      "from": "P1",
+      "to": "D1",
+      "label": "UserSession + Roles",
+      "curve": -45,
+      "labelDy": -8
+    },
+    {
+      "from": "P1",
+      "to": "D2",
+      "label": "Provision University",
+      "curve": 52,
+      "labelDx": 28,
+      "labelDy": 8
+    },
+    {
+      "from": "EA",
+      "to": "P2",
+      "label": "Event & form inputs",
+      "labelDx": -15,
+      "labelDy": 12
+    },
+    {
+      "from": "P2",
+      "to": "D2",
+      "label": "Read campus/club scope",
+      "curve": -42,
+      "labelDy": -8
+    },
+    {
+      "from": "P2",
+      "to": "D3",
+      "label": "Draft Events + Schedules",
+      "curve": -75,
+      "labelDy": -14
+    },
+    {
+      "from": "P2",
+      "to": "P3",
+      "label": "Submitted proposal",
+      "labelDx": -25,
+      "labelDy": -12
+    },
+    {
+      "from": "P3",
+      "to": "D3",
+      "label": "Approvals & transitions",
+      "curve": 28,
+      "labelDx": 10
+    },
+    {
+      "from": "P3",
+      "to": "P4",
+      "label": "Published state",
+      "labelDx": 24
+    },
+    {
+      "from": "EA",
+      "to": "P4",
+      "label": "Registration answers",
+      "curve": 45,
+      "labelDy": 18
+    },
+    {
+      "from": "P4",
+      "to": "D4",
+      "label": "Confirmed / Waitlisted",
+      "curve": 12
+    },
+    {
+      "from": "P4",
+      "to": "P5",
+      "label": "Seat & Ticket trigger"
+    },
+    {
+      "from": "P5",
+      "to": "D4",
+      "label": "Signed QR & Check-ins",
+      "curve": 14
+    },
+    {
+      "from": "P5",
+      "to": "P7",
+      "label": "Verified attendance",
+      "labelDy": 14
+    },
+    {
+      "from": "P2",
+      "to": "P6",
+      "label": "Venue & budget needs"
+    },
+    {
+      "from": "P6",
+      "to": "D5",
+      "label": "Receipts & ledger logs",
+      "labelDx": -18,
+      "labelDy": 10
+    },
+    {
+      "from": "P7",
+      "to": "D5",
+      "label": "Cert PDFs & audits",
+      "labelDy": 14
+    }
+  ]
+}

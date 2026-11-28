@@ -40,6 +40,7 @@ export default function EventAttendanceDashboardPage() {
   const [totalRoster, setTotalRoster] = useState(0);
 
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [filterStatus, setFilterStatus] = useState<
     "ALL" | "CHECKED_IN" | "NOT_CHECKED_IN"
@@ -69,13 +70,17 @@ export default function EventAttendanceDashboardPage() {
           limit: 50,
         }),
       ]);
+      setLoadError(null);
       setEvent(ev);
       setStats(st.stats);
       setRecentCheckIns(rec.items);
       setRosterItems(ros.items);
       setTotalRoster(ros.total);
-    } catch (err) {
+    } catch (err: any) {
       console.error("Failed to load attendance dashboard data:", err);
+      setLoadError(
+        err?.message || "Failed to load live attendance dashboard data."
+      );
     } finally {
       setLoading(false);
     }
@@ -189,6 +194,15 @@ export default function EventAttendanceDashboardPage() {
         </div>
 
         {/* Live Metrics Grid */}
+        {loadError && (
+          <div
+            role="alert"
+            className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800"
+          >
+            {loadError}
+          </div>
+        )}
+
         {stats && (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <div className="rounded-2xl border border-ef-border bg-white p-4 shadow-xs">

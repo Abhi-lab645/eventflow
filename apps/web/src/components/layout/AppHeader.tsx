@@ -12,12 +12,13 @@ import {
   LogOut,
   ChevronDown,
   Check,
-  Sparkles,
+  Shield,
 } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 import { NotificationBell } from "../chat/NotificationBell";
 import { NotificationDrawer } from "../chat/NotificationDrawer";
 import { switchUniversity } from "../../lib/dashboard/client";
+import { formatDisplayRoles } from "../../lib/auth/capabilities";
 import { cn } from "../../lib/utils";
 
 interface AppHeaderProps {
@@ -42,13 +43,14 @@ export function AppHeader({ title, onOpenMobileMenu, className }: AppHeaderProps
   };
 
   const safeMemberships = memberships || [];
+  const activeUnivId = principal?.activeUniversityId || principal?.universityId;
   const activeMembership =
-    safeMemberships.find((m) => m.universityId === principal?.activeUniversityId) ||
+    safeMemberships.find((m) => m.universityId === activeUnivId) ||
     safeMemberships[0];
   const universityName = activeMembership?.university?.name || "EventFlow University";
 
   const handleUniversitySwitch = async (targetUniversityId: string) => {
-    if (targetUniversityId === principal?.activeUniversityId) {
+    if (targetUniversityId === activeUnivId) {
       setIsProfileMenuOpen(false);
       return;
     }
@@ -88,42 +90,43 @@ export function AppHeader({ title, onOpenMobileMenu, className }: AppHeaderProps
     <>
       <header
         className={cn(
-          "h-[72px] bg-ef-surface border-b border-ef-border px-4 sm:px-8 flex items-center justify-between sticky top-0 z-20 transition-colors",
+          "h-[72px] bg-ef-surface border-b border-ef-border px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 overflow-x-clip sticky top-0 z-20 transition-colors",
           className,
         )}
       >
         {/* Left Side: Mobile Menu Button + Title / Breadcrumb */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0">
           {onOpenMobileMenu && (
             <button
               type="button"
               onClick={onOpenMobileMenu}
-              className="lg:hidden p-2 rounded-[10px] text-ef-textMuted hover:text-ef-text hover:bg-ef-surfaceSecondary transition-colors"
+              className="lg:hidden shrink-0 p-2 rounded-[10px] text-ef-textMuted hover:text-ef-text hover:bg-ef-surfaceSecondary transition-colors"
               aria-label="Open sidebar menu"
             >
               <Menu className="w-5 h-5" />
             </button>
           )}
 
-          <div className="flex items-center gap-2">
-            <h1 className="font-display font-bold text-lg sm:text-xl text-ef-text tracking-tight">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="font-display font-semibold text-base sm:text-lg text-ef-text tracking-tight truncate">
               {title || "Overview"}
-            </h1>
+            </span>
           </div>
         </div>
 
-        {/* Center / Right Side: Global Search + Notifications + Theme + University/User */}
-        <div className="flex items-center gap-2 sm:gap-4">
+        {/* Center / Right Side: Global Search + Notifications + University/User */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           {/* Quick Search */}
-          <div className="hidden md:flex items-center relative w-64 lg:w-80">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ef-textMuted" />
+          <div className="hidden lg:flex items-center relative w-64 xl:w-80">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ef-textMuted pointer-events-none" />
             <input
-              type="text"
+              type="search"
               value={globalSearch}
               onChange={(e) => setGlobalSearch(e.target.value)}
               onKeyDown={handleSearchSubmit}
+              aria-label="Search events, registrations, or tasks"
               placeholder="Search events, registrations, or tasks..."
-              className="w-full h-9 pl-9 pr-3 rounded-[10px] bg-ef-surfaceSecondary border border-ef-border text-xs text-ef-text placeholder-ef-textMuted focus:outline-none focus:border-ef-teal transition-colors"
+              className="w-full h-9 pl-9 pr-3 rounded-[10px] bg-ef-surfaceSecondary border border-ef-border text-xs text-ef-text placeholder:text-ef-textMuted focus:outline-none focus:border-ef-teal focus:ring-2 focus:ring-ef-teal/15 transition-colors"
             />
           </div>
 
@@ -135,10 +138,10 @@ export function AppHeader({ title, onOpenMobileMenu, className }: AppHeaderProps
 
           <div className="h-5 w-px bg-ef-border mx-1 hidden sm:block" />
 
-          {/* University Badge */}
-          <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-ef-sage text-ef-sageFg text-xs font-semibold border border-ef-border/50">
-            <Building2 className="w-3.5 h-3.5 text-ef-teal" />
-            <span className="truncate max-w-[140px]">{universityName}</span>
+          {/* University Context Pill */}
+          <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-ef-surfaceSecondary text-ef-text text-xs font-medium border border-ef-border">
+            <Building2 className="w-3.5 h-3.5 text-ef-teal shrink-0" />
+            <span className="truncate max-w-[160px]">{universityName}</span>
           </div>
 
           {/* User Profile Dropdown */}
@@ -147,18 +150,18 @@ export function AppHeader({ title, onOpenMobileMenu, className }: AppHeaderProps
               <button
                 type="button"
                 onClick={() => setIsProfileMenuOpen((prev) => !prev)}
-                className="flex items-center gap-2 pl-1 group focus:outline-none"
+                className="flex items-center gap-1.5 pl-1 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ef-teal"
                 aria-expanded={isProfileMenuOpen}
                 aria-label="User profile and account menu"
               >
-                <div className="w-9 h-9 rounded-full bg-ef-sage text-ef-teal flex items-center justify-center font-display font-bold text-xs border border-ef-border transition-transform group-hover:scale-105 shadow-xs">
+                <div className="w-9 h-9 rounded-full bg-ef-sage text-ef-sageFg flex items-center justify-center font-display font-semibold text-xs border border-ef-border hover:border-ef-teal transition-colors">
                   {user.fullName?.[0]?.toUpperCase() ?? "U"}
                 </div>
               </button>
 
               {/* Dropdown Menu Modal */}
               {isProfileMenuOpen && (
-                <div className="absolute right-0 mt-2 w-72 rounded-[16px] bg-ef-surface border border-ef-border shadow-[0_8px_24px_rgba(32,42,53,0.12)] p-2 z-50 text-xs animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute right-0 mt-2 w-72 rounded-[16px] bg-ef-surface border border-ef-border shadow-[0_8px_24px_rgba(32,42,53,0.10)] p-2 z-50 text-xs">
                   {/* User Header */}
                   <div className="p-3 border-b border-ef-border/70 space-y-1">
                     <div className="font-display font-bold text-sm text-ef-text truncate">
@@ -167,7 +170,7 @@ export function AppHeader({ title, onOpenMobileMenu, className }: AppHeaderProps
                     <div className="text-ef-textMuted truncate">{user.email}</div>
                     <div className="pt-1 flex items-center gap-1.5">
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-ef-sage text-ef-sageFg">
-                        {principal?.roles?.[0] || "Member"}
+                        {formatDisplayRoles(principal)}
                       </span>
                       <span className="text-ef-textMuted">•</span>
                       <span className="text-[11px] text-ef-textMuted truncate">
@@ -184,7 +187,7 @@ export function AppHeader({ title, onOpenMobileMenu, className }: AppHeaderProps
                       </div>
                       <div className="space-y-0.5 mt-1">
                         {memberships.map((m) => {
-                          const isCurrent = m.universityId === principal?.activeUniversityId;
+                          const isCurrent = m.universityId === activeUnivId;
                           return (
                             <button
                               key={m.id}
@@ -231,12 +234,12 @@ export function AppHeader({ title, onOpenMobileMenu, className }: AppHeaderProps
                     </Link>
 
                     <Link
-                      href="/chat"
+                      href="/settings/security"
                       onClick={() => setIsProfileMenuOpen(false)}
                       className="flex items-center gap-2.5 px-3 py-2 rounded-[10px] text-ef-text hover:bg-ef-surfaceSecondary hover:text-ef-teal transition-colors font-medium"
                     >
-                      <Sparkles className="w-4 h-4 text-ef-lavenderFg" />
-                      <span>AI Copilot</span>
+                      <Shield className="w-4 h-4 text-ef-teal" />
+                      <span>Security &amp; Google Sign-In</span>
                     </Link>
                   </div>
 

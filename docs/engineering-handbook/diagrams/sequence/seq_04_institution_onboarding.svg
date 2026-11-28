@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 947 712" width="947" height="712" font-family="Helvetica, Arial, sans-serif">
+<defs>
+<marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/></marker>
+<marker id="arrow-ret" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 2 L 9 5 L 1 8" fill="none" stroke="#64748B" stroke-width="1.5"/></marker>
+<marker id="arrow-sec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="947" height="712" fill="#FFFFFF"/>
+<text x="473.5" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#171717">Figure 12.2 — Institutional Application, Review &amp; Atomic Workspace Provisioning</text>
+<text x="473.5" y="41" text-anchor="middle" font-size="9.5" fill="#64748B">Source: institution-application.routes.ts, institution-application.service.ts</text>
+<rect x="575.0" y="260.0" width="322.0" height="146.0" rx="4" fill="#F8E7E7" fill-opacity="0.32" stroke="#B91C1C" stroke-width="1.1"/>
+<rect x="575.0" y="260.0" width="195.8" height="16" rx="2" fill="#B91C1C"/>
+<text x="581.0" y="271.5" font-size="8.2" font-weight="700" fill="#FFFFFF">T3 Two-Step Review Confirmation</text>
+<rect x="400.0" y="444.0" width="497.0" height="192.0" rx="4" fill="#F4EBD9" fill-opacity="0.32" stroke="#9A680C" stroke-width="1.1"/>
+<rect x="400.0" y="444.0" width="195.8" height="16" rx="2" fill="#9A680C"/>
+<text x="406.0" y="455.5" font-size="8.2" font-weight="700" fill="#FFFFFF">Atomic Provisioning Transaction</text>
+<line x1="123.5" y1="110" x2="123.5" y2="670" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="47.0" y="58" width="153.0" height="52" rx="5" fill="#E8EEF6" stroke="#315A91" stroke-width="1.4"/>
+<text x="123.5" y="81" text-anchor="middle" font-size="9.8" font-weight="700" fill="#171717">Applicant Admin</text>
+<text x="123.5" y="101" text-anchor="middle" font-size="7.8" fill="#475569">Authenticated User</text>
+<rect x="61.0" y="670" width="125.0" height="22" rx="4" fill="#E8EEF6" stroke="#315A91" stroke-width="1"/>
+<text x="123.5" y="684" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Applicant Admin</text>
+<line x1="298.5" y1="110" x2="298.5" y2="670" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="222.0" y="58" width="153.0" height="52" rx="5" fill="#E7F1EA" stroke="#176B63" stroke-width="1.4"/>
+<text x="298.5" y="81" text-anchor="middle" font-size="9.8" font-weight="700" fill="#171717">Onboarding API</text>
+<text x="298.5" y="101" text-anchor="middle" font-size="7.8" fill="#475569">Expr Routes</text>
+<rect x="236.0" y="670" width="125.0" height="22" rx="4" fill="#E7F1EA" stroke="#176B63" stroke-width="1"/>
+<text x="298.5" y="684" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Onboarding API</text>
+<line x1="473.5" y1="110" x2="473.5" y2="670" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="397.0" y="58" width="153.0" height="52" rx="5" fill="#E7F1EA" stroke="#176B63" stroke-width="1.4"/>
+<text x="473.5" y="81" text-anchor="middle" font-size="9.8" font-weight="700" fill="#171717">InstitutionAppSvc</text>
+<text x="473.5" y="101" text-anchor="middle" font-size="7.8" fill="#475569">Domain Service</text>
+<rect x="411.0" y="670" width="125.0" height="22" rx="4" fill="#E7F1EA" stroke="#176B63" stroke-width="1"/>
+<text x="473.5" y="684" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">InstitutionAppSvc</text>
+<line x1="648.5" y1="110" x2="648.5" y2="670" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="572.0" y="58" width="153.0" height="52" rx="5" fill="#F8E7E7" stroke="#B91C1C" stroke-width="1.4"/>
+<text x="648.5" y="81" text-anchor="middle" font-size="9.8" font-weight="700" fill="#171717">Platform Reviewer</text>
+<text x="648.5" y="101" text-anchor="middle" font-size="7.8" fill="#475569">isSuperadmin: true</text>
+<rect x="586.0" y="670" width="125.0" height="22" rx="4" fill="#F8E7E7" stroke="#B91C1C" stroke-width="1"/>
+<text x="648.5" y="684" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">Platform Reviewer</text>
+<line x1="823.5" y1="110" x2="823.5" y2="670" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="747.0" y="58" width="153.0" height="52" rx="5" fill="#F4EBD9" stroke="#9A680C" stroke-width="1.4"/>
+<text x="823.5" y="81" text-anchor="middle" font-size="9.8" font-weight="700" fill="#171717">PostgreSQL</text>
+<text x="823.5" y="101" text-anchor="middle" font-size="7.8" fill="#475569">Atomic Tx + RLS</text>
+<rect x="761.0" y="670" width="125.0" height="22" rx="4" fill="#F4EBD9" stroke="#9A680C" stroke-width="1"/>
+<text x="823.5" y="684" text-anchor="middle" font-size="8" font-weight="600" fill="#171717">PostgreSQL</text>
+<line x1="123.5" y1="154" x2="294.5" y2="154" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="150.6" y="121.0" width="120.8" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="211.0" y="130.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">1. PUT /api/institution-</text>
+<rect x="127.1" y="131.5" width="167.8" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="211.0" y="140.5" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">applications/draft (persist wizard</text>
+<rect x="192.9" y="142.0" width="36.2" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="211.0" y="151.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">state)</text>
+<line x1="123.5" y1="200" x2="469.5" y2="200" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="134.7" y="185.0" width="327.6" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="298.5" y="194.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">2. POST /api/institution-applications (check slug/domain uniqueness)</text>
+<line x1="473.5" y1="246" x2="819.5" y2="246" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="482.4" y="231.0" width="332.3" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="648.5" y="240.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">3. INSERT institution_applications (status=SUBMITTED, reservedUnivId)</text>
+<line x1="648.5" y1="292" x2="477.5" y2="292" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="472.4" y="268.0" width="177.2" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="561.0" y="277.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">4. POST .../review/preview -&gt; issues</text>
+<rect x="479.4" y="278.5" width="163.1" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="561.0" y="287.5" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">64-hex confirmationToken (5m TTL)</text>
+<line x1="648.5" y1="338" x2="477.5" y2="338" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="477.1" y="314.0" width="167.8" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="561.0" y="323.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">5. POST .../review/confirm (blocks</text>
+<rect x="491.2" y="324.5" width="139.6" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="561.0" y="333.5" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">applicantId === reviewerId!)</text>
+<line x1="473.5" y1="384" x2="819.5" y2="384" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="496.4" y="369.0" width="304.1" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="648.5" y="378.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">6. Consume idempotency key, mark VERIFIED + authorityVerifiedAt</text>
+<line x1="123.5" y1="430" x2="294.5" y2="430" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="148.2" y="406.0" width="125.5" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="211.0" y="415.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">7. POST /api/institution-</text>
+<rect x="145.9" y="416.5" width="130.2" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="211.0" y="425.5" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">applications/:id/provision</text>
+<line x1="473.5" y1="476" x2="819.5" y2="476" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="491.8" y="461.0" width="313.5" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="648.5" y="470.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">8. CREATE universities (status=ACTIVE) using reservedUniversityId</text>
+<line x1="473.5" y1="522" x2="819.5" y2="522" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="527.0" y="507.0" width="243.0" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="648.5" y="516.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">9. CREATE 9 system roles + 44 RolePermission links</text>
+<line x1="473.5" y1="568" x2="819.5" y2="568" stroke="#475569" stroke-width="1.35" marker-end="url(#arrow-solid)"/>
+<rect x="463.5" y="553.0" width="369.9" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="648.5" y="562.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">10. CREATE university_membership (UNIVERSITY_ADMIN) + link activeMembershipId</text>
+<line x1="298.5" y1="614" x2="127.5" y2="614" stroke="#64748B" stroke-width="1.35" stroke-dasharray="5,3" marker-end="url(#arrow-ret)"/>
+<rect x="115.3" y="590.0" width="191.3" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="211.0" y="599.0" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">11. 201 Provisioned { universityId } -&gt;</text>
+<rect x="148.2" y="600.5" width="125.5" height="10.5" rx="2" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="211.0" y="609.5" text-anchor="middle" font-size="8.1" font-weight="600" fill="#171717">Launch /institution setup</text>
+</svg>

@@ -1,0 +1,133 @@
+{
+  "title": "Figure 22.4 \u2014 DFD Level 2: Process 2.0/3.0 Events, Proposals, Approvals & Discover",
+  "subtitle": "Lifecycle transitions, policy-matched governance steps, and public catalog projection",
+  "width": 960,
+  "height": 490,
+  "nodes": [
+    {
+      "id": "ORG",
+      "shape": "entity",
+      "label": "Event Organizer",
+      "x": 95,
+      "y": 140,
+      "kind": "frontend"
+    },
+    {
+      "id": "REV",
+      "shape": "entity",
+      "label": "HOD / Faculty Approver",
+      "x": 95,
+      "y": 350,
+      "kind": "security"
+    },
+    {
+      "id": "P21",
+      "shape": "process",
+      "code": "2.1",
+      "label": "Draft & Schedule",
+      "x": 325,
+      "y": 140,
+      "kind": "backend"
+    },
+    {
+      "id": "P31",
+      "shape": "process",
+      "code": "3.1",
+      "label": "Policy Match & Submit",
+      "x": 570,
+      "y": 140,
+      "kind": "backend"
+    },
+    {
+      "id": "P32",
+      "shape": "process",
+      "code": "3.2",
+      "label": "Human Step Decision",
+      "x": 450,
+      "y": 350,
+      "kind": "security"
+    },
+    {
+      "id": "P41",
+      "shape": "process",
+      "code": "4.1",
+      "label": "Public Catalog Query",
+      "x": 775,
+      "y": 350,
+      "kind": "backend"
+    },
+    {
+      "id": "DE",
+      "shape": "store",
+      "code": "D3a",
+      "label": "events & sessions",
+      "x": 830,
+      "y": 110,
+      "kind": "database"
+    },
+    {
+      "id": "DP",
+      "shape": "store",
+      "code": "D3b",
+      "label": "proposals & approvals",
+      "x": 830,
+      "y": 235,
+      "kind": "database"
+    },
+    {
+      "id": "PUB",
+      "shape": "entity",
+      "label": "Discover Visitor",
+      "x": 775,
+      "y": 445,
+      "kind": "frontend"
+    }
+  ],
+  "flows": [
+    {
+      "from": "ORG",
+      "to": "P21",
+      "label": "Event metadata, times"
+    },
+    {
+      "from": "P21",
+      "to": "DE",
+      "label": "DRAFT record"
+    },
+    {
+      "from": "P21",
+      "to": "P31",
+      "label": "Submit proposal"
+    },
+    {
+      "from": "P31",
+      "to": "DP",
+      "label": "ApprovalRequestSteps"
+    },
+    {
+      "from": "REV",
+      "to": "P32",
+      "label": "APPROVE / REJECT"
+    },
+    {
+      "from": "P32",
+      "to": "DP",
+      "label": "ApprovalDecision (SoD check)"
+    },
+    {
+      "from": "P32",
+      "to": "DE",
+      "label": "Status -> APPROVED / PUB"
+    },
+    {
+      "from": "DE",
+      "to": "P41",
+      "label": "PUBLIC + PUBLISHED RLS"
+    },
+    {
+      "from": "P41",
+      "to": "PUB",
+      "label": "Sanitized PublicEventDTO"
+    }
+  ]
+}

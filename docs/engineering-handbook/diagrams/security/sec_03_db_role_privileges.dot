@@ -1,0 +1,27 @@
+digraph sec_03 {
+  rankdir=TB; nodesep=0.4; ranksep=0.5;
+  labelloc="t"; label=<<b>Figure 13.2 — PostgreSQL Role Separation &amp; Privilege Boundaries</b><br/><font point-size="9" color="#64748B">Migrations 0002, 0006, 0007, 0010 &amp; Startup Check assertRestrictedRuntimeDatabaseRole()</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  Owner [label="Migration Owner Role (neondb_owner / postgres)
+MIGRATION_DATABASE_URL ONLY — Never in Render Runtime", fillcolor="#F8E7E7", color="#B91C1C"];
+  Runtime [label="eventflow_runtime (LOGIN)
+NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS
+Default SET ROLE eventflow_auth", fillcolor="#F4EBD9", color="#9A680C"];
+  AuthR [label="eventflow_auth (NOLOGIN)
+Minimal auth bootstrap: SELECT users/sessions
+Denied direct SELECT on tenant tables (42501)", fillcolor="#E8EEF6", color="#315A91"];
+  AppR [label="eventflow_app (NOLOGIN)
+Activated via SET LOCAL ROLE inside $transaction
+Subject to FORCE ROW LEVEL SECURITY (128 tables)", fillcolor="#E7F1EA", color="#176B63"];
+  WorkR [label="eventflow_worker (NOLOGIN)
+Narrow job/idempotency cleanup only
+Cannot read tenant event/finance rows", fillcolor="#EEEEEE", color="#475569"];
+
+  Owner -> Runtime [label="GRANT roles + schema usage", style="dashed"];
+  Runtime -> AuthR [label="Default connection role"];
+  Runtime -> AppR [label="SET LOCAL ROLE (rls.ts)"];
+  Runtime -> WorkR [label="SET LOCAL ROLE (workers)"];
+}

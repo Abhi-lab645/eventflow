@@ -1,0 +1,2698 @@
+{
+  "extensions": [
+    {
+      "extension": "btree_gist",
+      "migration": "0017_venue_booking_concurrency_exclusion"
+    }
+  ],
+  "roles": [
+    "eventflow_app",
+    "eventflow_auth",
+    "eventflow_worker"
+  ],
+  "rlsEnabledTables": [
+    "academic_calendar_events",
+    "academic_calendars",
+    "academic_terms",
+    "agent_confirmations",
+    "agent_memories",
+    "agent_plan_steps",
+    "agent_plans",
+    "agent_runs",
+    "announcement_deliveries",
+    "announcements",
+    "approval_decisions",
+    "approval_delegations",
+    "approval_policies",
+    "approval_policy_steps",
+    "approval_request_steps",
+    "approval_requests",
+    "approval_subjects",
+    "attendance_records",
+    "audit_logs",
+    "automation_runs",
+    "automations",
+    "budget_items",
+    "budget_revisions",
+    "budgets",
+    "campuses",
+    "certificate_templates",
+    "certificates",
+    "channel_identities",
+    "club_memberships",
+    "clubs",
+    "committee_memberships",
+    "committees",
+    "conversation_participants",
+    "conversations",
+    "departments",
+    "entity_status_histories",
+    "event_categories",
+    "event_dependencies",
+    "event_documents",
+    "event_metrics",
+    "event_proposals",
+    "event_readiness_checklists",
+    "event_readiness_items",
+    "event_reports",
+    "event_schedule_items",
+    "event_sessions",
+    "event_settlements",
+    "event_staff_assignments",
+    "event_status_updates",
+    "event_tag_assignments",
+    "event_tags",
+    "events",
+    "expense_receipts",
+    "expense_requests",
+    "expenses",
+    "external_auth_identities",
+    "feedback_answers",
+    "feedback_forms",
+    "feedback_questions",
+    "feedback_responses",
+    "file_access_grants",
+    "files",
+    "financial_transactions",
+    "idempotency_keys",
+    "incident_updates",
+    "incidents",
+    "institution_application_drafts",
+    "institution_application_reviews",
+    "institution_applications",
+    "institution_public_profiles",
+    "judge_assignments",
+    "judging_rubrics",
+    "membership_roles",
+    "memory_sources",
+    "message_attachments",
+    "message_templates",
+    "messages",
+    "notification_preferences",
+    "notifications",
+    "oauth_transactions",
+    "outbox_events",
+    "proposal_comments",
+    "proposal_versions",
+    "registration_answers",
+    "registration_forms",
+    "registration_group_members",
+    "registration_groups",
+    "registration_options",
+    "registration_questions",
+    "registrations",
+    "resource_bookings",
+    "resource_categories",
+    "resource_inventory_movements",
+    "resources",
+    "results",
+    "role_access_requests",
+    "role_permissions",
+    "roles",
+    "rubric_criteria",
+    "score_items",
+    "scores",
+    "sponsors",
+    "sponsorship_packages",
+    "sponsorships",
+    "submission_files",
+    "submissions",
+    "task_assignments",
+    "task_checklists",
+    "task_comments",
+    "task_dependencies",
+    "tasks",
+    "team_members",
+    "teams",
+    "tenant_ai_quotas",
+    "tickets",
+    "tool_executions",
+    "universities",
+    "university_memberships",
+    "user_invitations",
+    "user_profiles",
+    "venue_bookings",
+    "venues",
+    "waitlist_entries",
+    "workflow_definitions",
+    "workflow_events",
+    "workflow_instances",
+    "workflow_steps",
+    "workflow_versions"
+  ],
+  "rlsForcedTables": [
+    "academic_calendar_events",
+    "academic_calendars",
+    "academic_terms",
+    "agent_confirmations",
+    "agent_memories",
+    "agent_plan_steps",
+    "agent_plans",
+    "agent_runs",
+    "announcement_deliveries",
+    "announcements",
+    "approval_decisions",
+    "approval_delegations",
+    "approval_policies",
+    "approval_policy_steps",
+    "approval_request_steps",
+    "approval_requests",
+    "approval_subjects",
+    "attendance_records",
+    "audit_logs",
+    "automation_runs",
+    "automations",
+    "budget_items",
+    "budget_revisions",
+    "budgets",
+    "campuses",
+    "certificate_templates",
+    "certificates",
+    "channel_identities",
+    "club_memberships",
+    "clubs",
+    "committee_memberships",
+    "committees",
+    "conversation_participants",
+    "conversations",
+    "departments",
+    "entity_status_histories",
+    "event_categories",
+    "event_dependencies",
+    "event_documents",
+    "event_metrics",
+    "event_proposals",
+    "event_readiness_checklists",
+    "event_readiness_items",
+    "event_reports",
+    "event_schedule_items",
+    "event_sessions",
+    "event_settlements",
+    "event_staff_assignments",
+    "event_status_updates",
+    "event_tag_assignments",
+    "event_tags",
+    "events",
+    "expense_receipts",
+    "expense_requests",
+    "expenses",
+    "external_auth_identities",
+    "feedback_answers",
+    "feedback_forms",
+    "feedback_questions",
+    "feedback_responses",
+    "file_access_grants",
+    "files",
+    "financial_transactions",
+    "idempotency_keys",
+    "incident_updates",
+    "incidents",
+    "institution_application_drafts",
+    "institution_application_reviews",
+    "institution_applications",
+    "institution_public_profiles",
+    "judge_assignments",
+    "judging_rubrics",
+    "membership_roles",
+    "memory_sources",
+    "message_attachments",
+    "message_templates",
+    "messages",
+    "notification_preferences",
+    "notifications",
+    "oauth_transactions",
+    "outbox_events",
+    "proposal_comments",
+    "proposal_versions",
+    "registration_answers",
+    "registration_forms",
+    "registration_group_members",
+    "registration_groups",
+    "registration_options",
+    "registration_questions",
+    "registrations",
+    "resource_bookings",
+    "resource_categories",
+    "resource_inventory_movements",
+    "resources",
+    "results",
+    "role_access_requests",
+    "role_permissions",
+    "roles",
+    "rubric_criteria",
+    "score_items",
+    "scores",
+    "sponsors",
+    "sponsorship_packages",
+    "sponsorships",
+    "submission_files",
+    "submissions",
+    "task_assignments",
+    "task_checklists",
+    "task_comments",
+    "task_dependencies",
+    "tasks",
+    "team_members",
+    "teams",
+    "tenant_ai_quotas",
+    "tickets",
+    "tool_executions",
+    "universities",
+    "university_memberships",
+    "user_invitations",
+    "user_profiles",
+    "venue_bookings",
+    "venues",
+    "waitlist_entries",
+    "workflow_definitions",
+    "workflow_events",
+    "workflow_instances",
+    "workflow_steps",
+    "workflow_versions"
+  ],
+  "netPolicies": [
+    {
+      "tableName": "academic_calendar_events",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "academic_calendars",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "academic_terms",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "agent_confirmations",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "agent_confirmations",
+      "policyName": "worker_job_discovery",
+      "migration": "0007_worker_discovery_role",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "agent_memories",
+      "policyName": "agent_memory_scope",
+      "migration": "0005_active_membership_memory_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "agent_plan_steps",
+      "policyName": "agent_plan_step_tenant",
+      "migration": "0002_tenant_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "agent_plans",
+      "policyName": "agent_plan_tenant",
+      "migration": "0002_tenant_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "agent_runs",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "agent_runs",
+      "policyName": "worker_job_discovery",
+      "migration": "0007_worker_discovery_role",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "announcement_deliveries",
+      "policyName": "announcement_delivery_tenant",
+      "migration": "0026_announcement_delivery_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "announcements",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "approval_decisions",
+      "policyName": "approval_decision_tenant",
+      "migration": "0016_governance_child_tables_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "approval_delegations",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "approval_policies",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "approval_policy_steps",
+      "policyName": "approval_policy_step_tenant",
+      "migration": "0016_governance_child_tables_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "approval_request_steps",
+      "policyName": "approval_request_step_tenant",
+      "migration": "0016_governance_child_tables_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "approval_requests",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "approval_subjects",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "attendance_records",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "audit_logs",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "audit_logs",
+      "policyName": "audit_log_user_self_insert",
+      "migration": "0031_google_oauth_external_auth_identities",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "audit_logs",
+      "policyName": "audit_log_auth_bootstrap_insert",
+      "migration": "0031_google_oauth_external_auth_identities",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "audit_logs",
+      "policyName": "audit_log_auth_bootstrap_select",
+      "migration": "0031_google_oauth_external_auth_identities",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "audit_logs",
+      "policyName": "platform_institution_audit_read",
+      "migration": "0040_platform_institution_audit_read",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "automation_runs",
+      "policyName": "deny_unclassified_tenant_access",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_fail_closed"
+    },
+    {
+      "tableName": "automations",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "budget_items",
+      "policyName": "budget_item_tenant",
+      "migration": "0024_budget_child_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "budget_revisions",
+      "policyName": "budget_revision_tenant",
+      "migration": "0024_budget_child_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "budgets",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "campuses",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "campuses",
+      "policyName": "public_campus_read",
+      "migration": "0015_public_discovery_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "certificate_templates",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "certificates",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "certificates",
+      "policyName": "certificate_verify_capability_read",
+      "migration": "0030_post_event_reports_settlement_and_security_hardening",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "channel_identities",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "club_memberships",
+      "policyName": "deny_unclassified_tenant_access",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_fail_closed"
+    },
+    {
+      "tableName": "club_memberships",
+      "policyName": "club_membership_tenant",
+      "migration": "0012_organization_role_security",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "clubs",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "clubs",
+      "policyName": "public_club_read",
+      "migration": "0015_public_discovery_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "committee_memberships",
+      "policyName": "deny_unclassified_tenant_access",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_fail_closed"
+    },
+    {
+      "tableName": "committee_memberships",
+      "policyName": "committee_membership_tenant",
+      "migration": "0012_organization_role_security",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "committees",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "conversation_participants",
+      "policyName": "conversation_participant_tenant",
+      "migration": "0002_tenant_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "conversations",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "departments",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "entity_status_histories",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "event_categories",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "event_categories",
+      "policyName": "public_category_read",
+      "migration": "0015_public_discovery_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "event_dependencies",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "event_documents",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "event_metrics",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "event_proposals",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "event_readiness_checklists",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "event_readiness_items",
+      "policyName": "event_readiness_items_tenant",
+      "migration": "0027_live_ops_child_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "event_reports",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "event_schedule_items",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "event_schedule_items",
+      "policyName": "public_schedule_item_read",
+      "migration": "0015_public_discovery_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "event_sessions",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "event_sessions",
+      "policyName": "public_session_read",
+      "migration": "0015_public_discovery_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "event_settlements",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "event_staff_assignments",
+      "policyName": "event_staff_tenant",
+      "migration": "0022_event_teams_and_staff_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "event_status_updates",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "event_tag_assignments",
+      "policyName": "event_tag_assignment_tenant",
+      "migration": "0013_event_tag_assignment_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "event_tags",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "events",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "events",
+      "policyName": "public_event_read",
+      "migration": "0038_public_event_institution_status",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "expense_receipts",
+      "policyName": "expense_receipt_tenant",
+      "migration": "0025_expense_and_receipt_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "expense_requests",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "expenses",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "external_auth_identities",
+      "policyName": "external_auth_identity_user_private",
+      "migration": "0031_google_oauth_external_auth_identities",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "external_auth_identities",
+      "policyName": "external_auth_identity_auth_bootstrap",
+      "migration": "0031_google_oauth_external_auth_identities",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "feedback_answers",
+      "policyName": "feedback_answers_tenant",
+      "migration": "0029_post_event_certificates_and_feedback",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "feedback_forms",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "feedback_questions",
+      "policyName": "feedback_questions_tenant",
+      "migration": "0029_post_event_certificates_and_feedback",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "feedback_responses",
+      "policyName": "feedback_responses_tenant",
+      "migration": "0029_post_event_certificates_and_feedback",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "file_access_grants",
+      "policyName": "file_access_grant_tenant",
+      "migration": "0002_tenant_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "files",
+      "policyName": "file_tenant_write",
+      "migration": "0004_signed_file_capability_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "files",
+      "policyName": "file_signed_capability_read",
+      "migration": "0004_signed_file_capability_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "financial_transactions",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "idempotency_keys",
+      "policyName": "idempotency_key_private",
+      "migration": "0002_tenant_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "idempotency_keys",
+      "policyName": "worker_expired_idempotency_cleanup",
+      "migration": "0008_worker_idempotency_cleanup",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "idempotency_keys",
+      "policyName": "worker_expired_idempotency_visibility",
+      "migration": "0009_worker_idempotency_cleanup_visibility",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "incident_updates",
+      "policyName": "incident_updates_tenant",
+      "migration": "0027_live_ops_child_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "incidents",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "institution_application_drafts",
+      "policyName": "institution_application_draft_self",
+      "migration": "0037_institution_application_drafts",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "institution_application_reviews",
+      "policyName": "institution_review_applicant_read",
+      "migration": "0035_institution_review_history",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "institution_application_reviews",
+      "policyName": "institution_review_platform_read",
+      "migration": "0035_institution_review_history",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "institution_application_reviews",
+      "policyName": "institution_review_platform_insert",
+      "migration": "0035_institution_review_history",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "institution_applications",
+      "policyName": "institution_application_applicant_read",
+      "migration": "0034_institution_applications",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "institution_applications",
+      "policyName": "institution_application_platform_read",
+      "migration": "0034_institution_applications",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "institution_applications",
+      "policyName": "institution_application_applicant_insert",
+      "migration": "0034_institution_applications",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "institution_applications",
+      "policyName": "institution_application_platform_update",
+      "migration": "0034_institution_applications",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "institution_applications",
+      "policyName": "institution_application_applicant_provision",
+      "migration": "0034_institution_applications",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "institution_applications",
+      "policyName": "institution_application_applicant_resubmit",
+      "migration": "0035_institution_review_history",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "institution_public_profiles",
+      "policyName": "institution_profile_tenant_read",
+      "migration": "0036_institution_public_profiles",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "institution_public_profiles",
+      "policyName": "institution_profile_public_read",
+      "migration": "0036_institution_public_profiles",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "institution_public_profiles",
+      "policyName": "institution_profile_admin_insert",
+      "migration": "0036_institution_public_profiles",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "institution_public_profiles",
+      "policyName": "institution_profile_admin_update",
+      "migration": "0036_institution_public_profiles",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "judge_assignments",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "judging_rubrics",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "membership_roles",
+      "policyName": "membership_role_tenant",
+      "migration": "0002_tenant_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "memory_sources",
+      "policyName": "memory_source_tenant",
+      "migration": "0002_tenant_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "message_attachments",
+      "policyName": "message_attachment_tenant",
+      "migration": "0002_tenant_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "message_templates",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "messages",
+      "policyName": "message_tenant",
+      "migration": "0002_tenant_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "notification_preferences",
+      "policyName": "notification_preference_select",
+      "migration": "0026_announcement_delivery_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "notification_preferences",
+      "policyName": "notification_preference_write",
+      "migration": "0026_announcement_delivery_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "notifications",
+      "policyName": "notification_recipient_select",
+      "migration": "0026_announcement_delivery_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "notifications",
+      "policyName": "notification_recipient_update",
+      "migration": "0026_announcement_delivery_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "notifications",
+      "policyName": "notification_recipient_delete",
+      "migration": "0026_announcement_delivery_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "notifications",
+      "policyName": "notification_tenant_insert",
+      "migration": "0026_announcement_delivery_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "oauth_transactions",
+      "policyName": "oauth_transaction_user_private",
+      "migration": "0031_google_oauth_external_auth_identities",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "oauth_transactions",
+      "policyName": "oauth_transaction_auth_bootstrap",
+      "migration": "0031_google_oauth_external_auth_identities",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "outbox_events",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "proposal_comments",
+      "policyName": "proposal_comment_tenant",
+      "migration": "0014_proposal_child_tables_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "proposal_versions",
+      "policyName": "proposal_version_tenant",
+      "migration": "0014_proposal_child_tables_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "registration_answers",
+      "policyName": "registration_answer_owner_read",
+      "migration": "0019_registration_child_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "registration_answers",
+      "policyName": "registration_answer_owner_insert",
+      "migration": "0019_registration_child_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "registration_forms",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "registration_group_members",
+      "policyName": "registration_group_member_owner",
+      "migration": "0019_registration_child_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "registration_groups",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "registration_options",
+      "policyName": "registration_option_tenant",
+      "migration": "0019_registration_child_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "registration_questions",
+      "policyName": "registration_question_tenant",
+      "migration": "0019_registration_child_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "registrations",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "resource_bookings",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "resource_categories",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "resource_inventory_movements",
+      "policyName": "resource_inventory_movement_tenant",
+      "migration": "0018_resource_inventory_tracking",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "resources",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "results",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "role_access_requests",
+      "policyName": "role_access_request_self_read",
+      "migration": "0032_role_access_requests",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "role_access_requests",
+      "policyName": "role_access_request_self_create",
+      "migration": "0032_role_access_requests",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "role_access_requests",
+      "policyName": "role_access_request_admin_read",
+      "migration": "0032_role_access_requests",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "role_access_requests",
+      "policyName": "role_access_request_admin_update",
+      "migration": "0032_role_access_requests",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "role_access_requests",
+      "policyName": "role_access_request_self_withdraw",
+      "migration": "0043_role_access_withdraw_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "role_permissions",
+      "policyName": "role_permission_tenant",
+      "migration": "0002_tenant_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "roles",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "rubric_criteria",
+      "policyName": "rubric_criteria_tenant",
+      "migration": "0028_judging_child_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "score_items",
+      "policyName": "score_items_tenant",
+      "migration": "0028_judging_child_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "scores",
+      "policyName": "scores_tenant",
+      "migration": "0028_judging_child_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "sponsors",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "sponsorship_packages",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "sponsorships",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "submission_files",
+      "policyName": "submission_files_tenant",
+      "migration": "0028_judging_child_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "submissions",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "task_assignments",
+      "policyName": "task_assignment_tenant",
+      "migration": "0023_task_child_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "task_checklists",
+      "policyName": "task_checklist_tenant",
+      "migration": "0023_task_child_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "task_comments",
+      "policyName": "task_comment_tenant",
+      "migration": "0023_task_child_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "task_dependencies",
+      "policyName": "task_dependency_tenant",
+      "migration": "0023_task_child_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "tasks",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "team_members",
+      "policyName": "deny_unclassified_tenant_access",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_fail_closed"
+    },
+    {
+      "tableName": "team_members",
+      "policyName": "team_member_tenant",
+      "migration": "0022_event_teams_and_staff_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "teams",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "tenant_ai_quotas",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "tickets",
+      "policyName": "ticket_tenant",
+      "migration": "0020_ticket_and_waitlist_enhancements",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "tool_executions",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "universities",
+      "policyName": "university_tenant_read",
+      "migration": "0002_tenant_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "universities",
+      "policyName": "reviewed_institution_insert",
+      "migration": "0034_institution_applications",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "universities",
+      "policyName": "public_university_read",
+      "migration": "0036_institution_public_profiles",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "universities",
+      "policyName": "platform_university_read",
+      "migration": "0039_platform_institution_status",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "universities",
+      "policyName": "platform_university_status_update",
+      "migration": "0039_platform_institution_status",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "university_memberships",
+      "policyName": "membership_tenant_or_self_read",
+      "migration": "0002_tenant_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "university_memberships",
+      "policyName": "membership_tenant_insert",
+      "migration": "0002_tenant_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "university_memberships",
+      "policyName": "membership_tenant_update",
+      "migration": "0002_tenant_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "university_memberships",
+      "policyName": "membership_tenant_delete",
+      "migration": "0002_tenant_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "user_invitations",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "user_invitations",
+      "policyName": "user_invitation_recipient_read",
+      "migration": "0031_google_oauth_external_auth_identities",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "user_invitations",
+      "policyName": "user_invitation_auth_bootstrap_read",
+      "migration": "0031_google_oauth_external_auth_identities",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "user_profiles",
+      "policyName": "user_profile_private",
+      "migration": "0002_tenant_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "venue_bookings",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "venues",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "venues",
+      "policyName": "public_venue_read",
+      "migration": "0015_public_discovery_rls",
+      "kind": "explicit"
+    },
+    {
+      "tableName": "waitlist_entries",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "workflow_definitions",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "workflow_events",
+      "policyName": "deny_unclassified_tenant_access",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_fail_closed"
+    },
+    {
+      "tableName": "workflow_instances",
+      "policyName": "tenant_isolation",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_university_id"
+    },
+    {
+      "tableName": "workflow_steps",
+      "policyName": "deny_unclassified_tenant_access",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_fail_closed"
+    },
+    {
+      "tableName": "workflow_versions",
+      "policyName": "deny_unclassified_tenant_access",
+      "migration": "0002_tenant_rls",
+      "kind": "0002_loop_fail_closed"
+    }
+  ],
+  "policies": [
+    {
+      "kind": "static",
+      "migration": "0002_tenant_rls",
+      "policyName": "university_tenant_read",
+      "tableName": "universities",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_app USING (id = app.current_university_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0002_tenant_rls",
+      "policyName": "membership_tenant_or_self_read",
+      "tableName": "university_memberships",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_app USING (university_id = app.current_university_id() OR user_id = app.current_user_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0002_tenant_rls",
+      "policyName": "membership_tenant_insert",
+      "tableName": "university_memberships",
+      "command": "INSERT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR INSERT TO eventflow_app WITH CHECK (university_id = app.current_university_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0002_tenant_rls",
+      "policyName": "membership_tenant_update",
+      "tableName": "university_memberships",
+      "command": "UPDATE",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR UPDATE TO eventflow_app USING (university_id = app.current_university_id()) WITH CHECK (university_id = app.current_university_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0002_tenant_rls",
+      "policyName": "membership_tenant_delete",
+      "tableName": "university_memberships",
+      "command": "DELETE",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR DELETE TO eventflow_app USING (university_id = app.current_university_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0002_tenant_rls",
+      "policyName": "conversation_participant_tenant",
+      "tableName": "conversation_participants",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS (SELECT 1 FROM public.conversations c WHERE c.id = conversation_id AND c.university_id = app.current_university_id())) WITH CHE"
+    },
+    {
+      "kind": "static",
+      "migration": "0002_tenant_rls",
+      "policyName": "message_tenant",
+      "tableName": "messages",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS (SELECT 1 FROM public.conversations c WHERE c.id = conversation_id AND c.university_id = app.current_university_id())) WITH CHE"
+    },
+    {
+      "kind": "static",
+      "migration": "0002_tenant_rls",
+      "policyName": "message_attachment_tenant",
+      "tableName": "message_attachments",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS (SELECT 1 FROM public.messages m JOIN public.conversations c ON c.id = m.conversation_id WHERE m.id = message_id AND c.universi"
+    },
+    {
+      "kind": "static",
+      "migration": "0002_tenant_rls",
+      "policyName": "agent_plan_tenant",
+      "tableName": "agent_plans",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS (SELECT 1 FROM public.agent_runs r WHERE r.id = agent_run_id AND r.university_id = app.current_university_id())) WITH CHECK (EX"
+    },
+    {
+      "kind": "static",
+      "migration": "0002_tenant_rls",
+      "policyName": "agent_plan_step_tenant",
+      "tableName": "agent_plan_steps",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS (SELECT 1 FROM public.agent_plans p JOIN public.agent_runs r ON r.id = p.agent_run_id WHERE p.id = agent_plan_id AND r.universi"
+    },
+    {
+      "kind": "static",
+      "migration": "0002_tenant_rls",
+      "policyName": "memory_source_tenant",
+      "tableName": "memory_sources",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS (SELECT 1 FROM public.agent_memories m WHERE m.id = agent_memory_id AND m.university_id = app.current_university_id())) WITH CH"
+    },
+    {
+      "kind": "static",
+      "migration": "0002_tenant_rls",
+      "policyName": "file_access_grant_tenant",
+      "tableName": "file_access_grants",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS (SELECT 1 FROM public.files f WHERE f.id = file_id AND f.university_id = app.current_university_id())) WITH CHECK (EXISTS (SELE"
+    },
+    {
+      "kind": "static",
+      "migration": "0002_tenant_rls",
+      "policyName": "membership_role_tenant",
+      "tableName": "membership_roles",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS (SELECT 1 FROM public.university_memberships m WHERE m.id = university_membership_id AND m.university_id = app.current_universi"
+    },
+    {
+      "kind": "static",
+      "migration": "0002_tenant_rls",
+      "policyName": "role_permission_tenant",
+      "tableName": "role_permissions",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS (SELECT 1 FROM public.roles r WHERE r.id = role_id AND r.university_id = app.current_university_id())) WITH CHECK (EXISTS (SELE"
+    },
+    {
+      "kind": "static",
+      "migration": "0002_tenant_rls",
+      "policyName": "user_profile_private",
+      "tableName": "user_profiles",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (user_id = app.current_user_id()) WITH CHECK (user_id = app.current_user_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0002_tenant_rls",
+      "policyName": "notification_private",
+      "tableName": "notifications",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (user_id = app.current_user_id()) WITH CHECK (user_id = app.current_user_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0002_tenant_rls",
+      "policyName": "notification_preference_private",
+      "tableName": "notification_preferences",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (user_id = app.current_user_id()) WITH CHECK (user_id = app.current_user_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0002_tenant_rls",
+      "policyName": "idempotency_key_private",
+      "tableName": "idempotency_keys",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (user_id = app.current_user_id()) WITH CHECK (user_id = app.current_user_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0003_memory_scope_rls",
+      "policyName": "agent_memory_scope",
+      "tableName": "agent_memories",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( university_id = app.current_university_id() AND ( scope::text = 'TENANT' OR ( scope::text = 'USER' AND EXISTS ( SELECT 1 FROM public."
+    },
+    {
+      "kind": "static",
+      "migration": "0004_signed_file_capability_rls",
+      "policyName": "file_tenant_write",
+      "tableName": "files",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (university_id = app.current_university_id()) WITH CHECK (university_id = app.current_university_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0004_signed_file_capability_rls",
+      "policyName": "file_signed_capability_read",
+      "tableName": "files",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_app USING (id = app.current_file_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0005_active_membership_memory_rls",
+      "policyName": "agent_memory_scope",
+      "tableName": "agent_memories",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( university_id = app.current_university_id() AND ( scope::text = 'TENANT' OR ( scope::text = 'USER' AND EXISTS ( SELECT 1 FROM public."
+    },
+    {
+      "kind": "static",
+      "migration": "0007_worker_discovery_role",
+      "policyName": "worker_job_discovery",
+      "tableName": "agent_runs",
+      "command": "SELECT",
+      "roles": "eventflow_worker",
+      "clausePreview": "FOR SELECT TO eventflow_worker USING (true)"
+    },
+    {
+      "kind": "static",
+      "migration": "0007_worker_discovery_role",
+      "policyName": "worker_job_discovery",
+      "tableName": "agent_confirmations",
+      "command": "SELECT",
+      "roles": "eventflow_worker",
+      "clausePreview": "FOR SELECT TO eventflow_worker USING (true)"
+    },
+    {
+      "kind": "static",
+      "migration": "0008_worker_idempotency_cleanup",
+      "policyName": "worker_expired_idempotency_cleanup",
+      "tableName": "idempotency_keys",
+      "command": "DELETE",
+      "roles": "eventflow_worker",
+      "clausePreview": "FOR DELETE TO eventflow_worker USING (expires_at <= now())"
+    },
+    {
+      "kind": "static",
+      "migration": "0009_worker_idempotency_cleanup_visibility",
+      "policyName": "worker_expired_idempotency_visibility",
+      "tableName": "idempotency_keys",
+      "command": "SELECT",
+      "roles": "eventflow_worker",
+      "clausePreview": "FOR SELECT TO eventflow_worker USING (expires_at <= now())"
+    },
+    {
+      "kind": "static",
+      "migration": "0012_organization_role_security",
+      "policyName": "club_membership_tenant",
+      "tableName": "club_memberships",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.clubs c JOIN public.university_memberships m ON m.id = university_membership_id WHERE c.id = club_id AN"
+    },
+    {
+      "kind": "static",
+      "migration": "0012_organization_role_security",
+      "policyName": "committee_membership_tenant",
+      "tableName": "committee_memberships",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.committees c JOIN public.university_memberships m ON m.id = university_membership_id WHERE c.id = commi"
+    },
+    {
+      "kind": "static",
+      "migration": "0013_event_tag_assignment_rls",
+      "policyName": "event_tag_assignment_tenant",
+      "tableName": "event_tag_assignments",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.events e JOIN public.event_tags t ON t.id = event_tag_id WHERE e.id = event_id AND e.university_id = ap"
+    },
+    {
+      "kind": "static",
+      "migration": "0014_proposal_child_tables_rls",
+      "policyName": "proposal_version_tenant",
+      "tableName": "proposal_versions",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.event_proposals p WHERE p.id = event_proposal_id AND p.university_id = app.current_university_id() ) AN"
+    },
+    {
+      "kind": "static",
+      "migration": "0014_proposal_child_tables_rls",
+      "policyName": "proposal_comment_tenant",
+      "tableName": "proposal_comments",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.event_proposals p WHERE p.id = event_proposal_id AND p.university_id = app.current_university_id() ) AN"
+    },
+    {
+      "kind": "static",
+      "migration": "0015_public_discovery_rls",
+      "policyName": "public_university_read",
+      "tableName": "universities",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_app USING (status::text = 'ACTIVE' AND deleted_at IS NULL)"
+    },
+    {
+      "kind": "static",
+      "migration": "0015_public_discovery_rls",
+      "policyName": "public_event_read",
+      "tableName": "events",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_app USING ( visibility::text = 'PUBLIC' AND status::text IN ('PUBLISHED', 'REGISTRATION_OPEN', 'REGISTRATION_CLOSED', 'ONGOING', 'COMPLETED') "
+    },
+    {
+      "kind": "static",
+      "migration": "0015_public_discovery_rls",
+      "policyName": "public_category_read",
+      "tableName": "event_categories",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_app USING (true)"
+    },
+    {
+      "kind": "static",
+      "migration": "0015_public_discovery_rls",
+      "policyName": "public_club_read",
+      "tableName": "clubs",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_app USING (status::text = 'ACTIVE' AND deleted_at IS NULL)"
+    },
+    {
+      "kind": "static",
+      "migration": "0015_public_discovery_rls",
+      "policyName": "public_venue_read",
+      "tableName": "venues",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_app USING (status::text = 'ACTIVE' AND deleted_at IS NULL)"
+    },
+    {
+      "kind": "static",
+      "migration": "0015_public_discovery_rls",
+      "policyName": "public_campus_read",
+      "tableName": "campuses",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_app USING (deleted_at IS NULL)"
+    },
+    {
+      "kind": "static",
+      "migration": "0015_public_discovery_rls",
+      "policyName": "public_schedule_item_read",
+      "tableName": "event_schedule_items",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.events e WHERE e.id = event_id AND e.visibility::text = 'PUBLIC' AND e.status::text IN ('PUBLISHED',"
+    },
+    {
+      "kind": "static",
+      "migration": "0015_public_discovery_rls",
+      "policyName": "public_session_read",
+      "tableName": "event_sessions",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.events e WHERE e.id = event_id AND e.visibility::text = 'PUBLIC' AND e.status::text IN ('PUBLISHED',"
+    },
+    {
+      "kind": "static",
+      "migration": "0016_governance_child_tables_rls",
+      "policyName": "approval_policy_step_tenant",
+      "tableName": "approval_policy_steps",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.approval_policies p WHERE p.id = approval_policy_id AND p.university_id = app.current_university_id() )"
+    },
+    {
+      "kind": "static",
+      "migration": "0016_governance_child_tables_rls",
+      "policyName": "approval_request_step_tenant",
+      "tableName": "approval_request_steps",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.approval_requests r WHERE r.id = approval_request_id AND r.university_id = app.current_university_id() "
+    },
+    {
+      "kind": "static",
+      "migration": "0016_governance_child_tables_rls",
+      "policyName": "approval_decision_tenant",
+      "tableName": "approval_decisions",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.approval_request_steps s JOIN public.approval_requests r ON r.id = s.approval_request_id WHERE s.id = a"
+    },
+    {
+      "kind": "static",
+      "migration": "0018_resource_inventory_tracking",
+      "policyName": "resource_inventory_movement_tenant",
+      "tableName": "resource_inventory_movements",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.resources r WHERE r.id = resource_id AND r.university_id = app.current_university_id() ) ) WITH CHECK ("
+    },
+    {
+      "kind": "static",
+      "migration": "0019_registration_child_rls",
+      "policyName": "registration_question_tenant",
+      "tableName": "registration_questions",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS ( SELECT 1 FROM public.registration_forms f WHERE f.id = registration_form_id AND f.university_id = app.current_university_id()"
+    },
+    {
+      "kind": "static",
+      "migration": "0019_registration_child_rls",
+      "policyName": "registration_option_tenant",
+      "tableName": "registration_options",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS ( SELECT 1 FROM public.registration_questions q JOIN public.registration_forms f ON f.id = q.registration_form_id WHERE q.id = "
+    },
+    {
+      "kind": "static",
+      "migration": "0019_registration_child_rls",
+      "policyName": "registration_answer_owner_read",
+      "tableName": "registration_answers",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_app USING (EXISTS ( SELECT 1 FROM public.registrations r WHERE r.id = registration_id AND r.university_id = app.current_university_id() AND r."
+    },
+    {
+      "kind": "static",
+      "migration": "0019_registration_child_rls",
+      "policyName": "registration_answer_owner_insert",
+      "tableName": "registration_answers",
+      "command": "INSERT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR INSERT TO eventflow_app WITH CHECK ( EXISTS ( SELECT 1 FROM public.registrations r WHERE r.id = registration_id AND r.university_id = app.current_university_id() "
+    },
+    {
+      "kind": "static",
+      "migration": "0019_registration_child_rls",
+      "policyName": "registration_group_member_owner",
+      "tableName": "registration_group_members",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS ( SELECT 1 FROM public.registration_groups g JOIN public.registrations r ON r.id = registration_id WHERE g.id = registration_gr"
+    },
+    {
+      "kind": "static",
+      "migration": "0020_ticket_and_waitlist_enhancements",
+      "policyName": "ticket_tenant",
+      "tableName": "tickets",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS ( SELECT 1 FROM public.registrations r WHERE r.id = registration_id AND r.university_id = app.current_university_id() )) WITH C"
+    },
+    {
+      "kind": "static",
+      "migration": "0022_event_teams_and_staff_rls",
+      "policyName": "team_member_tenant",
+      "tableName": "team_members",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS ( SELECT 1 FROM public.teams t WHERE t.id = team_id AND t.university_id = app.current_university_id() )) WITH CHECK (EXISTS ( S"
+    },
+    {
+      "kind": "static",
+      "migration": "0022_event_teams_and_staff_rls",
+      "policyName": "event_staff_tenant",
+      "tableName": "event_staff_assignments",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (university_id = app.current_university_id()) WITH CHECK (university_id = app.current_university_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0023_task_child_rls",
+      "policyName": "task_assignment_tenant",
+      "tableName": "task_assignments",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS ( SELECT 1 FROM public.tasks t WHERE t.id = task_id AND t.university_id = app.current_university_id() )) WITH CHECK (EXISTS ( S"
+    },
+    {
+      "kind": "static",
+      "migration": "0023_task_child_rls",
+      "policyName": "task_comment_tenant",
+      "tableName": "task_comments",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS ( SELECT 1 FROM public.tasks t WHERE t.id = task_id AND t.university_id = app.current_university_id() )) WITH CHECK (EXISTS ( S"
+    },
+    {
+      "kind": "static",
+      "migration": "0023_task_child_rls",
+      "policyName": "task_checklist_tenant",
+      "tableName": "task_checklists",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS ( SELECT 1 FROM public.tasks t WHERE t.id = task_id AND t.university_id = app.current_university_id() )) WITH CHECK (EXISTS ( S"
+    },
+    {
+      "kind": "static",
+      "migration": "0023_task_child_rls",
+      "policyName": "task_dependency_tenant",
+      "tableName": "task_dependencies",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS ( SELECT 1 FROM public.tasks t WHERE t.id = task_id AND t.university_id = app.current_university_id() ) AND EXISTS ( SELECT 1 F"
+    },
+    {
+      "kind": "static",
+      "migration": "0024_budget_child_rls",
+      "policyName": "budget_item_tenant",
+      "tableName": "budget_items",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS ( SELECT 1 FROM public.budgets b WHERE b.id = budget_id AND b.university_id = app.current_university_id() )) WITH CHECK (EXISTS"
+    },
+    {
+      "kind": "static",
+      "migration": "0024_budget_child_rls",
+      "policyName": "budget_revision_tenant",
+      "tableName": "budget_revisions",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (EXISTS ( SELECT 1 FROM public.budgets b WHERE b.id = budget_id AND b.university_id = app.current_university_id() )) WITH CHECK (EXISTS"
+    },
+    {
+      "kind": "static",
+      "migration": "0025_expense_and_receipt_rls",
+      "policyName": "expense_receipt_tenant",
+      "tableName": "expense_receipts",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.expenses e WHERE e.id = expense_receipts.expense_id AND e.university_id = app.current_university_id() )"
+    },
+    {
+      "kind": "static",
+      "migration": "0026_announcement_delivery_rls",
+      "policyName": "announcement_delivery_tenant",
+      "tableName": "announcement_deliveries",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.announcements a WHERE a.id = announcement_deliveries.announcement_id AND a.university_id = app.current_"
+    },
+    {
+      "kind": "static",
+      "migration": "0026_announcement_delivery_rls",
+      "policyName": "notification_recipient_select",
+      "tableName": "notifications",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_app USING ( user_id = app.current_user_id() OR EXISTS ( SELECT 1 FROM public.university_memberships um WHERE um.user_id = notifications.user_i"
+    },
+    {
+      "kind": "static",
+      "migration": "0026_announcement_delivery_rls",
+      "policyName": "notification_recipient_update",
+      "tableName": "notifications",
+      "command": "UPDATE",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR UPDATE TO eventflow_app USING (user_id = app.current_user_id()) WITH CHECK (user_id = app.current_user_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0026_announcement_delivery_rls",
+      "policyName": "notification_recipient_delete",
+      "tableName": "notifications",
+      "command": "DELETE",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR DELETE TO eventflow_app USING (user_id = app.current_user_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0026_announcement_delivery_rls",
+      "policyName": "notification_tenant_insert",
+      "tableName": "notifications",
+      "command": "INSERT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR INSERT TO eventflow_app WITH CHECK ( user_id = app.current_user_id() OR EXISTS ( SELECT 1 FROM public.university_memberships um WHERE um.user_id = notifications.u"
+    },
+    {
+      "kind": "static",
+      "migration": "0026_announcement_delivery_rls",
+      "policyName": "notification_preference_select",
+      "tableName": "notification_preferences",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_app USING ( user_id = app.current_user_id() OR EXISTS ( SELECT 1 FROM public.university_memberships um WHERE um.user_id = notification_prefere"
+    },
+    {
+      "kind": "static",
+      "migration": "0026_announcement_delivery_rls",
+      "policyName": "notification_preference_write",
+      "tableName": "notification_preferences",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (user_id = app.current_user_id()) WITH CHECK (user_id = app.current_user_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0027_live_ops_child_rls",
+      "policyName": "event_readiness_items_tenant",
+      "tableName": "event_readiness_items",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.event_readiness_checklists c WHERE c.id = event_readiness_items.checklist_id AND c.university_id = app."
+    },
+    {
+      "kind": "static",
+      "migration": "0027_live_ops_child_rls",
+      "policyName": "incident_updates_tenant",
+      "tableName": "incident_updates",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.incidents i WHERE i.id = incident_updates.incident_id AND i.university_id = app.current_university_id()"
+    },
+    {
+      "kind": "static",
+      "migration": "0028_judging_child_rls",
+      "policyName": "rubric_criteria_tenant",
+      "tableName": "rubric_criteria",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.judging_rubrics r WHERE r.id = rubric_criteria.rubric_id AND r.university_id = app.current_university_i"
+    },
+    {
+      "kind": "static",
+      "migration": "0028_judging_child_rls",
+      "policyName": "submission_files_tenant",
+      "tableName": "submission_files",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.submissions s WHERE s.id = submission_files.submission_id AND s.university_id = app.current_university_"
+    },
+    {
+      "kind": "static",
+      "migration": "0028_judging_child_rls",
+      "policyName": "scores_tenant",
+      "tableName": "scores",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.submissions s WHERE s.id = scores.submission_id AND s.university_id = app.current_university_id() ) ) W"
+    },
+    {
+      "kind": "static",
+      "migration": "0028_judging_child_rls",
+      "policyName": "score_items_tenant",
+      "tableName": "score_items",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.scores sc JOIN public.submissions s ON s.id = sc.submission_id WHERE sc.id = score_items.score_id AND s"
+    },
+    {
+      "kind": "static",
+      "migration": "0029_post_event_certificates_and_feedback",
+      "policyName": "feedback_questions_tenant",
+      "tableName": "feedback_questions",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.feedback_forms f WHERE f.id = feedback_questions.feedback_form_id AND f.university_id = app.current_uni"
+    },
+    {
+      "kind": "static",
+      "migration": "0029_post_event_certificates_and_feedback",
+      "policyName": "feedback_responses_tenant",
+      "tableName": "feedback_responses",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.feedback_forms f WHERE f.id = feedback_responses.feedback_form_id AND f.university_id = app.current_uni"
+    },
+    {
+      "kind": "static",
+      "migration": "0029_post_event_certificates_and_feedback",
+      "policyName": "feedback_answers_tenant",
+      "tableName": "feedback_answers",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING ( EXISTS ( SELECT 1 FROM public.feedback_responses r JOIN public.feedback_forms f ON f.id = r.feedback_form_id WHERE r.id = feedback_an"
+    },
+    {
+      "kind": "static",
+      "migration": "0029_post_event_certificates_and_feedback",
+      "policyName": "public_certificate_verify_read",
+      "tableName": "certificates",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_app USING (status IN ('ISSUED', 'REVOKED'))"
+    },
+    {
+      "kind": "static",
+      "migration": "0030_post_event_reports_settlement_and_security_hardening",
+      "policyName": "certificate_verify_capability_read",
+      "tableName": "certificates",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_app USING ( app.current_certificate_verify_token() IS NOT NULL AND ( verification_token = app.current_certificate_verify_token() OR certificat"
+    },
+    {
+      "kind": "static",
+      "migration": "0031_google_oauth_external_auth_identities",
+      "policyName": "external_auth_identity_user_private",
+      "tableName": "external_auth_identities",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (user_id = app.current_user_id()) WITH CHECK (user_id = app.current_user_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0031_google_oauth_external_auth_identities",
+      "policyName": "external_auth_identity_auth_bootstrap",
+      "tableName": "external_auth_identities",
+      "command": "ALL",
+      "roles": "eventflow_auth",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_auth USING (true) WITH CHECK (true)"
+    },
+    {
+      "kind": "static",
+      "migration": "0031_google_oauth_external_auth_identities",
+      "policyName": "oauth_transaction_user_private",
+      "tableName": "oauth_transactions",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_app USING (initiating_user_id = app.current_user_id()) WITH CHECK (initiating_user_id = app.current_user_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0031_google_oauth_external_auth_identities",
+      "policyName": "oauth_transaction_auth_bootstrap",
+      "tableName": "oauth_transactions",
+      "command": "ALL",
+      "roles": "eventflow_auth",
+      "clausePreview": "AS PERMISSIVE FOR ALL TO eventflow_auth USING (true) WITH CHECK (true)"
+    },
+    {
+      "kind": "static",
+      "migration": "0031_google_oauth_external_auth_identities",
+      "policyName": "user_invitation_recipient_read",
+      "tableName": "user_invitations",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_app USING ( status::text = 'PENDING' AND expires_at > now() AND EXISTS ( SELECT 1 FROM \"public\".\"users\" u WHERE u.id = app.current_user_id() A"
+    },
+    {
+      "kind": "static",
+      "migration": "0031_google_oauth_external_auth_identities",
+      "policyName": "user_invitation_auth_bootstrap_read",
+      "tableName": "user_invitations",
+      "command": "SELECT",
+      "roles": "eventflow_auth",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_auth USING (status::text = 'PENDING' AND expires_at > now())"
+    },
+    {
+      "kind": "static",
+      "migration": "0031_google_oauth_external_auth_identities",
+      "policyName": "audit_log_user_self_insert",
+      "tableName": "audit_logs",
+      "command": "INSERT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR INSERT TO eventflow_app WITH CHECK (university_id IS NULL AND user_id = app.current_user_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0031_google_oauth_external_auth_identities",
+      "policyName": "audit_log_auth_bootstrap_insert",
+      "tableName": "audit_logs",
+      "command": "INSERT",
+      "roles": "eventflow_auth",
+      "clausePreview": "AS PERMISSIVE FOR INSERT TO eventflow_auth WITH CHECK (university_id IS NULL)"
+    },
+    {
+      "kind": "static",
+      "migration": "0031_google_oauth_external_auth_identities",
+      "policyName": "audit_log_auth_bootstrap_select",
+      "tableName": "audit_logs",
+      "command": "SELECT",
+      "roles": "eventflow_auth",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_auth USING (university_id IS NULL)"
+    },
+    {
+      "kind": "static",
+      "migration": "0032_role_access_requests",
+      "policyName": "role_access_request_self_read",
+      "tableName": "role_access_requests",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_app USING (user_id = app.current_user_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0032_role_access_requests",
+      "policyName": "role_access_request_self_create",
+      "tableName": "role_access_requests",
+      "command": "INSERT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR INSERT TO eventflow_app WITH CHECK (user_id = app.current_user_id() AND status = 'PENDING' AND reviewed_by_membership_id IS NULL AND reviewed_at IS NULL)"
+    },
+    {
+      "kind": "static",
+      "migration": "0032_role_access_requests",
+      "policyName": "role_access_request_admin_read",
+      "tableName": "role_access_requests",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR SELECT TO eventflow_app USING (university_id = app.current_university_id() AND EXISTS ( SELECT 1 FROM public.university_memberships m JOIN public.membership_roles"
+    },
+    {
+      "kind": "static",
+      "migration": "0032_role_access_requests",
+      "policyName": "role_access_request_admin_update",
+      "tableName": "role_access_requests",
+      "command": "UPDATE",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR UPDATE TO eventflow_app USING (university_id = app.current_university_id() AND EXISTS ( SELECT 1 FROM public.university_memberships m JOIN public.membership_roles"
+    },
+    {
+      "kind": "static",
+      "migration": "0034_institution_applications",
+      "policyName": "institution_application_applicant_read",
+      "tableName": "institution_applications",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR SELECT TO eventflow_app USING (applicant_id = app.current_user_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0034_institution_applications",
+      "policyName": "institution_application_platform_read",
+      "tableName": "institution_applications",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR SELECT TO eventflow_app USING (EXISTS ( SELECT 1 FROM public.users u WHERE u.id = app.current_user_id() AND u.is_superadmin = true AND u.account_status = 'ACTIVE' AND u.deleted"
+    },
+    {
+      "kind": "static",
+      "migration": "0034_institution_applications",
+      "policyName": "institution_application_applicant_insert",
+      "tableName": "institution_applications",
+      "command": "INSERT",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR INSERT TO eventflow_app WITH CHECK ( applicant_id = app.current_user_id() AND status = 'SUBMITTED' AND reviewer_id IS NULL AND review_note IS NULL AND reviewed_at IS NULL AND d"
+    },
+    {
+      "kind": "static",
+      "migration": "0034_institution_applications",
+      "policyName": "institution_application_platform_update",
+      "tableName": "institution_applications",
+      "command": "UPDATE",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR UPDATE TO eventflow_app USING (EXISTS ( SELECT 1 FROM public.users u WHERE u.id = app.current_user_id() AND u.is_superadmin = true AND u.account_status = 'ACTIVE' AND u.deleted"
+    },
+    {
+      "kind": "static",
+      "migration": "0034_institution_applications",
+      "policyName": "reviewed_institution_insert",
+      "tableName": "universities",
+      "command": "INSERT",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR INSERT TO eventflow_app WITH CHECK ( id = app.current_university_id() AND EXISTS ( SELECT 1 FROM public.institution_applications a WHERE a.reserved_university_id = universities"
+    },
+    {
+      "kind": "static",
+      "migration": "0034_institution_applications",
+      "policyName": "institution_application_applicant_provision",
+      "tableName": "institution_applications",
+      "command": "UPDATE",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR UPDATE TO eventflow_app USING (applicant_id = app.current_user_id() AND status = 'VERIFIED' AND domain_verified_at IS NOT NULL AND authority_verified_at IS NOT NULL) WITH CHECK"
+    },
+    {
+      "kind": "static",
+      "migration": "0035_institution_review_history",
+      "policyName": "institution_review_applicant_read",
+      "tableName": "institution_application_reviews",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR SELECT TO eventflow_app USING (EXISTS ( SELECT 1 FROM public.institution_applications a WHERE a.id = application_id AND a.applicant_id = app.current_user_id() ))"
+    },
+    {
+      "kind": "static",
+      "migration": "0035_institution_review_history",
+      "policyName": "institution_review_platform_read",
+      "tableName": "institution_application_reviews",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR SELECT TO eventflow_app USING (EXISTS ( SELECT 1 FROM public.users u WHERE u.id = app.current_user_id() AND u.is_superadmin = true AND u.account_status = 'ACTIVE' AND u.deleted"
+    },
+    {
+      "kind": "static",
+      "migration": "0035_institution_review_history",
+      "policyName": "institution_review_platform_insert",
+      "tableName": "institution_application_reviews",
+      "command": "INSERT",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR INSERT TO eventflow_app WITH CHECK (reviewer_id = app.current_user_id() AND EXISTS ( SELECT 1 FROM public.users u WHERE u.id = app.current_user_id() AND u.is_superadmin = true "
+    },
+    {
+      "kind": "static",
+      "migration": "0035_institution_review_history",
+      "policyName": "institution_application_applicant_resubmit",
+      "tableName": "institution_applications",
+      "command": "UPDATE",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR UPDATE TO eventflow_app USING (applicant_id = app.current_user_id() AND status = 'NEEDS_INFORMATION') WITH CHECK (applicant_id = app.current_user_id() AND status = 'SUBMITTED' "
+    },
+    {
+      "kind": "static",
+      "migration": "0036_institution_public_profiles",
+      "policyName": "institution_profile_tenant_read",
+      "tableName": "institution_public_profiles",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR SELECT TO eventflow_app USING (university_id = app.current_university_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0036_institution_public_profiles",
+      "policyName": "institution_profile_public_read",
+      "tableName": "institution_public_profiles",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR SELECT TO eventflow_app USING (published_at IS NOT NULL)"
+    },
+    {
+      "kind": "static",
+      "migration": "0036_institution_public_profiles",
+      "policyName": "institution_profile_admin_insert",
+      "tableName": "institution_public_profiles",
+      "command": "INSERT",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR INSERT TO eventflow_app WITH CHECK ( university_id = app.current_university_id() AND ( EXISTS (SELECT 1 FROM public.university_memberships m JOIN public.membership_roles mr ON "
+    },
+    {
+      "kind": "static",
+      "migration": "0036_institution_public_profiles",
+      "policyName": "institution_profile_admin_update",
+      "tableName": "institution_public_profiles",
+      "command": "UPDATE",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR UPDATE TO eventflow_app USING ( university_id = app.current_university_id() AND EXISTS ( SELECT 1 FROM public.university_memberships m JOIN public.membership_roles mr ON mr.uni"
+    },
+    {
+      "kind": "static",
+      "migration": "0036_institution_public_profiles",
+      "policyName": "public_university_read",
+      "tableName": "universities",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR SELECT TO eventflow_app USING (status = 'ACTIVE' AND deleted_at IS NULL AND EXISTS (SELECT 1 FROM public.institution_public_profiles p WHERE p.university_id = universities.id A"
+    },
+    {
+      "kind": "static",
+      "migration": "0036_institution_public_profiles",
+      "policyName": "public_event_read",
+      "tableName": "events",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR SELECT TO eventflow_app USING ( visibility = 'PUBLIC' AND status IN ('PUBLISHED', 'REGISTRATION_OPEN', 'REGISTRATION_CLOSED', 'ONGOING', 'COMPLETED') AND deleted_at IS NULL AND"
+    },
+    {
+      "kind": "static",
+      "migration": "0037_institution_application_drafts",
+      "policyName": "institution_application_draft_self",
+      "tableName": "institution_application_drafts",
+      "command": "ALL",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR ALL TO eventflow_app USING (user_id = app.current_user_id()) WITH CHECK (user_id = app.current_user_id())"
+    },
+    {
+      "kind": "static",
+      "migration": "0038_public_event_institution_status",
+      "policyName": "public_event_read",
+      "tableName": "events",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR SELECT TO eventflow_app USING ( visibility = 'PUBLIC' AND status IN ('PUBLISHED', 'REGISTRATION_OPEN', 'REGISTRATION_CLOSED', 'ONGOING', 'COMPLETED') AND deleted_at IS NULL AND"
+    },
+    {
+      "kind": "static",
+      "migration": "0039_platform_institution_status",
+      "policyName": "platform_university_read",
+      "tableName": "universities",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR SELECT TO eventflow_app USING (EXISTS ( SELECT 1 FROM public.users u WHERE u.id = app.current_user_id() AND u.is_superadmin = true AND u.account_status = 'ACTIVE' AND u.deleted"
+    },
+    {
+      "kind": "static",
+      "migration": "0039_platform_institution_status",
+      "policyName": "platform_university_status_update",
+      "tableName": "universities",
+      "command": "UPDATE",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR UPDATE TO eventflow_app USING ( id = app.current_university_id() AND EXISTS ( SELECT 1 FROM public.users u WHERE u.id = app.current_user_id() AND u.is_superadmin = true AND u.a"
+    },
+    {
+      "kind": "static",
+      "migration": "0040_platform_institution_audit_read",
+      "policyName": "platform_institution_audit_read",
+      "tableName": "audit_logs",
+      "command": "SELECT",
+      "roles": "eventflow_app",
+      "clausePreview": "FOR SELECT TO eventflow_app USING ( action IN ('institution.provisioned', 'institution.suspended', 'institution.reactivated') AND EXISTS ( SELECT 1 FROM public.users u WHERE u.id ="
+    },
+    {
+      "kind": "static",
+      "migration": "0043_role_access_withdraw_rls",
+      "policyName": "role_access_request_self_withdraw",
+      "tableName": "role_access_requests",
+      "command": "UPDATE",
+      "roles": "eventflow_app",
+      "clausePreview": "AS PERMISSIVE FOR UPDATE TO eventflow_app USING (user_id = app.current_user_id() AND status = 'PENDING') WITH CHECK (user_id = app.current_user_id() AND status = 'WITHDRAWN')"
+    }
+  ],
+  "migrations": [
+    {
+      "id": "0001_init",
+      "path": "packages/db/prisma/migrations/0001_init/migration.sql",
+      "lines": 4186,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0002_tenant_rls",
+      "path": "packages/db/prisma/migrations/0002_tenant_rls/migration.sql",
+      "lines": 233,
+      "extensions": [],
+      "rolesCreated": [
+        "eventflow_app"
+      ],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0003_memory_scope_rls",
+      "path": "packages/db/prisma/migrations/0003_memory_scope_rls/migration.sql",
+      "lines": 72,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0004_signed_file_capability_rls",
+      "path": "packages/db/prisma/migrations/0004_signed_file_capability_rls/migration.sql",
+      "lines": 33,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0005_active_membership_memory_rls",
+      "path": "packages/db/prisma/migrations/0005_active_membership_memory_rls/migration.sql",
+      "lines": 69,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0006_restricted_auth_bootstrap",
+      "path": "packages/db/prisma/migrations/0006_restricted_auth_bootstrap/migration.sql",
+      "lines": 31,
+      "extensions": [],
+      "rolesCreated": [
+        "eventflow_auth"
+      ],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0007_worker_discovery_role",
+      "path": "packages/db/prisma/migrations/0007_worker_discovery_role/migration.sql",
+      "lines": 39,
+      "extensions": [],
+      "rolesCreated": [
+        "eventflow_worker"
+      ],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0008_worker_idempotency_cleanup",
+      "path": "packages/db/prisma/migrations/0008_worker_idempotency_cleanup/migration.sql",
+      "lines": 12,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0009_worker_idempotency_cleanup_visibility",
+      "path": "packages/db/prisma/migrations/0009_worker_idempotency_cleanup_visibility/migration.sql",
+      "lines": 10,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0010_minimize_auth_bootstrap_privileges",
+      "path": "packages/db/prisma/migrations/0010_minimize_auth_bootstrap_privileges/migration.sql",
+      "lines": 5,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0011_pending_invitation_uniqueness",
+      "path": "packages/db/prisma/migrations/0011_pending_invitation_uniqueness/migration.sql",
+      "lines": 7,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0012_organization_role_security",
+      "path": "packages/db/prisma/migrations/0012_organization_role_security/migration.sql",
+      "lines": 55,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0013_event_tag_assignment_rls",
+      "path": "packages/db/prisma/migrations/0013_event_tag_assignment_rls/migration.sql",
+      "lines": 26,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0014_proposal_child_tables_rls",
+      "path": "packages/db/prisma/migrations/0014_proposal_child_tables_rls/migration.sql",
+      "lines": 65,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0015_public_discovery_rls",
+      "path": "packages/db/prisma/migrations/0015_public_discovery_rls/migration.sql",
+      "lines": 72,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0016_governance_child_tables_rls",
+      "path": "packages/db/prisma/migrations/0016_governance_child_tables_rls/migration.sql",
+      "lines": 77,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0017_venue_booking_concurrency_exclusion",
+      "path": "packages/db/prisma/migrations/0017_venue_booking_concurrency_exclusion/migration.sql",
+      "lines": 19,
+      "extensions": [
+        "btree_gist"
+      ],
+      "rolesCreated": [],
+      "hasExcludeUsing": true
+    },
+    {
+      "id": "0018_resource_inventory_tracking",
+      "path": "packages/db/prisma/migrations/0018_resource_inventory_tracking/migration.sql",
+      "lines": 51,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0019_registration_child_rls",
+      "path": "packages/db/prisma/migrations/0019_registration_child_rls/migration.sql",
+      "lines": 98,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0020_ticket_and_waitlist_enhancements",
+      "path": "packages/db/prisma/migrations/0020_ticket_and_waitlist_enhancements/migration.sql",
+      "lines": 42,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0021_attendance_session_and_correction",
+      "path": "packages/db/prisma/migrations/0021_attendance_session_and_correction/migration.sql",
+      "lines": 64,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0022_event_teams_and_staff_rls",
+      "path": "packages/db/prisma/migrations/0022_event_teams_and_staff_rls/migration.sql",
+      "lines": 143,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0023_task_child_rls",
+      "path": "packages/db/prisma/migrations/0023_task_child_rls/migration.sql",
+      "lines": 76,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0024_budget_child_rls",
+      "path": "packages/db/prisma/migrations/0024_budget_child_rls/migration.sql",
+      "lines": 44,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0025_expense_and_receipt_rls",
+      "path": "packages/db/prisma/migrations/0025_expense_and_receipt_rls/migration.sql",
+      "lines": 45,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0026_announcement_delivery_rls",
+      "path": "packages/db/prisma/migrations/0026_announcement_delivery_rls/migration.sql",
+      "lines": 104,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0027_live_ops_child_rls",
+      "path": "packages/db/prisma/migrations/0027_live_ops_child_rls/migration.sql",
+      "lines": 67,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0028_judging_child_rls",
+      "path": "packages/db/prisma/migrations/0028_judging_child_rls/migration.sql",
+      "lines": 130,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0029_post_event_certificates_and_feedback",
+      "path": "packages/db/prisma/migrations/0029_post_event_certificates_and_feedback/migration.sql",
+      "lines": 118,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0030_post_event_reports_settlement_and_security_hardening",
+      "path": "packages/db/prisma/migrations/0030_post_event_reports_settlement_and_security_hardening/migration.sql",
+      "lines": 78,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0031_google_oauth_external_auth_identities",
+      "path": "packages/db/prisma/migrations/0031_google_oauth_external_auth_identities/migration.sql",
+      "lines": 181,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0032_role_access_requests",
+      "path": "packages/db/prisma/migrations/0032_role_access_requests/migration.sql",
+      "lines": 70,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0033_external_event_participants",
+      "path": "packages/db/prisma/migrations/0033_external_event_participants/migration.sql",
+      "lines": 4,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0034_institution_applications",
+      "path": "packages/db/prisma/migrations/0034_institution_applications/migration.sql",
+      "lines": 97,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0035_institution_review_history",
+      "path": "packages/db/prisma/migrations/0035_institution_review_history/migration.sql",
+      "lines": 38,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0036_institution_public_profiles",
+      "path": "packages/db/prisma/migrations/0036_institution_public_profiles/migration.sql",
+      "lines": 73,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0037_institution_application_drafts",
+      "path": "packages/db/prisma/migrations/0037_institution_application_drafts/migration.sql",
+      "lines": 14,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0038_public_event_institution_status",
+      "path": "packages/db/prisma/migrations/0038_public_event_institution_status/migration.sql",
+      "lines": 13,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0039_platform_institution_status",
+      "path": "packages/db/prisma/migrations/0039_platform_institution_status/migration.sql",
+      "lines": 21,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0040_platform_institution_audit_read",
+      "path": "packages/db/prisma/migrations/0040_platform_institution_audit_read/migration.sql",
+      "lines": 11,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0041_public_certificate_display_names",
+      "path": "packages/db/prisma/migrations/0041_public_certificate_display_names/migration.sql",
+      "lines": 26,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0042_role_access_withdrawn",
+      "path": "packages/db/prisma/migrations/0042_role_access_withdrawn/migration.sql",
+      "lines": 3,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    },
+    {
+      "id": "0043_role_access_withdraw_rls",
+      "path": "packages/db/prisma/migrations/0043_role_access_withdraw_rls/migration.sql",
+      "lines": 7,
+      "extensions": [],
+      "rolesCreated": [],
+      "hasExcludeUsing": false
+    }
+  ]
+}

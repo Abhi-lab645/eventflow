@@ -15,7 +15,7 @@ export function Skeleton({ className, variant = "rectangular", ...props }: Skele
   return (
     <div
       className={cn(
-        "animate-pulse bg-elevated/80 duration-base",
+        "motion-safe:animate-pulse bg-ef-surfaceSecondary rounded-xl duration-base",
         variantStyles[variant],
         className
       )}

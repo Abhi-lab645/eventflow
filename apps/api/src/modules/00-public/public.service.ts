@@ -64,6 +64,8 @@ export interface PublicUniversitySummaryDTO {
   address: string | null;
   timezone: string;
   publicEventCount: number;
+  description?: string | null;
+  bannerUrl?: string | null;
 }
 
 export interface PublicEventSummaryDTO {
@@ -187,6 +189,7 @@ export class PublicService {
         university: {
           status: "ACTIVE",
           deletedAt: null,
+          publicProfile: { is: { publishedAt: { not: null } } },
         },
       };
 
@@ -256,8 +259,7 @@ export class PublicService {
                 name: true,
                 slug: true,
                 code: true,
-                logoUrl: true,
-                address: true,
+                publicProfile: { select: { displayName: true, logoUrl: true, publicAddress: true } },
               },
             },
             club: { select: { id: true, name: true } },
@@ -281,9 +283,12 @@ export class PublicService {
         timezone: e.timezone,
         maxCapacity: e.maxCapacity,
         category: e.category,
-        university: e.university,
+        university: { id: e.university.id, name: e.university.publicProfile?.displayName ?? e.university.name,
+          slug: e.university.slug, code: e.university.code,
+          logoUrl: e.university.publicProfile?.logoUrl ?? null,
+          address: e.university.publicProfile?.publicAddress ?? null },
         club: e.club,
-        location: e.campus?.name || e.club?.name || e.university.address || "Campus Main",
+        location: e.campus?.name || e.club?.name || e.university.publicProfile?.publicAddress || "Campus Main",
       }));
 
       return {
@@ -314,6 +319,7 @@ export class PublicService {
         university: {
           status: "ACTIVE",
           deletedAt: null,
+          publicProfile: { is: { publishedAt: { not: null } } },
           ...(universitySlug ? { slug: universitySlug } : {}),
         },
         ...(isUuid ? { id: eventSlugOrId } : { slug: eventSlugOrId }),
@@ -329,8 +335,7 @@ export class PublicService {
               name: true,
               slug: true,
               code: true,
-              logoUrl: true,
-              address: true,
+              publicProfile: { select: { displayName: true, logoUrl: true, publicAddress: true } },
             },
           },
           club: { select: { id: true, name: true } },
@@ -380,9 +385,12 @@ export class PublicService {
         timezone: event.timezone,
         maxCapacity: event.maxCapacity,
         category: event.category,
-        university: event.university,
+        university: { id: event.university.id, name: event.university.publicProfile?.displayName ?? event.university.name,
+          slug: event.university.slug, code: event.university.code,
+          logoUrl: event.university.publicProfile?.logoUrl ?? null,
+          address: event.university.publicProfile?.publicAddress ?? null },
         club: event.club,
-        location: event.campus?.name || event.club?.name || event.university.address || "Campus Main",
+        location: event.campus?.name || event.club?.name || event.university.publicProfile?.publicAddress || "Campus Main",
         scheduleItems: event.scheduleItems.map((item) => ({
           id: item.id,
           title: item.title,
@@ -417,6 +425,7 @@ export class PublicService {
       const where: Prisma.UniversityWhereInput = {
         status: "ACTIVE",
         deletedAt: null,
+        publicProfile: { is: { publishedAt: { not: null } } },
       };
 
       if (query.q && query.q.trim().length > 0) {
@@ -439,9 +448,8 @@ export class PublicService {
             name: true,
             slug: true,
             code: true,
-            logoUrl: true,
-            website: true,
-            address: true,
+            publicProfile: { select: { displayName: true, description: true, website: true,
+              logoUrl: true, bannerUrl: true, publicAddress: true } },
             timezone: true,
             _count: {
               select: {
@@ -461,14 +469,16 @@ export class PublicService {
 
       const projected: PublicUniversitySummaryDTO[] = universities.map((u) => ({
         id: u.id,
-        name: u.name,
+        name: u.publicProfile?.displayName ?? u.name,
         slug: u.slug,
         code: u.code,
-        logoUrl: u.logoUrl,
-        website: u.website,
-        address: u.address,
+        logoUrl: u.publicProfile?.logoUrl ?? null,
+        website: u.publicProfile?.website ?? null,
+        address: u.publicProfile?.publicAddress ?? null,
         timezone: u.timezone,
         publicEventCount: u._count.events,
+        description: u.publicProfile?.description ?? null,
+        bannerUrl: u.publicProfile?.bannerUrl ?? null,
       }));
 
       return {
@@ -494,15 +504,15 @@ export class PublicService {
           slug,
           status: "ACTIVE",
           deletedAt: null,
+          publicProfile: { is: { publishedAt: { not: null } } },
         },
         select: {
           id: true,
           name: true,
           slug: true,
           code: true,
-          logoUrl: true,
-          website: true,
-          address: true,
+          publicProfile: { select: { displayName: true, description: true, website: true,
+            logoUrl: true, bannerUrl: true, publicAddress: true } },
           timezone: true,
           _count: {
             select: {
@@ -552,26 +562,28 @@ export class PublicService {
         category: e.category,
         university: {
           id: university.id,
-          name: university.name,
+          name: university.publicProfile?.displayName ?? university.name,
           slug: university.slug,
           code: university.code,
-          logoUrl: university.logoUrl,
-          address: university.address,
+          logoUrl: university.publicProfile?.logoUrl ?? null,
+          address: university.publicProfile?.publicAddress ?? null,
         },
         club: e.club,
-        location: e.campus?.name || e.club?.name || university.address || "Campus Main",
+        location: e.campus?.name || e.club?.name || university.publicProfile?.publicAddress || "Campus Main",
       }));
 
       return {
         id: university.id,
-        name: university.name,
+        name: university.publicProfile?.displayName ?? university.name,
         slug: university.slug,
         code: university.code,
-        logoUrl: university.logoUrl,
-        website: university.website,
-        address: university.address,
+        logoUrl: university.publicProfile?.logoUrl ?? null,
+        website: university.publicProfile?.website ?? null,
+        address: university.publicProfile?.publicAddress ?? null,
         timezone: university.timezone,
         publicEventCount: university._count.events,
+        description: university.publicProfile?.description ?? null,
+        bannerUrl: university.publicProfile?.bannerUrl ?? null,
         upcomingEvents,
       };
     });

@@ -7,6 +7,10 @@ import { requireTrustedMutationOrigin } from "../../core/http-origin";
 import { ConcurrentExecutionError, IdempotencyConflictError, IdempotencyService } from "../../core/idempotency.service";
 import { RegistrationConflictError, RegistrationError, RegistrationForbiddenError, RegistrationNotFoundError } from "./registration.errors";
 import { RegistrationFormService, RegistrationService } from "./registration.service";
+import { PublicParticipantAccessError, PublicParticipantService } from "./public-participant.service";
+import { PublicService } from "../00-public/public.service";
+import { AuthService } from "../01-identity/auth.service";
+import { withTenantContext } from "@eventflow/db";
 
 export const registrationRouter: Router = Router();
 const Uuid = z.string().uuid();
@@ -26,6 +30,8 @@ function fail(err: unknown, res: Response, next: NextFunction): void {
     res.status(409).json({ error: { code: "IDEMPOTENCY_CONFLICT", message: "The request key was already used for different registration answers." } });
   } else if (err instanceof RegistrationError) {
     res.status(400).json({ error: { code: err.code, message: err.message } });
+  } else if (err instanceof PublicParticipantAccessError) {
+    res.status(403).json({ error: { code: "PARTICIPANT_ACCESS_DENIED", message: err.message } });
   } else next(err);
 }
 
@@ -36,6 +42,21 @@ function route(handler: (req: Request, res: Response) => Promise<void>) {
 }
 
 function principal(req: Request): SessionPrincipal { return (req as any).principal as SessionPrincipal; }
+
+registrationRouter.post("/public-events/:eventId/participant-access", requireTrustedMutationOrigin,
+  IdentityResolver.authUserMiddleware(), route(async (req, res) => {
+    const eventId = Uuid.parse(req.params.eventId);
+    const userId = (req as any).authSession.userId as string;
+    const publicEvent = await PublicService.getPublicEvent({ eventSlugOrId: eventId });
+    const access = await withTenantContext(publicEvent.university.id,
+      (tx) => PublicParticipantService.join(tx, userId, publicEvent.university.id, eventId),
+      { userId });
+    const session = await AuthService.switchActiveMembership(userId, access.membershipId,
+      (req as any).rawSessionToken as string);
+    AuthService.attachSessionCookie(res, session);
+    res.json({ membershipId: access.membershipId, created: access.created,
+      eventId, nextPath: `/events/${eventId}/register` });
+  }));
 
 registrationRouter.get("/events/:eventId/registration-form", IdentityResolver.authMiddleware(), route(async (req, res) => {
   const form = await RegistrationFormService.getForEvent(principal(req), Uuid.parse(req.params.eventId));

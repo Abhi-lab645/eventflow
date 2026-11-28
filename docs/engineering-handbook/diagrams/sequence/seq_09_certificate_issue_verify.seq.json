@@ -1,0 +1,91 @@
+{
+  "title": "Figure 20.2 \u2014 Certificate Generation & Unauthenticated Public Verification",
+  "subtitle": "Source: certificate.service.ts, certificate-eligibility.service.ts, public.routes.ts",
+  "participants": [
+    {
+      "id": "org",
+      "label": "Organizer",
+      "role": "Authenticated",
+      "kind": "frontend"
+    },
+    {
+      "id": "crt",
+      "label": "CertificateService",
+      "role": "Mod 12 + pdf-lib",
+      "kind": "backend"
+    },
+    {
+      "id": "fs",
+      "label": "StorageAdapter",
+      "role": "Local Disk / .storage",
+      "kind": "external"
+    },
+    {
+      "id": "db",
+      "label": "PostgreSQL",
+      "role": "withCertVerifyCtx",
+      "kind": "database"
+    },
+    {
+      "id": "pub",
+      "label": "External Verifier",
+      "role": "Unauthenticated",
+      "kind": "frontend"
+    }
+  ],
+  "steps": [
+    {
+      "from": "org",
+      "to": "crt",
+      "label": "POST /api/events/:id/certificates/issue { templateId }"
+    },
+    {
+      "from": "crt",
+      "to": "db",
+      "label": "Evaluate eligibility (min attendance ratio & registration status)"
+    },
+    {
+      "from": "crt",
+      "to": "crt",
+      "label": "Render certificate PDF via pdf-lib with certificateNumber & URL"
+    },
+    {
+      "from": "crt",
+      "to": "fs",
+      "label": "Persist PDF bytes -> metadata File record"
+    },
+    {
+      "from": "crt",
+      "to": "db",
+      "label": "INSERT certificates (unique verificationToken, status=ISSUED)"
+    },
+    {
+      "from": "crt",
+      "to": "org",
+      "label": "201 Created { issuedCount }",
+      "type": "return"
+    },
+    {
+      "from": "pub",
+      "to": "crt",
+      "label": "GET /api/public/certificates/verify/:credential"
+    },
+    {
+      "from": "crt",
+      "to": "db",
+      "label": "withCertificateVerificationContext(token): SET LOCAL app.certificate_verify_token"
+    },
+    {
+      "from": "db",
+      "to": "crt",
+      "label": "RLS permits single matching certificate row only",
+      "type": "return"
+    },
+    {
+      "from": "crt",
+      "to": "pub",
+      "label": "200 OK { valid, recipientName, eventTitle, institution }",
+      "type": "return"
+    }
+  ]
+}

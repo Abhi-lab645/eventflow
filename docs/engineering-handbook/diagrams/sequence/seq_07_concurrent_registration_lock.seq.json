@@ -1,0 +1,90 @@
+{
+  "title": "Figure 18.2 \u2014 Concurrent Registration Capacity Lock & Seat Allocation",
+  "subtitle": "Source: registration.service.ts (PostgreSQL SELECT ... FOR UPDATE serialization)",
+  "participants": [
+    {
+      "id": "sA",
+      "label": "Student A",
+      "role": "Last Seat Request",
+      "kind": "frontend"
+    },
+    {
+      "id": "sB",
+      "label": "Student B",
+      "role": "Concurrent Request",
+      "kind": "frontend"
+    },
+    {
+      "id": "reg",
+      "label": "RegistrationSvc",
+      "role": "Mod 08 Service",
+      "kind": "backend"
+    },
+    {
+      "id": "db",
+      "label": "PostgreSQL",
+      "role": "Row-Lock + RLS",
+      "kind": "database"
+    }
+  ],
+  "frames": [
+    {
+      "label": "Pessimistic Event Row Lock Serialization",
+      "from": "reg",
+      "to": "db",
+      "startIdx": 1,
+      "endIdx": 8,
+      "kind": "database"
+    }
+  ],
+  "steps": [
+    {
+      "from": "sA",
+      "to": "reg",
+      "label": "POST /api/events/:id/register (1 seat remaining)"
+    },
+    {
+      "from": "sB",
+      "to": "reg",
+      "label": "POST /api/events/:id/register (arrives concurrently)"
+    },
+    {
+      "from": "reg",
+      "to": "db",
+      "label": "Tx A: SELECT id FROM public.events WHERE id=$1 FOR UPDATE"
+    },
+    {
+      "from": "reg",
+      "to": "db",
+      "label": "Tx B: SELECT ... FOR UPDATE (blocks waiting on Tx A lock)",
+      "type": "security"
+    },
+    {
+      "from": "reg",
+      "to": "db",
+      "label": "Tx A: Count CONFIRMED + PENDING_PAYMENT (cap=100, count=99)"
+    },
+    {
+      "from": "reg",
+      "to": "db",
+      "label": "Tx A: INSERT registration (CONFIRMED) + issue Ticket + COMMIT"
+    },
+    {
+      "from": "reg",
+      "to": "sA",
+      "label": "201 Created { status: CONFIRMED, ticket }",
+      "type": "return"
+    },
+    {
+      "from": "reg",
+      "to": "db",
+      "label": "Tx B acquires lock: re-counts active registrations -> count=100!"
+    },
+    {
+      "from": "reg",
+      "to": "sB",
+      "label": "409 Conflict CAPACITY_FULL (prevents overselling) -> prompt Waitlist",
+      "type": "security"
+    }
+  ]
+}

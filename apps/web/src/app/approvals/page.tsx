@@ -2,10 +2,17 @@
 
 import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
-import { AppSidebar } from "@/components/layout/AppSidebar";
+import { AppShell } from "@/components/layout/AppShell";
+import { AccessDeniedCard } from "@/components/auth/AccessDeniedCard";
 import { GovernanceStats } from "@/components/governance/GovernanceStats";
 import { ApprovalInboxTable } from "@/components/governance/ApprovalInboxTable";
-import { governanceClient, GovernanceInboxResponse } from "@/lib/governance/client";
+import { governanceClient, GovernanceApiError, GovernanceInboxResponse } from "@/lib/governance/client";
+import { useAuth } from "@/hooks/useAuth";
+import {
+  canAccessApprovalsInbox,
+  canManageApprovalDelegations,
+  canViewApprovalPolicies,
+} from "@/lib/auth/capabilities";
 import type { ApprovalRequestStatus, ApprovalInboxStatsDto } from "@eventflow/shared";
 import {
   ShieldCheck,
@@ -18,19 +25,34 @@ import {
 } from "lucide-react";
 
 export default function ApprovalsInboxPage() {
+  const { principal, status: authStatus } = useAuth();
   const [inboxData, setInboxData] = useState<GovernanceInboxResponse | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [activeFilter, setActiveFilter] = useState<string>("ALL");
   const [error, setError] = useState<string | null>(null);
+  const [accessDenied, setAccessDenied] = useState(false);
+
+  const authReady = authStatus !== "initializing";
+  const allowInbox = canAccessApprovalsInbox(principal);
+  const allowDelegations = canManageApprovalDelegations(principal);
+  const allowPolicies = canViewApprovalPolicies(principal);
 
   const fetchInbox = useCallback(async () => {
+    if (!authReady) return;
+    if (!allowInbox) {
+      setAccessDenied(true);
+      setInboxData(null);
+      setIsLoading(false);
+      return;
+    }
+
     setIsLoading(true);
     setError(null);
+    setAccessDenied(false);
     try {
       const isAssigned = activeFilter === "ASSIGNED_TO_ME";
       const isDueSoon = activeFilter === "DUE_SOON";
-      const isDelegated = activeFilter === "DELEGATED";
       const statusParam =
         activeFilter === "IN_REVIEW" || activeFilter === "COMPLETED" || activeFilter === "APPROVED"
           ? (activeFilter as ApprovalRequestStatus)
@@ -45,18 +67,24 @@ export default function ApprovalsInboxPage() {
       });
       setInboxData(data);
     } catch (err: any) {
-      setError(err?.message || "Failed to load approval inbox.");
+      if (err instanceof GovernanceApiError && (err.status === 403 || err.status === 401)) {
+        setAccessDenied(true);
+        setInboxData(null);
+      } else {
+        setError(err?.message || "Failed to load approval inbox.");
+      }
     } finally {
       setIsLoading(false);
     }
-  }, [search, activeFilter]);
+  }, [authReady, allowInbox, search, activeFilter]);
 
   useEffect(() => {
+    if (!authReady) return;
     const timer = setTimeout(() => {
       fetchInbox();
-    }, 200);
+    }, 150);
     return () => clearTimeout(timer);
-  }, [fetchInbox]);
+  }, [authReady, fetchInbox]);
 
   const defaultCounts: ApprovalInboxStatsDto = {
     total: 0,
@@ -71,13 +99,22 @@ export default function ApprovalsInboxPage() {
   const counts = inboxData?.counts || defaultCounts;
   const items = inboxData?.items || [];
 
-  return (
-    <div className="flex min-h-screen bg-[#F6F8F9] text-[#202A35]">
-      <AppSidebar />
+  if (authReady && accessDenied) {
+    return (
+      <AppShell title="Approvals">
+        <AccessDeniedCard
+          title="Approvals Workspace Restricted"
+          description="Only authorized reviewers, faculty advisors, department heads, finance reviewers, and university administrators may view institutional approval queues."
+        />
+      </AppShell>
+    );
+  }
 
-      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+  return (
+    <AppShell title="Approvals & Governance">
+      <div className="space-y-6">
         {/* Workspace Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5">
               <div className="w-10 h-10 rounded-xl bg-[#FEF5F0] text-[#E05828] border border-[#F8C8B5] flex items-center justify-center font-bold shadow-xs">
@@ -105,21 +142,25 @@ export default function ApprovalsInboxPage() {
               <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin text-[#E05828]" : ""}`} />
             </button>
 
-            <Link
-              href="/approvals/delegations"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#E2E7EB] hover:bg-[#F6F8F9] text-[#202A35] text-xs font-semibold transition-colors shadow-xs"
-            >
-              <Users className="w-4 h-4 text-[#4C52A3]" />
-              <span>Delegations</span>
-            </Link>
+            {allowDelegations && (
+              <Link
+                href="/approvals/delegations"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#E2E7EB] hover:bg-[#F6F8F9] text-[#202A35] text-xs font-semibold transition-colors shadow-xs"
+              >
+                <Users className="w-4 h-4 text-[#4C52A3]" />
+                <span>Delegations</span>
+              </Link>
+            )}
 
-            <Link
-              href="/approvals/policies"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#E2E7EB] hover:bg-[#F6F8F9] text-[#202A35] text-xs font-semibold transition-colors shadow-xs"
-            >
-              <Settings className="w-4 h-4 text-[#176B63]" />
-              <span>Policies</span>
-            </Link>
+            {allowPolicies && (
+              <Link
+                href="/approvals/policies"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#E2E7EB] hover:bg-[#F6F8F9] text-[#202A35] text-xs font-semibold transition-colors shadow-xs"
+              >
+                <Settings className="w-4 h-4 text-[#176B63]" />
+                <span>Policies</span>
+              </Link>
+            )}
           </div>
         </div>
 
@@ -209,7 +250,7 @@ export default function ApprovalsInboxPage() {
 
         {/* Approvals Table */}
         <ApprovalInboxTable requests={items} isLoading={isLoading} />
-      </main>
-    </div>
+      </div>
+    </AppShell>
   );
 }

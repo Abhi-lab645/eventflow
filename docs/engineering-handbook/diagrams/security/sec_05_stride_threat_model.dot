@@ -1,0 +1,29 @@
+digraph sec_05 {
+  rankdir=LR; nodesep=0.25; ranksep=0.55;
+  labelloc="t"; label=<<b>Figure 23.2 — STRIDE Threat Model Mapping Controls &amp; Residual Risks</b><br/><font point-size="9" color="#64748B">Traceable Security Controls Verified Across Auth, API &amp; Database</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  S [label="Spoofing (Identity)", fillcolor="#F8E7E7", color="#B91C1C"];
+  T [label="Tampering (Data / QR)", fillcolor="#F8E7E7", color="#B91C1C"];
+  R [label="Repudiation (Approvals)", fillcolor="#F8E7E7", color="#B91C1C"];
+  I [label="Info Disclosure (Tenants)", fillcolor="#F8E7E7", color="#B91C1C"];
+  D [label="Denial of Service", fillcolor="#F8E7E7", color="#B91C1C"];
+  E [label="Elevation of Privilege", fillcolor="#F8E7E7", color="#B91C1C"];
+
+  CS [label="scrypt + OIDC PKCE + State/Nonce +
+Opaque HttpOnly session_token", fillcolor="#E7F1EA", color="#176B63"];
+  CT [label="Zod strict schemas + HMAC QR +
+Origin Guard + StateMachineGuard", fillcolor="#E7F1EA", color="#176B63"];
+  CR [label="Immutable AuditLog +
+ApprovalDecision + EntityStatusHistory", fillcolor="#E7F1EA", color="#176B63"];
+  CI [label="128 FORCE RLS Tables +
+Public DTO Allowlist + Pino Redaction", fillcolor="#E7F1EA", color="#176B63"];
+  CD [label="Auth Rate Limiters (In-Memory Map) +
+Render Limits (Residual Single-Instance)", fillcolor="#F4EBD9", color="#9A680C"];
+  CE [label="PolicyEngine + Self-Approval Guard +
+eventflow_runtime NOBYPASSRLS", fillcolor="#E7F1EA", color="#176B63"];
+
+  S -> CS; T -> CT; R -> CR; I -> CI; D -> CD; E -> CE;
+}

@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { postEventClient } from "@/lib/post-event/client";
 import type { CertificateDto } from "@eventflow/shared";
+import { AppShell } from "@/components/layout/AppShell";
 
 export default function CertificateDetailPage() {
   const params = useParams();
@@ -58,32 +59,34 @@ export default function CertificateDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F6F8F9] p-6 flex items-center justify-center">
-        <div className="flex items-center gap-3 text-[#627080]">
-          <RefreshCw className="w-5 h-5 animate-spin text-[#176B63]" />
-          <span>Loading Certificate...</span>
+      <AppShell title="Certificate Credential">
+        <div className="p-12 flex items-center justify-center">
+          <div className="flex items-center gap-3 text-ef-textMuted">
+            <RefreshCw className="w-5 h-5 animate-spin text-ef-teal" />
+            <span>Loading Certificate...</span>
+          </div>
         </div>
-      </div>
+      </AppShell>
     );
   }
 
   if (!certificate) {
     return (
-      <div className="min-h-screen bg-[#F6F8F9] p-6 text-center text-[#202A35]">
-        <div className="max-w-md mx-auto bg-white p-8 rounded-xl border border-[#E2E7EB] shadow-sm space-y-4">
-          <Award className="w-10 h-10 text-[#627080] mx-auto opacity-40" />
-          <h3 className="text-base font-bold">Certificate Not Found</h3>
-          <p className="text-xs text-[#627080]">
+      <AppShell title="Certificate Credential">
+        <div className="max-w-md mx-auto bg-ef-surface p-8 rounded-2xl border border-ef-border shadow-xs space-y-4 text-center">
+          <Award className="w-10 h-10 text-ef-textMuted/40 mx-auto" />
+          <h3 className="font-display text-base font-semibold text-ef-text">Certificate Not Found</h3>
+          <p className="text-xs text-ef-textMuted">
             The requested certificate could not be located in your portfolio.
           </p>
           <Link
             href="/my-certificates"
-            className="inline-block px-4 py-2 text-xs font-semibold rounded-lg bg-[#176B63] text-white"
+            className="inline-block px-4 py-2 text-xs font-semibold rounded-xl bg-ef-primary text-ef-primaryText"
           >
             Return to My Certificates
           </Link>
         </div>
-      </div>
+      </AppShell>
     );
   }
 
@@ -92,8 +95,8 @@ export default function CertificateDetailPage() {
   const verifyUrl = `/verify/certificate/${certificate.verificationToken || certificate.certificateNumber}`;
 
   return (
-    <div className="min-h-screen bg-[#F6F8F9] py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto space-y-6">
+    <AppShell title={`Certificate: ${certificate.certificateNumber}`}>
+      <div className="max-w-4xl mx-auto space-y-6 pb-8">
         {/* Breadcrumb Navigation */}
         <div className="flex items-center justify-between">
           <Link
@@ -229,6 +232,6 @@ export default function CertificateDetailPage() {
           </div>
         </div>
       </div>
-    </div>
+    </AppShell>
   );
 }
