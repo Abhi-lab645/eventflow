@@ -18,7 +18,7 @@ The target versions of `apps/api/test/core/llm-gateway.test.ts` and `apps/web/sr
 | Abhinav Kumar (`@Abhi-lab645`) | `apps/api/`, API tests, deployment configuration, and integration | Authenticated REST behavior, OAuth, deterministic workflows, tenant boundaries, secret scan, non-AI build, API typecheck/tests, and hosted release gates. |
 | Ripunjay Roshan (`@krish29-RJ`) | `packages/db/`, Prisma schema, migrations, RLS, and seed scripts | Migration order, tenant policies, role grants, schema-index check, and non-destructive database package verification. |
 
-The split assigns review responsibility; it does not claim that anyone has reviewed or authored the synchronized changes. GitHub issue creation returned HTTP 403 with the available token, so this checked-in plan is the assignment record until issues can be created.
+The split assigns review responsibility; it does not claim that anyone has reviewed or authored the synchronized changes. `.github/CODEOWNERS` records the same ownership paths. GitHub issue creation returned HTTP 403 with the available token, so this checked-in plan is the assignment record until issues can be created.
 
 ## Integration steps
 
@@ -28,6 +28,7 @@ The split assigns review responsibility; it does not claim that anyone has revie
 - [x] Run API and web typechecks, web/shared tests, and non-AI and web production builds.
 - [ ] Complete database-backed API and DB suites in an isolated seeded PostgreSQL test environment. The current worktree has no `DATABASE_URL` or `MIGRATION_DATABASE_URL`; the Docker daemon is unavailable.
 - [ ] Inspect the running website with browser tooling before claiming visual acceptance. Local browser access was unavailable in this chat.
-- [ ] Push the branch and open a pull request if GitHub permissions allow it.
+- [x] Push `codex/sync-local-code` to `Abhi-lab645/eventflow`.
+- [ ] Open a pull request. Both GraphQL and REST PR creation returned HTTP 403 for the available token; a repository token with pull request write permission or a signed-in GitHub UI is required.
 
 No production database migration or deployment is part of this synchronization.
