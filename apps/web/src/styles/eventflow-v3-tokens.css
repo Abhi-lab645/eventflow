@@ -216,6 +216,17 @@
   --ef-motion-normal: 180ms;
   --ef-motion-panel: 240ms;
   --ef-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Compatibility Semantic Aliases for Participant & Check-In Workspaces (LIFECYCLE-BUG-010) */
+  --color-accent-teal: var(--ef-primary);
+  --color-accent-teal-hover: var(--ef-primary-hover);
+  --color-accent-sage: var(--ef-sage);
+  --color-border-subtle: var(--ef-border);
+  --color-surface-cloud: var(--ef-bg);
+  --color-surface-white: var(--ef-surface);
+  --color-text-primary: var(--ef-text);
+  --color-text-secondary: var(--ef-text-muted);
+  --color-text-muted: var(--ef-text-muted);
 }
 
 @media (max-width: 1023px) {

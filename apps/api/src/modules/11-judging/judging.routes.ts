@@ -17,7 +17,7 @@ import { SubmissionService } from "./submission.service";
 import { ScoringService } from "./scoring.service";
 import { ResultsService } from "./results.service";
 import { JudgingError } from "./judging.errors";
-import { prisma } from "@eventflow/db";
+import { withTenantContext } from "@eventflow/db";
 
 export const judgingRouter: Router = Router();
 
@@ -70,42 +70,74 @@ judgingRouter.get(
   async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const principal = (req as any).principal as SessionPrincipal;
-      const assignments = await prisma.judgeAssignment.findMany({
-        where: {
-          judgeMembershipId: principal.membershipId,
-          universityId: principal.universityId,
-          status: "ACTIVE",
-        },
-        include: {
-          event: { select: { id: true, title: true, slug: true, startTime: true, endTime: true } },
-          rubric: { select: { id: true, name: true, maxScore: true } },
-          scores: { where: { isFinalized: true } },
-        },
-        orderBy: { createdAt: "desc" },
-      });
+      const canAccessMyJudging =
+        principal.isSuperAdmin ||
+        principal.hasRole("UNIVERSITY_ADMIN") ||
+        principal.hasRole("SUPERADMIN") ||
+        principal.hasRole("ORGANIZER") ||
+        principal.hasRole("JUDGE") ||
+        principal.hasPermission("score.submit") ||
+        principal.hasPermission("judging.manage");
 
-      const eventsWithProgress = await Promise.all(
-        assignments.map(async (a) => {
-          const totalSubmissions = await prisma.submission.count({
+      if (!canAccessMyJudging) {
+        res.status(403).json({
+          error: {
+            code: "FORBIDDEN",
+            message: "You do not have permission to access judging assignments.",
+          },
+        });
+        return;
+      }
+
+      const eventsWithProgress = await withTenantContext(
+        principal.universityId,
+        async (tx) => {
+          const assignments = await tx.judgeAssignment.findMany({
             where: {
-              eventId: a.eventId,
+              judgeMembershipId: principal.membershipId,
               universityId: principal.universityId,
-              status: { in: ["SUBMITTED", "SCORED", "UNDER_REVIEW"] },
+              status: "ACTIVE",
             },
+            include: {
+              event: { select: { id: true, title: true, slug: true, startTime: true, endTime: true } },
+              rubric: { select: { id: true, name: true, maxScore: true } },
+              scores: { where: { isFinalized: true } },
+            },
+            orderBy: { createdAt: "desc" },
           });
-          const completedCount = a.scores.length;
-          return {
-            assignmentId: a.id,
-            eventId: a.eventId,
-            eventTitle: a.event.title,
-            eventSlug: a.event.slug,
-            rubricName: a.rubric?.name ?? "General Rubric",
-            maxScore: a.rubric?.maxScore ?? 100,
-            assignedSubmissionsCount: totalSubmissions,
-            completedEvaluationsCount: completedCount,
-            pendingEvaluationsCount: Math.max(0, totalSubmissions - completedCount),
-          };
-        })
+
+          const eventIds = assignments.map((a) => a.eventId);
+          const submissionCounts =
+            eventIds.length > 0
+              ? await tx.submission.groupBy({
+                  by: ["eventId"],
+                  where: {
+                    eventId: { in: eventIds },
+                    universityId: principal.universityId,
+                    status: { in: ["SUBMITTED", "SCORED", "UNDER_REVIEW"] },
+                  },
+                  _count: { _all: true },
+                })
+              : [];
+          const countMap = new Map(submissionCounts.map((s) => [s.eventId, s._count._all]));
+
+          return assignments.map((a) => {
+            const totalSubmissions = countMap.get(a.eventId) ?? 0;
+            const completedCount = a.scores.length;
+            return {
+              assignmentId: a.id,
+              eventId: a.eventId,
+              eventTitle: a.event.title,
+              eventSlug: a.event.slug,
+              rubricName: a.rubric?.name ?? "General Rubric",
+              maxScore: a.rubric?.maxScore ?? 100,
+              assignedSubmissionsCount: totalSubmissions,
+              completedEvaluationsCount: completedCount,
+              pendingEvaluationsCount: Math.max(0, totalSubmissions - completedCount),
+            };
+          });
+        },
+        { userId: principal.userId, membershipId: principal.membershipId },
       );
 
       res.status(200).json({ status: "ok", assignments: eventsWithProgress });

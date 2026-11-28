@@ -1,0 +1,107 @@
+{
+  "title": "Figure 24.3 \u2014 [FROZEN] AgentRuntime Plan-and-Execute & T2/T3 Confirmation Flow",
+  "subtitle": "Source: agent-runtime.ts, intent-router.ts, tool-registry.ts (EXCLUDED from Cloud Hosting via AI_ENABLED=false)",
+  "participants": [
+    {
+      "id": "usr",
+      "label": "Copilot UI [Frozen]",
+      "role": "/chat SSE Client",
+      "kind": "ai"
+    },
+    {
+      "id": "rt",
+      "label": "AgentRuntime",
+      "role": "45s Deadline Loop",
+      "kind": "ai"
+    },
+    {
+      "id": "ir",
+      "label": "IntentRouter & Ctx",
+      "role": "FAST Model + Memory",
+      "kind": "ai"
+    },
+    {
+      "id": "llm",
+      "label": "LlmGateway",
+      "role": "Ollama/Gemini/OR",
+      "kind": "ai"
+    },
+    {
+      "id": "tr",
+      "label": "ToolRegistry+Policy",
+      "role": "T0-T3 Enforcement",
+      "kind": "security"
+    },
+    {
+      "id": "db",
+      "label": "PostgreSQL",
+      "role": "agent_runs / confs",
+      "kind": "database"
+    }
+  ],
+  "frames": [
+    {
+      "label": "FROZEN SUBSYSTEM (HTTP 404 in Production)",
+      "from": "usr",
+      "to": "llm",
+      "startIdx": 0,
+      "endIdx": 9,
+      "kind": "ai"
+    }
+  ],
+  "steps": [
+    {
+      "from": "usr",
+      "to": "rt",
+      "label": "POST /api/conversations/:id/messages + SSE /stream"
+    },
+    {
+      "from": "rt",
+      "to": "db",
+      "label": "Acquire conversation run lock + persist AgentRun (RUNNING)"
+    },
+    {
+      "from": "rt",
+      "to": "ir",
+      "label": "IntentRouter classifies -> select Specialist + wrapUntrustedData"
+    },
+    {
+      "from": "rt",
+      "to": "llm",
+      "label": "Stream reasoning / toolCalls from REASONING provider"
+    },
+    {
+      "from": "llm",
+      "to": "rt",
+      "label": "Propose toolCall (e.g., publish_event, riskTier=T2)",
+      "type": "return"
+    },
+    {
+      "from": "rt",
+      "to": "tr",
+      "label": "Validate Zod input + PolicyEngine 8-step check + riskTier"
+    },
+    {
+      "from": "tr",
+      "to": "db",
+      "label": "T2/T3: pause execution -> create AgentConfirmation (PENDING)",
+      "type": "security"
+    },
+    {
+      "from": "rt",
+      "to": "usr",
+      "label": "SSE event: confirmation_required card (no mutation yet!)",
+      "type": "return"
+    },
+    {
+      "from": "usr",
+      "to": "tr",
+      "label": "Human clicks Confirm -> POST /api/confirmations/:tok/decide"
+    },
+    {
+      "from": "tr",
+      "to": "db",
+      "label": "Consume single-use token -> execute tool in withTenantContext()"
+    }
+  ]
+}

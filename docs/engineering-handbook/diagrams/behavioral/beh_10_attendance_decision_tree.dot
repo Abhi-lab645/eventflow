@@ -1,0 +1,24 @@
+digraph beh_10 {
+  rankdir=TB; nodesep=0.3; ranksep=0.45;
+  labelloc="t"; label=<<b>Figure 19.1 — Check-In Operator Authorization &amp; QR Validation Decision Tree</b><br/><font point-size="9" color="#64748B">Source: attendance.service.ts &amp; ticket.service.ts</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  S [label="Check-In Scan Request
+(qrPayload / ticketCode, sessionId?)", fillcolor="#E8EEF6", color="#315A91"];
+  Op [label="Admin, Event Organizer, Club Admin,
+or Active CHECK_IN_OPERATOR?", shape=diamond, fillcolor="#F8E7E7", color="#B91C1C"];
+  Sig [label="verifyQrPayload(): 8 parts &amp;
+timingSafeEqual HMAC-SHA256?", shape=diamond, fillcolor="#F8E7E7", color="#B91C1C"];
+  Dup [label="Existing AttendanceRecord
+for (registrationId, sessionId)?", shape=diamond, fillcolor="#F5F5F5", color="#475569"];
+  Rec [label="INSERT AttendanceRecord (PRESENT)
++ AuditLog + Mark General Ticket USED", fillcolor="#E7F1EA", color="#176B63"];
+  Err [label="403 / 400 / 409 Structured Error", fillcolor="#F8E7E7", color="#B91C1C"];
+
+  S -> Op;
+  Op -> Sig [label="Authorized"]; Op -> Err [label="403 Forbidden"];
+  Sig -> Dup [label="Valid"]; Sig -> Err [label="Invalid Credential"];
+  Dup -> Err [label="Duplicate Check-In"]; Dup -> Rec [label="Not Checked In"];
+}

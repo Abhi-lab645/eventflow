@@ -394,6 +394,31 @@ export class EventProposalService {
     return false;
   }
 
+  private static assertProposalModuleReadAccess(principal: SessionPrincipal): void {
+    const hasAccess =
+      principal.isSuperAdmin ||
+      principal.hasRole("UNIVERSITY_ADMIN") ||
+      principal.hasRole("SUPERADMIN") ||
+      principal.hasRole("SUPER_ADMIN") ||
+      principal.hasPermission("event.manage_all") ||
+      principal.hasPermission("proposal.submit") ||
+      principal.hasPermission("event.create") ||
+      principal.hasPermission("event.update") ||
+      principal.hasPermission("approval.read") ||
+      principal.hasPermission("approval.decide") ||
+      principal.clubMemberships.some((cm) => cm.status === "ACTIVE");
+
+    if (!hasAccess) {
+      PolicyEngine.assertAuthorized({
+        principal,
+        action: "proposal.read",
+        requiredPermission: "proposal.submit",
+        riskTier: RiskTier.T0,
+        targetUniversityId: principal.universityId,
+      });
+    }
+  }
+
   /**
    * Evaluates if caller is authorized to view a proposal in draft/non-public state.
    */
@@ -1491,6 +1516,7 @@ export class EventProposalService {
   ): Promise<ProposalListResult> {
     const filters = ProposalSearchFiltersSchema.parse(filtersRaw ?? {});
     await EventService.verifyContext(principal);
+    this.assertProposalModuleReadAccess(principal);
 
     PolicyEngine.assertAuthorized({
       principal,

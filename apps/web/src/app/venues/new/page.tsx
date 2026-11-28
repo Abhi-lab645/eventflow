@@ -12,6 +12,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { venuesClient } from "@/lib/venues/client";
+import { eventsClient } from "@/lib/events/client";
 import { useAuth } from "@/hooks/useAuth";
 import type { VenueType } from "@eventflow/shared";
 
@@ -40,23 +41,22 @@ export default function NewVenuePage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Load campus list from API or venues
+  // Load university campuses from authenticated reference-data endpoint
   useEffect(() => {
-    fetch("/api/public/campuses")
-      .then((res) => res.json())
-      .then((data) => {
-        const items = data.campuses || data || [];
+    eventsClient
+      .getMetadata()
+      .then((meta) => {
+        const items = meta.campuses || [];
         setCampuses(items);
-        if (items.length > 0) setSelectedCampusId(items[0].id);
+        if (items.length > 0 && items[0]) setSelectedCampusId(items[0].id);
       })
       .catch(() => {
-        // Fallback: fetch from venues
         venuesClient.listVenues({ limit: 1 }).then((res) => {
           if (res.venues.length > 0 && res.venues[0]) {
             setCampuses([{ id: res.venues[0].campusId, name: res.venues[0].campusName }]);
             setSelectedCampusId(res.venues[0].campusId);
           }
-        });
+        }).catch(() => {});
       });
   }, []);
 

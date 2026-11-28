@@ -325,6 +325,16 @@ describe("Judging, Submissions & Competition Service Unit Tests (Prompt 83)", ()
       expect(list.length).toBe(2);
     });
 
+    it("rejects cross-tenant or nonexistent event submission listing with 404", async () => {
+      const foreignPrincipal = new SessionPrincipalImpl({
+        ...organizerPrincipal,
+        universityId: crypto.randomUUID(),
+      });
+      await expect(
+        SubmissionService.listSubmissions(foreignPrincipal, event.id)
+      ).rejects.toBeInstanceOf(SubmissionNotFoundError);
+    });
+
     it("lists submissions created by the current user across events", async () => {
       const mySubmissions = await SubmissionService.listMySubmissions(student1Principal);
       expect(mySubmissions.length).toBe(1);

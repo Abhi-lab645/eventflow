@@ -616,8 +616,8 @@ export default function UniversityCalendarPage() {
                             {day.dayNumber}
                           </span>
                           {dayEntries.length > 0 && (
-                            <span className="text-[10px] text-ef-textMuted font-mono hidden sm:inline">
-                              {dayEntries.length} items
+                            <span className="text-[10px] text-ef-textMuted font-mono hidden sm:inline tabular-nums">
+                              {dayEntries.length} {dayEntries.length === 1 ? "item" : "items"}
                             </span>
                           )}
                         </div>
@@ -771,8 +771,8 @@ export default function UniversityCalendarPage() {
                       Detailed campus scheduling and timeline breakdown.
                     </p>
                   </div>
-                  <span className="px-3 py-1 bg-ef-teal/10 text-ef-teal rounded-pill text-xs font-semibold">
-                    {currentDayEntries.length} items scheduled
+                  <span className="px-3 py-1 bg-ef-teal/10 text-ef-teal rounded-pill text-xs font-semibold tabular-nums">
+                    {currentDayEntries.length} {currentDayEntries.length === 1 ? "item" : "items"} scheduled
                   </span>
                 </div>
 

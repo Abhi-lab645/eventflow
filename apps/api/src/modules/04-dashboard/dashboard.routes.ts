@@ -15,6 +15,10 @@ export function createDashboardRoutes(): Router {
     async (req: Request, res: Response, next: NextFunction): Promise<void> => {
       try {
         const principal = (req as any).principal;
+        if (principal.isExternalParticipant) {
+          res.status(403).json({ error: { code: "FORBIDDEN", message: "External participants can use public events and personal registration pages." } });
+          return;
+        }
         const requestedRole = typeof req.query.role === "string" ? req.query.role : undefined;
 
         const data = await DashboardService.getDashboardData(principal, requestedRole);

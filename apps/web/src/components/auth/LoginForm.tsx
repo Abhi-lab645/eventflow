@@ -33,10 +33,10 @@ export function LoginForm({ onSwitchToOtp, onSuccess }: LoginFormProps) {
     setPasswordError(null);
 
     if (!email.trim()) {
-      setEmailError("University email is required.");
+      setEmailError("Email address is required.");
       valid = false;
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setEmailError("Please enter a valid university email address.");
+      setEmailError("Please enter a valid email address.");
       valid = false;
     }
 
@@ -72,7 +72,7 @@ export function LoginForm({ onSwitchToOtp, onSuccess }: LoginFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 w-full">
+    <form method="post" noValidate onSubmit={handleSubmit} className="space-y-5 w-full">
       {errorMessage && (
         <InlineAlert
           variant="danger"
@@ -86,7 +86,7 @@ export function LoginForm({ onSwitchToOtp, onSuccess }: LoginFormProps) {
       {/* Email Input */}
       <TextField
         id="login-email"
-        label="University Email"
+        label="Email Address"
         type="email"
         name="email"
         autoComplete="username"
@@ -103,7 +103,7 @@ export function LoginForm({ onSwitchToOtp, onSuccess }: LoginFormProps) {
       />
 
       {/* Password Input with Show/Hide Toggle */}
-      <div className="relative">
+      <div className="space-y-1.5">
         <TextField
           id="login-password"
           label="Password"
@@ -131,6 +131,16 @@ export function LoginForm({ onSwitchToOtp, onSuccess }: LoginFormProps) {
             </button>
           }
         />
+        <div className="flex items-center justify-end">
+          <button
+            type="button"
+            onClick={onSwitchToOtp}
+            disabled={isLoading}
+            className="text-xs font-medium text-[#555555] hover:text-black hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-black rounded px-1 transition-colors"
+          >
+            Forgot password? Sign in with Email OTP
+          </button>
+        </div>
       </div>
 
       {/* Primary Submit Button */}
@@ -138,7 +148,7 @@ export function LoginForm({ onSwitchToOtp, onSuccess }: LoginFormProps) {
         type="submit"
         variant="primary"
         size="lg"
-        className="w-full"
+        className="w-full !rounded-[4px] !bg-black !text-white hover:!bg-[#262626] font-medium uppercase tracking-[0.06em] text-xs h-12"
         isLoading={isLoading}
         rightIcon={!isLoading ? <ArrowRight className="h-4 w-4" /> : undefined}
       >
@@ -151,7 +161,7 @@ export function LoginForm({ onSwitchToOtp, onSuccess }: LoginFormProps) {
           type="button"
           onClick={onSwitchToOtp}
           disabled={isLoading}
-          className="text-xs sm:text-sm font-medium text-brand hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded px-1 transition-all"
+          className="text-xs sm:text-sm font-medium text-[#181818] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-black rounded px-1 transition-all"
         >
           Sign in with one-time passcode (Email OTP)
         </button>

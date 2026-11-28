@@ -200,6 +200,11 @@ export * from "./types/judging.types";
 export * from "./types/post-event.types";
 
 // =============================================================
+// AUTHENTICATION & GOOGLE OAUTH / OIDC CONTRACTS
+// =============================================================
+export * from "./types/auth.types";
+
+// =============================================================
 // POST-EVENT REPORTS, ANALYTICS & RECONCILIATION (Prompt 85)
 // =============================================================
 export * from "./types/post-event-report.types";

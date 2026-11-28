@@ -1,0 +1,21 @@
+digraph dep_03 {
+  rankdir=LR; nodesep=0.35; ranksep=0.6;
+  labelloc="t"; label=<<b>Figure 26.2 — First-Party Cookie &amp; Same-Origin /api/* Rewrite Flow</b><br/><font point-size="9" color="#64748B">Eliminates Third-Party Cookie Blocking Between Vercel Domain and Render Domain</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  Br [label="Browser at
+eventflow-web-two.vercel.app
+Origin: eventflow-web-two.vercel.app", fillcolor="#E8EEF6", color="#315A91"];
+  Nx [label="Next.js Server Rewrite
+apps/web/next.config.mjs
+API_URL baked at build time", fillcolor="#E8EEF6", color="#315A91"];
+  Ex [label="Render Express API
+CORS_ORIGIN + TRUST_PROXY=1
+Sets HttpOnly; Secure; SameSite=Lax", fillcolor="#E7F1EA", color="#176B63"];
+  Br -> Nx [label="1. POST /api/auth/login (First-party)"];
+  Nx -> Ex [label="2. Forwarded to Render /api/auth/login"];
+  Ex -> Nx [label="3. Set-Cookie: session_token"];
+  Nx -> Br [label="4. Cookie stored on vercel.app domain"];
+}

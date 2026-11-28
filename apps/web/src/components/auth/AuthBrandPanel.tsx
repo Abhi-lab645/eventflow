@@ -1,80 +1,88 @@
 import React from "react";
-import { Sparkles, ShieldCheck, CalendarCheck } from "lucide-react";
-import { Badge } from "../ui/badge";
+import { CalendarCheck, ShieldCheck, Users } from "lucide-react";
 
 export function AuthBrandPanel() {
   const highlights = [
     {
-      icon: <Sparkles className="h-5 w-5 text-brand" />,
-      title: "Conversational Event Planning",
-      description: "Draft venues, schedules, and budgets collaboratively with an autonomous AI coordinator.",
+      icon: <CalendarCheck className="h-5 w-5 text-white" aria-hidden="true" />,
+      title: "Event Management & Registration",
+      description:
+        "Plan campus events, schedules, and venues while managing student registration, waitlists, QR tickets, and attendance tracking.",
     },
     {
-      icon: <CalendarCheck className="h-5 w-5 text-brand-accent" />,
-      title: "Approvals, Logistics & Registration",
-      description: "Automate room holds, faculty sign-offs, ticketing, and equipment reservation seamlessly.",
+      icon: <ShieldCheck className="h-5 w-5 text-white" aria-hidden="true" />,
+      title: "Institutional Approvals & Governance",
+      description:
+        "Route proposals through structured faculty, HOD, and dean approvals with policy thresholds and auditable review history.",
     },
     {
-      icon: <ShieldCheck className="h-5 w-5 text-status-success" />,
-      title: "Secure, Role-Aware University Workflows",
-      description: "Cryptographically bound risk tiers (T0-T3) ensure only authorized deans and officers approve decisions.",
+      icon: <Users className="h-5 w-5 text-white" aria-hidden="true" />,
+      title: "Team Collaboration & Financial Management",
+      description:
+        "Coordinate organizer teams, volunteer shifts, and competition judging alongside budgets, expenses, and financial reconciliation.",
     },
   ];
 
   return (
-    <div className="relative flex flex-col justify-between p-8 sm:p-12 lg:p-16 h-full bg-mist/60 dark:bg-surface/50 border-b lg:border-b-0 lg:border-r border-border-subtle overflow-hidden">
-      {/* Decorative Brand Shapes */}
+    <div className="relative flex flex-col justify-between p-8 sm:p-12 lg:p-16 h-full bg-[#181818] text-white border-b lg:border-b-0 lg:border-r border-white/15 overflow-hidden">
+      {/* Editorial Photograph Backdrop */}
       <div
-        className="absolute -top-24 -left-24 h-96 w-96 rounded-full bg-brand/10 blur-3xl pointer-events-none"
+        className="absolute inset-0 opacity-20 bg-cover bg-center pointer-events-none"
+        style={{ backgroundImage: "url('/events/technical-hackathons.jpg')" }}
         aria-hidden="true"
       />
       <div
-        className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-brand-accent/10 blur-3xl pointer-events-none"
+        className="absolute inset-0 bg-[#181818]/80 pointer-events-none"
         aria-hidden="true"
       />
 
       {/* Header & Logo */}
       <div className="relative z-10 space-y-6">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-brand-fg font-display font-extrabold text-xl shadow-sm">
+          <div className="flex h-10 w-10 items-center justify-center rounded-[4px] bg-white text-black font-semibold text-sm tracking-wider">
             EF
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <span className="font-display font-bold text-xl tracking-tight text-foreground">
+            <div className="flex items-center gap-2.5">
+              <span className="text-lg font-medium tracking-[0.08em] uppercase text-white">
                 EventFlow
               </span>
-              <Badge variant="accent" size="sm">Campus AI</Badge>
+              <span className="border border-white/25 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#D8D8D8] rounded-[4px]">
+                For institutions
+              </span>
             </div>
-            <span className="text-xs text-foreground-muted block">Autonomous Event Operations</span>
+            <span className="text-xs text-[#9E9E9E] block mt-0.5">
+              University Event Management Platform
+            </span>
           </div>
         </div>
 
         <div className="space-y-3 pt-4 lg:pt-8">
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground leading-[1.15]">
-            Run university events, end to end, with AI.
+          <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-light tracking-[-0.035em] text-white leading-[1.1]">
+            Manage campus events end to end in one workspace.
           </h1>
-          <p className="font-sans text-sm sm:text-base text-foreground-secondary max-w-lg leading-relaxed">
-            The conversation-first operating system designed for organizers, department heads, student bodies, and finance controllers.
+          <p className="text-sm sm:text-base text-[#B8B8B8] max-w-lg leading-relaxed">
+            Built for university event management, student registration, institutional approvals,
+            attendance check-in, team collaboration, and campus financial management.
           </p>
         </div>
       </div>
 
       {/* Product Highlights */}
-      <div className="relative z-10 space-y-4 my-8 lg:my-12">
-        {highlights.map((item, idx) => (
+      <div className="relative z-10 space-y-3 my-8 lg:my-10">
+        {highlights.map((item) => (
           <div
-            key={idx}
-            className="flex items-start gap-4 p-4 rounded-xl border border-border-subtle bg-surface/80 shadow-xs backdrop-blur-xs transition-all duration-base hover:border-border-strong"
+            key={item.title}
+            className="flex items-start gap-4 p-4 rounded-[4px] border border-white/15 bg-black/40"
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-elevated border border-border-subtle">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] border border-white/20 bg-white/5">
               {item.icon}
             </div>
             <div className="space-y-1">
-              <h3 className="font-sans font-semibold text-sm text-foreground leading-snug">
+              <h3 className="font-medium text-sm text-white leading-snug">
                 {item.title}
               </h3>
-              <p className="text-xs text-foreground-secondary leading-relaxed">
+              <p className="text-xs text-[#B8B8B8] leading-relaxed">
                 {item.description}
               </p>
             </div>
@@ -83,11 +91,10 @@ export function AuthBrandPanel() {
       </div>
 
       {/* Bottom Footer Inscription */}
-      <div className="relative z-10 text-xs text-foreground-muted flex items-center justify-between pt-4 border-t border-border-subtle">
-        <span>© 2026 EventFlow Operating System</span>
-        <span>WCAG 2.2 AA Verified</span>
+      <div className="relative z-10 text-xs text-[#9E9E9E] flex items-center justify-between pt-4 border-t border-white/15">
+        <span>© 2026 EventFlow University Platform</span>
+        <span>Institution access</span>
       </div>
     </div>
   );
 }
-

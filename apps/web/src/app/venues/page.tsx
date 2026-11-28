@@ -12,6 +12,9 @@ import {
 } from "lucide-react";
 import { venuesClient } from "@/lib/venues/client";
 import { useAuth } from "@/hooks/useAuth";
+import { canAccessVenuesWorkspace, isAdminPrincipal } from "@/lib/auth/capabilities";
+import { AppShell } from "@/components/layout/AppShell";
+import { AccessDeniedCard } from "@/components/auth/AccessDeniedCard";
 import type { VenueListItemDto, VenueStatsDto, VenueType } from "@eventflow/shared";
 import { VenueStats } from "@/components/venues/VenueStats";
 import { VenueCard } from "@/components/venues/VenueCard";
@@ -19,7 +22,7 @@ import { VenueFilters } from "@/components/venues/VenueFilters";
 import { VenueBookingFormModal } from "@/components/venues/VenueBookingFormModal";
 
 export default function VenuesDiscoveryPage() {
-  const { principal } = useAuth();
+  const { principal, status: authStatus } = useAuth();
   const [venues, setVenues] = useState<VenueListItemDto[]>([]);
   const [stats, setStats] = useState<VenueStatsDto | null>(null);
   const [loading, setLoading] = useState(true);
@@ -30,11 +33,18 @@ export default function VenuesDiscoveryPage() {
 
   const [selectedVenueForBooking, setSelectedVenueForBooking] = useState<VenueListItemDto | null>(null);
 
-  const isAdmin = principal?.roles?.some((r: string) =>
-    ["UNIVERSITY_ADMIN", "ADMIN", "SUPERADMIN"].includes(r.toUpperCase()),
-  );
+  const authReady = authStatus !== "initializing";
+  const allowVenues = canAccessVenuesWorkspace(principal);
+  const isAdmin = isAdminPrincipal(principal);
 
   const loadVenues = useCallback(async () => {
+    if (!authReady) return;
+    if (!allowVenues) {
+      setVenues([]);
+      setStats(null);
+      setLoading(false);
+      return;
+    }
     try {
       setLoading(true);
       let minCap: number | undefined;
@@ -56,14 +66,15 @@ export default function VenuesDiscoveryPage() {
     } finally {
       setLoading(false);
     }
-  }, [search, venueType, capacityFilter]);
+  }, [authReady, allowVenues, search, venueType, capacityFilter]);
 
   useEffect(() => {
+    if (!authReady) return;
     const timer = setTimeout(() => {
       loadVenues();
-    }, 200);
+    }, 150);
     return () => clearTimeout(timer);
-  }, [loadVenues]);
+  }, [authReady, loadVenues]);
 
   const handleResetFilters = () => {
     setSearch("");
@@ -73,9 +84,20 @@ export default function VenuesDiscoveryPage() {
 
   const isFiltered = Boolean(search || venueType !== "ALL" || capacityFilter !== "ALL");
 
+  if (authReady && !allowVenues) {
+    return (
+      <AppShell title="Venues">
+        <AccessDeniedCard
+          title="Venues Management Restricted"
+          description="University venue scheduling and space reservations are limited to organizers, department approvers, and university administrators."
+        />
+      </AppShell>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-[#F6F8F9] py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto space-y-6">
+    <AppShell title="Venues & Spaces">
+      <div className="space-y-6">
         {/* Workspace Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-[#E2E7EB]">
           <div>
@@ -283,6 +305,6 @@ export default function VenuesDiscoveryPage() {
           }}
         />
       </div>
-    </div>
+    </AppShell>
   );
 }

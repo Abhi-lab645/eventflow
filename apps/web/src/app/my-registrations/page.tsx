@@ -42,17 +42,17 @@ export default function MyRegistrationsPage() {
       <div className="mx-auto max-w-5xl space-y-6">
         <header className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm font-semibold text-ef-plum">PARTICIPANT WORKSPACE</p>
-            <h1 className="mt-1 text-2xl font-bold text-slate-900">My registrations &amp; queue</h1>
+            <p className="text-xs font-semibold text-ef-plum">Participant Workspace</p>
+            <h2 className="mt-0.5 font-display text-2xl font-semibold text-ef-text">My registrations &amp; queue</h2>
             <p className="mt-1 text-sm text-ef-textMuted">
               Track your confirmed event registrations, active seat offers, and waitlist queue positions.
             </p>
           </div>
           <Link
             href="/my-tickets"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-teal-50 border border-teal-200 px-3.5 py-2 text-xs font-semibold text-[var(--color-accent-teal)] hover:bg-teal-100 transition"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-ef-sage border border-ef-teal/20 px-3.5 py-2 text-xs font-semibold text-ef-sageFg hover:bg-ef-surfaceSecondary transition-colors"
           >
-            <TicketIcon className="h-4 w-4" />
+            <TicketIcon className="h-4 w-4 text-ef-teal" />
             Go to My Tickets
           </Link>
         </header>
@@ -73,14 +73,14 @@ export default function MyRegistrationsPage() {
         ))}
 
         {loading ? (
-          <div className="h-32 animate-pulse rounded-2xl bg-ef-surfaceSecondary" />
+          <div className="h-32 motion-safe:animate-pulse rounded-2xl bg-ef-surfaceSecondary" />
         ) : items.length === 0 && waitlistEntries.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-ef-border bg-ef-surface p-12 text-center text-sm text-ef-textMuted">
             You have no event registrations or waitlist entries yet.
             <div className="mt-4">
               <Link
                 href="/events"
-                className="inline-flex items-center gap-2 rounded-xl bg-[var(--color-accent-teal)] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:opacity-95"
+                className="inline-flex items-center gap-2 rounded-xl bg-ef-primary px-4 py-2 text-xs font-semibold text-ef-primaryText shadow-xs hover:bg-ef-primaryHover transition-colors"
               >
                 Browse University Events
               </Link>

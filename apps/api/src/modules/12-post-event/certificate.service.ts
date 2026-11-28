@@ -230,7 +230,8 @@ export class CertificateService {
     }
 
     const issuedCertificates: CertificateDto[] = [];
-    const appBaseUrl = process.env.APP_BASE_URL || "http://localhost:3000";
+    const appBaseUrl =
+      process.env.APP_BASE_URL || process.env.WEB_APP_URL || "http://localhost:3000";
 
     // 4. Issue each certificate inside transaction with file rendering and outbox notification
     for (const recipient of targetRecipients) {
@@ -536,18 +537,29 @@ export class CertificateService {
   ): Promise<PublicCertificateVerificationDto> {
     // Narrow unauthenticated capability query: exposes strictly the single certificate matching token or number
     const cert = await withCertificateVerificationContext(tokenOrNumber, async (tx) => {
-      return (tx as any).certificate.findFirst({
+      const matchingCertificate = await (tx as any).certificate.findFirst({
         where: {
           OR: [
             { verificationToken: tokenOrNumber },
             { certificateNumber: tokenOrNumber },
           ],
         },
-        include: {
-          event: true,
-          university: true,
-        },
       });
+      if (!matchingCertificate) return null;
+
+      // The public credential capability intentionally cannot read whole event or
+      // university rows. The database function returns only their display names
+      // after independently matching the same credential.
+      const names = await tx.$queryRaw<Array<{ event_title: string; university_name: string }>>`
+        SELECT event_title, university_name
+        FROM app.public_certificate_display_names(${tokenOrNumber})
+      `;
+      if (!names[0]) throw new Error("Public certificate display details unavailable");
+      return {
+        ...matchingCertificate,
+        event: { title: names[0].event_title },
+        university: { name: names[0].university_name },
+      };
     });
 
     if (!cert) {

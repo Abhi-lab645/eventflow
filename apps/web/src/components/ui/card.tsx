@@ -11,7 +11,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
       default: "bg-card text-foreground border border-border-subtle shadow-sm",
       bordered: "bg-card text-foreground border border-border-strong",
       interactive:
-        "bg-card text-foreground border border-border-subtle shadow-sm hover:border-border-strong hover:bg-card-hover hover:shadow-md cursor-pointer transition-all duration-base",
+        "bg-card text-foreground border border-border-subtle shadow-sm hover:border-border-strong hover:bg-card-hover hover:shadow-md cursor-pointer transition-[background-color,border-color,box-shadow] duration-base",
       elevated: "bg-elevated text-foreground border border-border-subtle shadow-card",
     };
 

@@ -1,0 +1,151 @@
+{
+  "title": "Figure 22.3 \u2014 DFD Level 2: Process 1.0 Authentication, Google OAuth & Onboarding",
+  "subtitle": "Detailed data store transformations inside Identity & Institutional Provisioning",
+  "width": 960,
+  "height": 500,
+  "nodes": [
+    {
+      "id": "U",
+      "shape": "entity",
+      "label": "User / Applicant",
+      "x": 95,
+      "y": 150,
+      "kind": "frontend"
+    },
+    {
+      "id": "G",
+      "shape": "entity",
+      "label": "Google & Resend",
+      "x": 95,
+      "y": 350,
+      "kind": "external"
+    },
+    {
+      "id": "P11",
+      "shape": "process",
+      "code": "1.1",
+      "label": "Password / OTP Auth",
+      "x": 320,
+      "y": 115,
+      "kind": "backend"
+    },
+    {
+      "id": "P12",
+      "shape": "process",
+      "code": "1.2",
+      "label": "Google OIDC Verify",
+      "x": 320,
+      "y": 300,
+      "kind": "backend"
+    },
+    {
+      "id": "P13",
+      "shape": "process",
+      "code": "1.3",
+      "label": "Session & Membership",
+      "x": 570,
+      "y": 150,
+      "kind": "backend"
+    },
+    {
+      "id": "P14",
+      "shape": "process",
+      "code": "1.4",
+      "label": "Institution Provision",
+      "x": 570,
+      "y": 360,
+      "kind": "backend"
+    },
+    {
+      "id": "DU",
+      "shape": "store",
+      "code": "D1a",
+      "label": "users & sessions",
+      "x": 830,
+      "y": 100,
+      "kind": "database"
+    },
+    {
+      "id": "DO",
+      "shape": "store",
+      "code": "D1b",
+      "label": "oauth_tx & external_ids",
+      "x": 830,
+      "y": 230,
+      "kind": "database"
+    },
+    {
+      "id": "DA",
+      "shape": "store",
+      "code": "D2a",
+      "label": "applications & roles",
+      "x": 830,
+      "y": 370,
+      "kind": "database"
+    }
+  ],
+  "flows": [
+    {
+      "from": "U",
+      "to": "P11",
+      "label": "Email, pw / OTP"
+    },
+    {
+      "from": "P11",
+      "to": "G",
+      "label": "OTP email request",
+      "curve": -12
+    },
+    {
+      "from": "P11",
+      "to": "P13",
+      "label": "Verified userId"
+    },
+    {
+      "from": "U",
+      "to": "P12",
+      "label": "OAuth callback code"
+    },
+    {
+      "from": "P12",
+      "to": "G",
+      "label": "Code + verifier"
+    },
+    {
+      "from": "G",
+      "to": "P12",
+      "label": "ID token claims",
+      "curve": 24
+    },
+    {
+      "from": "P12",
+      "to": "DO",
+      "label": "Consume tx, read link"
+    },
+    {
+      "from": "P12",
+      "to": "P13",
+      "label": "Linked userId"
+    },
+    {
+      "from": "P13",
+      "to": "DU",
+      "label": "SHA-256 session_token"
+    },
+    {
+      "from": "U",
+      "to": "P14",
+      "label": "Institution dossier"
+    },
+    {
+      "from": "P14",
+      "to": "DA",
+      "label": "Univ + 9 roles + member"
+    },
+    {
+      "from": "P14",
+      "to": "P13",
+      "label": "Bind activeMembership"
+    }
+  ]
+}

@@ -14,14 +14,25 @@ import {
 } from "lucide-react";
 import { judgingClient } from "../../lib/judging/client";
 import { useAuth } from "../../contexts/AuthContext";
+import { AppShell } from "../../components/layout/AppShell";
+import { AccessDeniedCard } from "../../components/auth/AccessDeniedCard";
+import { canAccessMyJudging } from "../../lib/auth/capabilities";
 
 export default function MyJudgingPortalPage() {
-  const { principal } = useAuth();
+  const { principal, status: authStatus } = useAuth();
   const [assignments, setAssignments] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const authReady = authStatus !== "initializing";
+  const allowJudging = canAccessMyJudging(principal);
+
   useEffect(() => {
+    if (!authReady) return;
+    if (!allowJudging) {
+      setLoading(false);
+      return;
+    }
     async function load() {
       try {
         setLoading(true);
@@ -34,22 +45,35 @@ export default function MyJudgingPortalPage() {
       }
     }
     load();
-  }, []);
+  }, [authReady, allowJudging]);
 
-  if (loading) {
+  if (authReady && !allowJudging) {
     return (
-      <div className="min-h-screen bg-ef-canvas p-6 flex items-center justify-center">
-        <div className="flex items-center gap-3 text-sm text-ef-textMuted font-medium">
-          <div className="w-5 h-5 border-2 border-ef-teal border-t-transparent rounded-full animate-spin" />
-          Loading Judge Workspace...
+      <AppShell title="My Judging">
+        <AccessDeniedCard
+          title="Judging Portal Restricted"
+          description="Competition judging assignments and rubric evaluation tools are restricted to appointed competition judges."
+        />
+      </AppShell>
+    );
+  }
+
+  if (loading || !authReady) {
+    return (
+      <AppShell title="My Judging">
+        <div className="p-12 flex items-center justify-center">
+          <div className="flex items-center gap-3 text-sm text-ef-textMuted font-medium">
+            <div className="w-5 h-5 border-2 border-ef-teal border-t-transparent rounded-full animate-spin" />
+            Loading Judge Workspace...
+          </div>
         </div>
-      </div>
+      </AppShell>
     );
   }
 
   return (
-    <div className="min-h-screen bg-ef-canvas pb-16">
-      <div className="max-w-5xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+    <AppShell title="My Judging">
+      <div className="space-y-6 pb-8">
         {/* Top Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ef-border pb-5">
           <div className="space-y-1">
@@ -154,6 +178,6 @@ export default function MyJudgingPortalPage() {
           </div>
         )}
       </div>
-    </div>
+    </AppShell>
   );
 }

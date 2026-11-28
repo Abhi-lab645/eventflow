@@ -9,7 +9,6 @@ import {
   MapPin,
   Users,
   Edit,
-  Sparkles,
   ArrowLeft,
   CalendarDays,
   Mic2,
@@ -33,9 +32,48 @@ import {
   FileCheck2,
   Scale,
   Flag,
+  type LucideIcon,
 } from "lucide-react";
 import { StatusBadge } from "../ui/StatusBadge";
 import { type EventDetailItem } from "../../lib/events/client";
+import { useAuth } from "../../hooks/useAuth";
+import { getVisibleEventTabs, type EventTabId } from "../../lib/auth/capabilities";
+
+const TAB_ICON_MAP: Record<EventTabId, LucideIcon> = {
+  overview: FileText,
+  schedule: CalendarDays,
+  sessions: Mic2,
+  proposal: FileText,
+  teams: Users,
+  staff: CheckCircle2,
+  tasks: CheckSquare,
+  announcements: Megaphone,
+  budget: Wallet,
+  expenses: Receipt,
+  ledger: BookOpen,
+  readiness: ListChecks,
+  "live-ops": Activity,
+  incidents: AlertTriangle,
+  updates: Radio,
+  competition: Trophy,
+  judging: Award,
+  results: Trophy,
+  certificates: Scroll,
+  feedback: MessageSquare,
+  "post-event": Flag,
+  analytics: BarChart3,
+  reports: FileCheck2,
+  reconciliation: Scale,
+  edit: Edit,
+};
+
+function useHeaderAuth() {
+  try {
+    return useAuth();
+  } catch {
+    return null;
+  }
+}
 
 interface EventWorkspaceHeaderProps {
   event: EventDetailItem;
@@ -74,7 +112,13 @@ export function EventWorkspaceHeader({
   canEdit = false,
 }: EventWorkspaceHeaderProps) {
   const pathname = usePathname();
+  const auth = useHeaderAuth();
   const eventId = event.id;
+  const principal = auth?.principal ?? null;
+  const tabs = getVisibleEventTabs(event, principal, canEdit).map((tab) => ({
+    ...tab,
+    icon: TAB_ICON_MAP[tab.id] ?? FileText,
+  }));
 
   const startDate = new Date(event.startTime);
   const endDate = new Date(event.endTime);
@@ -108,163 +152,6 @@ export function EventWorkspaceHeader({
   }
   const bannerSrc = event.bannerUrl || defaultBanner;
 
-  const tabs = [
-    {
-      id: "overview",
-      label: "Overview",
-      href: `/events/${eventId}`,
-      icon: FileText,
-    },
-    {
-      id: "schedule",
-      label: "Schedule & Agenda",
-      href: `/events/${eventId}/schedule`,
-      icon: CalendarDays,
-    },
-    {
-      id: "sessions",
-      label: "Sessions & Speakers",
-      href: `/events/${eventId}/sessions`,
-      icon: Mic2,
-    },
-    {
-      id: "proposal",
-      label: "Proposal Dossier",
-      href: `/events/${eventId}/proposal`,
-      icon: FileText,
-    },
-    {
-      id: "teams",
-      label: "Teams",
-      href: `/events/${eventId}/teams`,
-      icon: Users,
-    },
-    {
-      id: "staff",
-      label: "Staff & Duties",
-      href: `/events/${eventId}/staff`,
-      icon: CheckCircle2,
-    },
-    {
-      id: "tasks",
-      label: "Tasks & Kanban",
-      href: `/events/${eventId}/tasks`,
-      icon: CheckSquare,
-    },
-    {
-      id: "announcements",
-      label: "Announcements",
-      href: `/events/${eventId}/announcements`,
-      icon: Megaphone,
-    },
-    {
-      id: "budget",
-      label: "Budget",
-      href: `/events/${eventId}/budget`,
-      icon: Wallet,
-    },
-    {
-      id: "expenses",
-      label: "Expenses",
-      href: `/events/${eventId}/expenses`,
-      icon: Receipt,
-    },
-    {
-      id: "ledger",
-      label: "Ledger",
-      href: `/events/${eventId}/finance/ledger`,
-      icon: BookOpen,
-    },
-    {
-      id: "readiness",
-      label: "Readiness",
-      href: `/events/${eventId}/readiness`,
-      icon: ListChecks,
-    },
-    {
-      id: "live-ops",
-      label: "Live Ops",
-      href: `/events/${eventId}/live-ops`,
-      icon: Activity,
-    },
-    {
-      id: "incidents",
-      label: "Incidents",
-      href: `/events/${eventId}/incidents`,
-      icon: AlertTriangle,
-    },
-    {
-      id: "updates",
-      label: "Live Updates",
-      href: `/events/${eventId}/updates`,
-      icon: Radio,
-    },
-    {
-      id: "competition",
-      label: "Competition",
-      href: `/events/${eventId}/competition`,
-      icon: Trophy,
-    },
-    {
-      id: "judging",
-      label: "Judging",
-      href: `/events/${eventId}/judging`,
-      icon: Award,
-    },
-    {
-      id: "results",
-      label: "Results",
-      href: `/events/${eventId}/results`,
-      icon: Trophy,
-    },
-    {
-      id: "certificates",
-      label: "Certificates",
-      href: `/events/${eventId}/certificates`,
-      icon: Scroll,
-    },
-    {
-      id: "feedback",
-      label: "Feedback",
-      href: `/events/${eventId}/feedback`,
-      icon: MessageSquare,
-    },
-    {
-      id: "post-event",
-      label: "Post-Event Hub",
-      href: `/events/${eventId}/post-event`,
-      icon: Flag,
-    },
-    {
-      id: "analytics",
-      label: "Analytics",
-      href: `/events/${eventId}/analytics`,
-      icon: BarChart3,
-    },
-    {
-      id: "reports",
-      label: "Executive Reports",
-      href: `/events/${eventId}/reports`,
-      icon: FileCheck2,
-    },
-    {
-      id: "reconciliation",
-      label: "Reconciliation & Settlement",
-      href: `/events/${eventId}/finance/reconciliation`,
-      icon: Scale,
-    },
-    ...(canEdit
-      ? [
-          {
-            id: "edit",
-            label: "Edit Event",
-            href: `/events/${eventId}/edit`,
-            icon: Edit,
-          },
-        ]
-      : []),
-  ];
-
   return (
     <div className="space-y-4">
       {/* Top Breadcrumb & Quick Actions */}
@@ -278,14 +165,6 @@ export function EventWorkspaceHeader({
         </Link>
 
         <div className="flex items-center gap-2.5">
-          <Link
-            href="/chat"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] bg-ef-lavender text-ef-lavenderFg text-xs font-semibold hover:opacity-90 transition-opacity"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-ef-lavenderFg" />
-            <span>AI Copilot</span>
-          </Link>
-
           {canEdit && activeTab !== "edit" && (
             <Link
               href={`/events/${eventId}/edit`}
@@ -301,7 +180,7 @@ export function EventWorkspaceHeader({
       {/* Main Workspace Header Card */}
       <div className="bg-ef-surface border border-ef-border rounded-[18px] overflow-hidden shadow-xs">
         {/* Banner Strip */}
-        <div className="relative h-28 sm:h-36 w-full bg-ef-surfaceSecondary overflow-hidden">
+        <div className="relative h-24 sm:h-32 w-full bg-ef-surfaceSecondary border-b border-ef-border overflow-hidden">
           {bannerSrc ? (
             <img
               src={bannerSrc}
@@ -309,17 +188,16 @@ export function EventWorkspaceHeader({
               className="w-full h-full object-cover"
             />
           ) : (
-            <div className="w-full h-full bg-gradient-to-r from-ef-teal/15 via-ef-surface to-ef-lavender/15 flex items-center justify-center">
-              <Calendar className="w-10 h-10 text-ef-teal/40" />
+            <div className="w-full h-full bg-ef-surfaceSecondary flex items-center justify-center">
+              <Calendar className="w-8 h-8 text-ef-textMuted/40" />
             </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-ef-surface/90 via-ef-surface/30 to-transparent" />
 
           {/* Badges Overlay */}
           <div className="absolute top-3 left-4 flex items-center gap-2">
             <StatusBadge status={event.status} size="sm" />
             {event.category && (
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-ef-surface/95 text-ef-text border border-ef-border shadow-xs">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-ef-surface text-ef-text border border-ef-border shadow-xs">
                 {event.category.name}
               </span>
             )}
@@ -329,7 +207,7 @@ export function EventWorkspaceHeader({
         {/* Content & Metadata */}
         <div className="p-5 sm:p-6 space-y-4">
           <div className="space-y-1">
-            <h1 className="font-display font-extrabold text-xl sm:text-2xl lg:text-3xl text-ef-text tracking-tight">
+            <h1 className="font-display font-semibold text-xl sm:text-2xl text-ef-text tracking-tight">
               {event.title}
             </h1>
             {event.shortDescription && (
@@ -340,13 +218,13 @@ export function EventWorkspaceHeader({
           </div>
 
           {/* Compact Metadata Chips */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-xs text-ef-textMuted pt-1">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-ef-surfaceSecondary font-medium text-ef-text">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-ef-textMuted pt-1">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-ef-surfaceSecondary font-medium text-ef-text tabular-nums">
               <Calendar className="w-3.5 h-3.5 text-ef-teal" />
               <span>{formattedDate}</span>
             </div>
 
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-ef-surfaceSecondary font-medium text-ef-text">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-ef-surfaceSecondary font-medium text-ef-text tabular-nums">
               <Clock className="w-3.5 h-3.5 text-ef-teal" />
               <span>{formattedTime}</span>
             </div>
@@ -356,7 +234,7 @@ export function EventWorkspaceHeader({
               <span>{event.campus ? event.campus.name : "Main Campus"}</span>
             </div>
 
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-ef-surfaceSecondary font-medium text-ef-text">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-ef-surfaceSecondary font-medium text-ef-text tabular-nums">
               <Users className="w-3.5 h-3.5 text-ef-teal" />
               <span>{event.maxCapacity ? `${event.maxCapacity.toLocaleString()} max` : "Open capacity"}</span>
             </div>
@@ -370,7 +248,10 @@ export function EventWorkspaceHeader({
           </div>
 
           {/* Sub-navigation Tabs Strip */}
-          <div className="pt-3 border-t border-ef-border flex items-center gap-1 overflow-x-auto scrollbar-none">
+          <nav
+            aria-label="Event workspace sections"
+            className="pt-3 border-t border-ef-border flex items-center md:flex-wrap gap-1.5 overflow-x-auto md:overflow-visible scrollbar-none pb-0.5"
+          >
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -378,9 +259,10 @@ export function EventWorkspaceHeader({
                 <Link
                   key={tab.id}
                   href={tab.href}
-                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
+                  aria-current={isActive ? "page" : undefined}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
                     isActive
-                      ? "bg-ef-sage text-ef-teal shadow-xs border border-ef-teal/20"
+                      ? "bg-ef-sage text-ef-teal font-semibold border border-ef-teal/20"
                       : "text-ef-textMuted hover:text-ef-text hover:bg-ef-surfaceSecondary"
                   }`}
                 >
@@ -389,7 +271,7 @@ export function EventWorkspaceHeader({
                 </Link>
               );
             })}
-          </div>
+          </nav>
         </div>
       </div>
     </div>

@@ -1,0 +1,18 @@
+digraph ai_02 {
+  rankdir=LR; nodesep=0.35; ranksep=0.5;
+  labelloc="t"; label=<<b>Figure 24.2 — [FROZEN] AgentRunStatus &amp; AgentConfirmation Lifecycles</b><br/><font point-size="9" color="#64748B">Source: schema.prisma (AgentRunStatus, ConfirmationStatus) &amp; agent-runtime.ts</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  PENDING -> RUNNING -> WAITING_CONFIRMATION -> RUNNING;
+  RUNNING -> COMPLETED; RUNNING -> FAILED; RUNNING -> CANCELLED; RUNNING -> TIMED_OUT;
+  subgraph cluster_conf {
+    label="ConfirmationStatus (T2 / T3 Tool Gates)"; color="#6B5B95"; style="dashed";
+    C_P [label="PENDING", fillcolor="#F0EEF5", color="#6B5B95"];
+    C_A [label="APPROVED", fillcolor="#E7F1EA", color="#176B63"];
+    C_D [label="DENIED", fillcolor="#F8E7E7", color="#B91C1C"];
+    C_E [label="EXPIRED", fillcolor="#EEEEEE", color="#475569"];
+    C_P -> C_A; C_P -> C_D; C_P -> C_E;
+  }
+}

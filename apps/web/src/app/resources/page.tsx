@@ -14,6 +14,9 @@ import {
 } from "lucide-react";
 import { resourcesClient } from "@/lib/resources/client";
 import { useAuth } from "@/hooks/useAuth";
+import { canAccessResourcesWorkspace, isAdminPrincipal } from "@/lib/auth/capabilities";
+import { AppShell } from "@/components/layout/AppShell";
+import { AccessDeniedCard } from "@/components/auth/AccessDeniedCard";
 import type {
   ResourceListItemDto,
   ResourceStatsDto,
@@ -27,7 +30,7 @@ import { ResourceFilters } from "@/components/resources/ResourceFilters";
 import { ResourceBookingFormModal } from "@/components/resources/ResourceBookingFormModal";
 
 export default function ResourcesDiscoveryPage() {
-  const { principal } = useAuth();
+  const { principal, status: authStatus } = useAuth();
   const [resources, setResources] = useState<ResourceListItemDto[]>([]);
   const [stats, setStats] = useState<ResourceStatsDto | null>(null);
   const [categories, setCategories] = useState<ResourceCategoryDto[]>([]);
@@ -43,11 +46,21 @@ export default function ResourcesDiscoveryPage() {
   // Booking Modal
   const [selectedResourceForBooking, setSelectedResourceForBooking] = useState<ResourceListItemDto | null>(null);
 
-  const isAdmin = principal?.roles?.some((r: string) =>
-    ["UNIVERSITY_ADMIN", "ADMIN", "SUPERADMIN", "FACULTY_ADVISOR"].includes(r.toUpperCase()),
-  );
+  const authReady = authStatus !== "initializing";
+  const allowResources = canAccessResourcesWorkspace(principal);
+  const isAdmin =
+    isAdminPrincipal(principal) ||
+    Boolean(principal?.roles?.some((r: string) => r.toUpperCase() === "FACULTY_ADVISOR"));
 
   const loadData = useCallback(async () => {
+    if (!authReady) return;
+    if (!allowResources) {
+      setResources([]);
+      setStats(null);
+      setCategories([]);
+      setLoading(false);
+      return;
+    }
     try {
       setLoading(true);
       const [resData, statsData, catsData] = await Promise.all([
@@ -70,14 +83,15 @@ export default function ResourcesDiscoveryPage() {
     } finally {
       setLoading(false);
     }
-  }, [search, categoryId, status, bookableOnly]);
+  }, [authReady, allowResources, search, categoryId, status, bookableOnly]);
 
   useEffect(() => {
+    if (!authReady) return;
     const timer = setTimeout(() => {
       loadData();
-    }, 200);
+    }, 150);
     return () => clearTimeout(timer);
-  }, [loadData]);
+  }, [authReady, loadData]);
 
   const handleResetFilters = () => {
     setSearch("");
@@ -88,9 +102,20 @@ export default function ResourcesDiscoveryPage() {
 
   const isFiltered = Boolean(search || categoryId !== "ALL" || status !== "ALL" || bookableOnly);
 
+  if (authReady && !allowResources) {
+    return (
+      <AppShell title="Resources">
+        <AccessDeniedCard
+          title="Resources Inventory Restricted"
+          description="University equipment reservations, maintenance logs, and inventory tracking are limited to organizers, approvers, and administrators."
+        />
+      </AppShell>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-[#F6F8F9] py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto space-y-6">
+    <AppShell title="Equipment & Resources">
+      <div className="space-y-6">
         {/* Workspace Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-[#E2E7EB]">
           <div>
@@ -239,6 +264,6 @@ export default function ResourcesDiscoveryPage() {
           />
         )}
       </div>
-    </div>
+    </AppShell>
   );
 }

@@ -1,0 +1,25 @@
+digraph beh_07 {
+  rankdir=TB; nodesep=0.35; ranksep=0.45;
+  labelloc="t"; label=<<b>Figure 17.1 — Public Event Eligibility &amp; RLS Discovery Filter Tree</b><br/><font point-size="9" color="#64748B">Source: public.service.ts + migrations/0015 &amp; 0038_public_event_institution_status</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  Req [label="GET /api/public/events
+(withPublicDiscoveryContext)", fillcolor="#E8EEF6", color="#315A91"];
+  UCheck [label="University.status == ACTIVE?", shape=diamond, fillcolor="#F5F5F5", color="#475569"];
+  VisCheck [label="Event.visibility == PUBLIC
+AND deletedAt IS NULL?", shape=diamond, fillcolor="#F5F5F5", color="#475569"];
+  StCheck [label="Event.status IN
+(PUBLISHED, REGISTRATION_OPEN,
+ONGOING, COMPLETED)?", shape=diamond, fillcolor="#F5F5F5", color="#475569"];
+  Allow [label="Returned via PublicEventSummaryDTO
+(Explicit Allowlist; Zero Budgets/PII)", fillcolor="#E7F1EA", color="#176B63"];
+  Deny [label="Hidden by PostgreSQL RLS
+(Zero rows leaked)", fillcolor="#F8E7E7", color="#B91C1C"];
+
+  Req -> UCheck;
+  UCheck -> VisCheck [label="Yes"]; UCheck -> Deny [label="No (SUSPENDED/ARCHIVED)"];
+  VisCheck -> StCheck [label="Yes"]; VisCheck -> Deny [label="No (CAMPUS/CLUB/PRIVATE)"];
+  StCheck -> Allow [label="Yes"]; StCheck -> Deny [label="No (DRAFT/PROPOSED)"];
+}

@@ -113,6 +113,90 @@ export class InvalidDelegationError extends GovernanceError {
   }
 }
 
+type GovernanceAccessMode =
+  | "POLICY_READ"
+  | "POLICY_MANAGE"
+  | "DELEGATION_READ"
+  | "DELEGATION_MANAGE"
+  | "INBOX_READ"
+  | "ESCALATE";
+
+function isInstitutionalGovernanceAdmin(principal: SessionPrincipal): boolean {
+  return (
+    principal.isSuperAdmin ||
+    principal.hasRole("UNIVERSITY_ADMIN") ||
+    principal.hasRole("SUPERADMIN") ||
+    principal.hasRole("SUPER_ADMIN") ||
+    principal.hasPermission("approval.manage_all")
+  );
+}
+
+function assertGovernanceAccess(
+  principal: SessionPrincipal,
+  action: string,
+  mode: GovernanceAccessMode,
+  riskTier: (typeof RiskTierEnum)[keyof typeof RiskTierEnum],
+): void {
+  const isAdmin = isInstitutionalGovernanceAdmin(principal);
+  const hasRead =
+    isAdmin ||
+    principal.hasPermission("approval.read") ||
+    principal.hasPermission("approval.decide");
+  const hasDelegateOrDecide =
+    isAdmin ||
+    principal.hasPermission("approval.delegate") ||
+    principal.hasPermission("approval.decide");
+  const hasActiveDelegation = (principal.delegations?.length ?? 0) > 0;
+
+  let allowed = false;
+  let requiredPermission = "approval.read";
+
+  switch (mode) {
+    case "POLICY_READ":
+      allowed = hasRead;
+      requiredPermission = "approval.read";
+      break;
+    case "POLICY_MANAGE":
+      allowed = isAdmin || principal.hasPermission("approval.policy.manage");
+      requiredPermission = "approval.policy.manage";
+      break;
+    case "DELEGATION_READ":
+      allowed = hasRead || principal.hasPermission("approval.delegate") || hasActiveDelegation;
+      requiredPermission = "approval.delegate";
+      break;
+    case "DELEGATION_MANAGE":
+      allowed = hasDelegateOrDecide;
+      requiredPermission = "approval.delegate";
+      break;
+    case "INBOX_READ":
+      allowed = hasRead || principal.hasPermission("approval.delegate") || hasActiveDelegation;
+      requiredPermission = "approval.read";
+      break;
+    case "ESCALATE":
+      allowed = isAdmin || principal.hasPermission("approval.decide");
+      requiredPermission = "approval.decide";
+      break;
+  }
+
+  if (!allowed) {
+    PolicyEngine.assertAuthorized({
+      principal,
+      action,
+      requiredPermission,
+      riskTier,
+      targetUniversityId: principal.universityId,
+    });
+  } else {
+    PolicyEngine.assertAuthorized({
+      principal,
+      action,
+      requiredPermission: null,
+      riskTier,
+      targetUniversityId: principal.universityId,
+    });
+  }
+}
+
 // =============================================================
 // 1. APPROVAL POLICY SERVICE
 // =============================================================
@@ -146,10 +230,14 @@ export class ApprovalPolicyService {
       });
       if (existing > 0) return;
 
-      // Find standard roles
+      // Find standard roles scoped explicitly to this university
       const [facultyRole, hodRole] = await Promise.all([
-        client.role.findFirst({ where: { name: "Faculty Advisor" } }),
-        client.role.findFirst({ where: { name: "Head of Department" } }),
+        client.role.findFirst({
+          where: { universityId, OR: [{ code: "FACULTY_ADVISOR" }, { name: "Faculty Advisor" }] },
+        }),
+        client.role.findFirst({
+          where: { universityId, OR: [{ code: "HOD" }, { name: "Head of Department" }] },
+        }),
       ]);
 
       const THRESHOLD_PAISE = BigInt(2500000); // ₹25,000 in paise
@@ -302,13 +390,7 @@ export class ApprovalPolicyService {
     principal: SessionPrincipal,
     filters?: { subjectType?: ApprovalSubjectType; isActive?: boolean },
   ): Promise<ApprovalPolicyDto[]> {
-    PolicyEngine.assertAuthorized({
-      principal,
-      action: "approval_policy.read",
-      requiredPermission: "event.read",
-      riskTier: RiskTierEnum.T0,
-      targetUniversityId: principal.universityId,
-    });
+    assertGovernanceAccess(principal, "approval_policy.read", "POLICY_READ", RiskTierEnum.T0);
 
     return this.withTenant(principal, async (client) => {
       await this.ensureDefaultPolicies(principal.universityId, client);
@@ -370,13 +452,7 @@ export class ApprovalPolicyService {
     principal: SessionPrincipal,
     policyId: string,
   ): Promise<ApprovalPolicyDto> {
-    PolicyEngine.assertAuthorized({
-      principal,
-      action: "approval_policy.read",
-      requiredPermission: "event.read",
-      riskTier: RiskTierEnum.T0,
-      targetUniversityId: principal.universityId,
-    });
+    assertGovernanceAccess(principal, "approval_policy.read", "POLICY_READ", RiskTierEnum.T0);
 
     return this.withTenant(principal, async (client) => {
       const p = await client.approvalPolicy.findFirst({
@@ -433,13 +509,7 @@ export class ApprovalPolicyService {
     principal: SessionPrincipal,
     input: CreateApprovalPolicyPayload,
   ): Promise<ApprovalPolicyDto> {
-    PolicyEngine.assertAuthorized({
-      principal,
-      action: "approval_policy.create",
-      requiredPermission: "event.update",
-      riskTier: RiskTierEnum.T3,
-      targetUniversityId: principal.universityId,
-    });
+    assertGovernanceAccess(principal, "approval_policy.create", "POLICY_MANAGE", RiskTierEnum.T3);
 
     return this.withTenant(principal, async (client) => {
       const minPaise = input.minAmountPaise ? BigInt(input.minAmountPaise) : null;
@@ -531,13 +601,7 @@ export class ApprovalPolicyService {
     policyId: string,
     input: UpdateApprovalPolicyPayload,
   ): Promise<ApprovalPolicyDto> {
-    PolicyEngine.assertAuthorized({
-      principal,
-      action: "approval_policy.update",
-      requiredPermission: "event.update",
-      riskTier: RiskTierEnum.T3,
-      targetUniversityId: principal.universityId,
-    });
+    assertGovernanceAccess(principal, "approval_policy.update", "POLICY_MANAGE", RiskTierEnum.T3);
 
     return this.withTenant(principal, async (client) => {
       const existing = await client.approvalPolicy.findFirst({
@@ -696,13 +760,12 @@ export class ApprovalDelegationService {
     principal: SessionPrincipal,
     input: CreateApprovalDelegationPayload,
   ): Promise<ApprovalDelegationDto> {
-    PolicyEngine.assertAuthorized({
+    assertGovernanceAccess(
       principal,
-      action: "approval_delegation.create",
-      requiredPermission: "event.update",
-      riskTier: RiskTierEnum.T2,
-      targetUniversityId: principal.universityId,
-    });
+      "approval_delegation.create",
+      "DELEGATION_MANAGE",
+      RiskTierEnum.T2,
+    );
 
     const start = new Date(input.startTime);
     const end = new Date(input.endTime);
@@ -778,13 +841,12 @@ export class ApprovalDelegationService {
     principal: SessionPrincipal,
     delegationId: string,
   ): Promise<{ success: boolean; id: string }> {
-    PolicyEngine.assertAuthorized({
+    assertGovernanceAccess(
       principal,
-      action: "approval_delegation.revoke",
-      requiredPermission: "event.update",
-      riskTier: RiskTierEnum.T2,
-      targetUniversityId: principal.universityId,
-    });
+      "approval_delegation.revoke",
+      "DELEGATION_MANAGE",
+      RiskTierEnum.T2,
+    );
 
     return this.withTenant(principal, async (client) => {
       const delegation = await client.approvalDelegation.findFirst({
@@ -796,7 +858,7 @@ export class ApprovalDelegationService {
 
       // Only delegator or administrator can revoke
       const isDelegator = delegation.delegatorMembershipId === principal.membershipId;
-      const isAdmin = principal.roles.includes("University Administrator") || principal.roles.includes("Super Administrator");
+      const isAdmin = isInstitutionalGovernanceAdmin(principal);
       if (!isDelegator && !isAdmin) {
         throw new InvalidDelegationError("Only the delegator or an institutional administrator can revoke this delegation.");
       }
@@ -827,13 +889,12 @@ export class ApprovalDelegationService {
   static async listDelegations(
     principal: SessionPrincipal,
   ): Promise<{ given: ApprovalDelegationDto[]; received: ApprovalDelegationDto[] }> {
-    PolicyEngine.assertAuthorized({
+    assertGovernanceAccess(
       principal,
-      action: "approval_delegation.read",
-      requiredPermission: "event.read",
-      riskTier: RiskTierEnum.T0,
-      targetUniversityId: principal.universityId,
-    });
+      "approval_delegation.read",
+      "DELEGATION_READ",
+      RiskTierEnum.T0,
+    );
 
     return this.withTenant(principal, async (client) => {
       const [given, received] = await Promise.all([
@@ -951,6 +1012,17 @@ export class ApprovalEscalationService {
 
     if (tx) return run(tx);
     return withTenantContext(universityId, run);
+  }
+
+  /**
+   * Authorized HTTP trigger for escalation sweep.
+   */
+  static async triggerEscalationForPrincipal(
+    principal: SessionPrincipal,
+    now: Date = new Date(),
+  ): Promise<{ escalatedCount: number; escalatedRequestIds: string[] }> {
+    assertGovernanceAccess(principal, "approval.escalate", "ESCALATE", RiskTierEnum.T2);
+    return this.checkAndEscalateOverdue(principal.universityId, now);
   }
 }
 
@@ -1113,26 +1185,111 @@ export class ApprovalWorkflowService {
    * Helper to verify if the caller is authorized to decide a specific step.
    * Checks direct assignment, role match in department, or active delegation.
    */
+  private static extractRequestDepartmentId(request: {
+    subject?: {
+      eventProposal?: { event?: { departmentId?: string | null } | null } | null;
+      venueBooking?: { event?: { departmentId?: string | null } | null } | null;
+      resourceBooking?: { event?: { departmentId?: string | null } | null } | null;
+    } | null;
+  }): string | null {
+    return (
+      request.subject?.eventProposal?.event?.departmentId ??
+      request.subject?.venueBooking?.event?.departmentId ??
+      request.subject?.resourceBooking?.event?.departmentId ??
+      null
+    );
+  }
+
+  private static async canCallerAccessRequest(
+    client: Prisma.TransactionClient,
+    principal: SessionPrincipal,
+    request: {
+      requestedByMembershipId: string;
+      subject?: {
+        eventProposal?: { event?: { departmentId?: string | null } | null } | null;
+        venueBooking?: { event?: { departmentId?: string | null } | null } | null;
+        resourceBooking?: { event?: { departmentId?: string | null } | null } | null;
+      } | null;
+      steps: Array<{
+        assignedMembershipId: string | null;
+        assignedRoleId: string | null;
+        assignedRole?: { code?: string | null } | null;
+        decisions?: Array<{ decidedByMembershipId: string }>;
+      }>;
+    },
+  ): Promise<boolean> {
+    if (isInstitutionalGovernanceAdmin(principal)) {
+      return true;
+    }
+
+    // Requesters may always inspect their own submitted approval requests
+    if (request.requestedByMembershipId === principal.membershipId) {
+      return true;
+    }
+
+    const canReviewGovernance =
+      principal.hasPermission("approval.read") ||
+      principal.hasPermission("approval.decide") ||
+      principal.hasPermission("approval.delegate") ||
+      (principal.delegations?.length ?? 0) > 0;
+
+    if (!canReviewGovernance) {
+      return false;
+    }
+
+    const departmentId = this.extractRequestDepartmentId(request);
+
+    for (const step of request.steps) {
+      if (step.decisions?.some((d) => d.decidedByMembershipId === principal.membershipId)) {
+        return true;
+      }
+      const match = await this.canCallerDecideStep(client, principal, step, { departmentId });
+      if (match.eligible) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
   private static async canCallerDecideStep(
     client: Prisma.TransactionClient,
     principal: SessionPrincipal,
-    step: { assignedMembershipId: string | null; assignedRoleId: string | null },
+    step: {
+      assignedMembershipId: string | null;
+      assignedRoleId: string | null;
+      assignedRole?: { code?: string | null } | null;
+    },
+    requestContext?: { departmentId?: string | null },
   ): Promise<{ eligible: boolean; isDelegated: boolean }> {
     // 1. Direct membership match
     if (step.assignedMembershipId && step.assignedMembershipId === principal.membershipId) {
       return { eligible: true, isDelegated: false };
     }
 
-    // 2. Role match
+    // 2. Role match (respecting department boundary for non-admin HOD steps)
     if (step.assignedRoleId) {
       const hasRole = await client.membershipRole.findFirst({
         where: {
           universityMembershipId: principal.membershipId,
           roleId: step.assignedRoleId,
         },
+        include: {
+          role: { select: { code: true } },
+        },
       });
       if (hasRole) {
-        return { eligible: true, isDelegated: false };
+        const roleCode = step.assignedRole?.code ?? hasRole.role?.code ?? "";
+        const isHodCrossDeptMismatch =
+          roleCode === "HOD" &&
+          !isInstitutionalGovernanceAdmin(principal) &&
+          Boolean(principal.departmentId) &&
+          Boolean(requestContext?.departmentId) &&
+          principal.departmentId !== requestContext?.departmentId;
+
+        if (!isHodCrossDeptMismatch) {
+          return { eligible: true, isDelegated: false };
+        }
       }
     }
 
@@ -1195,6 +1352,7 @@ export class ApprovalWorkflowService {
       const step = await client.approvalRequestStep.findFirst({
         where: { id: stepId },
         include: {
+          assignedRole: true,
           request: {
             include: {
               subject: {
@@ -1248,8 +1406,15 @@ export class ApprovalWorkflowService {
       // =============================================================
       // SECURITY INVARIANT 3: AUTHORIZATION & DELEGATION CHECK
       // =============================================================
-      const { eligible, isDelegated } = await this.canCallerDecideStep(client, principal, step);
-      if (!eligible) {
+      const departmentId = this.extractRequestDepartmentId(request);
+      const { eligible, isDelegated } = await this.canCallerDecideStep(client, principal, step, {
+        departmentId,
+      });
+      const hasDecisionPermission =
+        isInstitutionalGovernanceAdmin(principal) ||
+        principal.hasPermission("approval.decide") ||
+        isDelegated;
+      if (!eligible || !hasDecisionPermission) {
         throw new UnauthorizedApproverError(principal.membershipId, step.stepName);
       }
 
@@ -1628,7 +1793,7 @@ export class ApprovalWorkflowService {
     PolicyEngine.assertAuthorized({
       principal,
       action: "approval.read",
-      requiredPermission: "event.read",
+      requiredPermission: null,
       riskTier: RiskTierEnum.T0,
       targetUniversityId: principal.universityId,
     });
@@ -1647,7 +1812,7 @@ export class ApprovalWorkflowService {
                 include: {
                   event: {
                     include: {
-                      department: { select: { name: true } },
+                      department: { select: { id: true, name: true } },
                       club: { select: { name: true } },
                     },
                   },
@@ -1690,11 +1855,17 @@ export class ApprovalWorkflowService {
 
       if (!request) throw new ApprovalRequestNotFoundError(requestId);
 
+      const canReadRequest = await this.canCallerAccessRequest(client, principal, request);
+      if (!canReadRequest) {
+        throw new UnauthorizedApproverError(principal.membershipId, request.id);
+      }
+
       const proposal = request.subject.eventProposal;
       const booking = request.subject.venueBooking;
       const resourceBooking = request.subject.resourceBooking;
       const latestVersion = proposal?.versions[0];
       const activeStep = request.steps.find((s) => s.status === ApprovalStepStatus.IN_REVIEW);
+      const departmentId = this.extractRequestDepartmentId(request);
 
       // Check if caller can decide the active step
       let canDecideCurrentStep = false;
@@ -1704,8 +1875,14 @@ export class ApprovalWorkflowService {
         activeStep &&
         request.requestedByMembershipId !== principal.membershipId // Self-approval ban
       ) {
-        const check = await this.canCallerDecideStep(client, principal, activeStep);
-        canDecideCurrentStep = check.eligible;
+        const check = await this.canCallerDecideStep(client, principal, activeStep, {
+          departmentId,
+        });
+        const hasDecisionAuthority =
+          isInstitutionalGovernanceAdmin(principal) ||
+          principal.hasPermission("approval.decide") ||
+          check.isDelegated;
+        canDecideCurrentStep = check.eligible && hasDecisionAuthority;
         isDelegated = check.isDelegated;
       }
 
@@ -1799,19 +1976,15 @@ export class ApprovalWorkflowService {
     principal: SessionPrincipal,
     filters?: {
       status?: "ALL" | "PENDING" | "IN_REVIEW" | "DUE_SOON" | "OVERDUE" | "COMPLETED" | "APPROVED" | "DELEGATED";
+      assignedToMe?: boolean;
+      dueSoon?: boolean;
       search?: string;
       departmentId?: string;
       limit?: number;
       offset?: number;
     },
   ): Promise<ApprovalInboxResponse> {
-    PolicyEngine.assertAuthorized({
-      principal,
-      action: "approval.read",
-      requiredPermission: "event.read",
-      riskTier: RiskTierEnum.T0,
-      targetUniversityId: principal.universityId,
-    });
+    assertGovernanceAccess(principal, "approval.read", "INBOX_READ", RiskTierEnum.T0);
 
     const limit = filters?.limit ?? 50;
     const offset = filters?.offset ?? 0;
@@ -1819,7 +1992,7 @@ export class ApprovalWorkflowService {
     const dueSoonCutoff = new Date(now.getTime() + 24 * 3600000); // 24 hours
 
     return this.withTenant(principal, async (client) => {
-      // 1. Fetch all requests in the university with subject and step info
+      // 1. Fetch candidate requests in the university with subject and step info
       const requests = await client.approvalRequest.findMany({
         where: {
           universityId: principal.universityId,
@@ -1863,15 +2036,28 @@ export class ApprovalWorkflowService {
               assignedMembership: {
                 include: { user: { select: { fullName: true } } },
               },
+              decisions: {
+                select: { decidedByMembershipId: true },
+              },
             },
           },
         },
       });
 
-      // 2. Map and filter items for the user's inbox
+      // 2. Scope-filter to requests authorized for the caller before computing counts
       const allItems: ApprovalRequestSummaryDto[] = [];
 
       for (const r of requests) {
+        const hasAccess = await this.canCallerAccessRequest(client, principal, r);
+        if (!hasAccess) {
+          continue;
+        }
+
+        const requestDeptId = this.extractRequestDepartmentId(r);
+        if (filters?.departmentId && requestDeptId !== filters.departmentId) {
+          continue;
+        }
+
         const proposal = r.subject.eventProposal;
         const booking = r.subject.venueBooking;
         const resourceBooking = r.subject.resourceBooking;
@@ -1881,8 +2067,14 @@ export class ApprovalWorkflowService {
         let isDelegated = false;
 
         if (activeStep && r.requestedByMembershipId !== principal.membershipId) {
-          const check = await this.canCallerDecideStep(client, principal, activeStep);
-          canDecide = check.eligible;
+          const check = await this.canCallerDecideStep(client, principal, activeStep, {
+            departmentId: requestDeptId,
+          });
+          const hasDecisionAuthority =
+            isInstitutionalGovernanceAdmin(principal) ||
+            principal.hasPermission("approval.decide") ||
+            check.isDelegated;
+          canDecide = check.eligible && hasDecisionAuthority;
           isDelegated = check.isDelegated;
         }
 
@@ -1919,7 +2111,7 @@ export class ApprovalWorkflowService {
         });
       }
 
-      // Compute KPI counts across all university requests
+      // Compute KPI counts strictly across caller-authorized requests
       const counts: ApprovalInboxStatsDto = {
         total: allItems.length,
         pending: allItems.filter((i) => i.status === "PENDING").length,
@@ -1932,8 +2124,16 @@ export class ApprovalWorkflowService {
         delegated: allItems.filter((i) => i.isDelegated).length,
       };
 
-      // Filter by status tab if requested
+      // Filter by status tab / flags if requested
       let filtered = allItems;
+      if (filters?.assignedToMe) {
+        filtered = filtered.filter((i) => i.canDecideCurrentStep);
+      }
+      if (filters?.dueSoon) {
+        filtered = filtered.filter(
+          (i) => i.status === "IN_REVIEW" && i.dueDate && new Date(i.dueDate) <= dueSoonCutoff && !i.isOverdue,
+        );
+      }
       if (filters?.status && filters.status !== "ALL") {
         if (filters.status === "PENDING") {
           filtered = filtered.filter((i) => i.status === "PENDING");
@@ -1986,7 +2186,7 @@ export class ApprovalWorkflowService {
     PolicyEngine.assertAuthorized({
       principal,
       action: "approval.read",
-      requiredPermission: "event.read",
+      requiredPermission: null,
       riskTier: RiskTierEnum.T0,
       targetUniversityId: principal.universityId,
     });
@@ -1994,8 +2194,26 @@ export class ApprovalWorkflowService {
     return this.withTenant(principal, async (client) => {
       const proposal = await client.eventProposal.findFirst({
         where: { id: proposalId, universityId: principal.universityId },
+        include: {
+          event: { select: { clubId: true, departmentId: true } },
+        },
       });
       if (!proposal) throw new GovernanceError(`Proposal '${proposalId}' not found.`);
+
+      const isAuthorizedViewer =
+        isInstitutionalGovernanceAdmin(principal) ||
+        proposal.proposedByMembershipId === principal.membershipId ||
+        principal.hasPermission("approval.read") ||
+        principal.hasPermission("approval.decide") ||
+        (proposal.event?.clubId &&
+          principal.clubMemberships.some(
+            (cm) => cm.clubId === proposal.event?.clubId && cm.status === "ACTIVE",
+          )) ||
+        (!proposal.event?.clubId && principal.hasPermission("event.update"));
+
+      if (!isAuthorizedViewer) {
+        throw new UnauthorizedApproverError(principal.membershipId, proposalId);
+      }
 
       // Find the latest active ApprovalSubject and request
       const subject = await client.approvalSubject.findFirst({

@@ -7,15 +7,14 @@ import type {
   CheckInResultDto,
   OperatorContextDto,
 } from "@eventflow/shared";
-
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+import { getApiBaseUrl } from "../api-base";
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const headers = new Headers(options?.headers || {});
   headers.set("Accept", "application/json");
 
   // In Next.js client, include credentials (cookies)
-  const res = await fetch(`${API_BASE}${path}`, {
+  const res = await fetch(`${getApiBaseUrl()}${path}`, {
     ...options,
     credentials: "include",
     headers,

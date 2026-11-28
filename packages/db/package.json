@@ -18,6 +18,8 @@
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
+    "db:seed-permissions": "tsx prisma/seed-permissions.ts",
+    "db:bootstrap": "tsx prisma/bootstrap-foundation.cli.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src --ext .ts",
     "test": "vitest run"

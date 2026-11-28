@@ -1,4 +1,4 @@
-import { PrismaClient, SettlementStatus } from "@eventflow/db";
+import { Prisma, PrismaClient, SettlementStatus } from "@eventflow/db";
 import { withTenantContext } from "@eventflow/db";
 import {
   CreateSettlementDraftInput,
@@ -9,17 +9,186 @@ import {
 } from "@eventflow/shared";
 import { FinancialReconciliationService } from "./financial-reconciliation.service";
 import {
+  DRAFT_OR_REVIEW_PERMISSIONS,
+  INSTITUTIONAL_FINANCE_PERMISSIONS,
+  INSTITUTIONAL_FINANCE_ROLES,
+  ORGANIZER_SCOPED_ROLES,
+  READ_RECONCILIATION_PERMISSIONS,
+  type ScopedEventRecord,
+  hasEventScopeAuthority as resolveSharedEventScopeAuthority,
+  hasInstitutionalFinanceAuthority as isInstitutionalFinancePrincipal,
+  isSuperAdminPrincipal as checkSuperAdminPrincipal,
+} from "./event-scope.helper";
+import {
   SettlementAlreadyFinalizedError,
   SettlementBlockedByDiscrepancyError,
   SettlementNotFoundError,
   UnauthorizedPostEventActionError,
 } from "./post-event.errors";
 
+export type SettlementAction = "READ" | "DRAFT_OR_REVIEW" | "DISPUTE" | "FINALIZE";
+
 export class EventSettlementService {
   constructor(
     private readonly prisma: PrismaClient,
     private readonly reconciliationService: FinancialReconciliationService
   ) {}
+
+  private static isSuperAdminPrincipal(principal: SessionPrincipal): boolean {
+    return checkSuperAdminPrincipal(principal);
+  }
+
+  private static hasInstitutionalFinanceAuthority(principal: SessionPrincipal): boolean {
+    return isInstitutionalFinancePrincipal(principal);
+  }
+
+  private static async hasEventScopeAuthority(
+    tx: Prisma.TransactionClient,
+    event: ScopedEventRecord,
+    principal: SessionPrincipal,
+    _action: SettlementAction
+  ): Promise<boolean> {
+    return resolveSharedEventScopeAuthority(tx, event, principal);
+  }
+
+  static async assertSettlementAccess(
+    tx: Prisma.TransactionClient,
+    event: ScopedEventRecord,
+    principal: SessionPrincipal,
+    action: SettlementAction
+  ): Promise<void> {
+    const roles = principal.roles ?? [];
+    const permissions = principal.permissions ?? [];
+
+    if (action === "FINALIZE") {
+      // Strictly institutional finance officers or university admins (separation of duties)
+      const isFinalizer =
+        this.isSuperAdminPrincipal(principal) ||
+        roles.some((r) => INSTITUTIONAL_FINANCE_ROLES.has(r)) ||
+        permissions.some((p) => INSTITUTIONAL_FINANCE_PERMISSIONS.has(p));
+
+      if (!isFinalizer) {
+        throw new UnauthorizedPostEventActionError(
+          "finalize and settle event finances; requires Finance Officer or University Admin authorization"
+        );
+      }
+      return;
+    }
+
+    if (action === "DISPUTE") {
+      const hasDisputeRole =
+        this.hasInstitutionalFinanceAuthority(principal) ||
+        roles.includes("HOD") ||
+        permissions.includes("settlement.manage");
+
+      if (!hasDisputeRole) {
+        throw new UnauthorizedPostEventActionError(
+          "dispute event financial settlements; requires Finance Officer, HOD, or University Admin authorization"
+        );
+      }
+
+      const inScope = await this.hasEventScopeAuthority(tx, event, principal, "DISPUTE");
+      if (!inScope) {
+        throw new UnauthorizedPostEventActionError(
+          "dispute financial settlements outside your department or event scope"
+        );
+      }
+      return;
+    }
+
+    if (action === "DRAFT_OR_REVIEW") {
+      const hasRoleOrPerm =
+        this.hasInstitutionalFinanceAuthority(principal) ||
+        roles.some((r) => ORGANIZER_SCOPED_ROLES.has(r)) ||
+        permissions.some((p) => DRAFT_OR_REVIEW_PERMISSIONS.has(p));
+
+      if (!hasRoleOrPerm) {
+        throw new UnauthorizedPostEventActionError(
+          "create settlement drafts or submit settlements for review; requires scoped Organizer or Finance Officer authorization"
+        );
+      }
+
+      const inScope = await this.hasEventScopeAuthority(
+        tx,
+        event,
+        principal,
+        "DRAFT_OR_REVIEW"
+      );
+      if (!inScope) {
+        throw new UnauthorizedPostEventActionError(
+          "create settlement drafts or submit settlements for events outside your assigned club, team, or department scope"
+        );
+      }
+      return;
+    }
+
+    // READ: institutional finance/admin, scoped organizer/HOD/faculty advisor, or assigned event team LEAD
+    const hasReadRoleOrPerm =
+      this.hasInstitutionalFinanceAuthority(principal) ||
+      roles.some((r) => ORGANIZER_SCOPED_ROLES.has(r)) ||
+      permissions.some((p) => READ_RECONCILIATION_PERMISSIONS.has(p));
+
+    if (hasReadRoleOrPerm) {
+      const inScope = await this.hasEventScopeAuthority(tx, event, principal, "READ");
+      if (!inScope) {
+        throw new UnauthorizedPostEventActionError(
+          "view financial reconciliation and settlement records for events outside your scope"
+        );
+      }
+      return;
+    }
+
+    // Allow active event team LEAD even without a global organizer role (aligned with BudgetService)
+    if (principal.membershipId) {
+      const teamLead = await tx.teamMember.findFirst({
+        where: {
+          universityMembershipId: principal.membershipId,
+          roleInTeam: "LEAD",
+          team: {
+            eventId: event.id,
+            universityId: principal.universityId,
+            isArchived: false,
+          },
+        },
+        select: { id: true },
+      });
+      if (teamLead) {
+        return;
+      }
+    }
+
+    throw new UnauthorizedPostEventActionError(
+      "view financial reconciliation and settlement records for this event"
+    );
+  }
+
+  private static async loadAndAuthorizeEvent(
+    tx: Prisma.TransactionClient,
+    eventId: string,
+    principal: SessionPrincipal,
+    action: SettlementAction
+  ): Promise<ScopedEventRecord> {
+    const event = await tx.event.findFirst({
+      where: {
+        id: eventId,
+        universityId: principal.universityId,
+        deletedAt: null,
+      },
+      select: {
+        id: true,
+        universityId: true,
+        clubId: true,
+        departmentId: true,
+      },
+    });
+
+    if (!event) {
+      throw new SettlementNotFoundError(eventId);
+    }
+
+    await this.assertSettlementAccess(tx, event, principal, action);
+    return event;
+  }
 
   private mapSettlementToDto(
     settlement: any,
@@ -54,6 +223,27 @@ export class EventSettlementService {
     principal: SessionPrincipal
   ): Promise<EventSettlementDto | null> {
     return withTenantContext(principal.universityId, async (tx) => {
+      const event = await tx.event.findFirst({
+        where: {
+          id: eventId,
+          universityId: principal.universityId,
+          deletedAt: null,
+        },
+        select: {
+          id: true,
+          universityId: true,
+          clubId: true,
+          departmentId: true,
+        },
+      });
+
+      // Preserve cross-tenant non-existence behavior (returns null when event is outside caller tenant)
+      if (!event) {
+        return null;
+      }
+
+      await EventSettlementService.assertSettlementAccess(tx, event, principal, "READ");
+
       const settlement = await tx.eventSettlement.findFirst({
         where: { eventId, universityId: principal.universityId },
         include: {
@@ -75,12 +265,20 @@ export class EventSettlementService {
     input: CreateSettlementDraftInput,
     principal: SessionPrincipal
   ): Promise<EventSettlementDto> {
-    const reconciliation = await this.reconciliationService.reconcileEventFinances(
-      eventId,
-      principal
-    );
-
     return withTenantContext(principal.universityId, async (tx) => {
+      await EventSettlementService.loadAndAuthorizeEvent(
+        tx,
+        eventId,
+        principal,
+        "DRAFT_OR_REVIEW"
+      );
+
+      const reconciliation = await this.reconciliationService.reconcileEventFinancesWithTx(
+        eventId,
+        principal.universityId,
+        tx
+      );
+
       const existing = await tx.eventSettlement.findFirst({
         where: { eventId, universityId: principal.universityId },
       });
@@ -125,6 +323,26 @@ export class EventSettlementService {
         },
       });
 
+      await tx.auditLog.create({
+        data: {
+          universityId: principal.universityId,
+          userId: principal.userId,
+          actorType: "USER",
+          action: "SETTLEMENT_DRAFT_SAVED",
+          entityType: "EventSettlement",
+          entityId: settlement.id,
+          newValues: {
+            eventId,
+            version: settlement.version,
+            settlementStatus: settlement.settlementStatus,
+            totalIncomePaise: totalIncomePaise.toString(),
+            totalExpensePaise: totalExpensePaise.toString(),
+            netBalancePaise: netBalancePaise.toString(),
+            actorMembershipId: principal.membershipId,
+          },
+        },
+      });
+
       return this.mapSettlementToDto(settlement);
     });
   }
@@ -134,6 +352,13 @@ export class EventSettlementService {
     principal: SessionPrincipal
   ): Promise<EventSettlementDto> {
     return withTenantContext(principal.universityId, async (tx) => {
+      await EventSettlementService.loadAndAuthorizeEvent(
+        tx,
+        eventId,
+        principal,
+        "DRAFT_OR_REVIEW"
+      );
+
       const settlement = await tx.eventSettlement.findFirst({
         where: { eventId, universityId: principal.universityId },
       });
@@ -158,6 +383,23 @@ export class EventSettlementService {
         },
       });
 
+      await tx.auditLog.create({
+        data: {
+          universityId: principal.universityId,
+          userId: principal.userId,
+          actorType: "USER",
+          action: "SETTLEMENT_SUBMITTED_FOR_REVIEW",
+          entityType: "EventSettlement",
+          entityId: updated.id,
+          newValues: {
+            eventId,
+            version: updated.version,
+            settlementStatus: updated.settlementStatus,
+            submittedByMembershipId: principal.membershipId,
+          },
+        },
+      });
+
       return this.mapSettlementToDto(updated);
     });
   }
@@ -168,23 +410,15 @@ export class EventSettlementService {
     principal: SessionPrincipal
   ): Promise<EventSettlementDto> {
     // 1. Authorization check: strictly institutional finance officers or university admins (separation of duties)
-    const isAuthorized =
-      principal.roles.includes("FINANCE_OFFICER") ||
-      principal.roles.includes("UNIVERSITY_ADMIN") ||
-      principal.roles.includes("SUPER_ADMIN") ||
-      principal.permissions.includes("MANAGE_FINANCES") ||
-      principal.permissions.includes("SETTLE_EVENT") ||
-      principal.permissions.includes("finance.manage") ||
-      principal.permissions.includes("finance.settle");
-
-    if (!isAuthorized) {
-      throw new UnauthorizedPostEventActionError(
-        "finalize and settle event finances; requires Finance Officer or University Admin authorization"
-      );
-    }
-
-    // 2. Atomically finalize within transaction with coordinated event & budget locking and fresh reconciliation
     return withTenantContext(principal.universityId, async (tx) => {
+      await EventSettlementService.loadAndAuthorizeEvent(
+        tx,
+        eventId,
+        principal,
+        "FINALIZE"
+      );
+
+      // 2. Atomically finalize within transaction with coordinated event & budget locking and fresh reconciliation
       // Canonical coordination lock ordering:
       // 1. Lock event row to serialize with any concurrent financial writers
       await tx.$queryRaw`
@@ -297,6 +531,13 @@ export class EventSettlementService {
     principal: SessionPrincipal
   ): Promise<EventSettlementDto> {
     return withTenantContext(principal.universityId, async (tx) => {
+      await EventSettlementService.loadAndAuthorizeEvent(
+        tx,
+        eventId,
+        principal,
+        "DISPUTE"
+      );
+
       const settlement = await tx.eventSettlement.findFirst({
         where: { eventId, universityId: principal.universityId },
       });

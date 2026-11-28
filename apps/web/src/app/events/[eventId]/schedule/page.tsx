@@ -72,7 +72,7 @@ export default function EventSchedulePage() {
 
   const canEdit =
     Boolean(event) &&
-    event?.status === "DRAFT" &&
+    (event?.status === "DRAFT" || event?.status === "APPROVED") &&
     (principal?.permissions?.includes("event.update") ||
       principal?.roles?.some((r) => ["ORGANIZER", "ADMIN", "SUPERADMIN"].includes(r.toUpperCase())));
 

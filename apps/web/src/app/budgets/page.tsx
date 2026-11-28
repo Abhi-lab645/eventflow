@@ -18,24 +18,22 @@ import {
 import { AppShell } from "../../components/layout/AppShell";
 import { useAuth } from "../../hooks/useAuth";
 import { budgetClient, type UniversityBudgetSummaryDto } from "../../lib/budget/client";
+import { canAccessUniversityBudgets } from "../../lib/auth/capabilities";
 import { formatPaiseCurrency } from "@eventflow/shared";
 
 export default function UniversityBudgetsPage() {
-  const { principal } = useAuth();
+  const { principal, status: authStatus } = useAuth();
   const [budgets, setBudgets] = useState<UniversityBudgetSummaryDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
-  const canAccess = useMemo(() => {
-    if (!principal) return false;
-    if (principal.isSuperadmin) return true;
-    return principal.roles.some((r: string) =>
-      ["UNIVERSITY_ADMIN", "FINANCE_OFFICER", "ORGANIZER"].includes(r)
-    );
-  }, [principal]);
+  const authReady = authStatus !== "initializing";
+  const canAccess = useMemo(() => canAccessUniversityBudgets(principal), [principal]);
 
   useEffect(() => {
+    if (!authReady) return;
+
     async function loadBudgets() {
       try {
         setLoading(true);
@@ -58,7 +56,7 @@ export default function UniversityBudgetsPage() {
     } else {
       setLoading(false);
     }
-  }, [canAccess]);
+  }, [authReady, canAccess]);
 
   const filteredBudgets = useMemo(() => {
     if (!searchQuery.trim()) return budgets;

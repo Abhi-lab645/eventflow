@@ -1,0 +1,135 @@
+{
+  "title": "Figure 22.5 \u2014 DFD Level 2: Process 4.0/5.0/7.0 Registration, Attendance & Certificates",
+  "subtitle": "Capacity-locked registration, FIFO waitlist promotion, HMAC QR check-in, and PDF certification",
+  "width": 980,
+  "height": 500,
+  "nodes": [
+    {
+      "id": "ATT",
+      "shape": "entity",
+      "label": "Student / Attendee",
+      "x": 95,
+      "y": 140,
+      "kind": "frontend"
+    },
+    {
+      "id": "CHK",
+      "shape": "entity",
+      "label": "Check-In Volunteer",
+      "x": 95,
+      "y": 360,
+      "kind": "frontend"
+    },
+    {
+      "id": "P42",
+      "shape": "process",
+      "code": "4.2",
+      "label": "Form Submit & Lock",
+      "x": 325,
+      "y": 140,
+      "kind": "backend"
+    },
+    {
+      "id": "P43",
+      "shape": "process",
+      "code": "4.3",
+      "label": "Waitlist FIFO Promote",
+      "x": 570,
+      "y": 140,
+      "kind": "backend"
+    },
+    {
+      "id": "P51",
+      "shape": "process",
+      "code": "5.1",
+      "label": "QR Verify & Check-In",
+      "x": 365,
+      "y": 360,
+      "kind": "backend"
+    },
+    {
+      "id": "P71",
+      "shape": "process",
+      "code": "7.1",
+      "label": "Eligibility & PDF Gen",
+      "x": 635,
+      "y": 360,
+      "kind": "backend"
+    },
+    {
+      "id": "DR",
+      "shape": "store",
+      "code": "D4a",
+      "label": "registrations & waitlist",
+      "x": 850,
+      "y": 120,
+      "kind": "database"
+    },
+    {
+      "id": "DT",
+      "shape": "store",
+      "code": "D4b",
+      "label": "tickets & attendance",
+      "x": 850,
+      "y": 265,
+      "kind": "database"
+    },
+    {
+      "id": "DC",
+      "shape": "store",
+      "code": "D5c",
+      "label": "certificates & files",
+      "x": 850,
+      "y": 405,
+      "kind": "database"
+    }
+  ],
+  "flows": [
+    {
+      "from": "ATT",
+      "to": "P42",
+      "label": "Form answers"
+    },
+    {
+      "from": "P42",
+      "to": "DR",
+      "label": "FOR UPDATE reg row"
+    },
+    {
+      "from": "ATT",
+      "to": "P43",
+      "label": "Cancel or Accept offer",
+      "curve": -28
+    },
+    {
+      "from": "P43",
+      "to": "DR",
+      "label": "OFFERED -> CONFIRMED"
+    },
+    {
+      "from": "P42",
+      "to": "DT",
+      "label": "Issue HMAC Ticket"
+    },
+    {
+      "from": "CHK",
+      "to": "P51",
+      "label": "Scanned QR token"
+    },
+    {
+      "from": "P51",
+      "to": "DT",
+      "label": "Verify & insert record"
+    },
+    {
+      "from": "DT",
+      "to": "P71",
+      "label": "Attendance ratio >= min"
+    },
+    {
+      "from": "P71",
+      "to": "DC",
+      "label": "PDF + verificationToken"
+    }
+  ]
+}

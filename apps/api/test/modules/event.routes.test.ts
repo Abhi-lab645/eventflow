@@ -23,6 +23,8 @@ describe("Event REST API Routes Integration Tests (Prompt 65.1)", () => {
   let organizerAuthHeader: string;
   let organizerPrincipal: SessionPrincipal;
 
+  let adminAuthHeader: string;
+
   let studentUser: any;
   let studentMembership: any;
   let studentAuthHeader: string;
@@ -219,6 +221,53 @@ describe("Event REST API Routes Integration Tests (Prompt 65.1)", () => {
       password: "SecurePassword123!",
     });
     foreignAuthHeader = foreignLogin.bearerHeader;
+
+    // 7. Create University Admin User (holds event.publish for lifecycle publication tests)
+    const adminRole = await prisma.role.findFirstOrThrow({
+      where: { universityId: iitbUniversity.id, code: "UNIVERSITY_ADMIN" },
+    });
+    const adminUser = await prisma.user.upsert({
+      where: { email: "event.admin.test@iitb.ac.in" },
+      update: { accountStatus: AccountStatus.ACTIVE, deletedAt: null },
+      create: {
+        email: "event.admin.test@iitb.ac.in",
+        fullName: "Test Event Admin",
+        accountStatus: AccountStatus.ACTIVE,
+      },
+    });
+    await AuthService.setPassword(adminUser.id, "SecurePassword123!");
+    const adminMembership = await prisma.universityMembership.upsert({
+      where: {
+        universityId_userId: {
+          universityId: iitbUniversity.id,
+          userId: adminUser.id,
+        },
+      },
+      update: {
+        membershipStatus: MembershipStatus.ACTIVE,
+        leftAt: null,
+      },
+      create: {
+        universityId: iitbUniversity.id,
+        userId: adminUser.id,
+        membershipNumber: "MEM-EVT-ADM",
+        membershipStatus: MembershipStatus.ACTIVE,
+      },
+    });
+    await prisma.membershipRole.deleteMany({
+      where: { universityMembershipId: adminMembership.id },
+    });
+    await prisma.membershipRole.create({
+      data: {
+        universityMembershipId: adminMembership.id,
+        roleId: adminRole.id,
+      },
+    });
+    const adminLogin = await AuthService.loginWithPassword({
+      email: adminUser.email,
+      password: "SecurePassword123!",
+    });
+    adminAuthHeader = adminLogin.bearerHeader;
   });
 
   afterAll(async () => {
@@ -450,5 +499,96 @@ describe("Event REST API Routes Integration Tests (Prompt 65.1)", () => {
       .send(updatePayload);
 
     expect(res.status).toBe(403);
+  });
+
+  // =============================================================
+  // LIFECYCLE STATUS TRANSITIONS (POST /api/events/:id/lifecycle-status)
+  // =============================================================
+
+  it("enforces RBAC and state-machine legality on POST /api/events/:id/lifecycle-status", async () => {
+    const startTime = new Date(Date.now() + 3 * 86400000);
+    const endTime = new Date(startTime.getTime() + 4 * 3600000);
+
+    const createRes = await request(app)
+      .post("/api/events")
+      .set("Authorization", organizerAuthHeader)
+      .send({
+        title: "Lifecycle Route Regression Event",
+        categoryId: testCategory.id,
+        startTime: startTime.toISOString(),
+        endTime: endTime.toISOString(),
+      });
+    expect(createRes.status).toBe(201);
+    const evId = createRes.body.event.id as string;
+    createdEventIds.push(evId);
+
+    // 1. Student cannot mutate or view unpublished DRAFT event -> 403/404
+    const studentDraftTry = await request(app)
+      .post(`/api/events/${evId}/lifecycle-status`)
+      .set("Authorization", studentAuthHeader)
+      .send({ targetStatus: "REGISTRATION_OPEN" });
+    expect([403, 404]).toContain(studentDraftTry.status);
+
+    // 2. Organizer lacks event.publish -> 403 on PUBLISHED
+    const orgPublishTry = await request(app)
+      .post(`/api/events/${evId}/lifecycle-status`)
+      .set("Authorization", organizerAuthHeader)
+      .send({ targetStatus: "PUBLISHED" });
+    expect(orgPublishTry.status).toBe(403);
+
+    // 3. Admin cannot publish directly from DRAFT (must be APPROVED first) -> 422
+    const draftPublishTry = await request(app)
+      .post(`/api/events/${evId}/lifecycle-status`)
+      .set("Authorization", adminAuthHeader)
+      .send({ targetStatus: "PUBLISHED" });
+    expect(draftPublishTry.status).toBe(422);
+
+    // Move fixture to APPROVED, then execute full guarded lifecycle via API
+    await prisma.event.update({
+      where: { id: evId },
+      data: { status: EventStatus.APPROVED },
+    });
+
+    const pubRes = await request(app)
+      .post(`/api/events/${evId}/lifecycle-status`)
+      .set("Authorization", adminAuthHeader)
+      .send({ targetStatus: "PUBLISHED" });
+    expect(pubRes.status).toBe(200);
+    expect(pubRes.body.event.status).toBe(EventStatus.PUBLISHED);
+
+    // Student sees PUBLISHED event but lacks event.update -> strict 403
+    const studentPubTry = await request(app)
+      .post(`/api/events/${evId}/lifecycle-status`)
+      .set("Authorization", studentAuthHeader)
+      .send({ targetStatus: "REGISTRATION_OPEN" });
+    expect(studentPubTry.status).toBe(403);
+
+    const openRes = await request(app)
+      .post(`/api/events/${evId}/lifecycle-status`)
+      .set("Authorization", organizerAuthHeader)
+      .send({ targetStatus: "REGISTRATION_OPEN" });
+    expect(openRes.status).toBe(200);
+    expect(openRes.body.event.status).toBe(EventStatus.REGISTRATION_OPEN);
+
+    const closeRes = await request(app)
+      .post(`/api/events/${evId}/lifecycle-status`)
+      .set("Authorization", organizerAuthHeader)
+      .send({ targetStatus: "REGISTRATION_CLOSED" });
+    expect(closeRes.status).toBe(200);
+    expect(closeRes.body.event.status).toBe(EventStatus.REGISTRATION_CLOSED);
+
+    const ongoingRes = await request(app)
+      .post(`/api/events/${evId}/lifecycle-status`)
+      .set("Authorization", organizerAuthHeader)
+      .send({ targetStatus: "ONGOING" });
+    expect(ongoingRes.status).toBe(200);
+    expect(ongoingRes.body.event.status).toBe(EventStatus.ONGOING);
+
+    const completedRes = await request(app)
+      .post(`/api/events/${evId}/lifecycle-status`)
+      .set("Authorization", organizerAuthHeader)
+      .send({ targetStatus: "COMPLETED" });
+    expect(completedRes.status).toBe(200);
+    expect(completedRes.body.event.status).toBe(EventStatus.COMPLETED);
   });
 });

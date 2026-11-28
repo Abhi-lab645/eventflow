@@ -64,8 +64,8 @@ describe("EventFlow V3 Mono Workspace Components (Prompt 65.1)", () => {
       location: "Main Auditorium",
     };
 
-    it("renders event title, category, status, and manage link", () => {
-      render(<EventCard event={mockEvent} />);
+    it("renders event title, category, status, and view/manage links truthfully", () => {
+      const { rerender } = render(<EventCard event={mockEvent} canManage={true} />);
 
       expect(screen.getByText("Autonomous Robotics Showcase")).toBeDefined();
       expect(screen.getAllByText("Technical").length).toBeGreaterThanOrEqual(1);
@@ -73,6 +73,9 @@ describe("EventFlow V3 Mono Workspace Components (Prompt 65.1)", () => {
       expect(screen.getByText(/500 attendees capacity/)).toBeDefined();
       expect(screen.getByText("Main Auditorium")).toBeDefined();
       expect(screen.getByText("Manage Event")).toBeDefined();
+
+      rerender(<EventCard event={mockEvent} canManage={false} />);
+      expect(screen.getByText("View Event")).toBeDefined();
     });
   });
 

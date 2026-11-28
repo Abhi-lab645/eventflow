@@ -2,8 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { AppSidebar } from "@/components/layout/AppSidebar";
+import { AppShell } from "@/components/layout/AppShell";
+import { AccessDeniedCard } from "@/components/auth/AccessDeniedCard";
 import { governanceClient, GovernanceApiError } from "@/lib/governance/client";
+import { useAuth } from "@/hooks/useAuth";
+import { canViewApprovalPolicies } from "@/lib/auth/capabilities";
 import type { ApprovalPolicyDto } from "@eventflow/shared";
 import {
   ShieldCheck,
@@ -20,18 +23,35 @@ import {
 } from "lucide-react";
 
 export default function ApprovalPoliciesPage() {
+  const { principal, status: authStatus } = useAuth();
   const [policies, setPolicies] = useState<ApprovalPolicyDto[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [accessDenied, setAccessDenied] = useState(false);
+
+  const authReady = authStatus !== "initializing";
+  const allowPolicies = canViewApprovalPolicies(principal);
 
   const fetchPolicies = async () => {
+    if (!authReady) return;
+    if (!allowPolicies) {
+      setAccessDenied(true);
+      setPolicies([]);
+      setIsLoading(false);
+      return;
+    }
+
     setIsLoading(true);
     setError(null);
+    setAccessDenied(false);
     try {
       const data = await governanceClient.listPolicies();
       setPolicies(data);
     } catch (err: any) {
-      if (err instanceof GovernanceApiError) {
+      if (err instanceof GovernanceApiError && (err.status === 403 || err.status === 401)) {
+        setAccessDenied(true);
+        setPolicies([]);
+      } else if (err instanceof GovernanceApiError) {
         setError(err.message);
       } else {
         setError(err?.message || "Failed to load approval policies.");
@@ -42,14 +62,25 @@ export default function ApprovalPoliciesPage() {
   };
 
   useEffect(() => {
-    fetchPolicies();
-  }, []);
+    if (authReady) {
+      fetchPolicies();
+    }
+  }, [authReady, allowPolicies]);
+
+  if (authReady && accessDenied) {
+    return (
+      <AppShell title="Approval Policies">
+        <AccessDeniedCard
+          title="Approval Policies Restricted"
+          description="Institutional approval routing rules and threshold policies are restricted to authorized reviewers and administrators."
+        />
+      </AppShell>
+    );
+  }
 
   return (
-    <div className="flex min-h-screen bg-[#F6F8F9] text-[#202A35]">
-      <AppSidebar />
-
-      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+    <AppShell title="Approval Policies">
+      <div>
         {/* Navigation Breadcrumb */}
         <div className="flex items-center justify-between mb-4">
           <Link
@@ -208,7 +239,7 @@ export default function ApprovalPoliciesPage() {
             })}
           </div>
         )}
-      </main>
-    </div>
+      </div>
+    </AppShell>
   );
 }

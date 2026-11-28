@@ -2,8 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { AppSidebar } from "@/components/layout/AppSidebar";
+import { AppShell } from "@/components/layout/AppShell";
+import { AccessDeniedCard } from "@/components/auth/AccessDeniedCard";
 import { governanceClient, GovernanceApiError } from "@/lib/governance/client";
+import { useAuth } from "@/hooks/useAuth";
+import { canManageApprovalDelegations } from "@/lib/auth/capabilities";
 import type { ApprovalDelegationDto } from "@eventflow/shared";
 import {
   Users,
@@ -21,10 +24,15 @@ import {
 } from "lucide-react";
 
 export default function ApprovalDelegationsPage() {
+  const { principal, status: authStatus } = useAuth();
   const [delegations, setDelegations] = useState<ApprovalDelegationDto[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [accessDenied, setAccessDenied] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const authReady = authStatus !== "initializing";
+  const allowDelegations = canManageApprovalDelegations(principal);
 
   // New Delegation Form State
   const [delegateeMembershipId, setDelegateeMembershipId] = useState("");
@@ -35,13 +43,25 @@ export default function ApprovalDelegationsPage() {
   const [formError, setFormError] = useState<string | null>(null);
 
   const fetchDelegations = async () => {
+    if (!authReady) return;
+    if (!allowDelegations) {
+      setAccessDenied(true);
+      setDelegations([]);
+      setIsLoading(false);
+      return;
+    }
+
     setIsLoading(true);
     setError(null);
+    setAccessDenied(false);
     try {
       const data = await governanceClient.listDelegations();
       setDelegations(data);
     } catch (err: any) {
-      if (err instanceof GovernanceApiError) {
+      if (err instanceof GovernanceApiError && (err.status === 403 || err.status === 401)) {
+        setAccessDenied(true);
+        setDelegations([]);
+      } else if (err instanceof GovernanceApiError) {
         setError(err.message);
       } else {
         setError(err?.message || "Failed to load approval delegations.");
@@ -52,8 +72,10 @@ export default function ApprovalDelegationsPage() {
   };
 
   useEffect(() => {
-    fetchDelegations();
-  }, []);
+    if (authReady) {
+      fetchDelegations();
+    }
+  }, [authReady, allowDelegations]);
 
   const handleRevoke = async (id: string) => {
     if (!confirm("Are you sure you want to revoke this delegation immediately?")) return;
@@ -95,11 +117,20 @@ export default function ApprovalDelegationsPage() {
     }
   };
 
-  return (
-    <div className="flex min-h-screen bg-[#F6F8F9] text-[#202A35]">
-      <AppSidebar />
+  if (authReady && accessDenied) {
+    return (
+      <AppShell title="Approval Delegations">
+        <AccessDeniedCard
+          title="Delegation Management Restricted"
+          description="Delegating or viewing approval authority is restricted to authorized approvers and university administrators."
+        />
+      </AppShell>
+    );
+  }
 
-      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+  return (
+    <AppShell title="Approval Delegations">
+      <div>
         {/* Navigation Breadcrumb */}
         <div className="flex items-center justify-between mb-4">
           <Link
@@ -338,7 +369,7 @@ export default function ApprovalDelegationsPage() {
             </div>
           </div>
         )}
-      </main>
-    </div>
+      </div>
+    </AppShell>
   );
 }

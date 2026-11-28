@@ -1,0 +1,153 @@
+{
+  "title": "Figure 22.1 \u2014 DFD Level 0: EventFlow System Context Diagram",
+  "subtitle": "Major external actors, external providers, and system-level data flows (Active Non-AI Platform)",
+  "width": 940,
+  "height": 480,
+  "nodes": [
+    {
+      "id": "P0",
+      "shape": "process",
+      "code": "0",
+      "label": "EventFlow Platform",
+      "x": 470,
+      "y": 235,
+      "kind": "backend"
+    },
+    {
+      "id": "E_INST",
+      "shape": "entity",
+      "label": "Institution Admin & Reviewers",
+      "x": 120,
+      "y": 95,
+      "kind": "frontend"
+    },
+    {
+      "id": "E_ORG",
+      "shape": "entity",
+      "label": "Event Organizers & Faculty",
+      "x": 115,
+      "y": 235,
+      "kind": "frontend"
+    },
+    {
+      "id": "E_STU",
+      "shape": "entity",
+      "label": "Students & Public Visitors",
+      "x": 120,
+      "y": 375,
+      "kind": "frontend"
+    },
+    {
+      "id": "E_STF",
+      "shape": "entity",
+      "label": "Volunteers & Judges",
+      "x": 470,
+      "y": 415,
+      "kind": "frontend"
+    },
+    {
+      "id": "E_GOO",
+      "shape": "entity",
+      "label": "Google OAuth 2.0 / OIDC",
+      "x": 815,
+      "y": 110,
+      "kind": "external"
+    },
+    {
+      "id": "E_RES",
+      "shape": "entity",
+      "label": "Resend Email API",
+      "x": 815,
+      "y": 240,
+      "kind": "external"
+    },
+    {
+      "id": "E_FS",
+      "shape": "entity",
+      "label": "Document & Asset Storage",
+      "x": 815,
+      "y": 370,
+      "kind": "external"
+    }
+  ],
+  "flows": [
+    {
+      "from": "E_INST",
+      "to": "P0",
+      "label": "Onboarding apps, roles, governance policies",
+      "curve": -18
+    },
+    {
+      "from": "P0",
+      "to": "E_INST",
+      "label": "Tenant status, audit reports, settlements",
+      "curve": -18
+    },
+    {
+      "from": "E_ORG",
+      "to": "P0",
+      "label": "Event drafts, proposals, budgets, forms",
+      "curve": -16
+    },
+    {
+      "from": "P0",
+      "to": "E_ORG",
+      "label": "Approvals, rosters, live KPIs",
+      "curve": -16
+    },
+    {
+      "from": "E_STU",
+      "to": "P0",
+      "label": "Discover search, registrations, feedback",
+      "curve": -18
+    },
+    {
+      "from": "P0",
+      "to": "E_STU",
+      "label": "Public events, QR tickets, certificates",
+      "curve": -18
+    },
+    {
+      "from": "E_STF",
+      "to": "P0",
+      "label": "QR scans, incidents, rubric scores",
+      "curve": -22
+    },
+    {
+      "from": "P0",
+      "to": "E_STF",
+      "label": "Shift rosters, judge assignments",
+      "curve": -22
+    },
+    {
+      "from": "P0",
+      "to": "E_GOO",
+      "label": "PKCE auth request & code exchange",
+      "curve": -16
+    },
+    {
+      "from": "E_GOO",
+      "to": "P0",
+      "label": "Signed OIDC ID token (sub, email)",
+      "curve": -16
+    },
+    {
+      "from": "P0",
+      "to": "E_RES",
+      "label": "OTP & email verification payload",
+      "curve": 0
+    },
+    {
+      "from": "P0",
+      "to": "E_FS",
+      "label": "Receipts, banners, certificate PDFs",
+      "curve": -16
+    },
+    {
+      "from": "E_FS",
+      "to": "P0",
+      "label": "Authorized file streams",
+      "curve": -16
+    }
+  ]
+}

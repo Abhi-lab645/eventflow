@@ -295,6 +295,32 @@ describe("Live Operations, Readiness & Incident Service Unit Tests (Prompt 82)",
       expect(summary.staffCoverage.totalStaff).toBeGreaterThanOrEqual(1);
       expect(summary.staffCoverage.activeDuties).toContain("SESSION_OPERATOR");
     });
+
+    it("reports 0% completion and isReady=false for an event with zero readiness checklist items (EF-BUG-013)", async () => {
+      const emptyEvent = await prisma.event.create({
+        data: {
+          universityId: university.id,
+          campusId: campus?.id,
+          categoryId: category?.id,
+          title: `Empty Readiness Test Event ${Date.now()}`,
+          slug: `empty-readiness-${Date.now()}-${crypto.randomBytes(3).toString("hex")}`,
+          status: "PUBLISHED",
+          visibility: "PUBLIC",
+          startTime: new Date(Date.now() + 86400000),
+          endTime: new Date(Date.now() + 172800000),
+          timezone: "Asia/Kolkata",
+          eventType: "IN_PERSON",
+        },
+      });
+      createdEventIds.push(emptyEvent.id);
+
+      const summary = await ReadinessService.getReadinessSummary(organizerPrincipal, emptyEvent.id);
+      expect(summary.totalItems).toBe(0);
+      expect(summary.totalMandatory).toBe(0);
+      expect(summary.mandatoryCompletionPercent).toBe(0);
+      expect(summary.overallCompletionPercent).toBe(0);
+      expect(summary.isReady).toBe(false);
+    });
   });
 
   // =============================================================

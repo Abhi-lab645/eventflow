@@ -15,8 +15,9 @@ import {
   type PublishResultsInput,
   type CompetitionOverviewDto,
 } from "@eventflow/shared";
+import { getApiBaseUrl } from "../api-base";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+const API_BASE = getApiBaseUrl();
 
 class JudgingClient {
   private getHeaders(): HeadersInit {

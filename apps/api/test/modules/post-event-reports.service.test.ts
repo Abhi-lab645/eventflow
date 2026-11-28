@@ -136,6 +136,18 @@ describe("Post-Event Reports, Metrics, Reconciliation & Settlement Domain Servic
     });
     eventId = event.id;
 
+    // Assign organizerPrincipal in event scope so EF-BUG-007 event-scope authorization applies accurately
+    await admin.eventStaffAssignment.create({
+      data: {
+        universityId,
+        eventId,
+        universityMembershipId: orgMember.id,
+        permission: "SESSION_OPERATOR",
+        status: "ACTIVE",
+        assignedByMembershipId: orgMember.id,
+      },
+    });
+
     // Seed registrations & attendance
     const reg1 = await admin.registration.create({
       data: {
@@ -420,5 +432,103 @@ describe("Post-Event Reports, Metrics, Reconciliation & Settlement Domain Servic
     expect(summary.settlement?.settlementStatus).toBe("SETTLED");
     expect(summary.latestReport?.status).toBe("PUBLISHED");
     expect(summary.nextRecommendedAction).toBeDefined();
+  });
+
+  it("excludes session check-ins and cancelled/waitlisted registrations from event attendance turnout calculation", async () => {
+    const cat = await admin.eventCategory.findFirst({ where: { universityId } });
+    const multiEvent = await admin.event.create({
+      data: {
+        universityId,
+        categoryId: cat!.id,
+        title: `Turnout Regression ${Date.now()}`,
+        slug: `turnout-regression-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        status: "COMPLETED",
+        startTime: new Date(Date.now() - 86400000),
+        endTime: new Date(),
+      },
+    });
+    const session = await admin.eventSession.create({
+      data: {
+        universityId,
+        eventId: multiEvent.id,
+        title: "Workshop A",
+        startTime: new Date(Date.now() - 82800000),
+        endTime: new Date(Date.now() - 79200000),
+      },
+    });
+    const rConfirmed1 = await admin.registration.create({
+      data: {
+        universityId,
+        eventId: multiEvent.id,
+        userId: studentPrincipal.userId,
+        registrationNumber: `REG-TR-1-${Date.now()}`,
+        status: "CONFIRMED",
+      },
+    });
+    await admin.registration.create({
+      data: {
+        universityId,
+        eventId: multiEvent.id,
+        userId: organizerPrincipal.userId,
+        registrationNumber: `REG-TR-2-${Date.now()}`,
+        status: "CONFIRMED",
+      },
+    });
+    await admin.registration.create({
+      data: {
+        universityId,
+        eventId: multiEvent.id,
+        userId: studentPrincipal.userId,
+        registrationNumber: `REG-TR-3-${Date.now()}`,
+        status: "CANCELLED",
+      },
+    });
+    await admin.attendanceRecord.create({
+      data: {
+        universityId,
+        eventId: multiEvent.id,
+        registrationId: rConfirmed1.id,
+        participantUserId: studentPrincipal.userId,
+        checkedInByMembershipId: organizerPrincipal.membershipId,
+        checkInMethod: "QR_SCAN",
+        status: "ACTIVE",
+        eventSessionId: null,
+      },
+    });
+    await admin.attendanceRecord.create({
+      data: {
+        universityId,
+        eventId: multiEvent.id,
+        registrationId: rConfirmed1.id,
+        participantUserId: studentPrincipal.userId,
+        checkedInByMembershipId: organizerPrincipal.membershipId,
+        checkInMethod: "QR_SCAN",
+        status: "ACTIVE",
+        eventSessionId: session.id,
+      },
+    });
+
+    const m = await metricsService.calculateAndSaveMetrics(multiEvent.id, organizerPrincipal);
+    expect(m.attendance.registeredCount).toBe(2);
+    expect(m.attendance.attendedCount).toBe(1);
+    expect(m.attendance.sessionCheckinsTotal).toBe(1);
+    expect(m.attendance.turnoutRatePercent).toBe(50);
+    expect(m.registrations.total).toBe(3);
+    expect(m.registrations.confirmed).toBe(2);
+    expect(m.registrations.cancelled).toBe(1);
+  });
+
+  it("generates PDF report safely when narrative contains Rupee (₹) and Unicode punctuation", async () => {
+    const unicodeReport = await reportService.generateDraftReport(
+      eventId,
+      {
+        summary: "Verified ₹8,000 catering spend against ₹1,00,000 budget → 8% utilized.",
+        challenges: "Minor Hall B adapter swap — resolved smoothly.",
+        recommendations: "Stage spare adapters → zero downtime.",
+      },
+      organizerPrincipal
+    );
+    const pdfBuf = await reportService.generatePdfReport(unicodeReport.id, organizerPrincipal);
+    expect(pdfBuf.subarray(0, 5).toString("utf-8")).toBe("%PDF-");
   });
 });

@@ -1,0 +1,27 @@
+digraph arch_04 {
+  rankdir=TB; nodesep=0.45; ranksep=0.6;
+  labelloc="t"; label=<<b>Figure 6.2 — C4 Level 2: Container Architecture Diagram</b><br/><font point-size="9" color="#64748B">Deployable Runnables &amp; Data Stores (Note: C4 Containers = Deployable Units, Not Exclusively Docker)</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  Browser [label="Web Browser
+[HTTPS Client]
+First-party session_token cookie", fillcolor="#E8EEF6", color="#315A91"];
+  Web [label=<<b>Web Application (@eventflow/web)</b><br/><font point-size="8">[Container: Next.js 15.1.7 / Vercel Hobby]<br/>136 App Router pages, same-origin /api/* proxy,<br/>middleware.ts (/chat -&gt; 307 /dashboard)</font>>, fillcolor="#E8EEF6", color="#315A91"];
+  Api [label=<<b>Non-AI API Server (@eventflow/api)</b><br/><font point-size="8">[Container: Express 4.21.2 / Render Docker Free]<br/>server.non-ai.mjs (132 bundled files)<br/>364 active routes + 13 404 AI stubs</font>>, fillcolor="#E7F1EA", color="#176B63"];
+  Db [label=<<b>Relational Database (@eventflow/db)</b><br/><font point-size="8">[Data Store: Neon / PG 16-17 + btree_gist]<br/>132 tables, 43 migrations, 128 RLS tables<br/>eventflow_runtime -&gt; eventflow_app</font>>, fillcolor="#F4EBD9", color="#9A680C"];
+  Disk [label=<<b>Container Filesystem Storage</b><br/><font point-size="8">[LocalStorageAdapter: .storage/]<br/>Receipts &amp; PDFs (Ephemeral on Free Render)</font>>, fillcolor="#EEEEEE", color="#475569"];
+  Ext [label="External APIs
+[Google OIDC + Resend HTTPS]
+Auth & OTP delivery", fillcolor="#EEEEEE", color="#475569"];
+  Redis [label="Redis 7 Alpine [Local Compose Only]
+Not provisioned or imported by API in prod", fillcolor="#F5F5F5", color="#94A3B8", style="rounded,filled,dashed"];
+
+  Browser -> Web [label="HTTPS (:443)"];
+  Web -> Api [label="/api/* rewrite (HTTPS JSON &amp; SSE)"];
+  Api -> Db [label="Prisma $transaction + SET LOCAL ROLE"];
+  Api -> Disk [label="HMAC capability read/write"];
+  Api -> Ext [label="PKCE OIDC &amp; Email API"];
+  Api -> Redis [label="unused in v3 non-ai", style="dashed"];
+}

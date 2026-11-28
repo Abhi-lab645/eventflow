@@ -1,0 +1,1443 @@
+{
+  "totalSuites": 239,
+  "totalTestCases": 1978,
+  "apiTestCases": 1458,
+  "webTestCases": 387,
+  "aiTestCases": 283,
+  "suites": [
+    {
+      "file": "apps/api/test/acceptance/get-club-acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 4
+    },
+    {
+      "file": "apps/api/test/announcement.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 3
+    },
+    {
+      "file": "apps/api/test/attendance.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 6
+    },
+    {
+      "file": "apps/api/test/benchmarks.agent-runtime.integration.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 1
+    },
+    {
+      "file": "apps/api/test/benchmarks.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 10
+    },
+    {
+      "file": "apps/api/test/budget.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 4
+    },
+    {
+      "file": "apps/api/test/core/agent-runtime.limits.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 5
+    },
+    {
+      "file": "apps/api/test/core/agent-runtime.recovery-concurrency.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 6
+    },
+    {
+      "file": "apps/api/test/core/agent-runtime.recovery-confirmation.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 6
+    },
+    {
+      "file": "apps/api/test/core/agent-runtime.recovery.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 5
+    },
+    {
+      "file": "apps/api/test/core/agent-runtime.security.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 5
+    },
+    {
+      "file": "apps/api/test/core/agent-runtime.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 4
+    },
+    {
+      "file": "apps/api/test/core/audit.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 10
+    },
+    {
+      "file": "apps/api/test/core/confirmation.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 14
+    },
+    {
+      "file": "apps/api/test/core/context-builder.privacy-redaction.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 4
+    },
+    {
+      "file": "apps/api/test/core/context-builder.security.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 12
+    },
+    {
+      "file": "apps/api/test/core/context-builder.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 17
+    },
+    {
+      "file": "apps/api/test/core/entity-resolver.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 2
+    },
+    {
+      "file": "apps/api/test/core/idempotency.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 11
+    },
+    {
+      "file": "apps/api/test/core/identity.resolver.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 9
+    },
+    {
+      "file": "apps/api/test/core/intent-router.prompt.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 1
+    },
+    {
+      "file": "apps/api/test/core/intent-router.security.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 7
+    },
+    {
+      "file": "apps/api/test/core/intent-router.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 6
+    },
+    {
+      "file": "apps/api/test/core/intent-router.tool-selection.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 6
+    },
+    {
+      "file": "apps/api/test/core/llm-contract.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 2
+    },
+    {
+      "file": "apps/api/test/core/llm-gateway.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 33
+    },
+    {
+      "file": "apps/api/test/core/mock-llm-gateway.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 22
+    },
+    {
+      "file": "apps/api/test/core/ollama-adapter.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 9
+    },
+    {
+      "file": "apps/api/test/core/policy-engine.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 43
+    },
+    {
+      "file": "apps/api/test/core/quota.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 20
+    },
+    {
+      "file": "apps/api/test/core/state-machine.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 4
+    },
+    {
+      "file": "apps/api/test/core/state-machines.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 19
+    },
+    {
+      "file": "apps/api/test/core/tool-registry.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 28
+    },
+    {
+      "file": "apps/api/test/event.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 3
+    },
+    {
+      "file": "apps/api/test/events.agent-runtime.integration.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 3
+    },
+    {
+      "file": "apps/api/test/events.context-sync.integration.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 6
+    },
+    {
+      "file": "apps/api/test/events.context-sync.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 4
+    },
+    {
+      "file": "apps/api/test/events.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 4
+    },
+    {
+      "file": "apps/api/test/expense.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 7
+    },
+    {
+      "file": "apps/api/test/feasibility.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 8
+    },
+    {
+      "file": "apps/api/test/golden/01-onboarding-and-directory.golden.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 19
+    },
+    {
+      "file": "apps/api/test/google-oauth.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 2
+    },
+    {
+      "file": "apps/api/test/judging.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 3
+    },
+    {
+      "file": "apps/api/test/live-ops.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 4
+    },
+    {
+      "file": "apps/api/test/live-stream.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 4
+    },
+    {
+      "file": "apps/api/test/modules/ai-exclusion.non-ai-server.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 3
+    },
+    {
+      "file": "apps/api/test/modules/announcement.concurrency.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 2
+    },
+    {
+      "file": "apps/api/test/modules/announcement.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 13
+    },
+    {
+      "file": "apps/api/test/modules/attendance.concurrency.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 10
+    },
+    {
+      "file": "apps/api/test/modules/attendance.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 13
+    },
+    {
+      "file": "apps/api/test/modules/auth-and-chat.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 51
+    },
+    {
+      "file": "apps/api/test/modules/auth.routes.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 18
+    },
+    {
+      "file": "apps/api/test/modules/auth.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 31
+    },
+    {
+      "file": "apps/api/test/modules/benchmarks.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 8
+    },
+    {
+      "file": "apps/api/test/modules/budget.concurrency.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 5
+    },
+    {
+      "file": "apps/api/test/modules/budget.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 18
+    },
+    {
+      "file": "apps/api/test/modules/calendar.routes.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 13
+    },
+    {
+      "file": "apps/api/test/modules/conversation.routes.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 28
+    },
+    {
+      "file": "apps/api/test/modules/conversation.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 26
+    },
+    {
+      "file": "apps/api/test/modules/dashboard.routes.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 11
+    },
+    {
+      "file": "apps/api/test/modules/email-verification.restricted-runtime.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 1
+    },
+    {
+      "file": "apps/api/test/modules/event-schedule.routes.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 18
+    },
+    {
+      "file": "apps/api/test/modules/event.routes.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 14
+    },
+    {
+      "file": "apps/api/test/modules/event.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 32
+    },
+    {
+      "file": "apps/api/test/modules/expense.concurrency.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 5
+    },
+    {
+      "file": "apps/api/test/modules/expense.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 13
+    },
+    {
+      "file": "apps/api/test/modules/feasibility.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 16
+    },
+    {
+      "file": "apps/api/test/modules/file.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 18
+    },
+    {
+      "file": "apps/api/test/modules/google-oauth.concurrency.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 8
+    },
+    {
+      "file": "apps/api/test/modules/google-oauth.integration.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 6
+    },
+    {
+      "file": "apps/api/test/modules/google-oauth.unit.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 8
+    },
+    {
+      "file": "apps/api/test/modules/governance-authorization.routes.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 8
+    },
+    {
+      "file": "apps/api/test/modules/governance.routes.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 14
+    },
+    {
+      "file": "apps/api/test/modules/identity-whoami.privacy.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 2
+    },
+    {
+      "file": "apps/api/test/modules/institution-application.restricted-runtime.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 3
+    },
+    {
+      "file": "apps/api/test/modules/institution-applications.routes.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 3
+    },
+    {
+      "file": "apps/api/test/modules/institution-club.restricted-runtime.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 1
+    },
+    {
+      "file": "apps/api/test/modules/institution-public-profile.restricted-runtime.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 3
+    },
+    {
+      "file": "apps/api/test/modules/institution-setup.routes.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 1
+    },
+    {
+      "file": "apps/api/test/modules/institution-setup.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 4
+    },
+    {
+      "file": "apps/api/test/modules/judging.concurrency.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 5
+    },
+    {
+      "file": "apps/api/test/modules/judging.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 24
+    },
+    {
+      "file": "apps/api/test/modules/live-ops.concurrency.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 4
+    },
+    {
+      "file": "apps/api/test/modules/live-ops.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 19
+    },
+    {
+      "file": "apps/api/test/modules/live-stream.routes.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 5
+    },
+    {
+      "file": "apps/api/test/modules/memory.security.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 5
+    },
+    {
+      "file": "apps/api/test/modules/memory.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 15
+    },
+    {
+      "file": "apps/api/test/modules/message.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 27
+    },
+    {
+      "file": "apps/api/test/modules/notification-stream.routes.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 14
+    },
+    {
+      "file": "apps/api/test/modules/organization.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 4
+    },
+    {
+      "file": "apps/api/test/modules/platform-institution.restricted-runtime.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 2
+    },
+    {
+      "file": "apps/api/test/modules/post-event-reports.concurrency.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 2
+    },
+    {
+      "file": "apps/api/test/modules/post-event-reports.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 8
+    },
+    {
+      "file": "apps/api/test/modules/post-event.concurrency.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 3
+    },
+    {
+      "file": "apps/api/test/modules/post-event.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 27
+    },
+    {
+      "file": "apps/api/test/modules/proposal.routes.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 15
+    },
+    {
+      "file": "apps/api/test/modules/proposal.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 19
+    },
+    {
+      "file": "apps/api/test/modules/public-participant.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 3
+    },
+    {
+      "file": "apps/api/test/modules/public.routes.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 16
+    },
+    {
+      "file": "apps/api/test/modules/registration.concurrency.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 4
+    },
+    {
+      "file": "apps/api/test/modules/registration.validation.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 2
+    },
+    {
+      "file": "apps/api/test/modules/resource.concurrency.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 2
+    },
+    {
+      "file": "apps/api/test/modules/resource.routes.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 24
+    },
+    {
+      "file": "apps/api/test/modules/role-access.routes.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 1
+    },
+    {
+      "file": "apps/api/test/modules/role-access.runtime.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 1
+    },
+    {
+      "file": "apps/api/test/modules/role-access.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 3
+    },
+    {
+      "file": "apps/api/test/modules/run-inspector.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 18
+    },
+    {
+      "file": "apps/api/test/modules/schedule.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 31
+    },
+    {
+      "file": "apps/api/test/modules/settlement-authorization.routes.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 6
+    },
+    {
+      "file": "apps/api/test/modules/stream.routes.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 10
+    },
+    {
+      "file": "apps/api/test/modules/task.concurrency.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 10
+    },
+    {
+      "file": "apps/api/test/modules/task.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 12
+    },
+    {
+      "file": "apps/api/test/modules/team.concurrency.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 5
+    },
+    {
+      "file": "apps/api/test/modules/team.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 17
+    },
+    {
+      "file": "apps/api/test/modules/template.engine.security.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 9
+    },
+    {
+      "file": "apps/api/test/modules/ticket.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 13
+    },
+    {
+      "file": "apps/api/test/modules/ticket_and_waitlist.concurrency.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 8
+    },
+    {
+      "file": "apps/api/test/modules/university.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 5
+    },
+    {
+      "file": "apps/api/test/modules/venue.concurrency.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 2
+    },
+    {
+      "file": "apps/api/test/modules/venue.routes.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 14
+    },
+    {
+      "file": "apps/api/test/modules/waitlist.service.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 10
+    },
+    {
+      "file": "apps/api/test/organization.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 4
+    },
+    {
+      "file": "apps/api/test/post-event-reports.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 1
+    },
+    {
+      "file": "apps/api/test/post-event.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 4
+    },
+    {
+      "file": "apps/api/test/proposal.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 7
+    },
+    {
+      "file": "apps/api/test/registration.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 3
+    },
+    {
+      "file": "apps/api/test/restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 7
+    },
+    {
+      "file": "apps/api/test/schedule.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 6
+    },
+    {
+      "file": "apps/api/test/server.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 31
+    },
+    {
+      "file": "apps/api/test/specialists/mod01-02.tools.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 4
+    },
+    {
+      "file": "apps/api/test/specialists/specialist.registry.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 9
+    },
+    {
+      "file": "apps/api/test/specialists/specialist.security.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 7
+    },
+    {
+      "file": "apps/api/test/specialists/specialist.tool-resolver.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 3
+    },
+    {
+      "file": "apps/api/test/task.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 5
+    },
+    {
+      "file": "apps/api/test/team.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 5
+    },
+    {
+      "file": "apps/api/test/ticket_and_waitlist.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 7
+    },
+    {
+      "file": "apps/api/test/tools/mod01-02.tools.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 38
+    },
+    {
+      "file": "apps/api/test/tools/mod03-events.tools.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 17
+    },
+    {
+      "file": "apps/api/test/tools/mod13-memory.security.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 11
+    },
+    {
+      "file": "apps/api/test/tools/mod13-memory.tools.test.ts",
+      "package": "@eventflow/api",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 18
+    },
+    {
+      "file": "apps/api/test/tools/reasoning-benchmarks.tool.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 5
+    },
+    {
+      "file": "apps/api/test/tools/reasoning-feasibility.tool.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 5
+    },
+    {
+      "file": "apps/api/test/university.restricted-runtime.acceptance.test.ts",
+      "package": "@eventflow/api",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 4
+    },
+    {
+      "file": "apps/web/test/account/account-page.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 2
+    },
+    {
+      "file": "apps/web/test/attendance/attendance-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 4
+    },
+    {
+      "file": "apps/web/test/auth/ai-exclusion-middleware.test.ts",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 3
+    },
+    {
+      "file": "apps/web/test/auth/auth-context.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 3
+    },
+    {
+      "file": "apps/web/test/auth/capabilities-navigation.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 6
+    },
+    {
+      "file": "apps/web/test/auth/client.test.ts",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 5
+    },
+    {
+      "file": "apps/web/test/auth/google-auth-ui.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 4
+    },
+    {
+      "file": "apps/web/test/auth/institution-login-page.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 1
+    },
+    {
+      "file": "apps/web/test/auth/login-page.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 8
+    },
+    {
+      "file": "apps/web/test/auth/post-auth-destination.test.ts",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 8
+    },
+    {
+      "file": "apps/web/test/auth/role-access-client.test.ts",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 2
+    },
+    {
+      "file": "apps/web/test/auth/role-entry.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 1
+    },
+    {
+      "file": "apps/web/test/budget/budget-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 5
+    },
+    {
+      "file": "apps/web/test/calendar/calendar-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 6
+    },
+    {
+      "file": "apps/web/test/cards/confirmation-card.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 10
+    },
+    {
+      "file": "apps/web/test/cards/confirmation-client.test.ts",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 6
+    },
+    {
+      "file": "apps/web/test/cards/generative-cards.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 10
+    },
+    {
+      "file": "apps/web/test/chat/active-context-sync.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 1
+    },
+    {
+      "file": "apps/web/test/chat/chat-shell.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 5
+    },
+    {
+      "file": "apps/web/test/chat/chat-thread.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 5
+    },
+    {
+      "file": "apps/web/test/chat/code-block.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 2
+    },
+    {
+      "file": "apps/web/test/chat/context-client.test.ts",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 4
+    },
+    {
+      "file": "apps/web/test/chat/context-header-bar.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 5
+    },
+    {
+      "file": "apps/web/test/chat/conversations-client.test.ts",
+      "package": "@eventflow/web",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 3
+    },
+    {
+      "file": "apps/web/test/chat/files-client.test.ts",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 8
+    },
+    {
+      "file": "apps/web/test/chat/interactive-preview-slider.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 11
+    },
+    {
+      "file": "apps/web/test/chat/markdown.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 5
+    },
+    {
+      "file": "apps/web/test/chat/message-bubble.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 7
+    },
+    {
+      "file": "apps/web/test/chat/messages-client.test.ts",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 2
+    },
+    {
+      "file": "apps/web/test/chat/notifications.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 11
+    },
+    {
+      "file": "apps/web/test/chat/prompt-composer.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 15
+    },
+    {
+      "file": "apps/web/test/chat/run-inspector.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 10
+    },
+    {
+      "file": "apps/web/test/chat/sidebar-toggle.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 3
+    },
+    {
+      "file": "apps/web/test/chat/sse-parser.test.ts",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 7
+    },
+    {
+      "file": "apps/web/test/chat/stream-events.test.ts",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 14
+    },
+    {
+      "file": "apps/web/test/chat/use-conversations.test.tsx",
+      "package": "@eventflow/web",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 3
+    },
+    {
+      "file": "apps/web/test/chat/use-eventflow-chat.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 6
+    },
+    {
+      "file": "apps/web/test/communication/communication-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 5
+    },
+    {
+      "file": "apps/web/test/components/primitives.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 12
+    },
+    {
+      "file": "apps/web/test/design-system/tokens.test.ts",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 6
+    },
+    {
+      "file": "apps/web/test/events/events-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 7
+    },
+    {
+      "file": "apps/web/test/events/workspace-and-agenda.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 3
+    },
+    {
+      "file": "apps/web/test/expense/expense-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 7
+    },
+    {
+      "file": "apps/web/test/governance/governance-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 15
+    },
+    {
+      "file": "apps/web/test/identity/institution-navigation.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 1
+    },
+    {
+      "file": "apps/web/test/identity/institution-page.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 4
+    },
+    {
+      "file": "apps/web/test/institution/institution-application-page.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 1
+    },
+    {
+      "file": "apps/web/test/institution/platform-audit-page.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 1
+    },
+    {
+      "file": "apps/web/test/institution/platform-institutions-page.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 1
+    },
+    {
+      "file": "apps/web/test/institution/platform-verifications-page.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 1
+    },
+    {
+      "file": "apps/web/test/institution/public-profile-page.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 1
+    },
+    {
+      "file": "apps/web/test/judging/judging-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 8
+    },
+    {
+      "file": "apps/web/test/live-ops/live-ops-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 5
+    },
+    {
+      "file": "apps/web/test/post-event/post-event-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 9
+    },
+    {
+      "file": "apps/web/test/post-event/post-event-reports-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 8
+    },
+    {
+      "file": "apps/web/test/proposals/proposals-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 13
+    },
+    {
+      "file": "apps/web/test/public/for-institutions.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 1
+    },
+    {
+      "file": "apps/web/test/public/join-event-page.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 3
+    },
+    {
+      "file": "apps/web/test/public/landing-and-get-started.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 4
+    },
+    {
+      "file": "apps/web/test/public/public-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 6
+    },
+    {
+      "file": "apps/web/test/reasoning/agent-plan.test.tsx",
+      "package": "@eventflow/web",
+      "category": "AI_FROZEN_SUITE",
+      "testCount": 9
+    },
+    {
+      "file": "apps/web/test/reasoning/thought-trace.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 7
+    },
+    {
+      "file": "apps/web/test/registration/registration-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 3
+    },
+    {
+      "file": "apps/web/test/resources/resources-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 9
+    },
+    {
+      "file": "apps/web/test/smoke.test.ts",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 1
+    },
+    {
+      "file": "apps/web/test/tasks/tasks-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 4
+    },
+    {
+      "file": "apps/web/test/teams/teams-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 4
+    },
+    {
+      "file": "apps/web/test/tickets/ticket-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 4
+    },
+    {
+      "file": "apps/web/test/venues/venues-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 11
+    },
+    {
+      "file": "apps/web/test/waitlist/waitlist-pages.test.tsx",
+      "package": "@eventflow/web",
+      "category": "WEB_COMPONENT_UNIT",
+      "testCount": 2
+    },
+    {
+      "file": "packages/db/test/bootstrap-foundation.test.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 1
+    },
+    {
+      "file": "packages/db/test/db.test.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 3
+    },
+    {
+      "file": "packages/db/test/rls.test.ts",
+      "package": "other",
+      "category": "TENANT_ISOLATION",
+      "testCount": 10
+    },
+    {
+      "file": "packages/db/test/seed.test.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 10
+    },
+    {
+      "file": "packages/shared/src/types/attendance.types.test.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 5
+    },
+    {
+      "file": "packages/shared/src/types/auth.types.test.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 1
+    },
+    {
+      "file": "packages/shared/src/types/budget.types.test.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 14
+    },
+    {
+      "file": "packages/shared/src/types/communication.types.test.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 8
+    },
+    {
+      "file": "packages/shared/src/types/expense.types.test.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 6
+    },
+    {
+      "file": "packages/shared/src/types/live-ops.types.test.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 7
+    },
+    {
+      "file": "packages/shared/src/types/post-event-report.types.test.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 4
+    },
+    {
+      "file": "packages/shared/src/types/registration.types.test.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 3
+    },
+    {
+      "file": "packages/shared/src/types/task.types.test.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 8
+    },
+    {
+      "file": "packages/shared/src/types/team.types.test.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 6
+    },
+    {
+      "file": "packages/shared/src/types/ticket.types.test.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 3
+    },
+    {
+      "file": "packages/shared/test/judging.types.test.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 6
+    },
+    {
+      "file": "packages/shared/test/money.test.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 11
+    },
+    {
+      "file": "packages/shared/test/post-event.types.test.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 6
+    },
+    {
+      "file": "packages/shared/test/shared.test.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 4
+    },
+    {
+      "file": "packages/shared/test/url.test.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 8
+    },
+    {
+      "file": "scripts/schema-index.test.mjs",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 1
+    },
+    {
+      "file": "tests/e2e/authentication/02-registration-google-onboarding.spec.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 2
+    },
+    {
+      "file": "tests/e2e/event-lifecycle/full-university-event.spec.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 3
+    },
+    {
+      "file": "tests/e2e/regression/responsive-and-recovery.spec.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 1
+    },
+    {
+      "file": "tests/e2e/security/isolation-and-rbac.spec.ts",
+      "package": "other",
+      "category": "TENANT_ISOLATION",
+      "testCount": 1
+    },
+    {
+      "file": "tests/e2e/university/01-clean-state-and-setup.spec.ts",
+      "package": "other",
+      "category": "API_DOMAIN_INTEGRATION",
+      "testCount": 1
+    }
+  ]
+}

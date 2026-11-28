@@ -35,6 +35,8 @@ const InboxQuerySchema = z.object({
     .enum(["ALL", "PENDING", "IN_REVIEW", "DUE_SOON", "OVERDUE", "COMPLETED", "APPROVED", "DELEGATED"])
     .optional()
     .default("ALL"),
+  assignedToMe: z.coerce.boolean().optional(),
+  dueSoon: z.coerce.boolean().optional(),
   search: z.string().trim().optional(),
   departmentId: z.string().uuid().optional(),
   limit: z.coerce.number().int().min(1).max(100).default(50),
@@ -77,6 +79,10 @@ governanceRouter.get(
       const request = await ApprovalWorkflowService.getRequestDetail(principal, requestId);
       res.json({ request });
     } catch (err) {
+      if (err instanceof UnauthorizedApproverError) {
+        res.status(403).json({ error: { code: "UNAUTHORIZED_APPROVER", message: err.message } });
+        return;
+      }
       if (err instanceof ApprovalRequestNotFoundError) {
         res.status(404).json({ error: { code: "NOT_FOUND", message: err.message } });
         return;
@@ -327,6 +333,10 @@ governanceRouter.get(
       const timeline = await ApprovalWorkflowService.getProposalApprovalTimeline(principal, proposalId);
       res.json({ timeline });
     } catch (err) {
+      if (err instanceof UnauthorizedApproverError) {
+        res.status(403).json({ error: { code: "UNAUTHORIZED_APPROVER", message: err.message } });
+        return;
+      }
       if (err instanceof GovernanceError) {
         res.status(404).json({ error: { code: "NOT_FOUND", message: err.message } });
         return;
@@ -347,7 +357,7 @@ governanceRouter.post(
   async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const principal = (req as any).principal as SessionPrincipal;
-      const result = await ApprovalEscalationService.checkAndEscalateOverdue(principal.universityId);
+      const result = await ApprovalEscalationService.triggerEscalationForPrincipal(principal);
       res.json(result);
     } catch (err) {
       next(err);

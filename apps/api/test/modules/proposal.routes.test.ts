@@ -54,7 +54,8 @@ describe("Event Proposal Management REST API Tests (Prompt 70)", () => {
     });
 
     const now = new Date();
-    const startTime = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000); // 7 days ahead
+    // Keep the fixture beyond the seeded end-of-term examination period.
+    const startTime = new Date(now.getTime() + 60 * 24 * 60 * 60 * 1000);
     const endTime = new Date(startTime.getTime() + 4 * 60 * 60 * 1000);
 
     const testEvent = await prisma.event.create({

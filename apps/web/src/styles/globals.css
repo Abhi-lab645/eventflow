@@ -1,5 +1,6 @@
 @import "./eventflow-v3-tokens.css";
 @import "./tokens.css";
+@import "./marketing-tokens.css";
 
 @tailwind base;
 @tailwind components;
@@ -12,6 +13,14 @@
 
   html {
     color-scheme: light;
+    scroll-padding-top: 88px;
+    --font-display: var(--ef-font-heading);
+    --font-sans: var(--ef-font-body);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ef-focus, #176B63);
+    outline-offset: 2px;
   }
 
   body {

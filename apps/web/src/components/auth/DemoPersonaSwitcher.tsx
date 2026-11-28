@@ -40,7 +40,7 @@ export interface DemoPersona {
 export const DEMO_PERSONAS: DemoPersona[] = [
   {
     id: "admin",
-    name: "Dr. Rajesh Sharma",
+    name: "Dr. Suresh Kumar",
     roleCode: "ADMIN",
     roleLabel: "University Administrator",
     email: "admin@iitb.ac.in",
@@ -121,6 +121,11 @@ interface DemoPersonaSwitcherProps {
   onSuccess: () => void;
 }
 
+export function isDemoPersonaSwitcherEnabled(): boolean {
+  return process.env.NODE_ENV !== "production" &&
+    process.env.NEXT_PUBLIC_DEMO_AUTH_ENABLED !== "false";
+}
+
 export function DemoPersonaSwitcher({ onSuccess }: DemoPersonaSwitcherProps) {
   const { login } = useAuth();
   const { addToast } = useToast();
@@ -129,12 +134,7 @@ export function DemoPersonaSwitcher({ onSuccess }: DemoPersonaSwitcherProps) {
   const [activePersonaId, setActivePersonaId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  // Security gate: strictly development only
-  const isDevEnabled =
-    process.env.NODE_ENV !== "production" ||
-    process.env.NEXT_PUBLIC_DEMO_AUTH_ENABLED === "true";
-
-  if (!isDevEnabled) {
+  if (!isDemoPersonaSwitcherEnabled()) {
     return null;
   }
 

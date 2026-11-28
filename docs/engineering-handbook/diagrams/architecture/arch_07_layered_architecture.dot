@@ -1,0 +1,14 @@
+digraph arch_07 {
+  rankdir=TB; nodesep=0.2; ranksep=0.38;
+  labelloc="t"; label=<<b>Figure 8.1 — Monorepo 5-Layer Architecture &amp; Dependency Direction</b><br/><font point-size="9" color="#64748B">Verified Workspace Topology: apps/web + apps/api -&gt; packages/shared + packages/db</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  L1 [label=<<b>Layer 1: Presentation (@eventflow/web)</b><br/><font point-size="8">Next.js 15 App Router, React 19, Tailwind CSS, Radix UI, Lucide Icons (136 pages, 130 components)</font>>, fillcolor="#E8EEF6", color="#315A91", width=6.8];
+  L2 [label=<<b>Layer 2: HTTP Transport &amp; Validation (@eventflow/api routers)</b><br/><font point-size="8">Express 4.21, CORS, cookie-parser, pino-http, Origin guard, Zod schema parsing (364 active endpoints)</font>>, fillcolor="#E7F1EA", color="#176B63", width=6.8];
+  L3 [label=<<b>Layer 3: Security, Governance &amp; State Core (apps/api/src/core)</b><br/><font point-size="8">IdentityResolver, PolicyEngine (T0-T3), StateMachineGuard (13 machines), AuditService, Idempotency</font>>, fillcolor="#F8E7E7", color="#B91C1C", width=6.8];
+  L4 [label=<<b>Layer 4: Deterministic Domain Services (apps/api/src/modules/00..12,14)</b><br/><font point-size="8">AuthService, GoogleOAuthService, EventService, GovernanceService, VenueService, RegistrationService, Ticket/Cert</font>>, fillcolor="#E7F1EA", color="#176B63", width=6.8];
+  L5 [label=<<b>Layer 5: Shared Contracts &amp; RLS Data Access (@eventflow/shared + @eventflow/db)</b><br/><font point-size="8">Prisma 6 Client (132 models, 72 enums), withTenantContext/SET LOCAL ROLE eventflow_app, 43 PG Migrations</font>>, fillcolor="#F4EBD9", color="#9A680C", width=6.8];
+  L1 -> L2 -> L3 -> L4 -> L5;
+}

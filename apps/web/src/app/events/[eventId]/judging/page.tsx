@@ -19,56 +19,71 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { EventWorkspaceHeader } from "@/components/events/EventWorkspaceHeader";
+import { AppShell } from "@/components/layout/AppShell";
+import { AccessDeniedCard } from "@/components/auth/AccessDeniedCard";
 import { eventsClient, type EventDetailItem } from "@/lib/events/client";
 import { judgingClient } from "@/lib/judging/client";
+import { resolveEventCapabilities } from "@/lib/auth/capabilities";
 import type { SubmissionDto, CompetitionOverviewDto } from "@eventflow/shared";
 import { useAuth } from "@/contexts/AuthContext";
 
 export default function JudgingOverviewPage() {
   const params = useParams();
   const eventId = String(params.eventId);
-  const { principal } = useAuth();
+  const { principal, status: authStatus } = useAuth();
 
   const [event, setEvent] = useState<EventDetailItem | null>(null);
   const [overview, setOverview] = useState<CompetitionOverviewDto | null>(null);
   const [submissions, setSubmissions] = useState<SubmissionDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [accessDenied, setAccessDenied] = useState(false);
 
   const [statusFilter, setStatusFilter] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const isOrganizer =
-    principal?.roles?.includes("ORGANIZER") ||
-    principal?.roles?.includes("ADMIN") ||
-    principal?.roles?.includes("UNIVERSITY_ADMIN") ||
-    principal?.permissions?.includes("event.update");
+  const authReady = authStatus !== "initializing";
+  const caps = resolveEventCapabilities(event, principal);
+  const isOrganizer = caps.canManageCompetition;
 
   useEffect(() => {
+    if (!authReady) return;
     async function load() {
       try {
         setLoading(true);
-        const [eventData, overviewData, subData] = await Promise.all([
-          eventsClient.getEvent(eventId),
+        setAccessDenied(false);
+        const eventData = await eventsClient.getEvent(eventId);
+        setEvent(eventData);
+
+        const resolvedCaps = resolveEventCapabilities(eventData, principal);
+        if (!resolvedCaps.canJudge) {
+          setAccessDenied(true);
+          return;
+        }
+
+        const [overviewData, subData] = await Promise.all([
           judgingClient.getCompetitionOverview(eventId),
           judgingClient.listSubmissions(eventId, {
             status: statusFilter || undefined,
             search: searchQuery || undefined,
           }),
         ]);
-        setEvent(eventData);
         setOverview(overviewData);
         setSubmissions(subData);
       } catch (err: any) {
-        setError(err.message || "Failed to load judging overview");
+        if (err?.status === 403 || err?.status === 401) {
+          setAccessDenied(true);
+        } else {
+          setError(err.message || "Failed to load judging overview");
+        }
       } finally {
         setLoading(false);
       }
     }
     load();
-  }, [eventId, statusFilter, searchQuery]);
+  }, [authReady, eventId, principal, statusFilter, searchQuery]);
 
-  if (loading) {
+  if (loading || !authReady) {
     return (
       <div className="min-h-screen bg-ef-canvas p-6 flex items-center justify-center">
         <div className="flex items-center gap-3 text-sm text-ef-textMuted font-medium">
@@ -79,6 +94,19 @@ export default function JudgingOverviewPage() {
     );
   }
 
+  if (accessDenied) {
+    return (
+      <AppShell title="Judging Restricted">
+        <AccessDeniedCard
+          title="Judging Workspace Restricted"
+          description="Only assigned competition judges and authorized event organizers can access scoring evaluations."
+          returnHref={`/events/${eventId}`}
+          returnLabel="Return to Event"
+        />
+      </AppShell>
+    );
+  }
+
   const scoredCount = submissions.filter((s) => s.status === "SCORED").length;
   const progressPercent =
     submissions.length > 0 ? Math.round((scoredCount / submissions.length) * 100) : 0;
@@ -86,21 +114,21 @@ export default function JudgingOverviewPage() {
   return (
     <div className="min-h-screen bg-ef-canvas pb-16">
       <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
-        {event && <EventWorkspaceHeader event={event} activeTab="judging" canEdit={isOrganizer} />}
+        {event && <EventWorkspaceHeader event={event} activeTab="judging" canEdit={caps.canEdit} />}
 
         {/* Header Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <Link
-              href={`/events/${eventId}/competition`}
+              href={isOrganizer ? `/events/${eventId}/competition` : "/my-judging"}
               className="inline-flex items-center gap-1.5 text-xs font-medium text-ef-textMuted hover:text-ef-text transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Competition Hub</span>
+              <span>{isOrganizer ? "Back to Competition Hub" : "Back to My Judging"}</span>
             </Link>
             <h1 className="text-2xl font-display font-extrabold text-ef-text tracking-tight flex items-center gap-2">
               <Award className="w-6 h-6 text-ef-teal" />
-              <span>Judging Operations & Evaluation Dashboard</span>
+              <span>{isOrganizer ? "Judging Operations & Evaluation Dashboard" : "Assigned Judging Evaluations"}</span>
             </h1>
             <p className="text-xs sm:text-sm text-ef-textMuted">
               Review project submissions, coordinate evaluation scoring, and monitor scoring progress.
@@ -108,21 +136,25 @@ export default function JudgingOverviewPage() {
           </div>
 
           <div className="flex items-center gap-2.5 flex-wrap">
-            <Link
-              href={`/events/${eventId}/judging/rubrics`}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ef-surfaceSecondary hover:bg-ef-border border border-ef-border text-xs font-semibold text-ef-text transition-colors"
-            >
-              <Sliders className="w-3.5 h-3.5 text-ef-teal" />
-              <span>Rubrics</span>
-            </Link>
+            {isOrganizer && (
+              <>
+                <Link
+                  href={`/events/${eventId}/judging/rubrics`}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ef-surfaceSecondary hover:bg-ef-border border border-ef-border text-xs font-semibold text-ef-text transition-colors"
+                >
+                  <Sliders className="w-3.5 h-3.5 text-ef-teal" />
+                  <span>Rubrics</span>
+                </Link>
 
-            <Link
-              href={`/events/${eventId}/judging/judges`}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ef-surfaceSecondary hover:bg-ef-border border border-ef-border text-xs font-semibold text-ef-text transition-colors"
-            >
-              <Users className="w-3.5 h-3.5 text-ef-teal" />
-              <span>Judges</span>
-            </Link>
+                <Link
+                  href={`/events/${eventId}/judging/judges`}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ef-surfaceSecondary hover:bg-ef-border border border-ef-border text-xs font-semibold text-ef-text transition-colors"
+                >
+                  <Users className="w-3.5 h-3.5 text-ef-teal" />
+                  <span>Judges</span>
+                </Link>
+              </>
+            )}
 
             <Link
               href={`/events/${eventId}/results`}

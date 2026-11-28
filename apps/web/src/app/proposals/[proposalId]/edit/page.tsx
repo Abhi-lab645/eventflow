@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { AppSidebar } from "@/components/layout/AppSidebar";
+import { AppShell } from "@/components/layout/AppShell";
 import { ProposalBuilder } from "@/components/proposals/ProposalBuilder";
 import { ProposalStatusBadge } from "@/components/proposals/ProposalStatusBadge";
 import { proposalsClient } from "@/lib/proposals/client";
@@ -26,8 +26,10 @@ export default function ProposalEditPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const loadData = useCallback(async () => {
-    setIsLoading(true);
+  const loadData = useCallback(async (silent = false) => {
+    if (!silent) {
+      setIsLoading(true);
+    }
     setError(null);
     try {
       const [p, r] = await Promise.all([
@@ -39,7 +41,9 @@ export default function ProposalEditPage() {
     } catch (err: any) {
       setError(err?.message || "Failed to load proposal for editing.");
     } finally {
-      setIsLoading(false);
+      if (!silent) {
+        setIsLoading(false);
+      }
     }
   }, [proposalId]);
 
@@ -49,34 +53,32 @@ export default function ProposalEditPage() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen bg-[#F6F8F9] text-[#202A35]">
-        <AppSidebar />
-        <main className="flex-1 p-8 text-center flex flex-col items-center justify-center">
-          <div className="w-8 h-8 border-2 border-[#71357B]/30 border-t-[#71357B] rounded-full animate-spin mb-3" />
-          <p className="text-xs text-[#627080] font-medium">Loading proposal builder...</p>
-        </main>
-      </div>
+      <AppShell title="Edit Proposal">
+        <div className="p-12 text-center flex flex-col items-center justify-center">
+          <div className="w-8 h-8 border-2 border-ef-plum/30 border-t-ef-plum rounded-full animate-spin mb-3" />
+          <p className="text-xs text-ef-textMuted font-medium">Loading proposal builder...</p>
+        </div>
+      </AppShell>
     );
   }
 
   if (error || !proposal) {
     return (
-      <div className="flex min-h-screen bg-[#F6F8F9] text-[#202A35]">
-        <AppSidebar />
-        <main className="flex-1 p-8 text-center flex flex-col items-center justify-center">
-          <div className="max-w-md bg-white p-6 rounded-2xl border border-[#E2E7EB] shadow-xs">
-            <h2 className="text-sm font-bold text-[#202A35] mb-1">Error Loading Proposal</h2>
-            <p className="text-xs text-[#627080] mb-4">{error || "Proposal could not be found."}</p>
+      <AppShell title="Edit Proposal">
+        <div className="p-8 text-center flex flex-col items-center justify-center">
+          <div className="max-w-md bg-ef-surface p-6 rounded-2xl border border-ef-border shadow-xs">
+            <h2 className="text-sm font-semibold text-ef-text mb-1">Error Loading Proposal</h2>
+            <p className="text-xs text-ef-textMuted mb-4">{error || "Proposal could not be found."}</p>
             <Link
               href="/proposals"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#71357B] text-white text-xs font-semibold rounded-lg"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-ef-plum text-white text-xs font-semibold rounded-lg"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Proposals</span>
             </Link>
           </div>
-        </main>
-      </div>
+        </div>
+      </AppShell>
     );
   }
 
@@ -84,10 +86,8 @@ export default function ProposalEditPage() {
     proposal.status !== "DRAFT" && proposal.status !== "CHANGES_REQUESTED";
 
   return (
-    <div className="flex min-h-screen bg-[#F6F8F9] text-[#202A35]">
-      <AppSidebar />
-
-      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto">
+    <AppShell title={`Edit: ${proposal.title}`}>
+      <div className="max-w-6xl mx-auto">
         {/* Breadcrumb Navigation */}
         <div className="flex items-center justify-between gap-4 mb-4">
           <div className="flex items-center gap-2 text-xs text-[#627080]">
@@ -137,10 +137,10 @@ export default function ProposalEditPage() {
         <ProposalBuilder
           proposal={proposal}
           readiness={readiness || undefined}
-          onRefresh={loadData}
+          onRefresh={() => loadData(true)}
           isReadOnly={isLocked}
         />
-      </main>
-    </div>
+      </div>
+    </AppShell>
   );
 }

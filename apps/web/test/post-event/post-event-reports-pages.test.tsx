@@ -8,8 +8,11 @@ import EventReportsPage from "../../src/app/events/[eventId]/reports/page";
 import EventFinancialReconciliationPage from "../../src/app/events/[eventId]/finance/reconciliation/page";
 import UniversityPostEventHubPage from "../../src/app/post-event/page";
 
+import { postEventClient } from "../../src/lib/post-event/client";
+
 const {
   push,
+  mockPrincipalRef,
   mockEvent,
   mockMetrics,
   mockReconciliation,
@@ -173,8 +176,17 @@ const {
     nextRecommendedAction: "Event lifecycle fully finalized and settled.",
   };
 
+  const mockPrincipalRef: { current: { userId: string; roles: string[]; permissions: string[] } } = {
+    current: {
+      userId: "user-1",
+      roles: ["ORGANIZER", "ADMIN", "FINANCE_OFFICER"],
+      permissions: ["event.update", "event.manage", "event.publish"],
+    },
+  };
+
   return {
     push: vi.fn(),
+    mockPrincipalRef,
     mockEvent,
     mockMetrics,
     mockReconciliation,
@@ -192,11 +204,12 @@ vi.mock("next/navigation", () => ({
 
 vi.mock("@/contexts/AuthContext", () => ({
   useAuth: () => ({
-    principal: {
-      userId: "user-1",
-      roles: ["ORGANIZER", "ADMIN", "FINANCE_OFFICER"],
-      permissions: ["event.update", "event.manage", "event.publish"],
-    },
+    status: "authenticated",
+    principal: mockPrincipalRef.current,
+  }),
+  useOptionalAuth: () => ({
+    status: "authenticated",
+    principal: mockPrincipalRef.current,
   }),
 }));
 
@@ -257,6 +270,13 @@ function renderWithProviders(ui: React.ReactElement) {
 describe("Prompt 85 — Post-Event Frontend Workspaces", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockPrincipalRef.current = {
+      userId: "user-1",
+      roles: ["ORGANIZER", "ADMIN", "FINANCE_OFFICER"],
+      permissions: ["event.update", "event.manage", "event.publish"],
+    };
+    vi.mocked(postEventClient.getReconciliation).mockResolvedValue(mockReconciliation);
+    vi.mocked(postEventClient.getSettlement).mockResolvedValue(mockSettlement);
   });
 
   it("1. renders EventPostEventHubPage with executive summary and key KPI cards", async () => {
@@ -324,5 +344,61 @@ describe("Prompt 85 — Post-Event Frontend Workspaces", () => {
       expect(screen.getByText(/Settled Events/i)).toBeDefined();
       expect(screen.getByText(/National AI & Robotics Championship 2026/i)).toBeDefined();
     });
+  });
+
+  it("6. blocks Student Participant on /post-event without calling overview API or showing Settle links", async () => {
+    mockPrincipalRef.current = {
+      userId: "student-1",
+      roles: ["STUDENT"],
+      permissions: ["event.read", "club.read", "venue.read"],
+    };
+
+    renderWithProviders(<UniversityPostEventHubPage />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/Institutional Authorization Required/i)).toBeDefined();
+    });
+
+    expect(postEventClient.getPostEventOverview).not.toHaveBeenCalled();
+    expect(screen.queryByText(/^Settle$/i)).toBeNull();
+  });
+
+  it("7. renders Access Denied for Student Participant on reconciliation page with zero settlement controls", async () => {
+    mockPrincipalRef.current = {
+      userId: "student-1",
+      roles: ["STUDENT"],
+      permissions: ["event.read", "club.read", "venue.read"],
+    };
+
+    renderWithProviders(<EventFinancialReconciliationPage />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/Access Denied — Institutional Authorization Required/i)).toBeDefined();
+    });
+
+    expect(postEventClient.getReconciliation).not.toHaveBeenCalled();
+    expect(postEventClient.getSettlement).not.toHaveBeenCalled();
+    expect(screen.queryByText(/Create Settlement Draft/i)).toBeNull();
+    expect(screen.queryByText(/Submit for Review/i)).toBeNull();
+    expect(screen.queryByText(/Finalize Settlement/i)).toBeNull();
+  });
+
+  it("8. renders Access Denied when backend returns 403 for an out-of-scope organizer", async () => {
+    mockPrincipalRef.current = {
+      userId: "org-other",
+      roles: ["ORGANIZER"],
+      permissions: ["event.read", "event.update", "budget.manage"],
+    };
+    const forbidden = Object.assign(new Error("Out of event scope"), { status: 403 });
+    vi.mocked(postEventClient.getReconciliation).mockRejectedValueOnce(forbidden);
+
+    renderWithProviders(<EventFinancialReconciliationPage />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/Access Denied — Institutional Authorization Required/i)).toBeDefined();
+      expect(screen.getByText(/Out of event scope/i)).toBeDefined();
+    });
+
+    expect(screen.queryByText(/Create Settlement Draft/i)).toBeNull();
   });
 });

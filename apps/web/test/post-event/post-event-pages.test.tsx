@@ -9,6 +9,7 @@ import CertificateTemplatesPage from "../../src/app/certificate-templates/page";
 import MyCertificatesPage from "../../src/app/my-certificates/page";
 import CertificateDetailPage from "../../src/app/my-certificates/[certificateId]/page";
 import PublicCertificateVerificationPage from "../../src/app/verify/certificate/[credential]/page";
+import { postEventClient } from "@/lib/post-event/client";
 
 const {
   push,
@@ -295,5 +296,13 @@ describe("Prompt 84 Frontend Pages Unit Tests", () => {
       expect(screen.getByText("Indian Institute of Technology Bengaluru")).toBeDefined();
       expect(screen.getByText("MATCH VERIFIED")).toBeDefined();
     });
+  });
+
+  it("shows a retry state when the verification service is unavailable", async () => {
+    vi.mocked(postEventClient.verifyPublicCertificate).mockRejectedValueOnce(new Error("network unavailable"));
+    render(<PublicCertificateVerificationPage />);
+    expect(await screen.findByText("Verification unavailable")).toBeTruthy();
+    expect(screen.queryByText("Credential Not Found")).toBeNull();
+    expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
   });
 });

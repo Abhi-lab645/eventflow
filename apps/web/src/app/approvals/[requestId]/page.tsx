@@ -2,11 +2,14 @@
 
 import React, { useEffect, useState, use } from "react";
 import Link from "next/link";
-import { AppSidebar } from "@/components/layout/AppSidebar";
+import { AppShell } from "@/components/layout/AppShell";
+import { AccessDeniedCard } from "@/components/auth/AccessDeniedCard";
 import { ApprovalStatusBadge } from "@/components/governance/ApprovalStatusBadge";
 import { ApprovalTimeline } from "@/components/governance/ApprovalTimeline";
 import { DecisionDialog } from "@/components/governance/DecisionDialog";
 import { governanceClient, GovernanceApiError } from "@/lib/governance/client";
+import { useAuth } from "@/hooks/useAuth";
+import { canViewApprovalRequestDetail } from "@/lib/auth/capabilities";
 import type { ApprovalRequestDetailDto } from "@eventflow/shared";
 import {
   ShieldCheck,
@@ -32,20 +35,37 @@ export default function ApprovalDetailPage({
   params: Promise<{ requestId: string }>;
 }) {
   const { requestId } = use(params);
+  const { principal, status: authStatus } = useAuth();
 
   const [request, setRequest] = useState<ApprovalRequestDetailDto | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [accessDenied, setAccessDenied] = useState(false);
   const [isDecisionDialogOpen, setIsDecisionDialogOpen] = useState(false);
 
+  const authReady = authStatus !== "initializing";
+  const allowDetail = canViewApprovalRequestDetail(principal);
+
   const fetchDetail = async () => {
+    if (!authReady) return;
+    if (!allowDetail) {
+      setAccessDenied(true);
+      setRequest(null);
+      setIsLoading(false);
+      return;
+    }
+
     setIsLoading(true);
     setError(null);
+    setAccessDenied(false);
     try {
       const data = await governanceClient.getRequest(requestId);
       setRequest(data);
     } catch (err: any) {
-      if (err instanceof GovernanceApiError) {
+      if (err instanceof GovernanceApiError && (err.status === 403 || err.status === 401)) {
+        setAccessDenied(true);
+        setRequest(null);
+      } else if (err instanceof GovernanceApiError) {
         setError(err.message);
       } else {
         setError(err?.message || "Failed to load approval request.");
@@ -56,28 +76,39 @@ export default function ApprovalDetailPage({
   };
 
   useEffect(() => {
-    fetchDetail();
-  }, [requestId]);
+    if (authReady) {
+      fetchDetail();
+    }
+  }, [authReady, allowDetail, requestId]);
 
-  if (isLoading) {
+  if (isLoading || !authReady) {
     return (
-      <div className="flex min-h-screen bg-[#F6F8F9] text-[#202A35]">
-        <AppSidebar />
-        <main className="flex-1 p-8 flex items-center justify-center">
+      <AppShell title="Approval Review">
+        <div className="p-12 flex items-center justify-center">
           <div className="text-center space-y-3">
             <Loader2 className="w-8 h-8 animate-spin text-[#E05828] mx-auto" />
             <p className="text-xs text-[#627080]">Loading governance request...</p>
           </div>
-        </main>
-      </div>
+        </div>
+      </AppShell>
+    );
+  }
+
+  if (accessDenied) {
+    return (
+      <AppShell title="Approval Review">
+        <AccessDeniedCard
+          title="Approval Request Restricted"
+          description="You are not assigned as a reviewer or submitter for this approval request."
+        />
+      </AppShell>
     );
   }
 
   if (error || !request) {
     return (
-      <div className="flex min-h-screen bg-[#F6F8F9] text-[#202A35]">
-        <AppSidebar />
-        <main className="flex-1 p-8">
+      <AppShell title="Approval Review">
+        <div>
           <Link
             href="/approvals"
             className="inline-flex items-center gap-1.5 text-xs text-[#627080] hover:text-[#202A35] mb-6 font-medium"
@@ -98,8 +129,8 @@ export default function ApprovalDetailPage({
               Retry
             </button>
           </div>
-        </main>
-      </div>
+        </div>
+      </AppShell>
     );
   }
 
@@ -109,10 +140,8 @@ export default function ApprovalDetailPage({
   const budgetInRupees = proposal?.estimatedBudgetFormatted || null;
 
   return (
-    <div className="flex min-h-screen bg-[#F6F8F9] text-[#202A35]">
-      <AppSidebar />
-
-      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+    <AppShell title="Approval Review">
+      <div>
         {/* Navigation Breadcrumb */}
         <div className="flex items-center justify-between mb-4">
           <Link
@@ -156,7 +185,12 @@ export default function ApprovalDetailPage({
                 {event && (
                   <div className="flex items-center gap-1">
                     <span className="text-[#8E9CA8]">Event:</span>
-                    <span className="font-semibold text-[#202A35]">{event.title}</span>
+                    <Link
+                      href={`/events/${event.id}`}
+                      className="font-semibold text-[#176B63] hover:underline"
+                    >
+                      {event.title}
+                    </Link>
                   </div>
                 )}
               </div>
@@ -213,7 +247,11 @@ export default function ApprovalDetailPage({
                   <div className="p-3 rounded-xl bg-[#F6F8F9] border border-[#E2E7EB]">
                     <span className="text-[#8E9CA8] block mb-1">Estimated Budget</span>
                     <span className="font-bold text-[#176B63] block text-sm">
-                      {budgetInRupees ? `₹${budgetInRupees}` : "₹0"}
+                      {budgetInRupees
+                        ? budgetInRupees.startsWith("₹")
+                          ? budgetInRupees
+                          : `₹${budgetInRupees}`
+                        : "₹0"}
                     </span>
                     <span className="text-[11px] text-[#627080]">Institutional Allocation</span>
                   </div>
@@ -348,7 +386,7 @@ export default function ApprovalDetailPage({
             }}
           />
         )}
-      </main>
-    </div>
+      </div>
+    </AppShell>
   );
 }

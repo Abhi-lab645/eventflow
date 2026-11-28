@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Package, ArrowLeft, Loader2, AlertCircle } from "lucide-react";
 import { resourcesClient } from "@/lib/resources/client";
+import { eventsClient } from "@/lib/events/client";
 import { venuesClient } from "@/lib/venues/client";
 import type { ResourceCategoryDto, ResourceStatus } from "@eventflow/shared";
 
@@ -37,11 +38,11 @@ export default function NewResourcePage() {
       })
       .catch(() => {});
 
-    // Load campuses
-    fetch("/api/public/campuses")
-      .then((res) => res.json())
-      .then((data) => {
-        const items = data.campuses || data || [];
+    // Load university campuses from authenticated reference-data endpoint
+    eventsClient
+      .getMetadata()
+      .then((meta) => {
+        const items = meta.campuses || [];
         setCampuses(items);
         if (items.length > 0 && items[0]) setSelectedCampusId(items[0].id);
       })
@@ -51,7 +52,7 @@ export default function NewResourcePage() {
             setCampuses([{ id: res.venues[0].campusId, name: res.venues[0].campusName }]);
             setSelectedCampusId(res.venues[0].campusId);
           }
-        });
+        }).catch(() => {});
       });
   }, []);
 

@@ -1,0 +1,306 @@
+{
+  "permissions": [
+    {
+      "code": "directory.read",
+      "name": "Read Directory",
+      "module": "01_IDENTITY",
+      "description": "Read university directory and member profiles"
+    },
+    {
+      "code": "user.invite",
+      "name": "Invite Users",
+      "module": "01_IDENTITY",
+      "description": "Invite new members to the university"
+    },
+    {
+      "code": "pii.read",
+      "name": "Read PII",
+      "module": "01_IDENTITY",
+      "description": "View unmasked personally identifiable information"
+    },
+    {
+      "code": "role.assign",
+      "name": "Assign Roles",
+      "module": "02_ORG",
+      "description": "Assign roles and permissions to members"
+    },
+    {
+      "code": "club.read",
+      "name": "Read Clubs",
+      "module": "02_ORG",
+      "description": "View student club profiles and rosters"
+    },
+    {
+      "code": "event.read",
+      "name": "Read Events",
+      "module": "03_EVENTS",
+      "description": "View events, sessions, and schedules"
+    },
+    {
+      "code": "event.create",
+      "name": "Create Events",
+      "module": "03_EVENTS",
+      "description": "Draft new events and initiate proposals"
+    },
+    {
+      "code": "event.update",
+      "name": "Update Events",
+      "module": "03_EVENTS",
+      "description": "Edit event details, sessions, and schedules"
+    },
+    {
+      "code": "event.publish",
+      "name": "Publish Events",
+      "module": "03_EVENTS",
+      "description": "Publish approved events to the public calendar"
+    },
+    {
+      "code": "event.cancel",
+      "name": "Cancel Events",
+      "module": "03_EVENTS",
+      "description": "Cancel or postpone an event"
+    },
+    {
+      "code": "proposal.submit",
+      "name": "Submit Proposals",
+      "module": "03_EVENTS",
+      "description": "Submit formal event proposals for approval"
+    },
+    {
+      "code": "approval.read",
+      "name": "Read Approvals",
+      "module": "04_APPROVALS",
+      "description": "View pending approval requests and status"
+    },
+    {
+      "code": "approval.decide",
+      "name": "Decide Approvals",
+      "module": "04_APPROVALS",
+      "description": "Approve or reject governance requests"
+    },
+    {
+      "code": "approval.delegate",
+      "name": "Delegate Approvals",
+      "module": "04_APPROVALS",
+      "description": "Delegate approval authority to an active peer"
+    },
+    {
+      "code": "team.manage",
+      "name": "Manage Teams",
+      "module": "05_TASKS",
+      "description": "Create organizing teams and assign members"
+    },
+    {
+      "code": "task.manage",
+      "name": "Manage Tasks",
+      "module": "05_TASKS",
+      "description": "Create, assign, and delete tasks"
+    },
+    {
+      "code": "task.update",
+      "name": "Update Tasks",
+      "module": "05_TASKS",
+      "description": "Update task progress and checklist items"
+    },
+    {
+      "code": "budget.read",
+      "name": "Read Budget",
+      "module": "06_FINANCE",
+      "description": "View event budget allocations and summaries"
+    },
+    {
+      "code": "budget.manage",
+      "name": "Manage Budget",
+      "module": "06_FINANCE",
+      "description": "Create budgets, revision requests, and line items"
+    },
+    {
+      "code": "expense.request",
+      "name": "Request Expenses",
+      "module": "06_FINANCE",
+      "description": "Submit expense reimbursement or advance requests"
+    },
+    {
+      "code": "expense.record",
+      "name": "Record Expenses",
+      "module": "06_FINANCE",
+      "description": "Record verified expenses and payment receipts"
+    },
+    {
+      "code": "finance.read",
+      "name": "Read Financials",
+      "module": "06_FINANCE",
+      "description": "Generate comprehensive financial audit reports"
+    },
+    {
+      "code": "sponsor.manage",
+      "name": "Manage Sponsors",
+      "module": "06_FINANCE",
+      "description": "Manage event sponsors, contracts, and packages"
+    },
+    {
+      "code": "venue.read",
+      "name": "Read Venues",
+      "module": "07_VENUES",
+      "description": "View venues, capacities, and availability calendars"
+    },
+    {
+      "code": "venue.book",
+      "name": "Book Venues",
+      "module": "07_VENUES",
+      "description": "Reserve campus auditoriums, labs, and halls"
+    },
+    {
+      "code": "resource.book",
+      "name": "Book Resources",
+      "module": "07_RESOURCES",
+      "description": "Reserve media equipment and production assets"
+    },
+    {
+      "code": "inventory.move",
+      "name": "Move Inventory",
+      "module": "07_RESOURCES",
+      "description": "Log equipment checkouts, checkins, and relocations"
+    },
+    {
+      "code": "attendance.read",
+      "name": "Read Attendance",
+      "module": "08_REGISTRATION",
+      "description": "View event attendance statistics and logs"
+    },
+    {
+      "code": "attendance.mark",
+      "name": "Mark Attendance",
+      "module": "08_REGISTRATION",
+      "description": "Check in attendees and scan tickets"
+    },
+    {
+      "code": "registration.manage",
+      "name": "Manage Registrations",
+      "module": "08_REGISTRATION",
+      "description": "Manage ticket tiers, custom forms, and waitlists"
+    },
+    {
+      "code": "announcement.draft",
+      "name": "Draft Announcements",
+      "module": "09_COMMS",
+      "description": "Draft event announcements and notifications"
+    },
+    {
+      "code": "announcement.send",
+      "name": "Send Announcements",
+      "module": "09_COMMS",
+      "description": "Broadcast notifications across channels (WhatsApp, Email, In-app)"
+    },
+    {
+      "code": "ops.manage",
+      "name": "Manage Operations",
+      "module": "10_OPS",
+      "description": "Manage day-of-event readiness checklists and stage ops"
+    },
+    {
+      "code": "incident.report",
+      "name": "Report Incidents",
+      "module": "10_OPS",
+      "description": "Report safety or operational incidents"
+    },
+    {
+      "code": "incident.manage",
+      "name": "Manage Incidents",
+      "module": "10_OPS",
+      "description": "Triage and resolve operational incidents"
+    },
+    {
+      "code": "liveupdate.post",
+      "name": "Post Live Updates",
+      "module": "10_OPS",
+      "description": "Post live timetable adjustments and alerts"
+    },
+    {
+      "code": "judging.manage",
+      "name": "Manage Judging",
+      "module": "11_JUDGING",
+      "description": "Assign judges to events and configure rubrics"
+    },
+    {
+      "code": "score.submit",
+      "name": "Submit Scores",
+      "module": "11_JUDGING",
+      "description": "Submit criteria evaluations and participant scores"
+    },
+    {
+      "code": "results.publish",
+      "name": "Publish Results",
+      "module": "11_JUDGING",
+      "description": "Publish verified leaderboards and winner results"
+    },
+    {
+      "code": "certificate.issue",
+      "name": "Issue Certificates",
+      "module": "12_POST_EVENT",
+      "description": "Generate and issue participant and merit certificates"
+    },
+    {
+      "code": "feedback.manage",
+      "name": "Manage Feedback",
+      "module": "12_POST_EVENT",
+      "description": "Create feedback forms and review attendee ratings"
+    },
+    {
+      "code": "report.generate",
+      "name": "Generate Reports",
+      "module": "12_POST_EVENT",
+      "description": "Generate post-event executive summaries and analytics"
+    },
+    {
+      "code": "settlement.manage",
+      "name": "Manage Settlements",
+      "module": "12_POST_EVENT",
+      "description": "Finalize financial accounts and event settlements"
+    },
+    {
+      "code": "automation.manage",
+      "name": "Manage Automations",
+      "module": "13_AGENT",
+      "description": "Create custom automation rules and background workflows"
+    }
+  ],
+  "systemRoles": [
+    {
+      "code": "SUPERADMIN",
+      "name": "Super Administrator"
+    },
+    {
+      "code": "UNIVERSITY_ADMIN",
+      "name": "University Administrator"
+    },
+    {
+      "code": "HOD",
+      "name": "Head of Department"
+    },
+    {
+      "code": "FACULTY_ADVISOR",
+      "name": "Faculty Advisor"
+    },
+    {
+      "code": "ORGANIZER",
+      "name": "Lead Event Organizer"
+    },
+    {
+      "code": "FINANCE_OFFICER",
+      "name": "University Finance Officer"
+    },
+    {
+      "code": "JUDGE",
+      "name": "Competition Judge"
+    },
+    {
+      "code": "VOLUNTEER",
+      "name": "Event Operations Volunteer"
+    },
+    {
+      "code": "STUDENT",
+      "name": "Registered University Student"
+    }
+  ]
+}

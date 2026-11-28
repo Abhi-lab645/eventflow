@@ -1,0 +1,35 @@
+digraph beh_01 {
+  rankdir=TB; nodesep=0.3; ranksep=0.5;
+  labelloc="t"; label=<<b>Figure 3.2 — Four-Experience Entry &amp; Post-Auth Navigation Flow</b><br/><font point-size="9" color="#64748B">Verified in apps/web/src/app/management, /login, /onboarding, /discover</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  Home [label="Product Landing (/)", fillcolor="#E8EEF6", color="#315A91"];
+  Portal [label="Management Portal (/management)
+Select Join vs Sign In + Intended Role", fillcolor="#E8EEF6", color="#315A91"];
+  Disc [label="EventFlow Discover (/discover)
+Public Catalog &amp; /universities", fillcolor="#F4EBD9", color="#9A680C"];
+  Login [label="/login (Email/Pw, OTP, Google OIDC)", fillcolor="#E7F1EA", color="#176B63"];
+  Reg [label="/register (New Account)", fillcolor="#E7F1EA", color="#176B63"];
+  Check [label="Server Resolves
+UserSession Memberships?", shape=diamond, fillcolor="#F5F5F5", color="#475569"];
+  Work [label="Operational Workspace (/dashboard)
+Events, Approvals, Venues, Finance", fillcolor="#E7F1EA", color="#176B63"];
+  Sw [label="/management/select-workspace
+Switch Tenant Context", fillcolor="#E8EEF6", color="#315A91"];
+  Onb [label="/onboarding/institution
+Establish or Join Institution", fillcolor="#F4EBD9", color="#9A680C"];
+
+  Home -> Portal [label="Get Started / Join"];
+  Home -> Disc [label="Explore Events"];
+  Portal -> Login [label="Sign In"];
+  Portal -> Reg [label="Join EventFlow"];
+  Login -> Check;
+  Reg -> Onb;
+  Check -> Work [label="1 active membership"];
+  Check -> Sw [label="&gt;1 memberships"];
+  Check -> Onb [label="0 memberships"];
+  Sw -> Work;
+  Onb -> Work [label="after provision / join"];
+}

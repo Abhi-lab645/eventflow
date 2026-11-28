@@ -19,6 +19,7 @@ describe("Public Discovery REST API Routes Integration Tests (Prompt 66)", () =>
   let publicDraftEvent: any;
   let privatePublishedEvent: any;
   let nitmPublicEvent: any;
+  const previousProfiles = new Map<string, { existed: boolean; publishedAt: Date | null }>();
 
   beforeAll(async () => {
     // 1. Resolve universities
@@ -28,6 +29,19 @@ describe("Public Discovery REST API Routes Integration Tests (Prompt 66)", () =>
     nitmUniversity = await prisma.university.findUniqueOrThrow({
       where: { slug: "nit-mysuru" },
     });
+
+    // Public discovery requires a consciously published institution profile.
+    // Restore the seeded fixture state after the route assertions complete.
+    for (const university of [iitbUniversity, nitmUniversity]) {
+      const previous = await prisma.institutionPublicProfile.findUnique({
+        where: { universityId: university.id }, select: { publishedAt: true },
+      });
+      previousProfiles.set(university.id, { existed: previous !== null, publishedAt: previous?.publishedAt ?? null });
+      await prisma.institutionPublicProfile.upsert({ where: { universityId: university.id },
+        create: { universityId: university.id, displayName: university.name, publishedAt: new Date() },
+        update: { publishedAt: new Date() },
+      });
+    }
 
     // 2. Resolve category
     testCategory = await prisma.eventCategory.findFirst({
@@ -158,6 +172,12 @@ describe("Public Discovery REST API Routes Integration Tests (Prompt 66)", () =>
     await prisma.eventScheduleItem.deleteMany({ where: { eventId: { in: ids } } });
     await prisma.eventSession.deleteMany({ where: { eventId: { in: ids } } });
     await prisma.event.deleteMany({ where: { id: { in: ids } } });
+    for (const [universityId, previous] of previousProfiles) {
+      if (previous.existed) await prisma.institutionPublicProfile.update({
+        where: { universityId }, data: { publishedAt: previous.publishedAt },
+      });
+      else await prisma.institutionPublicProfile.delete({ where: { universityId } });
+    }
   });
 
   describe("GET /api/public/events (Search & Discovery)", () => {

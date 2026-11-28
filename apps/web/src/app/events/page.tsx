@@ -8,6 +8,7 @@ import { AppShell } from "../../components/layout/AppShell";
 import { EventCard } from "../../components/ui/EventCard";
 import { FilterBar } from "../../components/ui/FilterBar";
 import { useAuth } from "../../hooks/useAuth";
+import { canCreateEvents } from "../../lib/auth/capabilities";
 import {
   eventsClient,
   type EventListItem,
@@ -97,9 +98,7 @@ function EventsCatalogContent() {
     loadEvents();
   }, [loadEvents]);
 
-  const canCreate =
-    principal?.permissions?.includes("event.create") ||
-    principal?.roles?.some((r) => ["ORGANIZER", "ADMIN", "SUPERADMIN"].includes(r.toUpperCase()));
+  const canCreate = canCreateEvents(principal);
 
   return (
     <AppShell title="Events">
@@ -157,7 +156,8 @@ function EventsCatalogContent() {
             setOffset(0);
           }}
           categories={categories}
-          showMyEventsFilter={Boolean(principal)}
+          showMyEventsFilter={canCreate}
+          showDraftsFilter={canCreate}
         />
 
         {/* Event Cards Grid */}

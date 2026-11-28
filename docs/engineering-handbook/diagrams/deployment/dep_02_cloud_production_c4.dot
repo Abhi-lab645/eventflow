@@ -1,0 +1,26 @@
+digraph dep_02 {
+  rankdir=TB; nodesep=0.4; ranksep=0.55;
+  labelloc="t"; label=<<b>Figure 26.1 — Verified Hosted Free-Tier Non-AI Cloud Architecture</b><br/><font point-size="9" color="#64748B">Deployed &amp; Live Verified on 2026-11-28 (Commits 038f755 .. 0b1518c)</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  Usr [label="Public &amp; Institutional Users
+(HTTPS Browser / Mobile)", fillcolor="#E8EEF6", color="#315A91"];
+  Vrc [label=<<b>Vercel Hobby (@eventflow/web)</b><br/><font point-size="8">https://eventflow-web-two.vercel.app<br/>NEXT_PUBLIC_AI_ENABLED=false<br/>NEXT_PUBLIC_DEMO_AUTH_ENABLED=false</font>>, fillcolor="#E8EEF6", color="#315A91"];
+  Rnd [label=<<b>Render Free Docker (@eventflow/api)</b><br/><font point-size="8">https://eventflow-api-27or.onrender.com (srv-dc55g9...)<br/>node apps/api/dist/server.non-ai.mjs (AI_ENABLED=false)<br/>Trust Proxy=1 + Local Ephemeral Disk (.storage/)</font>>, fillcolor="#E7F1EA", color="#176B63"];
+  Neon [label=<<b>Neon Free PostgreSQL (aws-ap-southeast-1)</b><br/><font point-size="8">Project: eventflow-demo (PG 16/17)<br/>43 migrations + 44 perms + eventflow_runtime role</font>>, fillcolor="#F4EBD9", color="#9A680C"];
+  Goo [label="Google OAuth 2.0
+Redirect: vercel.app/api/v1/auth/google/callback", fillcolor="#EEEEEE", color="#475569"];
+  Res [label="Resend Free Tier
+OTP &amp; Verification Email API", fillcolor="#EEEEEE", color="#475569"];
+  Frz [label="AI Subsystem [FROZEN &amp; EXCLUDED]
+Zero LLM keys, zero AI modules in Render image", fillcolor="#F0EEF5", color="#6B5B95", style="rounded,filled,dashed"];
+
+  Usr -> Vrc [label="HTTPS (:443)"];
+  Vrc -> Rnd [label="Same-Origin Rewrite /api/* -&gt; API_URL"];
+  Rnd -> Neon [label="SSL + SET LOCAL ROLE eventflow_app"];
+  Rnd -> Goo [label="OIDC Token Exchange"];
+  Rnd -> Res [label="HTTPS POST /emails"];
+  Rnd -> Frz [label="strictly excluded", style="dashed"];
+}

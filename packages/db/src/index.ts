@@ -16,4 +16,5 @@ if (process.env.NODE_ENV !== "production") {
 
 export * from "@prisma/client";
 export * from "./rls.js";
+export * from "./role-configs.js";
 export default prisma;

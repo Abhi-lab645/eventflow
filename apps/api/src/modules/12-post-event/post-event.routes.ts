@@ -24,7 +24,8 @@ import { FinancialReconciliationService } from "./financial-reconciliation.servi
 import { EventSettlementService } from "./event-settlement.service";
 import { EventReportService } from "./event-report.service";
 import { PostEventSummaryService } from "./post-event-summary.service";
-import { PostEventError } from "./post-event.errors";
+import { buildScopedOverviewWhere } from "./event-scope.helper";
+import { PostEventError, UnauthorizedPostEventActionError } from "./post-event.errors";
 
 export const postEventRouter: Router = Router();
 
@@ -351,7 +352,7 @@ postEventRouter.get(
       const principal = (req as any).principal as SessionPrincipal;
       const eventId = String(req.params.eventId);
       const formId = String(req.params.formId);
-      const form = await FeedbackService.getForm(principal, formId);
+      const form = await FeedbackService.getForm(principal, formId, eventId);
       res.status(200).json({ status: "ok", form });
     } catch (err) {
       next(err);
@@ -674,7 +675,7 @@ postEventRouter.post(
     try {
       const principal = (req as any).principal as SessionPrincipal;
       const eventId = String(req.params.eventId);
-      const parsed = CreateSettlementDraftSchema.parse(req.body);
+      const parsed = CreateSettlementDraftSchema.parse(req.body ?? {});
       const settlement = await settlementService.createOrUpdateDraft(
         eventId,
         parsed,
@@ -916,10 +917,56 @@ postEventRouter.get(
   async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const principal = (req as any).principal as SessionPrincipal;
+      const canAccessOverview =
+        Boolean((principal as { isSuperAdmin?: boolean }).isSuperAdmin) ||
+        principal.roles.some((r) =>
+          [
+            "SUPERADMIN",
+            "SUPER_ADMIN",
+            "UNIVERSITY_ADMIN",
+            "ADMIN",
+            "FINANCE_OFFICER",
+            "HOD",
+            "FACULTY_ADVISOR",
+            "ORGANIZER",
+            "ORGANIZER_LEAD",
+          ].includes(r)
+        ) ||
+        principal.permissions.some((p) =>
+          [
+            "settlement.manage",
+            "finance.read",
+            "finance.manage",
+            "budget.read",
+            "budget.manage",
+            "report.generate",
+            "event.update",
+            "event.manage",
+            "event.manage_all",
+          ].includes(p)
+        );
+
+      if (!canAccessOverview) {
+        throw new UnauthorizedPostEventActionError(
+          "view the institutional post-event & settlement command center"
+        );
+      }
+
+      const canViewInstitutionalFinances =
+        Boolean((principal as { isSuperAdmin?: boolean }).isSuperAdmin) ||
+        principal.roles.some((r) =>
+          ["SUPERADMIN", "SUPER_ADMIN", "UNIVERSITY_ADMIN", "ADMIN", "FINANCE_OFFICER"].includes(r)
+        ) ||
+        principal.permissions.some((p) =>
+          ["finance.read", "finance.manage", "finance.settle", "SETTLE_EVENT", "MANAGE_FINANCES"].includes(p)
+        );
+
       const events = await withTenantContext(principal.universityId, async (tx) => {
+        const where = await buildScopedOverviewWhere(tx, principal);
         return tx.event.findMany({
-          where: { universityId: principal.universityId },
+          where,
           orderBy: { startTime: "desc" },
+          take: 250,
           select: {
             id: true,
             title: true,
@@ -932,13 +979,21 @@ postEventRouter.get(
               take: 1,
               select: { status: true, publishedAt: true, id: true },
             },
-            settlement: {
-              select: { settlementStatus: true, settledAt: true, netBalancePaise: true },
-            },
-            budgets: {
-              take: 1,
-              select: { totalAllocatedPaise: true, totalSpentPaise: true },
-            },
+            settlement: canViewInstitutionalFinances
+              ? {
+                  select: { settlementStatus: true, settledAt: true, netBalancePaise: true },
+                }
+              : {
+                  select: { settlementStatus: true, settledAt: true },
+                },
+            ...(canViewInstitutionalFinances
+              ? {
+                  budgets: {
+                    take: 1,
+                    select: { totalAllocatedPaise: true, totalSpentPaise: true },
+                  },
+                }
+              : {}),
             _count: {
               select: {
                 registrations: true,
@@ -949,7 +1004,7 @@ postEventRouter.get(
         });
       });
 
-      const overview = events.map((ev) => ({
+      const overview = events.map((ev: any) => ({
         id: ev.id,
         title: ev.title,
         status: ev.status,
@@ -963,15 +1018,18 @@ postEventRouter.get(
           ? {
               status: ev.settlement.settlementStatus,
               settledAt: ev.settlement.settledAt?.toISOString() || null,
-              netBalancePaise: ev.settlement.netBalancePaise.toString(),
+              netBalancePaise: ev.settlement.netBalancePaise
+                ? ev.settlement.netBalancePaise.toString()
+                : null,
             }
           : null,
-        budget: ev.budgets[0]
-          ? {
-              allocatedPaise: ev.budgets[0].totalAllocatedPaise.toString(),
-              spentPaise: ev.budgets[0].totalSpentPaise.toString(),
-            }
-          : null,
+        budget:
+          canViewInstitutionalFinances && ev.budgets?.[0]
+            ? {
+                allocatedPaise: ev.budgets[0].totalAllocatedPaise.toString(),
+                spentPaise: ev.budgets[0].totalSpentPaise.toString(),
+              }
+            : null,
       }));
 
       res.status(200).json({ status: "ok", overview });

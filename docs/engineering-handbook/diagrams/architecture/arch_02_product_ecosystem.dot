@@ -1,0 +1,28 @@
+digraph arch_02 {
+  rankdir=TB; nodesep=0.45; ranksep=0.55;
+  labelloc="t"; label=<<b>Figure 3.1 — EventFlow V3 Product Ecosystem &amp; Scope Boundaries</b><br/><font point-size="9" color="#64748B">Four Delivered Experiences vs Excluded/Frozen Scope</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  subgraph cluster_live {
+    label="Active Delivered Website Experiences (@eventflow/web + @eventflow/api)"; style="solid"; color="#176B63"; bgcolor="#F8FCFA";
+    E1 [label=<<b>Experience 1: Product Website</b><br/><font point-size="8">/ , /for-institutions<br/>Marketing &amp; Capabilities</font>>, fillcolor="#E8EEF6", color="#315A91"];
+    E2 [label=<<b>Experience 2: Entry &amp; Onboarding</b><br/><font point-size="8">/management, /login, /register,<br/>/onboarding/institution</font>>, fillcolor="#E8EEF6", color="#315A91"];
+    E3 [label=<<b>Experience 3: Management App</b><br/><font point-size="8">/dashboard, /events, /approvals,<br/>/venues, /budgets, /platform-admin</font>>, fillcolor="#E7F1EA", color="#176B63"];
+    E4 [label=<<b>Experience 4: EventFlow Discover</b><br/><font point-size="8">/discover, /universities,<br/>/join-event, /verify/certificate</font>>, fillcolor="#F4EBD9", color="#9A680C"];
+  }
+  subgraph cluster_excl {
+    label="Explicitly Excluded / Frozen Scope"; style="dashed"; color="#6B5B95"; bgcolor="#F9F8FC";
+    X1 [label=<<b>AI Copilot (/chat) [FROZEN]</b><br/><font point-size="8">HTTP 307 / 404 in hosted mode<br/>Preserved in repo; not deployed</font>>, fillcolor="#F0EEF5", color="#6B5B95", style="rounded,filled,dashed"];
+    X2 [label=<<b>Independent College Builders</b><br/><font point-size="8">EventFlow Campus excluded<br/>from target architecture</font>>, fillcolor="#EEEEEE", color="#64748B", style="rounded,filled,dashed"];
+    X3 [label=<<b>EventFlow Connect [PLANNED]</b><br/><font point-size="8">Unstop / Devfolio / Sheets sync<br/>Future post-V3 scope</font>>, fillcolor="#EEEEEE", color="#64748B", style="rounded,filled,dashed"];
+  }
+  Core [label=<<b>Shared Multi-Tenant Backend Core</b><br/><font point-size="8">non-ai-server.ts (364 Active Endpoints) + Neon PostgreSQL 16 (132 Tables, RLS)</font>>, fillcolor="#F4EBD9", color="#9A680C"];
+  E1 -> E2 [label="Join / Sign In"];
+  E2 -> E3 [label="Provisioned Member"];
+  E1 -> E4 [label="Explore Events"];
+  E3 -> Core [label="Tenant-Scoped API"];
+  E4 -> Core [label="withPublicDiscoveryContext"];
+  Core -> X1 [label="disabled via AI_ENABLED=false", style="dashed"];
+}

@@ -1,0 +1,27 @@
+digraph sec_01 {
+  rankdir=TB; nodesep=0.35; ranksep=0.5;
+  labelloc="t"; label=<<b>Figure 5.1 — RBAC, Membership Scoping &amp; 8-Step PolicyEngine Gate</b><br/><font point-size="9" color="#64748B">Sources: identity.resolver.ts, role-configs.ts (9 System Roles), seed.ts (44 Permissions)</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  Usr [label="Global User Account
+(users.isSuperadmin: boolean)", fillcolor="#E8EEF6", color="#315A91"];
+  Mem [label="UniversityMembership (Tenant Link)
+universityId, campusId, departmentId, status", fillcolor="#E7F1EA", color="#176B63"];
+  Roles [label="9 Tenant Role Templates
+SUPERADMIN, UNIVERSITY_ADMIN, HOD, FACULTY_ADVISOR,
+ORGANIZER, FINANCE_OFFICER, JUDGE, VOLUNTEER, STUDENT", fillcolor="#F4EBD9", color="#9A680C"];
+  Perms [label="44 Permission Codes
+(e.g., event.create, approval.decide, pii.read, expense.record)", fillcolor="#F4EBD9", color="#9A680C"];
+  Ext [label="Contextual Grants
+ClubMembership + TeamMember + ApprovalDelegation", fillcolor="#E8EEF6", color="#315A91"];
+  Pol [label="PolicyEngine.evaluate() — 8 Ordered Steps
+1.Principal 2-3.Perm 4.Tenant/Scope 5.StateGuard 6.RiskTier 7.Idempotency", fillcolor="#F8E7E7", color="#B91C1C"];
+
+  Usr -> Mem [label="1:N"];
+  Mem -> Roles [label="MembershipRole"];
+  Roles -> Perms [label="RolePermission"];
+  Mem -> Ext;
+  Perms -> Pol; Ext -> Pol;
+}

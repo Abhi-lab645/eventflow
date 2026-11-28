@@ -15,7 +15,9 @@ import {
   Calendar,
 } from "lucide-react";
 import { AppShell } from "../../components/layout/AppShell";
+import { AccessDeniedCard } from "../../components/auth/AccessDeniedCard";
 import { useAuth } from "../../hooks/useAuth";
+import { canAccessMyExpenses } from "../../lib/auth/capabilities";
 import { expenseClient } from "../../lib/expense/client";
 import {
   formatPaiseCurrency,
@@ -23,12 +25,21 @@ import {
 } from "@eventflow/shared";
 
 export default function MyExpenseRequestsPage() {
-  const { principal } = useAuth();
+  const { principal, status: authStatus } = useAuth();
   const [requests, setRequests] = useState<ExpenseRequestDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  const authReady = authStatus !== "initializing";
+  const allowMyExpenses = canAccessMyExpenses(principal);
+
   const loadRequests = async () => {
+    if (!authReady) return;
+    if (!allowMyExpenses) {
+      setRequests([]);
+      setLoading(false);
+      return;
+    }
     try {
       setLoading(true);
       setErrorMsg(null);
@@ -42,8 +53,21 @@ export default function MyExpenseRequestsPage() {
   };
 
   useEffect(() => {
-    loadRequests();
-  }, []);
+    if (authReady) {
+      loadRequests();
+    }
+  }, [authReady, allowMyExpenses]);
+
+  if (authReady && !allowMyExpenses) {
+    return (
+      <AppShell title="My Expenses">
+        <AccessDeniedCard
+          title="Expense Requests Restricted"
+          description="Personal event expense reimbursement requests are limited to authorized organizers and faculty leads."
+        />
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell>

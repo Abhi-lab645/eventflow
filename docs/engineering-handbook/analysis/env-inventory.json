@@ -1,0 +1,560 @@
+[
+  {
+    "name": "ALLOW_MOCK_LLM_IN_PRODUCTION",
+    "files": [
+      "apps/api/src/core/llm-gateway.ts",
+      "apps/api/test/core/mock-llm-gateway.test.ts"
+    ]
+  },
+  {
+    "name": "API_URL",
+    "files": [
+      "apps/api/src/modules/01-identity/auth.service.ts",
+      "apps/web/next.config.mjs",
+      "apps/web/src/lib/api-base.ts",
+      "apps/web/test/auth/ai-exclusion-middleware.test.ts"
+    ]
+  },
+  {
+    "name": "APP_BASE_URL",
+    "files": [
+      "apps/api/src/modules/12-post-event/certificate.service.ts"
+    ]
+  },
+  {
+    "name": "AUTH_ALLOW_PUBLIC_REGISTRATION",
+    "files": [
+      "apps/api/test/modules/google-oauth.concurrency.test.ts",
+      "apps/api/test/modules/google-oauth.integration.test.ts"
+    ]
+  },
+  {
+    "name": "COOKIE_SECRET",
+    "files": [
+      "apps/api/src/modules/01-identity/auth.service.ts"
+    ]
+  },
+  {
+    "name": "CORS_ORIGIN",
+    "files": [
+      "apps/api/src/core/http-origin.ts"
+    ]
+  },
+  {
+    "name": "DATABASE_URL",
+    "files": [
+      "apps/api/test/acceptance/get-club-acceptance.test.ts",
+      "apps/api/test/announcement.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/attendance.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/benchmarks.agent-runtime.integration.test.ts",
+      "apps/api/test/benchmarks.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/budget.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/core/context-builder.privacy-redaction.test.ts",
+      "apps/api/test/event.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/events.agent-runtime.integration.test.ts",
+      "apps/api/test/events.context-sync.integration.test.ts",
+      "apps/api/test/events.context-sync.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/events.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/expense.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/feasibility.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/golden/golden-test-harness.ts",
+      "apps/api/test/google-oauth.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/judging.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/live-ops.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/live-stream.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/modules/governance-authorization.routes.test.ts",
+      "apps/api/test/modules/identity-whoami.privacy.test.ts",
+      "apps/api/test/modules/post-event-reports.concurrency.test.ts",
+      "apps/api/test/modules/post-event-reports.service.test.ts",
+      "apps/api/test/modules/post-event.concurrency.test.ts",
+      "apps/api/test/modules/post-event.service.test.ts",
+      "apps/api/test/modules/role-access.runtime.test.ts",
+      "apps/api/test/modules/settlement-authorization.routes.test.ts",
+      "apps/api/test/organization.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/post-event-reports.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/post-event.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/proposal.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/registration.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/restricted-runtime.acceptance.test.ts",
+      "apps/api/test/schedule.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/task.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/team.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/ticket_and_waitlist.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/tools/mod01-02.tools.test.ts",
+      "apps/api/test/tools/mod03-events.tools.test.ts",
+      "apps/api/test/university.restricted-runtime.acceptance.test.ts",
+      "packages/db/prisma/seed-permissions.ts"
+    ]
+  },
+  {
+    "name": "EVENTFLOW_ALLOW_ADMIN_TEST_CLIENT",
+    "files": [
+      "apps/api/src/core/audit.service.ts",
+      "apps/api/src/core/confirmation.service.ts",
+      "apps/api/src/core/idempotency.service.ts",
+      "apps/api/src/modules/09-comms/notification-stream.routes.ts",
+      "apps/api/src/modules/13-agent/conversation.service.ts",
+      "apps/api/src/modules/13-agent/message.service.ts",
+      "apps/api/test/announcement.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/attendance.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/benchmarks.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/budget.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/event.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/events.context-sync.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/events.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/expense.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/feasibility.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/google-oauth.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/judging.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/live-ops.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/live-stream.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/organization.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/post-event.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/proposal.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/registration.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/restricted-runtime.acceptance.test.ts",
+      "apps/api/test/schedule.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/task.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/team.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/ticket_and_waitlist.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/university.restricted-runtime.acceptance.test.ts",
+      "apps/api/vitest.config.ts"
+    ]
+  },
+  {
+    "name": "EVENTFLOW_BOOTSTRAP_ADMIN_EMAIL",
+    "files": [
+      "packages/db/prisma/bootstrap-foundation.cli.ts"
+    ]
+  },
+  {
+    "name": "EVENTFLOW_BOOTSTRAP_UNIVERSITY_CODE",
+    "files": [
+      "packages/db/prisma/bootstrap-foundation.cli.ts"
+    ]
+  },
+  {
+    "name": "EVENTFLOW_BOOTSTRAP_UNIVERSITY_NAME",
+    "files": [
+      "packages/db/prisma/bootstrap-foundation.cli.ts"
+    ]
+  },
+  {
+    "name": "EVENTFLOW_BOOTSTRAP_UNIVERSITY_SLUG",
+    "files": [
+      "packages/db/prisma/bootstrap-foundation.cli.ts"
+    ]
+  },
+  {
+    "name": "EVENTFLOW_DB_RLS_ROLE",
+    "files": [
+      "apps/api/test/announcement.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/attendance.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/budget.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/expense.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/judging.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/live-ops.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/modules/announcement.concurrency.test.ts",
+      "apps/api/test/modules/announcement.service.test.ts",
+      "apps/api/test/modules/budget.concurrency.test.ts",
+      "apps/api/test/modules/budget.service.test.ts",
+      "apps/api/test/modules/expense.concurrency.test.ts",
+      "apps/api/test/modules/expense.service.test.ts",
+      "apps/api/test/modules/judging.concurrency.test.ts",
+      "apps/api/test/modules/judging.service.test.ts",
+      "apps/api/test/modules/live-ops.concurrency.test.ts",
+      "apps/api/test/modules/live-ops.service.test.ts",
+      "apps/api/test/modules/post-event.concurrency.test.ts",
+      "apps/api/test/modules/post-event.service.test.ts",
+      "apps/api/test/modules/task.concurrency.test.ts",
+      "apps/api/test/modules/task.service.test.ts",
+      "apps/api/test/post-event.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/registration.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/task.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/ticket_and_waitlist.restricted-runtime.acceptance.test.ts",
+      "packages/db/src/rls.ts"
+    ]
+  },
+  {
+    "name": "EVENTFLOW_EMAIL_FROM",
+    "files": [
+      "apps/api/src/modules/01-identity/auth.service.ts"
+    ]
+  },
+  {
+    "name": "EVENTFLOW_ENV_PRESERVE",
+    "files": [
+      "apps/api/src/env.ts"
+    ]
+  },
+  {
+    "name": "EVENTFLOW_NEXT_BUILD_DIR",
+    "files": [
+      "apps/web/next.config.mjs"
+    ]
+  },
+  {
+    "name": "EVENTFLOW_QR_SECRET",
+    "files": [
+      "apps/api/src/modules/08-registration/ticket.service.ts"
+    ]
+  },
+  {
+    "name": "EVENTFLOW_STORAGE_PATH",
+    "files": [
+      "apps/api/src/modules/14-infra/storage/local-storage.adapter.ts"
+    ]
+  },
+  {
+    "name": "EVENTFLOW_TEST_ISOLATED_DB",
+    "files": [
+      "apps/api/test/modules/email-verification.restricted-runtime.test.ts",
+      "apps/api/test/modules/institution-application.restricted-runtime.test.ts",
+      "apps/api/test/modules/institution-applications.routes.test.ts",
+      "apps/api/test/modules/institution-club.restricted-runtime.test.ts",
+      "apps/api/test/modules/institution-public-profile.restricted-runtime.test.ts",
+      "apps/api/test/modules/platform-institution.restricted-runtime.test.ts"
+    ]
+  },
+  {
+    "name": "FILE_SIGNING_SECRET",
+    "files": [
+      "apps/api/src/modules/14-infra/storage/local-storage.adapter.ts"
+    ]
+  },
+  {
+    "name": "GEMINI_API_KEY",
+    "files": [
+      "apps/api/src/core/llm/gemini.adapter.ts",
+      "apps/api/src/core/llm/model-config.ts"
+    ]
+  },
+  {
+    "name": "GOOGLE_OAUTH_ALLOWED_HOSTED_DOMAINS",
+    "files": [
+      "apps/api/test/modules/google-oauth.integration.test.ts"
+    ]
+  },
+  {
+    "name": "GOOGLE_OAUTH_CLIENT_ID",
+    "files": [
+      "apps/api/test/google-oauth.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/modules/google-oauth.concurrency.test.ts",
+      "apps/api/test/modules/google-oauth.integration.test.ts",
+      "apps/api/test/modules/google-oauth.unit.test.ts"
+    ]
+  },
+  {
+    "name": "GOOGLE_OAUTH_CLIENT_SECRET",
+    "files": [
+      "apps/api/test/google-oauth.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/modules/google-oauth.concurrency.test.ts",
+      "apps/api/test/modules/google-oauth.integration.test.ts",
+      "apps/api/test/modules/google-oauth.unit.test.ts"
+    ]
+  },
+  {
+    "name": "GOOGLE_OAUTH_REDIRECT_URI",
+    "files": [
+      "apps/api/test/google-oauth.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/modules/google-oauth.concurrency.test.ts",
+      "apps/api/test/modules/google-oauth.integration.test.ts"
+    ]
+  },
+  {
+    "name": "HOST",
+    "files": [
+      "apps/api/src/non-ai-server.ts"
+    ]
+  },
+  {
+    "name": "INTERNAL_API_URL",
+    "files": [
+      "apps/web/next.config.mjs",
+      "apps/web/src/lib/api-base.ts"
+    ]
+  },
+  {
+    "name": "LLM_FAST_MODEL",
+    "files": [
+      "apps/api/src/core/llm/model-config.ts",
+      "apps/api/test/core/ollama-adapter.test.ts"
+    ]
+  },
+  {
+    "name": "LLM_MAX_RETRIES",
+    "files": [
+      "apps/api/src/core/llm/model-config.ts"
+    ]
+  },
+  {
+    "name": "LLM_PROFILE",
+    "files": [
+      "apps/api/src/core/llm/model-config.ts",
+      "apps/api/test/core/mock-llm-gateway.test.ts",
+      "apps/api/test/core/ollama-adapter.test.ts"
+    ]
+  },
+  {
+    "name": "LLM_PROVIDER",
+    "files": [
+      "apps/api/src/core/llm/model-config.ts",
+      "apps/api/test/core/mock-llm-gateway.test.ts"
+    ]
+  },
+  {
+    "name": "LLM_REASONING_MODEL",
+    "files": [
+      "apps/api/src/core/llm/model-config.ts"
+    ]
+  },
+  {
+    "name": "LLM_TIMEOUT_MS",
+    "files": [
+      "apps/api/src/core/llm/model-config.ts"
+    ]
+  },
+  {
+    "name": "LOG_LEVEL",
+    "files": [
+      "apps/api/src/core/agent-runtime.ts",
+      "apps/api/src/core/context-builder.ts",
+      "apps/api/src/core/intent-router.ts",
+      "apps/api/src/core/llm-gateway.ts",
+      "apps/api/src/core/mock-llm-gateway.ts",
+      "apps/api/src/modules/13-agent/memory.service.ts",
+      "apps/api/src/non-ai-server.ts"
+    ]
+  },
+  {
+    "name": "MIGRATION_DATABASE_URL",
+    "files": [
+      "apps/api/test/acceptance/get-club-acceptance.test.ts",
+      "apps/api/test/announcement.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/attendance.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/benchmarks.agent-runtime.integration.test.ts",
+      "apps/api/test/benchmarks.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/budget.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/core/context-builder.privacy-redaction.test.ts",
+      "apps/api/test/event.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/events.agent-runtime.integration.test.ts",
+      "apps/api/test/events.context-sync.integration.test.ts",
+      "apps/api/test/events.context-sync.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/events.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/expense.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/feasibility.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/golden/golden-test-harness.ts",
+      "apps/api/test/google-oauth.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/judging.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/live-ops.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/live-stream.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/modules/governance-authorization.routes.test.ts",
+      "apps/api/test/modules/identity-whoami.privacy.test.ts",
+      "apps/api/test/modules/institution-setup.service.test.ts",
+      "apps/api/test/modules/post-event-reports.concurrency.test.ts",
+      "apps/api/test/modules/post-event-reports.service.test.ts",
+      "apps/api/test/modules/post-event.concurrency.test.ts",
+      "apps/api/test/modules/post-event.service.test.ts",
+      "apps/api/test/modules/public-participant.service.test.ts",
+      "apps/api/test/modules/role-access.runtime.test.ts",
+      "apps/api/test/modules/role-access.service.test.ts",
+      "apps/api/test/modules/settlement-authorization.routes.test.ts",
+      "apps/api/test/organization.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/post-event-reports.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/post-event.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/proposal.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/registration.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/restricted-runtime.acceptance.test.ts",
+      "apps/api/test/schedule.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/task.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/team.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/ticket_and_waitlist.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/tools/mod01-02.tools.test.ts",
+      "apps/api/test/tools/mod03-events.tools.test.ts",
+      "apps/api/test/university.restricted-runtime.acceptance.test.ts",
+      "packages/db/prisma/bootstrap-foundation.cli.ts",
+      "packages/db/prisma/seed-permissions.ts",
+      "packages/db/test/bootstrap-foundation.test.ts",
+      "packages/db/test/rls.test.ts",
+      "packages/db/test/seed.test.ts"
+    ]
+  },
+  {
+    "name": "NEXT_PUBLIC_AI_ENABLED",
+    "files": [
+      "apps/web/src/lib/ai-feature-flag.ts",
+      "apps/web/test/auth/ai-exclusion-middleware.test.ts",
+      "apps/web/test/public/landing-and-get-started.test.tsx"
+    ]
+  },
+  {
+    "name": "NEXT_PUBLIC_API_URL",
+    "files": [
+      "apps/web/next.config.mjs",
+      "apps/web/src/lib/api-base.ts",
+      "apps/web/test/auth/ai-exclusion-middleware.test.ts"
+    ]
+  },
+  {
+    "name": "NEXT_PUBLIC_DEMO_AUTH_ENABLED",
+    "files": [
+      "apps/web/src/components/auth/DemoPersonaSwitcher.tsx",
+      "apps/web/src/components/auth/LoginExperience.tsx"
+    ]
+  },
+  {
+    "name": "NODE_ENV",
+    "files": [
+      "apps/api/src/core/agent-runtime.ts",
+      "apps/api/src/core/context-builder.ts",
+      "apps/api/src/core/intent-router.ts",
+      "apps/api/src/core/llm-gateway.ts",
+      "apps/api/src/core/mock-llm-gateway.ts",
+      "apps/api/src/env.ts",
+      "apps/api/src/modules/01-identity/auth-rate-limit.ts",
+      "apps/api/src/modules/01-identity/auth.routes.ts",
+      "apps/api/src/modules/01-identity/auth.service.ts",
+      "apps/api/src/modules/08-registration/ticket.service.ts",
+      "apps/api/src/modules/13-agent/memory.service.ts",
+      "apps/api/src/non-ai-server.ts",
+      "apps/api/src/server.non-ai.ts",
+      "apps/api/src/server.ts",
+      "apps/api/test/core/mock-llm-gateway.test.ts",
+      "apps/api/test/modules/stream.routes.test.ts",
+      "apps/web/src/components/auth/DemoPersonaSwitcher.tsx",
+      "apps/web/src/components/auth/LoginExperience.tsx",
+      "apps/web/src/lib/chat-stream/stream-events.ts",
+      "packages/db/prisma/seed.ts",
+      "packages/db/src/index.ts"
+    ]
+  },
+  {
+    "name": "OLLAMA_BASE_URL",
+    "files": [
+      "apps/api/src/core/llm/model-config.ts"
+    ]
+  },
+  {
+    "name": "OLLAMA_FAST_MAX_TOKENS",
+    "files": [
+      "apps/api/src/core/llm/model-config.ts"
+    ]
+  },
+  {
+    "name": "OLLAMA_FAST_MODEL",
+    "files": [
+      "apps/api/src/core/llm/model-config.ts",
+      "apps/api/test/core/ollama-adapter.test.ts"
+    ]
+  },
+  {
+    "name": "OLLAMA_KEEP_ALIVE",
+    "files": [
+      "apps/api/src/core/llm/model-config.ts"
+    ]
+  },
+  {
+    "name": "OLLAMA_MAX_CONCURRENT_REQUESTS",
+    "files": [
+      "apps/api/src/core/llm/model-config.ts"
+    ]
+  },
+  {
+    "name": "OLLAMA_MAX_QUEUE",
+    "files": [
+      "apps/api/src/core/llm/model-config.ts"
+    ]
+  },
+  {
+    "name": "OLLAMA_NUM_CTX",
+    "files": [
+      "apps/api/src/core/llm/model-config.ts"
+    ]
+  },
+  {
+    "name": "OLLAMA_REASONING_MAX_TOKENS",
+    "files": [
+      "apps/api/src/core/llm/model-config.ts"
+    ]
+  },
+  {
+    "name": "OLLAMA_REASONING_MODEL",
+    "files": [
+      "apps/api/src/core/llm/model-config.ts"
+    ]
+  },
+  {
+    "name": "OLLAMA_REASONING_THINK",
+    "files": [
+      "apps/api/src/core/llm/model-config.ts"
+    ]
+  },
+  {
+    "name": "OLLAMA_ROUTING_THINK",
+    "files": [
+      "apps/api/src/core/llm/model-config.ts"
+    ]
+  },
+  {
+    "name": "OLLAMA_RUN_TIMEOUT_MS",
+    "files": [
+      "apps/api/src/core/agent-runtime.ts"
+    ]
+  },
+  {
+    "name": "OPENROUTER_API_KEY",
+    "files": [
+      "apps/api/src/core/llm/model-config.ts",
+      "apps/api/src/core/llm/openrouter.adapter.ts"
+    ]
+  },
+  {
+    "name": "PORT",
+    "files": [
+      "apps/api/src/non-ai-server.ts",
+      "apps/api/src/server.non-ai.ts",
+      "apps/api/src/server.ts"
+    ]
+  },
+  {
+    "name": "RESEND_API_KEY",
+    "files": [
+      "apps/api/src/modules/01-identity/auth.service.ts"
+    ]
+  },
+  {
+    "name": "SESSION_SECRET",
+    "files": [
+      "apps/api/src/modules/01-identity/auth.service.ts",
+      "apps/api/src/modules/08-registration/ticket.service.ts",
+      "apps/api/src/modules/14-infra/storage/local-storage.adapter.ts"
+    ]
+  },
+  {
+    "name": "STORAGE_PATH",
+    "files": [
+      "apps/api/src/modules/14-infra/storage/local-storage.adapter.ts"
+    ]
+  },
+  {
+    "name": "TRUST_PROXY",
+    "files": [
+      "apps/api/src/non-ai-server.ts"
+    ]
+  },
+  {
+    "name": "VITEST",
+    "files": [
+      "apps/api/src/env.ts"
+    ]
+  },
+  {
+    "name": "WEB_APP_URL",
+    "files": [
+      "apps/api/src/modules/12-post-event/certificate.service.ts",
+      "apps/api/test/google-oauth.restricted-runtime.acceptance.test.ts",
+      "apps/api/test/modules/google-oauth.concurrency.test.ts",
+      "apps/api/test/modules/google-oauth.integration.test.ts"
+    ]
+  }
+]

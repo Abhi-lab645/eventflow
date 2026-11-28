@@ -31,11 +31,12 @@ describe("Centralized State Machine Registry & Guard Tests", () => {
   // =============================================================
 
   describe("Unit Tests: State Machine Registry & Rules", () => {
-    it("contains all 12 core lifecycle enums", () => {
+    it("contains all 13 core lifecycle enums", () => {
       const keys = Object.keys(StateMachineRegistry);
-      expect(keys).toHaveLength(12);
+      expect(keys).toHaveLength(13);
       expect(keys).toEqual(
         expect.arrayContaining([
+          "UniversityStatus",
           "EventStatus",
           "ProposalStatus",
           "ApprovalRequestStatus",

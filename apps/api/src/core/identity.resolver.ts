@@ -5,6 +5,7 @@ import {
   withUserContext,
   AccountStatus,
   MembershipStatus,
+  UniversityStatus,
   CommonStatus,
   type ClubRole,
   type UserSession,
@@ -20,6 +21,13 @@ export class AuthenticationError extends Error {
   constructor(message: string) {
     super(message);
     this.name = "AuthenticationError";
+  }
+}
+
+export class UniversityInactiveError extends AuthenticationError {
+  constructor(status: string) {
+    super(`This institution workspace is ${status.toLowerCase()}. Contact platform support.`);
+    this.name = "UniversityInactiveError";
   }
 }
 
@@ -106,6 +114,8 @@ export interface SessionPrincipal extends BaseSessionPrincipal {
    * Membership status (e.g. ACTIVE, SUSPENDED, ALUMNI).
    */
   membershipStatus: MembershipStatus;
+  /** True when membership exists solely to join public events at another college. */
+  isExternalParticipant?: boolean;
 
   // Cached Grant Collections
   /**
@@ -155,6 +165,7 @@ export class SessionPrincipalImpl implements SessionPrincipal {
   public readonly campusId: string | null;
   public readonly departmentId: string | null;
   public readonly membershipStatus: MembershipStatus;
+  public readonly isExternalParticipant: boolean;
   public readonly roles: string[];
   public readonly permissions: string[];
   public readonly permissionSet: Set<string>;
@@ -175,6 +186,7 @@ export class SessionPrincipalImpl implements SessionPrincipal {
     campusId?: string | null;
     departmentId?: string | null;
     membershipStatus: MembershipStatus;
+    isExternalParticipant?: boolean;
     roles: string[];
     permissions: string[];
     clubMemberships: ClubMembershipGrant[];
@@ -193,6 +205,7 @@ export class SessionPrincipalImpl implements SessionPrincipal {
     this.campusId = data.campusId ?? null;
     this.departmentId = data.departmentId ?? null;
     this.membershipStatus = data.membershipStatus;
+    this.isExternalParticipant = data.isExternalParticipant ?? false;
     this.roles = Array.from(new Set(data.roles));
     this.permissions = Array.from(new Set(data.permissions));
     this.permissionSet = new Set(this.permissions);
@@ -264,6 +277,7 @@ export class SessionPrincipalImpl implements SessionPrincipal {
       campusId: this.campusId,
       departmentId: this.departmentId,
       membershipStatus: this.membershipStatus,
+      isExternalParticipant: this.isExternalParticipant,
       roles: this.roles,
       permissions: this.permissions,
       clubMemberships: this.clubMemberships,
@@ -388,6 +402,18 @@ export interface ResolveOptions {
   cacheTtlSeconds?: number;
 }
 
+export interface AuthenticatedUserSession {
+  sessionId: string;
+  userId: string;
+  email: string;
+  fullName: string;
+  avatarUrl: string | null;
+  isSuperadmin: boolean;
+  accountStatus: AccountStatus;
+  activeMembershipId: string | null;
+  expiresAt: Date;
+}
+
 export interface CreateSessionOptions {
   userId: string;
   activeMembershipId?: string;
@@ -480,6 +506,13 @@ export class IdentityResolver {
     if (!options?.skipCache) {
       const cached = this.cache.get(tokenHash);
       if (cached) {
+        const university = await withTenantContext(cached.universityId,
+          (tx) => tx.university.findUnique({ where: { id: cached.universityId }, select: { status: true } }),
+          { userId: cached.userId, membershipId: cached.membershipId });
+        if (university?.status !== UniversityStatus.ACTIVE) {
+          this.cache.delete(tokenHash);
+          throw new UniversityInactiveError(university?.status ?? "UNAVAILABLE");
+        }
         return cached;
       }
     }
@@ -551,6 +584,9 @@ export class IdentityResolver {
       (tx) => tx.university.findUniqueOrThrow({ where: { id: membership!.universityId } }),
       { userId: user.id, membershipId: membership.id },
     );
+    if (university.status !== UniversityStatus.ACTIVE) {
+      throw new UniversityInactiveError(university.status);
+    }
 
     // All principal enrichment uses the same tenant-scoped transaction client.
     const { membershipRoles, clubMembershipsRaw, teamMembersRaw, delegationsRaw } =
@@ -593,6 +629,12 @@ export class IdentityResolver {
       rolesSet.add("SUPERADMIN");
       permissionsSet.add("*");
     }
+    if (membership.isExternalParticipant) {
+      rolesSet.clear();
+      rolesSet.add("STUDENT");
+      permissionsSet.clear();
+      permissionsSet.add("event.read");
+    }
     const clubMemberships: ClubMembershipGrant[] = clubMembershipsRaw.map((cm) => ({
       id: cm.id,
       clubId: cm.clubId,
@@ -618,10 +660,11 @@ export class IdentityResolver {
       universitySlug: university.slug,
       email: user.email,
       fullName: user.fullName,
-      isSuperAdmin: user.isSuperadmin,
+      isSuperAdmin: user.isSuperadmin && !membership.isExternalParticipant,
       campusId: membership.campusId,
       departmentId: membership.departmentId,
       membershipStatus: membership.membershipStatus,
+      isExternalParticipant: membership.isExternalParticipant,
       roles: Array.from(rolesSet),
       permissions: Array.from(permissionsSet),
       clubMemberships,
@@ -738,6 +781,131 @@ export class IdentityResolver {
 
   static getCacheSize(): number {
     return this.cache.size();
+  }
+
+  /**
+   * Resolves a session token to an authenticated active User even when the user
+   * does not yet hold an active UniversityMembership (onboarding / university selection).
+   */
+  static async resolveAuthenticatedUser(rawTokenOrHash: string): Promise<AuthenticatedUserSession> {
+    const token = rawTokenOrHash.trim().replace(/^Bearer\s+/i, "");
+    if (!token) {
+      throw new AuthenticationError("Session token must not be empty");
+    }
+
+    const tokenHash = this.hashToken(token);
+    const session = await prisma.userSession.findFirst({
+      where: {
+        OR: [{ sessionTokenHash: tokenHash }, { sessionTokenHash: token }],
+      },
+      include: {
+        user: true,
+      },
+    });
+
+    if (!session) {
+      throw new AuthenticationError("Invalid session token");
+    }
+    if (session.revokedAt) {
+      throw new SessionRevokedError();
+    }
+    if (session.expiresAt.getTime() <= Date.now()) {
+      throw new SessionExpiredError();
+    }
+
+    const user = session.user;
+    if (user.deletedAt) {
+      throw new AuthenticationError("User account has been deleted");
+    }
+    if (user.accountStatus !== AccountStatus.ACTIVE) {
+      throw new UserInactiveError(user.accountStatus);
+    }
+
+    return {
+      sessionId: session.id,
+      userId: user.id,
+      email: user.email,
+      fullName: user.fullName,
+      avatarUrl: user.avatarUrl ?? null,
+      isSuperadmin: user.isSuperadmin,
+      accountStatus: user.accountStatus,
+      activeMembershipId: session.activeMembershipId ?? null,
+      expiresAt: session.expiresAt,
+    };
+  }
+
+  /**
+   * Express middleware that validates a user session without requiring an active
+   * UniversityMembership. Used strictly for /auth/me, onboarding, invitation
+   * acceptance, and user security settings; tenant endpoints still require authMiddleware().
+   */
+  static authUserMiddleware() {
+    return async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+      const authHeader = req.headers.authorization;
+      const cookieToken = (req as any).cookies?.session_token;
+      const customHeaderToken = req.headers["x-session-token"];
+      const rawToken = authHeader?.startsWith("Bearer ")
+        ? authHeader.slice(7)
+        : authHeader ||
+          cookieToken ||
+          (Array.isArray(customHeaderToken) ? customHeaderToken[0] : customHeaderToken);
+
+      if (!rawToken) {
+        res.status(401).json({
+          error: "Unauthorized",
+          message: "Authentication token required",
+        });
+        return;
+      }
+
+      try {
+        const authSession = await IdentityResolver.resolveAuthenticatedUser(rawToken);
+        (req as any).authSession = authSession;
+        (req as any).rawSessionToken = rawToken;
+        (req as any).user = {
+          id: authSession.userId,
+          email: authSession.email,
+          fullName: authSession.fullName,
+          avatarUrl: authSession.avatarUrl,
+          isSuperadmin: authSession.isSuperadmin,
+          accountStatus: authSession.accountStatus,
+        };
+
+        if (authSession.activeMembershipId) {
+          try {
+            (req as any).principal = await IdentityResolver.resolve(rawToken);
+          } catch (principalErr) {
+            if (principalErr instanceof MembershipInactiveError || principalErr instanceof UniversityInactiveError) {
+              (req as any).principal = null;
+            } else {
+              throw principalErr;
+            }
+          }
+        } else {
+          (req as any).principal = null;
+        }
+
+        next();
+      } catch (err) {
+        if (err instanceof SessionExpiredError) {
+          res.status(401).json({ error: "SessionExpired", message: err.message });
+          return;
+        }
+        if (err instanceof SessionRevokedError) {
+          res.status(401).json({ error: "SessionRevoked", message: err.message });
+          return;
+        }
+        if (err instanceof UserInactiveError) {
+          res.status(403).json({ error: "UserInactive", message: err.message });
+          return;
+        }
+        if (err instanceof AuthenticationError) {
+          res.status(401).json({ error: "Unauthorized", message: err.message });
+          return;
+        }
+        next(err);
+      }
+    };
   }
 
   /**

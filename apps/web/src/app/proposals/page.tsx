@@ -2,10 +2,13 @@
 
 import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
-import { AppSidebar } from "@/components/layout/AppSidebar";
+import { AppShell } from "@/components/layout/AppShell";
+import { AccessDeniedCard } from "@/components/auth/AccessDeniedCard";
 import { ProposalStats } from "@/components/proposals/ProposalStats";
 import { ProposalTable } from "@/components/proposals/ProposalTable";
 import { proposalsClient, ProposalListResponse } from "@/lib/proposals/client";
+import { useAuth } from "@/hooks/useAuth";
+import { canAccessProposals } from "@/lib/auth/capabilities";
 import type { ProposalStatus, ProposalStatsDto } from "@eventflow/shared";
 import {
   FileText,
@@ -18,15 +21,29 @@ import {
 } from "lucide-react";
 
 export default function ProposalsPage() {
+  const { principal, status: authStatus } = useAuth();
   const [proposalsData, setProposalsData] = useState<ProposalListResponse | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<ProposalStatus | "ALL">("ALL");
   const [error, setError] = useState<string | null>(null);
+  const [accessDenied, setAccessDenied] = useState(false);
+
+  const authReady = authStatus !== "initializing";
+  const allowProposals = canAccessProposals(principal);
 
   const fetchProposals = useCallback(async () => {
+    if (!authReady) return;
+    if (!allowProposals) {
+      setAccessDenied(true);
+      setProposalsData(null);
+      setIsLoading(false);
+      return;
+    }
+
     setIsLoading(true);
     setError(null);
+    setAccessDenied(false);
     try {
       const data = await proposalsClient.listProposals({
         search: search.trim() || undefined,
@@ -35,18 +52,24 @@ export default function ProposalsPage() {
       });
       setProposalsData(data);
     } catch (err: any) {
-      setError(err?.message || "Failed to load event proposals.");
+      if (err?.status === 403 || err?.status === 401) {
+        setAccessDenied(true);
+        setProposalsData(null);
+      } else {
+        setError(err?.message || "Failed to load event proposals.");
+      }
     } finally {
       setIsLoading(false);
     }
-  }, [search, statusFilter]);
+  }, [authReady, allowProposals, search, statusFilter]);
 
   useEffect(() => {
+    if (!authReady) return;
     const timer = setTimeout(() => {
       fetchProposals();
-    }, 200);
+    }, 150);
     return () => clearTimeout(timer);
-  }, [fetchProposals]);
+  }, [authReady, fetchProposals]);
 
   const defaultCounts: ProposalStatsDto = {
     total: 0,
@@ -61,13 +84,22 @@ export default function ProposalsPage() {
   const counts = proposalsData?.counts || defaultCounts;
   const items = proposalsData?.items || [];
 
-  return (
-    <div className="flex min-h-screen bg-[#F6F8F9] text-[#202A35]">
-      <AppSidebar />
+  if (authReady && accessDenied) {
+    return (
+      <AppShell title="Event Proposals">
+        <AccessDeniedCard
+          title="Proposals Workspace Restricted"
+          description="Proposal authoring and institutional review lists are limited to event organizers, club officers, approvers, and university administrators."
+        />
+      </AppShell>
+    );
+  }
 
-      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+  return (
+    <AppShell title="Event Proposals">
+      <div className="space-y-6">
         {/* Workspace Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
               <div className="w-9 h-9 rounded-xl bg-[#F5EDF6] text-[#71357B] flex items-center justify-center font-bold">
@@ -171,7 +203,7 @@ export default function ProposalsPage() {
 
         {/* Proposals Table */}
         <ProposalTable proposals={items} isLoading={isLoading} />
-      </main>
-    </div>
+      </div>
+    </AppShell>
   );
 }

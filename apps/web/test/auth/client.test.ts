@@ -52,7 +52,7 @@ describe("authClient API Client (Prompt 29)", () => {
     );
     expect(result.token).toBe("test-session-token-xyz");
     expect(result.user.email).toBe("organizer.aarav@iitb.ac.in");
-    expect(result.principal.roles).toContain("ORGANIZER");
+    expect(result.principal?.roles).toContain("ORGANIZER");
   });
 
   it("throws AuthApiError with safe code and message on 401 INVALID_CREDENTIALS", async () => {

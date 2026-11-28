@@ -669,9 +669,13 @@ export class BudgetService {
       });
 
       if (!policy) {
-        // Find Finance Officer role or University Admin role
+        // Find Finance Officer role or University Admin role explicitly scoped to this university
         const financeRole = await tx.role.findFirst({
-          where: { code: "FINANCE_OFFICER" },
+          where: {
+            universityId: principal.universityId,
+            OR: [{ code: "FINANCE_OFFICER" }, { code: "UNIVERSITY_ADMIN" }],
+          },
+          orderBy: { code: "asc" },
         });
 
         policy = await tx.approvalPolicy.create({

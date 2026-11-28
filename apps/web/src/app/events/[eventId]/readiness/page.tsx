@@ -23,6 +23,7 @@ import {
 import { useAuth } from "../../../../contexts/AuthContext";
 import { eventsClient, type EventDetailItem } from "../../../../lib/events/client";
 import { liveOpsClient } from "../../../../lib/live-ops/client";
+import { AppShell } from "../../../../components/layout/AppShell";
 import { EventWorkspaceHeader } from "../../../../components/events/EventWorkspaceHeader";
 import {
   ReadinessStatus,
@@ -169,63 +170,77 @@ export default function EventReadinessPage() {
 
   if (loading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-8 space-y-6">
-        <div className="h-40 bg-ef-surface border border-ef-border rounded-2xl animate-pulse" />
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-28 bg-ef-surface border border-ef-border rounded-2xl animate-pulse" />
-          ))}
+      <AppShell title="Event Readiness">
+        <div className="max-w-7xl mx-auto py-4 space-y-6">
+          <div className="h-40 bg-ef-surface border border-ef-border rounded-2xl motion-safe:animate-pulse" />
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="h-28 bg-ef-surface border border-ef-border rounded-2xl motion-safe:animate-pulse" />
+            ))}
+          </div>
         </div>
-      </div>
+      </AppShell>
     );
   }
 
   if (errorMsg || !event) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="p-6 rounded-2xl bg-[#E05828]/10 border border-[#E05828]/30 text-center space-y-3">
-          <AlertCircle className="w-8 h-8 text-[#E05828] mx-auto" />
-          <h2 className="text-base font-bold text-ef-text">Readiness Workspace Unavailable</h2>
-          <p className="text-xs text-ef-textMuted max-w-md mx-auto">
-            {errorMsg || "The event could not be found or you do not have permission to view operational readiness."}
-          </p>
-          <div className="pt-2">
-            <Link
-              href={`/events/${eventId}`}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ef-teal text-white text-xs font-semibold hover:bg-ef-tealDark transition-colors"
-            >
-              Return to Event Overview
-            </Link>
+      <AppShell title="Event Readiness">
+        <div className="max-w-7xl mx-auto py-8">
+          <div className="p-6 rounded-2xl bg-ef-coralSubtle border border-ef-coralBorder text-center space-y-3">
+            <AlertCircle className="w-8 h-8 text-ef-coral mx-auto" />
+            <h2 className="font-display text-base font-semibold text-ef-text">Readiness Workspace Unavailable</h2>
+            <p className="text-xs text-ef-textMuted max-w-md mx-auto">
+              {errorMsg || "The event could not be found or you do not have permission to view operational readiness."}
+            </p>
+            <div className="pt-2">
+              <Link
+                href={`/events/${eventId}`}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ef-primary text-ef-primaryText text-xs font-semibold hover:bg-ef-primaryHover transition-colors"
+              >
+                Return to Event Overview
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
+      </AppShell>
     );
   }
 
+  const hasChecklistItems = (summary?.totalItems ?? 0) > 0;
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <AppShell title={`Readiness: ${event.title}`}>
+      <div className="max-w-7xl mx-auto space-y-6 pb-8">
       {/* Workspace Header */}
       <EventWorkspaceHeader event={event} activeTab="readiness" canEdit={isOrganizer} />
 
       {/* Main Title & Action Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
         <div className="space-y-1">
-          <div className="flex items-center gap-2.5">
-            <h1 className="font-display font-bold text-2xl text-ef-text">Event Readiness Review</h1>
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h2 className="font-display font-semibold text-xl sm:text-2xl text-ef-text">Event Readiness Review</h2>
             <span
               className={cn(
-                "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border",
+                "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border",
                 summary?.isReady
-                  ? "bg-[#1B6E4A]/10 text-[#1B6E4A] border-[#1B6E4A]/30"
+                  ? "bg-ef-sage text-ef-sageFg border-ef-teal/20"
+                  : !hasChecklistItems
+                  ? "bg-ef-surfaceSecondary text-ef-textMuted border-ef-border"
                   : summary?.blockers && summary.blockers.length > 0
-                  ? "bg-[#E05828]/10 text-[#E05828] border-[#E05828]/30"
-                  : "bg-ef-teal/10 text-ef-teal border-ef-teal/30"
+                  ? "bg-ef-coralSubtle text-ef-coral border-ef-coralBorder"
+                  : "bg-ef-sage text-ef-teal border-ef-teal/20"
               )}
             >
               {summary?.isReady ? (
                 <>
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>READY FOR OPERATIONS</span>
+                </>
+              ) : !hasChecklistItems ? (
+                <>
+                  <Clock className="w-3.5 h-3.5" />
+                  <span>NO CHECKLIST ITEMS (0%)</span>
                 </>
               ) : summary?.blockers && summary.blockers.length > 0 ? (
                 <>
@@ -451,16 +466,30 @@ export default function EventReadinessPage() {
               <span
                 className={cn(
                   "text-[10px] font-bold px-2 py-0.5 rounded",
-                  summary.venueStatus.isConfirmed
-                    ? "bg-[#1B6E4A]/10 text-[#1B6E4A]"
-                    : "bg-[#E05828]/10 text-[#E05828]"
+                  summary.venueStatus.venueName
+                    ? summary.venueStatus.isConfirmed
+                      ? "bg-[#1B6E4A]/10 text-[#1B6E4A]"
+                      : "bg-[#E05828]/10 text-[#E05828]"
+                    : event?.eventType === "ONLINE"
+                      ? "bg-[#1B6E4A]/10 text-[#1B6E4A]"
+                      : "bg-ef-surfaceSecondary text-ef-textMuted"
                 )}
               >
-                {summary.venueStatus.bookingStatus || (summary.venueStatus.isConfirmed ? "Confirmed" : "Unconfirmed")}
+                {summary.venueStatus.bookingStatus ||
+                  (summary.venueStatus.venueName
+                    ? summary.venueStatus.isConfirmed
+                      ? "Confirmed"
+                      : "Unconfirmed"
+                    : event?.eventType === "ONLINE"
+                      ? "Virtual Event"
+                      : "Unassigned")}
               </span>
             </div>
             <p className="text-xs text-ef-textMuted truncate">
-              {summary.venueStatus.venueName || "Online / Virtual Venue"}
+              {summary.venueStatus.venueName ||
+                (event?.eventType === "ONLINE"
+                  ? "Online / Virtual Venue"
+                  : "No campus venue assigned yet")}
             </p>
           </div>
 
@@ -818,6 +847,7 @@ export default function EventReadinessPage() {
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </AppShell>
   );
 }

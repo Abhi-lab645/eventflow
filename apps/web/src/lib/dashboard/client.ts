@@ -1,6 +1,16 @@
+export type DashboardViewRole =
+  | "STUDENT"
+  | "ORGANIZER"
+  | "APPROVER"
+  | "VOLUNTEER"
+  | "JUDGE"
+  | "FINANCE_OFFICER"
+  | "ADMIN";
+
 export interface StudentDashboardData {
   role: "STUDENT";
   availableRoles: string[];
+  availableViews?: DashboardViewRole[];
   university: { id: string; name: string; slug: string };
   metrics: {
     upcomingEventsCount: number;
@@ -18,6 +28,7 @@ export interface StudentDashboardData {
     maxCapacity: number | null;
     bannerUrl: string | null;
     category: { id: string; name: string; code: string } | null;
+    isOrganizer?: boolean;
   }>;
   myRegistrations: Array<{
     id: string;
@@ -40,6 +51,7 @@ export interface StudentDashboardData {
 export interface OrganizerDashboardData {
   role: "ORGANIZER";
   availableRoles: string[];
+  availableViews?: DashboardViewRole[];
   university: { id: string; name: string; slug: string };
   metrics: {
     totalManagedEvents: number;
@@ -59,6 +71,7 @@ export interface OrganizerDashboardData {
     maxCapacity: number | null;
     bannerUrl: string | null;
     category: { id: string; name: string; code: string } | null;
+    isOrganizer?: boolean;
   }>;
   draftsNeedingAttention: Array<{
     id: string;
@@ -70,9 +83,130 @@ export interface OrganizerDashboardData {
   }>;
 }
 
+export interface ApproverDashboardData {
+  role: "APPROVER";
+  availableRoles: string[];
+  availableViews: DashboardViewRole[];
+  university: { id: string; name: string; slug: string };
+  metrics: {
+    pendingMyReviewCount: number;
+    dueSoonCount: number;
+    overdueCount: number;
+    departmentEventsCount: number;
+  };
+  pendingApprovals: Array<{
+    id: string;
+    subjectTitle: string;
+    eventTitle: string | null;
+    eventId: string | null;
+    requestedByName: string | null;
+    currentStepName: string | null;
+    status: string;
+    dueDate: string | null;
+    isOverdue: boolean;
+    submittedAt: string;
+  }>;
+}
+
+export interface FinanceOfficerDashboardData {
+  role: "FINANCE_OFFICER";
+  availableRoles: string[];
+  availableViews: DashboardViewRole[];
+  university: { id: string; name: string; slug: string };
+  metrics: {
+    activeBudgetsCount: number;
+    totalAllocatedPaise: string;
+    totalSpentPaise: string;
+    pendingExpenseRequestsCount: number;
+    pendingFinanceApprovalsCount: number;
+    unsettledCompletedEventsCount: number;
+  };
+  recentBudgets: Array<{
+    id: string;
+    eventId: string;
+    eventTitle: string;
+    eventStatus: string;
+    totalAllocatedPaise: string;
+    totalSpentPaise: string;
+    currency: string;
+  }>;
+  pendingExpenses: Array<{
+    id: string;
+    eventId: string;
+    eventTitle: string;
+    title: string;
+    amountPaise: string;
+    status: string;
+    requesterName: string | null;
+    createdAt: string;
+  }>;
+}
+
+export interface VolunteerDashboardData {
+  role: "VOLUNTEER";
+  availableRoles: string[];
+  availableViews: DashboardViewRole[];
+  university: { id: string; name: string; slug: string };
+  metrics: {
+    assignedTasksCount: number;
+    openTasksCount: number;
+    completedTasksCount: number;
+    assignedTeamsCount: number;
+    assignedEventsCount: number;
+  };
+  assignedTasks: Array<{
+    id: string;
+    title: string;
+    status: string;
+    priority: string;
+    dueDate: string | null;
+    eventId: string;
+    eventTitle: string;
+  }>;
+  assignedEvents: Array<{
+    id: string;
+    title: string;
+    slug: string;
+    status: string;
+    eventType: string;
+    startTime: string;
+    endTime: string;
+    location: string | null;
+    bannerUrl: string | null;
+    category: { id: string; name: string; code: string } | null;
+    roleInEvent: string;
+    isOrganizer: false;
+  }>;
+}
+
+export interface JudgeDashboardData {
+  role: "JUDGE";
+  availableRoles: string[];
+  availableViews: DashboardViewRole[];
+  university: { id: string; name: string; slug: string };
+  metrics: {
+    assignedEventsCount: number;
+    totalSubmissionsCount: number;
+    completedEvaluationsCount: number;
+    pendingEvaluationsCount: number;
+  };
+  assignments: Array<{
+    assignmentId: string;
+    eventId: string;
+    eventTitle: string;
+    eventStatus: string;
+    startTime: string;
+    location: string | null;
+    trackOrCategory: string | null;
+    totalSubmissionsCount: number;
+    completedEvaluationsCount: number;
+  }>;
+}
+
 export interface AdminDashboardData {
   role: "ADMIN";
   availableRoles: string[];
+  availableViews?: DashboardViewRole[];
   university: { id: string; name: string; slug: string };
   metrics: {
     totalMembers: number;
@@ -100,12 +234,17 @@ export interface AdminDashboardData {
     location: string | null;
     bannerUrl: string | null;
     category: { id: string; name: string; code: string } | null;
+    isOrganizer?: boolean;
   }>;
 }
 
 export type DashboardData =
   | StudentDashboardData
   | OrganizerDashboardData
+  | ApproverDashboardData
+  | FinanceOfficerDashboardData
+  | VolunteerDashboardData
+  | JudgeDashboardData
   | AdminDashboardData;
 
 export async function fetchDashboardData(role?: string): Promise<DashboardData> {

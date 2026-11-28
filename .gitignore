@@ -6,6 +6,7 @@ node_modules
 dist
 build
 .next
+.next-deploy-check/
 out
 *.tsbuildinfo
 graphify-out/
@@ -43,20 +44,6 @@ pgdata/
 # Local file-storage adapter data
 apps/api/.storage/
 
-# Engineering handbook intermediate output
-docs/engineering-handbook/output/tmp/
-docs/engineering-handbook/output/qa/
-docs/engineering-handbook/output/*.png
-
-# Local scratch scripts
-fix_compiler.py
-fix_lines.py
-inspect_handbook_pdf.py
-test_weasy.py
-scripts/reconstruct_git_history.py
-__pycache__/
-*.pyc
-
 # OS / Editor
 .DS_Store
 *.suo
@@ -71,3 +58,14 @@ __pycache__/
 !.vscode/launch.json
 !.vscode/extensions.json
 apps/api/uploads/
+
+# E2E & lifecycle QA sensitive/transient artifacts
+playwright-report/
+test-results/
+doc/qa/real-world-lifecycle/.storage/
+doc/qa/real-world-lifecycle/evidence/browser-traces/
+doc/qa/real-world-lifecycle/evidence/network/
+doc/qa/real-world-lifecycle/evidence/screenshots/
+.neon
+.vercel
+.env*

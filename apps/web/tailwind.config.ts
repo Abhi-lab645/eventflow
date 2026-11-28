@@ -122,6 +122,7 @@ const config: Config = {
           roseSubtle: "var(--ef-rose-subtle)",
           roseBorder: "var(--ef-rose-border)",
           roseFg: "var(--ef-rose-fg)",
+          overlay: "var(--ef-overlay)",
         },
         status: {
           danger: {

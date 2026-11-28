@@ -51,18 +51,23 @@ export class EventMetricsService {
       const attendedRecords = attendanceRecords.filter(
         (a) => a.status === "ACTIVE"
       );
-      const attendedCount = attendedRecords.length;
+      const eventAttendanceRecords = attendedRecords.filter(
+        (a) => a.eventSessionId === null
+      );
+      const attendedCount = eventAttendanceRecords.length;
 
       const checkInMethodBreakdown: Record<string, number> = {};
-      for (const rec of attendedRecords) {
+      for (const rec of eventAttendanceRecords) {
         const method = rec.checkInMethod || "MANUAL";
         checkInMethodBreakdown[method] =
           (checkInMethodBreakdown[method] || 0) + 1;
       }
 
+      const turnoutDenominator =
+        confirmedRegistrations > 0 ? confirmedRegistrations : totalRegistrations;
       const turnoutRatePercent =
-        totalRegistrations > 0
-          ? Math.round((attendedCount / totalRegistrations) * 1000) / 10
+        turnoutDenominator > 0
+          ? Math.round((attendedCount / turnoutDenominator) * 1000) / 10
           : 0;
 
       const sessionCheckinsTotal = attendanceRecords.filter(
@@ -304,7 +309,7 @@ export class EventMetricsService {
         eventId,
         calculatedAt: now.toISOString(),
         attendance: {
-          registeredCount: totalRegistrations,
+          registeredCount: turnoutDenominator,
           attendedCount,
           turnoutRatePercent,
           sessionCheckinsTotal,

@@ -45,7 +45,7 @@ export function OtpFlow({ onBackToPassword, onSuccess }: OtpFlowProps) {
     setEmailError(null);
 
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setEmailError("Please enter a valid university email address.");
+      setEmailError("Please enter a valid email address.");
       return;
     }
 
@@ -165,7 +165,7 @@ export function OtpFlow({ onBackToPassword, onSuccess }: OtpFlowProps) {
             Sign in with Email OTP
           </h2>
           <p className="text-xs sm:text-sm text-foreground-secondary leading-relaxed">
-            Enter your university email to receive a passwordless 6-digit login code.
+            Enter your email address to receive a passwordless 6-digit login code.
           </p>
         </div>
 
@@ -177,7 +177,7 @@ export function OtpFlow({ onBackToPassword, onSuccess }: OtpFlowProps) {
 
         <TextField
           id="otp-email"
-          label="University Email"
+          label="Email Address"
           type="email"
           placeholder="e.g. organizer@iitb.ac.in"
           leftIcon={<Mail className="h-4 w-4" />}

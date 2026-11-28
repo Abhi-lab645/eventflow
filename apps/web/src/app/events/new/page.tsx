@@ -275,6 +275,15 @@ export default function CreateEventPage() {
                 />
               </div>
 
+              {categories.length === 0 && (
+                <div className="p-3.5 rounded-[10px] bg-ef-amberBg border border-ef-amber/30 text-xs text-ef-text flex flex-wrap items-center justify-between gap-2">
+                  <span>No event categories have been configured for this university yet. An administrator must add a category before creating events.</span>
+                  <Link href="/institution" className="font-semibold text-ef-teal hover:underline">
+                    Open Institution Setup
+                  </Link>
+                </div>
+              )}
+
               {/* Category & Club 2-Col */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
@@ -287,6 +296,7 @@ export default function CreateEventPage() {
                     onChange={(e) => setCategoryId(e.target.value)}
                     className="w-full h-11 px-3.5 rounded-[10px] bg-ef-surfaceSecondary border border-ef-border text-ef-text focus:outline-none focus:border-ef-teal focus:ring-1 focus:ring-ef-teal cursor-pointer"
                   >
+                    {categories.length === 0 && <option value="">No categories available</option>}
                     {categories.map((c) => (
                       <option key={c.id} value={c.id}>
                         {c.name} ({c.code})
@@ -308,6 +318,45 @@ export default function CreateEventPage() {
                     {clubs.map((cl) => (
                       <option key={cl.id} value={cl.id}>
                         {cl.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {/* Campus & Department 2-Col */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label className="block font-medium text-ef-text">
+                    Campus
+                  </label>
+                  <select
+                    value={campusId}
+                    onChange={(e) => setCampusId(e.target.value)}
+                    className="w-full h-11 px-3.5 rounded-[10px] bg-ef-surfaceSecondary border border-ef-border text-ef-text focus:outline-none focus:border-ef-teal focus:ring-1 focus:ring-ef-teal cursor-pointer"
+                  >
+                    <option value="">All / Main University</option>
+                    {campuses.map((cm) => (
+                      <option key={cm.id} value={cm.id}>
+                        {cm.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block font-medium text-ef-text">
+                    Academic Department
+                  </label>
+                  <select
+                    value={departmentId}
+                    onChange={(e) => setDepartmentId(e.target.value)}
+                    className="w-full h-11 px-3.5 rounded-[10px] bg-ef-surfaceSecondary border border-ef-border text-ef-text focus:outline-none focus:border-ef-teal focus:ring-1 focus:ring-ef-teal cursor-pointer"
+                  >
+                    <option value="">University-Wide / Interdepartmental</option>
+                    {departments.map((dp) => (
+                      <option key={dp.id} value={dp.id}>
+                        {dp.name} ({dp.code})
                       </option>
                     ))}
                   </select>

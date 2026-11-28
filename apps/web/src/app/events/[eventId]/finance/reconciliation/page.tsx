@@ -25,9 +25,16 @@ import {
   FileCheck,
   Plus,
 } from "lucide-react";
+import { AppShell } from "@/components/layout/AppShell";
 import { EventWorkspaceHeader } from "@/components/events/EventWorkspaceHeader";
 import { eventsClient, type EventDetailItem } from "@/lib/events/client";
 import { postEventClient } from "@/lib/post-event/client";
+import {
+  canDisputeSettlement,
+  canFinalizeSettlement,
+  canManageSettlementDraft,
+  canReadEventReconciliation,
+} from "@/lib/post-event/permissions";
 import {
   formatPaiseCurrency,
   type FinancialReconciliationDto,
@@ -40,7 +47,7 @@ import { cn } from "@/lib/utils";
 export default function EventFinancialReconciliationPage() {
   const params = useParams();
   const eventId = String(params.eventId);
-  const { principal } = useAuth();
+  const { principal, status: authStatus } = useAuth();
 
   const [event, setEvent] = useState<EventDetailItem | null>(null);
   const [reconciliation, setReconciliation] = useState<FinancialReconciliationDto | null>(null);
@@ -48,6 +55,8 @@ export default function EventFinancialReconciliationPage() {
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [accessDenied, setAccessDenied] = useState(false);
+  const [accessDeniedMessage, setAccessDeniedMessage] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
   // Finalize Modal
@@ -59,37 +68,59 @@ export default function EventFinancialReconciliationPage() {
   const [showDisputeModal, setShowDisputeModal] = useState(false);
   const [disputeReason, setDisputeReason] = useState("");
 
+  const authReady = authStatus !== "initializing";
+  const canViewReconciliation = canReadEventReconciliation(principal);
+  const canDraftOrSubmit = canManageSettlementDraft(principal);
+  const canDisputeRoles = canDisputeSettlement(principal);
+  const canSettleRoles = canFinalizeSettlement(principal);
+
   const isOrganizer =
     principal?.roles?.some((r: string) =>
       ["ORGANIZER", "ADMIN", "UNIVERSITY_ADMIN", "FINANCE_OFFICER"].includes(r)
     ) || principal?.permissions?.includes("event.update");
 
-  const canSettleRoles =
-    principal?.roles?.some((r: string) =>
-      ["FINANCE_OFFICER", "ADMIN", "UNIVERSITY_ADMIN", "SUPER_ADMIN"].includes(r)
-    ) ||
-    principal?.permissions?.includes("SETTLE_EVENT") ||
-    principal?.permissions?.includes("finance.manage") ||
-    principal?.permissions?.includes("finance.settle");
-
   const loadData = useCallback(async () => {
+    if (!authReady) return;
     try {
       setLoading(true);
       setError(null);
-      const [ev, recon, setl] = await Promise.all([
-        eventsClient.getEvent(eventId),
-        postEventClient.getReconciliation(eventId).catch(() => null),
-        postEventClient.getSettlement(eventId).catch(() => null),
-      ]);
+      const ev = await eventsClient.getEvent(eventId);
       setEvent(ev);
+
+      if (!canViewReconciliation) {
+        setAccessDenied(true);
+        setAccessDeniedMessage(
+          "Financial reconciliation and event settlement controls are restricted to authorized Event Organizers, Finance Officers, and University Administrators."
+        );
+        setReconciliation(null);
+        setSettlement(null);
+        return;
+      }
+
+      const [recon, setl] = await Promise.all([
+        postEventClient.getReconciliation(eventId),
+        postEventClient.getSettlement(eventId),
+      ]);
+      setAccessDenied(false);
+      setAccessDeniedMessage(null);
       setReconciliation(recon);
       setSettlement(setl);
     } catch (err: any) {
-      setError(err.message || "Failed to load financial reconciliation");
+      if (err?.status === 403) {
+        setAccessDenied(true);
+        setAccessDeniedMessage(
+          err.message ||
+            "You do not have permission to view financial reconciliation or perform settlement actions for this event."
+        );
+        setReconciliation(null);
+        setSettlement(null);
+      } else {
+        setError(err.message || "Failed to load financial reconciliation");
+      }
     } finally {
       setLoading(false);
     }
-  }, [eventId]);
+  }, [authReady, canViewReconciliation, eventId]);
 
   useEffect(() => {
     loadData();
@@ -180,23 +211,27 @@ export default function EventFinancialReconciliationPage() {
 
   if (loading && !event) {
     return (
-      <div className="min-h-screen bg-[#F6F8F9] p-6 flex items-center justify-center">
-        <div className="flex items-center gap-3 text-[#627080]">
-          <RefreshCw className="w-5 h-5 animate-spin text-[#176B63]" />
-          <span className="font-medium text-sm">Loading Financial Reconciliation...</span>
+      <AppShell title="Financial Reconciliation">
+        <div className="p-12 flex items-center justify-center">
+          <div className="flex items-center gap-3 text-ef-textMuted">
+            <RefreshCw className="w-5 h-5 animate-spin text-ef-teal" />
+            <span className="font-medium text-sm">Loading Financial Reconciliation...</span>
+          </div>
         </div>
-      </div>
+      </AppShell>
     );
   }
 
   if (!event) {
     return (
-      <div className="min-h-screen bg-[#F6F8F9] p-6 text-center text-[#202A35]">
-        <p>Event not found.</p>
-        <Link href="/events" className="text-[#176B63] underline mt-4 inline-block text-sm">
-          Return to Events
-        </Link>
-      </div>
+      <AppShell title="Financial Reconciliation">
+        <div className="p-8 text-center text-ef-text bg-ef-surface border border-ef-border rounded-2xl max-w-md mx-auto">
+          <p className="text-sm font-semibold">Event not found.</p>
+          <Link href="/events" className="text-xs text-ef-teal hover:underline mt-3 inline-block font-semibold">
+            Return to Events
+          </Link>
+        </div>
+      </AppShell>
     );
   }
 
@@ -207,8 +242,8 @@ export default function EventFinancialReconciliationPage() {
   const canSettle = reconciliation?.canSettle ?? false;
 
   return (
-    <div className="min-h-screen bg-[#F6F8F9] pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+    <AppShell title={`Settlement: ${event.title}`}>
+      <div className="max-w-7xl mx-auto space-y-6 pb-8">
         {/* Event Workspace Header */}
         <EventWorkspaceHeader event={event} activeTab="reconciliation" canEdit={isOrganizer} />
 
@@ -232,6 +267,44 @@ export default function EventFinancialReconciliationPage() {
             <div className="flex-1 text-sm text-[#15803D]">{successMsg}</div>
           </div>
         )}
+
+        {accessDenied ? (
+          <div className="bg-white rounded-2xl border border-[#FCA5A5] p-8 shadow-xs text-center space-y-4">
+            <div className="w-12 h-12 rounded-2xl bg-[#FEF2F2] text-[#DC2626] flex items-center justify-center mx-auto">
+              <Lock className="w-6 h-6" />
+            </div>
+            <div className="space-y-1.5 max-w-lg mx-auto">
+              <h1 className="text-xl font-bold font-display text-[#202A35]">
+                Access Denied — Institutional Authorization Required
+              </h1>
+              <p className="text-sm text-[#627080]">
+                {accessDeniedMessage ||
+                  "You do not have permission to view financial reconciliation or manage settlement actions for this event."}
+              </p>
+            </div>
+            <div className="flex items-center justify-center gap-3 flex-wrap pt-2">
+              <Link
+                href={`/events/${eventId}`}
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-[#176B63] text-white hover:bg-[#12574F] transition-colors"
+              >
+                <span>Back to Event</span>
+              </Link>
+              <Link
+                href="/events"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl border border-[#E2E7EB] text-[#202A35] hover:bg-[#F6F8F9] transition-colors"
+              >
+                <span>Events Catalog</span>
+              </Link>
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl border border-[#E2E7EB] text-[#202A35] hover:bg-[#F6F8F9] transition-colors"
+              >
+                <span>Return to Dashboard</span>
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <>
 
         {/* Title & Settlement Control Center */}
         <div className="bg-white rounded-2xl border border-[#E2E7EB] p-6 shadow-xs space-y-4">
@@ -269,7 +342,7 @@ export default function EventFinancialReconciliationPage() {
 
             {/* Settlement Action Buttons */}
             <div className="flex items-center gap-2.5 flex-wrap">
-              {!settlement && (
+              {!settlement && canDraftOrSubmit && (
                 <button
                   onClick={handleCreateDraft}
                   disabled={actionLoading}
@@ -280,7 +353,7 @@ export default function EventFinancialReconciliationPage() {
                 </button>
               )}
 
-              {isDraft && (
+              {isDraft && canDraftOrSubmit && (
                 <>
                   <button
                     onClick={handleCreateDraft}
@@ -303,14 +376,16 @@ export default function EventFinancialReconciliationPage() {
 
               {isInReview && (
                 <>
-                  <button
-                    onClick={() => setShowDisputeModal(true)}
-                    disabled={actionLoading}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-[#FCA5A5] text-[#DC2626] bg-[#FEF2F2] hover:bg-[#FEE2E2] transition-colors"
-                  >
-                    <Ban className="w-3.5 h-3.5" />
-                    <span>Dispute</span>
-                  </button>
+                  {canDisputeRoles && (
+                    <button
+                      onClick={() => setShowDisputeModal(true)}
+                      disabled={actionLoading}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-[#FCA5A5] text-[#DC2626] bg-[#FEF2F2] hover:bg-[#FEE2E2] transition-colors"
+                    >
+                      <Ban className="w-3.5 h-3.5" />
+                      <span>Dispute</span>
+                    </button>
+                  )}
 
                   <button
                     onClick={() => setShowFinalizeModal(true)}
@@ -335,7 +410,7 @@ export default function EventFinancialReconciliationPage() {
                 </>
               )}
 
-              {isDisputed && (
+              {isDisputed && canDraftOrSubmit && (
                 <button
                   onClick={handleCreateDraft}
                   disabled={actionLoading}
@@ -676,7 +751,9 @@ export default function EventFinancialReconciliationPage() {
             </div>
           </div>
         )}
+          </>
+        )}
       </div>
-    </div>
+    </AppShell>
   );
 }

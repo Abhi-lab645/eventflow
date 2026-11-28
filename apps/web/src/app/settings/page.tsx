@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import {
   User,
   Shield,
@@ -153,6 +154,19 @@ export default function SettingsPage() {
             </Button>
           </div>
         </div>
+
+        {(principal?.roles?.includes("SUPERADMIN") || principal?.roles?.includes("UNIVERSITY_ADMIN")) && (
+          <Link
+            href="/institution"
+            className="flex items-center justify-between gap-3 rounded-[16px] border border-ef-border bg-ef-surface p-4 text-ef-text hover:bg-ef-surfaceSecondary focus-visible:outline-2 focus-visible:outline-ef-focus"
+          >
+            <span>
+              <strong className="block text-sm">Institution Setup</strong>
+              <span className="block text-xs text-ef-textMuted">Manage campuses, departments and member invitations.</span>
+            </span>
+            <ArrowRight className="h-4 w-4 text-ef-teal" />
+          </Link>
+        )}
 
         {/* Tab Navigation & Content Container */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
@@ -413,13 +427,20 @@ export default function SettingsPage() {
             {/* 4. SECURITY & PASSWORD TAB */}
             {activeTab === "security" && (
               <div className="bg-ef-surface border border-ef-border rounded-[18px] p-6 sm:p-8 shadow-[0_2px_8px_rgba(32,42,53,0.04)] space-y-6">
-                <div>
-                  <h3 className="font-display font-bold text-lg text-ef-text">
-                    Account Security & Password
-                  </h3>
-                  <p className="text-xs text-ef-textMuted mt-1">
-                    Update your account password and manage authenticated sessions.
-                  </p>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-ef-border">
+                  <div>
+                    <h3 className="font-display font-bold text-lg text-ef-text">
+                      Account Security &amp; Connected Sign-In
+                    </h3>
+                    <p className="text-xs text-ef-textMuted mt-1">
+                      Manage Google OAuth sign-in linking, password configuration, and session security.
+                    </p>
+                  </div>
+                  <Link href="/settings/security">
+                    <Button variant="secondary" size="sm" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
+                      Manage Google &amp; Sign-In Methods
+                    </Button>
+                  </Link>
                 </div>
 
                 {passwordMessage && (

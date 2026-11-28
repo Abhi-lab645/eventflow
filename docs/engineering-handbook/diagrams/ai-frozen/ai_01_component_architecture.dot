@@ -1,0 +1,27 @@
+digraph ai_01 {
+  rankdir=TB; nodesep=0.35; ranksep=0.5;
+  labelloc="t"; label=<<b>Figure 24.1 — [FROZEN] EventFlow AI Subsystem Component Architecture</b><br/><font point-size="9" color="#64748B">Preserved in Source Repository — Excluded from Hosted Deployment via AI_ENABLED=false</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  UI [label="/chat &amp; Generative UI Cards [Frozen]
+useEventFlowChat.ts, ChatThread.tsx", fillcolor="#F0EEF5", color="#6B5B95", style="rounded,filled,dashed"];
+  RT [label="ConversationRouter + AgentRuntime
+45s Wall-Clock Deadline | Max 8 Steps | Recovery", fillcolor="#F0EEF5", color="#6B5B95", style="rounded,filled,dashed"];
+  IR [label="IntentRouter (FAST)
+Matches 1 of 9 Specialists", fillcolor="#F0EEF5", color="#6B5B95", style="rounded,filled,dashed"];
+  CB [label="ContextBuilder &amp; MemoryService
+Injects Active Context + Untrusted Wrapping", fillcolor="#F0EEF5", color="#6B5B95", style="rounded,filled,dashed"];
+  GW [label="LlmGateway &amp; MockLlmGateway
+OllamaAdapter | GeminiAdapter | OpenRouterAdapter", fillcolor="#F0EEF5", color="#6B5B95", style="rounded,filled,dashed"];
+  TR [label="ToolRegistry + PolicyEngine
+24 Registered Tools (of 75 Listed Names)
+T0-T3 Risk Tier Confirmation Gate", fillcolor="#F8E7E7", color="#B91C1C"];
+  DOM [label="Deterministic Domain Services
+(EventService, OrganizationService, etc.)", fillcolor="#E7F1EA", color="#176B63"];
+
+  UI -> RT [style="dashed"];
+  RT -> IR [style="dashed"]; RT -> CB [style="dashed"]; RT -> GW [style="dashed"]; RT -> TR [style="dashed"];
+  TR -> DOM [label="authorized execution", style="dashed"];
+}

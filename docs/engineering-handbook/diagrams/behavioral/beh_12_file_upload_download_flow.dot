@@ -1,0 +1,22 @@
+digraph beh_12 {
+  rankdir=TB; nodesep=0.3; ranksep=0.45;
+  labelloc="t"; label=<<b>Figure 20.1 — File Upload Validation &amp; Capability-Signed Download Architecture</b><br/><font point-size="9" color="#64748B">Source: file.routes.ts, file.service.ts, file.schemas.ts, rls.ts (withFileCapabilityContext)</font>>;
+  graph [bgcolor="#FFFFFF", fontname="Helvetica", pad="0.25", splines=polyline];
+  node [fontname="Helvetica", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.1"];
+  edge [fontname="Helvetica", fontsize=8, color="#64748B", fontcolor="#475569"];
+
+  Up [label="Multipart Upload (POST /api/files/upload)
+Max size check + sanitizeFileName", fillcolor="#E8EEF6", color="#315A91"];
+  Val [label="Magic-Byte Signature Check &amp;
+Prohibited Extension Block (.exe/.sh/.js)", fillcolor="#F8E7E7", color="#B91C1C"];
+  Store [label="LocalStorageAdapter Write
+(.storage/) + File + FileAccessGrant", fillcolor="#F4EBD9", color="#9A680C"];
+  Tok [label="Issue HMAC Signed Download Token
+(FILE_SIGNING_SECRET, expiry)", fillcolor="#E7F1EA", color="#176B63"];
+  Dl [label="GET /api/files/:id/download
+withFileCapabilityContext(fileId)", fillcolor="#E7F1EA", color="#176B63"];
+  RLS [label="PG RLS: SET LOCAL app.file_id
+Allows ONLY granted file row", fillcolor="#F4EBD9", color="#9A680C"];
+
+  Up -> Val -> Store -> Tok -> Dl -> RLS;
+}

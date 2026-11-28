@@ -487,14 +487,13 @@ export class EventScheduleService {
     }
 
     if (
-      event.status === EventStatus.APPROVED ||
       event.status === EventStatus.PUBLISHED ||
       event.status === EventStatus.REGISTRATION_OPEN ||
       event.status === EventStatus.REGISTRATION_CLOSED ||
       event.status === EventStatus.ONGOING
     ) {
       throw new ScheduleLifecycleError(
-        `Event has already been approved/published ('${event.status}'); schedule, session, and dependency structures are locked without a formal amendment.`,
+        `Event has already been published ('${event.status}'); schedule, session, and dependency structures are locked without a formal amendment.`,
       );
     }
 

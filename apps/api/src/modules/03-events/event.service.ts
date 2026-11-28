@@ -171,6 +171,34 @@ export interface EventPage<T> {
   total?: number;
 }
 
+export interface EventCapabilitiesDto {
+  isOrganizer: boolean;
+  canEdit: boolean;
+  canManageEvent: boolean;
+  canPublishEvent?: boolean;
+  canViewProposals: boolean;
+  canViewTeams: boolean;
+  canManageTeams: boolean;
+  canViewTasks: boolean;
+  canManageTasks: boolean;
+  canViewLogistics: boolean;
+  canBookLogistics: boolean;
+  canMarkAttendance: boolean;
+  canViewLiveOps: boolean;
+  canViewBudgets: boolean;
+  canManageFinance: boolean;
+  canSendAnnouncements: boolean;
+  canManageCompetition: boolean;
+  canJudge: boolean;
+  canViewResults: boolean;
+  canAccessPostEvent: boolean;
+  canViewReconciliation: boolean;
+  isAssignedStaff: boolean;
+  isAssignedJudge: boolean;
+  isTeamMember: boolean;
+  isRegisteredParticipant: boolean;
+}
+
 export interface EventSummaryDto {
   id: string;
   universityId: string;
@@ -195,10 +223,12 @@ export interface EventSummaryDto {
   club?: { id: string; name: string; slug: string } | null;
   campus?: { id: string; name: string; code: string } | null;
   department?: { id: string; name: string; code: string } | null;
+  isOrganizer?: boolean;
 }
 
 export interface EventDetailDto extends EventSummaryDto {
   fullDescription: string | null;
+  capabilities?: EventCapabilitiesDto;
 }
 
 export interface ConfirmedOperationAuthorization {
@@ -446,6 +476,12 @@ export class EventService {
     event: { visibility: EventVisibility; status: EventStatus; clubId: string | null },
     principal: SessionPrincipal,
   ): boolean {
+    if (principal.isExternalParticipant) {
+      return event.visibility === EventVisibility.PUBLIC && ([
+        EventStatus.PUBLISHED, EventStatus.REGISTRATION_OPEN, EventStatus.REGISTRATION_CLOSED,
+        EventStatus.ONGOING, EventStatus.COMPLETED,
+      ] as EventStatus[]).includes(event.status);
+    }
     const isPrivileged =
       principal.isSuperAdmin ||
       principal.hasRole("UNIVERSITY_ADMIN") ||
@@ -509,6 +545,197 @@ export class EventService {
     throw new EventAuthorizationError("Caller lacks resource-level authority to modify this event.");
   }
 
+  /**
+   * Lightweight non-throwing check for whether the caller holds organizing/management authority over an event.
+   */
+  static hasEventManageAuthority(
+    event: { clubId: string | null },
+    principal: SessionPrincipal,
+  ): boolean {
+    if (
+      principal.isSuperAdmin ||
+      principal.hasRole("UNIVERSITY_ADMIN") ||
+      principal.hasRole("SUPERADMIN") ||
+      principal.hasPermission("event.manage_all") ||
+      principal.hasPermission("event.manage")
+    ) {
+      return true;
+    }
+
+    if (event.clubId) {
+      const isClubAdmin = principal.isClubAdmin(event.clubId);
+      const isClubMember = principal.clubMemberships.some(
+        (cm) => cm.clubId === event.clubId && cm.status === "ACTIVE",
+      );
+      return isClubAdmin || (isClubMember && principal.hasPermission("event.update"));
+    }
+
+    return principal.hasRole("ORGANIZER") && principal.hasPermission("event.update");
+  }
+
+  /**
+   * Computes resource-scoped capability flags for a single event view.
+   */
+  static async computeEventCapabilities(
+    principal: SessionPrincipal,
+    event: { id: string; universityId: string; clubId: string | null; status: EventStatus },
+    client: Prisma.TransactionClient,
+  ): Promise<EventCapabilitiesDto> {
+    const canManageEvent = this.hasEventManageAuthority(event, principal);
+    const canEdit =
+      event.status === EventStatus.DRAFT &&
+      (canManageEvent || principal.hasRole("HOD") && principal.hasPermission("event.update"));
+
+    const [teamMember, staffAssignment, judgeAssignment, registration] = await Promise.all([
+      client.teamMember.findFirst({
+        where: {
+          universityMembershipId: principal.membershipId,
+          team: { eventId: event.id, universityId: principal.universityId },
+        },
+        select: { id: true },
+      }),
+      client.eventStaffAssignment.findFirst({
+        where: {
+          universityId: principal.universityId,
+          eventId: event.id,
+          universityMembershipId: principal.membershipId,
+          status: "ACTIVE",
+        },
+        select: { id: true, permission: true },
+      }),
+      client.judgeAssignment.findFirst({
+        where: {
+          universityId: principal.universityId,
+          eventId: event.id,
+          judgeMembershipId: principal.membershipId,
+          status: "ACTIVE",
+        },
+        select: { id: true },
+      }),
+      client.registration.findFirst({
+        where: {
+          universityId: principal.universityId,
+          eventId: event.id,
+          userId: principal.userId,
+          status: { not: "CANCELLED" },
+        },
+        select: { id: true },
+      }),
+    ]);
+
+    const isTeamMember = Boolean(teamMember);
+    const isAssignedStaff = Boolean(staffAssignment);
+    const isAssignedJudge = Boolean(judgeAssignment);
+    const isRegisteredParticipant = Boolean(registration);
+
+    const isAdminOrSuper =
+      principal.isSuperAdmin ||
+      principal.hasRole("UNIVERSITY_ADMIN") ||
+      principal.hasRole("SUPERADMIN");
+    const isApprover =
+      principal.hasPermission("approval.read") || principal.hasPermission("approval.decide");
+    const isFinance =
+      principal.hasPermission("finance.read") ||
+      principal.hasRole("FINANCE_OFFICER") ||
+      principal.hasPermission("settlement.manage");
+
+    const canViewProposals =
+      canManageEvent || isApprover || principal.hasPermission("proposal.submit");
+    const canManageTeams = canManageEvent || principal.hasPermission("team.manage");
+    const canViewTeams = canManageTeams || isTeamMember || isAssignedStaff;
+    const canManageTasks = canManageEvent || principal.hasPermission("task.manage");
+    const canViewTasks =
+      canManageTasks ||
+      ((principal.hasPermission("task.update") || isTeamMember || isAssignedStaff) &&
+        !isAdminOrSuper);
+    const canBookLogistics =
+      canManageEvent &&
+      (principal.hasPermission("venue.book") || principal.hasPermission("resource.book"));
+    const canViewLogistics =
+      canBookLogistics || isApprover || isAssignedStaff || principal.hasPermission("venue.book");
+    const canMarkAttendance =
+      canManageEvent ||
+      (principal.hasPermission("attendance.mark") &&
+        (isAssignedStaff || isTeamMember || principal.hasRole("VOLUNTEER")));
+    const canViewLiveOps =
+      canManageEvent ||
+      principal.hasPermission("ops.manage") ||
+      principal.hasPermission("incident.manage") ||
+      ((isAssignedStaff || principal.hasRole("VOLUNTEER")) &&
+        principal.hasPermission("incident.report"));
+    const canViewBudgets =
+      canManageEvent ||
+      isFinance ||
+      isApprover ||
+      principal.hasPermission("budget.read") ||
+      principal.hasPermission("budget.manage");
+    const canManageFinance =
+      isAdminOrSuper ||
+      principal.hasRole("FINANCE_OFFICER") ||
+      principal.hasPermission("finance.read") ||
+      principal.hasPermission("settlement.manage") ||
+      canManageEvent;
+    const canSendAnnouncements =
+      canManageEvent ||
+      principal.hasPermission("announcement.draft") ||
+      principal.hasPermission("announcement.send");
+    const canManageCompetition =
+      isAdminOrSuper ||
+      canManageEvent ||
+      (principal.hasPermission("judging.manage") &&
+        (principal.hasRole("ORGANIZER") || principal.hasPermission("event.update")));
+    const canJudge = isAssignedJudge || canManageCompetition;
+    const canViewResults =
+      canManageCompetition ||
+      isAssignedJudge ||
+      event.status === EventStatus.COMPLETED ||
+      principal.hasRole("STUDENT") ||
+      isRegisteredParticipant;
+    const canAccessPostEvent =
+      isAdminOrSuper ||
+      isFinance ||
+      isApprover ||
+      canManageEvent ||
+      principal.hasPermission("report.generate");
+    const canViewReconciliation =
+      isAdminOrSuper ||
+      isFinance ||
+      principal.hasPermission("finance.read") ||
+      canManageEvent;
+
+    const canPublishEvent =
+      (canManageEvent || principal.hasRole("HOD")) &&
+      principal.hasPermission("event.publish");
+
+    return {
+      isOrganizer: canManageEvent,
+      canEdit,
+      canManageEvent,
+      canPublishEvent,
+      canViewProposals,
+      canViewTeams,
+      canManageTeams,
+      canViewTasks,
+      canManageTasks,
+      canViewLogistics,
+      canBookLogistics,
+      canMarkAttendance,
+      canViewLiveOps,
+      canViewBudgets,
+      canManageFinance,
+      canSendAnnouncements,
+      canManageCompetition,
+      canJudge,
+      canViewResults,
+      canAccessPostEvent,
+      canViewReconciliation,
+      isAssignedStaff,
+      isAssignedJudge,
+      isTeamMember,
+      isRegisteredParticipant,
+    };
+  }
+
   // =============================================================
   // 1. SEARCH EVENTS (T0 - event.read)
   // =============================================================
@@ -559,6 +786,11 @@ export class EventService {
           where.status = Array.isArray(input.status) ? { in: input.status } : input.status;
         }
         if (input.visibility) where.visibility = input.visibility;
+        if (principal.isExternalParticipant) {
+          where.visibility = EventVisibility.PUBLIC;
+          where.status = { in: [EventStatus.PUBLISHED, EventStatus.REGISTRATION_OPEN,
+            EventStatus.REGISTRATION_CLOSED, EventStatus.ONGOING, EventStatus.COMPLETED] };
+        }
         if (input.startDate) where.endTime = { gte: input.startDate };
         if (input.endDate) where.startTime = { lte: input.endDate };
 
@@ -572,13 +804,19 @@ export class EventService {
           principal.hasPermission("event.manage_all") ||
           principal.hasPermission("event.manage");
 
-        if (!isPrivileged) {
+        if (!isPrivileged && !principal.isExternalParticipant) {
           const authorizedClubIds = principal.clubMemberships.map((cm) => cm.clubId);
 
           const visibilityConditions: Prisma.EventWhereInput[] = [
             {
               visibility: { in: [EventVisibility.PUBLIC, EventVisibility.INTERNAL] },
-              status: { not: EventStatus.DRAFT },
+              status: {
+                notIn: [
+                  EventStatus.DRAFT,
+                  EventStatus.PROPOSED,
+                  EventStatus.UNDER_REVIEW,
+                ],
+              },
             },
           ];
 
@@ -605,7 +843,10 @@ export class EventService {
         const nextOffset = events.length === input.limit ? input.offset + events.length : null;
 
         return {
-          items: events as EventSummaryDto[],
+          items: events.map((e) => ({
+            ...(e as EventSummaryDto),
+            isOrganizer: this.hasEventManageAuthority(e, principal),
+          })),
           nextOffset,
         };
       },
@@ -803,7 +1044,12 @@ export class EventService {
             if (!this.isEventVisibleToPrincipal(event, principal)) {
               throw new EventNotFoundError(identifier);
             }
-            return event as EventDetailDto;
+            const capabilities = await this.computeEventCapabilities(principal, event, client);
+            return {
+              ...(event as EventDetailDto),
+              isOrganizer: capabilities.isOrganizer,
+              capabilities,
+            };
           }
         }
 
@@ -821,7 +1067,12 @@ export class EventService {
           if (!this.isEventVisibleToPrincipal(eventBySlug, principal)) {
             throw new EventNotFoundError(identifier);
           }
-          return eventBySlug as EventDetailDto;
+          const capabilities = await this.computeEventCapabilities(principal, eventBySlug, client);
+          return {
+            ...(eventBySlug as EventDetailDto),
+            isOrganizer: capabilities.isOrganizer,
+            capabilities,
+          };
         }
 
         // 3. Name / Title lookup with bounded ambiguity check
@@ -860,7 +1111,12 @@ export class EventService {
             where: { id: exactMatches[0]!.id },
             select: EVENT_SELECT_DETAIL,
           });
-          return resolved as EventDetailDto;
+          const capabilities = await this.computeEventCapabilities(principal, resolved, client);
+          return {
+            ...(resolved as EventDetailDto),
+            isOrganizer: capabilities.isOrganizer,
+            capabilities,
+          };
         }
 
         if (visibleCandidates.length === 1) {
@@ -868,7 +1124,12 @@ export class EventService {
             where: { id: visibleCandidates[0]!.id },
             select: EVENT_SELECT_DETAIL,
           });
-          return resolved as EventDetailDto;
+          const capabilities = await this.computeEventCapabilities(principal, resolved, client);
+          return {
+            ...(resolved as EventDetailDto),
+            isOrganizer: capabilities.isOrganizer,
+            capabilities,
+          };
         }
 
         // Multiple candidates found -> throw EventAmbiguousError
@@ -1789,6 +2050,110 @@ export class EventService {
       userId: principal.userId,
       membershipId: principal.membershipId,
     });
+  }
+
+  /**
+   * Transitions an approved or active event along its guarded institutional lifecycle
+   * (APPROVED -> PUBLISHED -> REGISTRATION_OPEN <-> REGISTRATION_CLOSED -> ONGOING -> COMPLETED).
+   */
+  static async transitionLifecycleStatus(
+    principal: SessionPrincipal,
+    rawInput: {
+      eventId: string;
+      targetStatus: "PUBLISHED" | "REGISTRATION_OPEN" | "REGISTRATION_CLOSED" | "ONGOING" | "COMPLETED";
+      reason?: string;
+    },
+  ): Promise<EventDetailDto> {
+    const schema = z.object({
+      eventId: UUID_SCHEMA,
+      targetStatus: z.enum([
+        "PUBLISHED",
+        "REGISTRATION_OPEN",
+        "REGISTRATION_CLOSED",
+        "ONGOING",
+        "COMPLETED",
+      ]),
+      reason: z.string().trim().max(500).optional(),
+    });
+    const input = schema.parse(rawInput);
+    await this.verifyContext(principal);
+
+    const targetStatus = input.targetStatus as EventStatus;
+    const requiredPermission =
+      targetStatus === EventStatus.PUBLISHED ? "event.publish" : "event.update";
+
+    PolicyEngine.assertAuthorized({
+      principal,
+      action: `event.lifecycle.${targetStatus.toLowerCase()}`,
+      requiredPermission,
+      riskTier: targetStatus === EventStatus.PUBLISHED ? RiskTier.T2 : RiskTier.T1,
+      targetUniversityId: principal.universityId,
+    });
+
+    return withTenantContext(
+      principal.universityId,
+      async (tx) => {
+        const event = await tx.event.findFirst({
+          where: {
+            id: input.eventId,
+            universityId: principal.universityId,
+            deletedAt: null,
+          },
+        });
+        if (!event) throw new EventNotFoundError(input.eventId);
+
+        this.assertEventUpdateAuthority(event, principal);
+        assertValidTransition("EventStatus", event.status, targetStatus);
+
+        const defaultReasons: Record<string, string> = {
+          PUBLISHED: "Published event to university catalog",
+          REGISTRATION_OPEN: "Opened participant registration window",
+          REGISTRATION_CLOSED: "Closed participant registration window",
+          ONGOING: "Started live event operations",
+          COMPLETED: "Marked event completed",
+        };
+
+        await StateMachineGuard.transition({
+          machineName: "EventStatus",
+          entityType: "Event",
+          entityId: event.id,
+          universityId: principal.universityId,
+          fromStatus: event.status,
+          toStatus: targetStatus,
+          actorType: ActorType.USER,
+          actorMembershipId: principal.membershipId,
+          reason: input.reason || defaultReasons[targetStatus] || `Transitioned to ${targetStatus}`,
+          eventType: `event.${targetStatus.toLowerCase()}`,
+          outboxPayload: {
+            eventId: event.id,
+            title: event.title,
+            fromStatus: event.status,
+            toStatus: targetStatus,
+            actorMembershipId: principal.membershipId,
+          },
+          tx,
+        });
+
+        await AuditService.record({
+          universityId: principal.universityId,
+          principal,
+          action: `event.lifecycle.${targetStatus.toLowerCase()}`,
+          entityType: "EVENT",
+          entityId: event.id,
+          oldValues: { status: event.status },
+          newValues: { status: targetStatus, reason: input.reason ?? null },
+          tx,
+        });
+
+        const updated = await tx.event.findUniqueOrThrow({
+          where: { id: event.id },
+          select: EVENT_SELECT_DETAIL,
+        });
+        const capabilities = await this.computeEventCapabilities(principal, updated, tx);
+        return { ...(updated as EventDetailDto), capabilities };
+      },
+      { userId: principal.userId, membershipId: principal.membershipId },
+    );
   }
 }
 

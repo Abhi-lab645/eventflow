@@ -25,12 +25,10 @@ import {
   type PublicEventDetail,
   type PublicUniversityDetail,
 } from "../../../../../lib/public/client";
-import { useAuth } from "../../../../../hooks/useAuth";
 
 export default function PublicEventDetailPage() {
   const params = useParams();
   const router = useRouter();
-  const { user, status } = useAuth();
 
   const universitySlug = String(params?.universitySlug || "");
   const eventSlug = String(params?.eventSlug || "");
@@ -69,12 +67,8 @@ export default function PublicEventDetailPage() {
   };
 
   const handleRegisterClick = () => {
-    if (status === "authenticated" && user) {
-      router.push(`/dashboard`);
-    } else {
-      const currentPath = `/universities/${encodeURIComponent(universitySlug)}/events/${encodeURIComponent(eventSlug)}`;
-      router.push(`/login?returnTo=${encodeURIComponent(currentPath)}`);
-    }
+    if (event?.status !== "REGISTRATION_OPEN") return;
+    router.push(`/join-event?eventId=${encodeURIComponent(event.id)}`);
   };
 
   if (loading) {
@@ -403,15 +397,16 @@ export default function PublicEventDetailPage() {
               <div className="space-y-2 pt-2">
                 <button
                   onClick={handleRegisterClick}
+                  disabled={event.status !== "REGISTRATION_OPEN"}
                   className="w-full py-3 px-4 rounded-xl bg-ef-primary text-ef-primaryText hover:bg-ef-primaryHover font-bold text-sm transition-all shadow-sm flex items-center justify-center gap-2"
                 >
                   <CheckCircle2 className="h-4 w-4" />
                   <span>
-                    {status === "authenticated" ? "Access Workspace / Register" : "Sign In to Register"}
+                    {event.status !== "REGISTRATION_OPEN" ? "Registration closed" : "Join event"}
                   </span>
                 </button>
                 <p className="text-[11px] text-center text-ef-textMuted">
-                  Free student and faculty admission with verified university account.
+                  Students from any college may join without university approval. Event registration rules still apply.
                 </p>
               </div>
             </div>

@@ -352,6 +352,12 @@ persistent memory, secure risk-tiered execution, and real-time observability acr
   - Frontend pages: `/events/[eventId]/certificates`, `/events/[eventId]/feedback`, `/events/[eventId]/feedback/respond`, `/events/[eventId]/feedback/responses`, `/certificate-templates`, `/my-certificates`, `/my-certificates/[certificateId]`, `/verify/certificate/[credential]`.
   - Shared validation contracts in `packages/shared/src/types/post-event.types.ts`.
   - Verified test coverage: 95 shared tests (14 test suites), 26 API service tests, 3 concurrency tests, 3 restricted-runtime acceptance tests, 8 web page tests, and 51 web test files (330/330 passed).
+- Google OAuth 2.0 / OIDC Authentication Milestone implements backend-driven Authorization Code + PKCE (`S256`) + `state` + `nonce` sign-in and account linking:
+  - Database Migration `0031_google_oauth_external_auth_identities`: Adds `AuthProvider`, `OAuthTransactionPurpose`, `OAuthTransactionStatus` enums, `ExternalAuthIdentity` (`@@unique([provider, providerSubject])`, `@@unique([userId, provider])`), and `OAuthTransaction` models with `eventflow_app` user-private RLS policies, `user_invitation_recipient_read`, `audit_log_user_self_insert`, and `eventflow_auth` bootstrap policies.
+  - Backend (`apps/api`): `GoogleOAuthService` + `DefaultGoogleOAuthProviderClient` (`google-auth-library` OAuth2Client), `auth-rate-limit.ts`, `authUserMiddleware()` / `resolveAuthenticatedUser()` in `apps/api/src/core/identity.resolver.ts` (enabling zero-membership `/auth/me`, onboarding, and `/settings/security`), CSRF origin enforcement for `session_token` & `ef_google_link` in `apps/api/src/core/http-origin.ts`, and `LINK_REQUIRED` verification challenge preventing unverified email account takeover.
+  - Shared contracts (`packages/shared/src/types/auth.types.ts`): `GoogleOAuthStatusDto`, `GoogleLinkChallengeInfoDto`, `AuthSecurityMethodsDto`, `PendingInvitationDto`, and Zod schemas (`RegisterInputSchema`, `ReauthenticateInputSchema`, `SetInitialPasswordInputSchema`, `CompleteGoogleLinkSchema`, `AcceptInvitationInputSchema`).
+  - Frontend (`apps/web`): Strict `HttpOnly` cookie session client (`localStorage` token storage removed), `GoogleSignInButton`, `GoogleAccountLinkCard`, `/register`, `/onboarding`, `/select-university`, `/settings/security`, and updated `/login`, `/settings`, `/dashboard`, `AppHeader`, and `PublicNavbar`.
+  - Documentation in `doc/auth/` (`GOOGLE_OAUTH_ARCHITECTURE.md`, `GOOGLE_OAUTH_LOCAL_SETUP.md`, `GOOGLE_OAUTH_SECURITY.md`, `GOOGLE_OAUTH_TEST_RESULTS.md`).
 
 ## Graphify
 

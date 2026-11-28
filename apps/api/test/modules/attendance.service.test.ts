@@ -681,5 +681,44 @@ describe("AttendanceService Unit & Integration Tests (Prompt 76)", () => {
         )
       ).rejects.toThrow(AttendanceForbiddenError);
     });
+
+    it("allows bootstrapped ORGANIZER with event.update + attendance.read/mark (without event.manage) to view stats with 1-decimal percentage", async () => {
+      const suffix = crypto.randomBytes(3).toString("hex");
+      const { event } = await createEventWithSession(suffix);
+      const t1 = await createConfirmedRegistrationAndTicket(event.id, student1Principal);
+      await createConfirmedRegistrationAndTicket(event.id, student2Principal);
+
+      const realOrgPrincipal = new SessionPrincipalImpl({
+        sessionId: crypto.randomUUID(),
+        userId: organizerPrincipal.userId,
+        membershipId: organizerPrincipal.membershipId,
+        universityId: university.id,
+        universitySlug: "iit-bengaluru",
+        email: organizerPrincipal.email,
+        fullName: organizerPrincipal.fullName,
+        isSuperAdmin: false,
+        membershipStatus: MembershipStatus.ACTIVE,
+        roles: ["ORGANIZER"],
+        permissions: ["event.update", "attendance.read", "attendance.mark"],
+        clubMemberships: [],
+        teamMemberIds: [],
+        teamIds: [],
+        delegations: [],
+      });
+
+      const checkIn = await AttendanceService.recordCheckIn(realOrgPrincipal, event.id, {
+        ticketCode: t1.ticket.ticketCode,
+        method: "QR_SCAN",
+      });
+      expect(checkIn.outcome).toBe("SUCCESS");
+
+      const stats = await AttendanceService.getAttendanceStats(realOrgPrincipal, event.id);
+      expect(stats.totalConfirmed).toBe(2);
+      expect(stats.totalEventCheckedIn).toBe(1);
+      expect(stats.eventCheckInPercentage).toBe(50);
+
+      const recent = await AttendanceService.getRecentCheckIns(realOrgPrincipal, event.id, 10);
+      expect(recent.length).toBeGreaterThanOrEqual(1);
+    });
   });
 });

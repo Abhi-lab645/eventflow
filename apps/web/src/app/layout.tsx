@@ -1,23 +1,10 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Poppins, Inter } from "next/font/google";
 import { ThemeProvider } from "../components/theme-provider";
 import { AuthProvider } from "../contexts/AuthContext";
+import { NotificationsProvider } from "../contexts/NotificationsContext";
 import { TooltipProvider } from "../components/ui/tooltip";
 import "../styles/globals.css";
-
-const poppins = Poppins({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "EventFlow — University Event Management Platform",
@@ -26,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" className={`${poppins.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -45,7 +32,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <ThemeProvider>
           <AuthProvider>
-            <TooltipProvider>{children}</TooltipProvider>
+            <NotificationsProvider>
+              <TooltipProvider>{children}</TooltipProvider>
+            </NotificationsProvider>
           </AuthProvider>
         </ThemeProvider>
       </body>

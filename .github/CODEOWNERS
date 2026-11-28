@@ -1,0 +1,7 @@
+# EventFlow V3 ownership and synchronization review areas.
+/apps/web/ @nayanraj864-cmyk
+/apps/api/ @Abhi-lab645
+/packages/db/ @krish29-RJ
+/packages/shared/ @nayanraj864-cmyk @Abhi-lab645 @krish29-RJ
+/docs/engineering-handbook/ @Abhi-lab645 @krish29-RJ
+/docs/deployment/ @Abhi-lab645

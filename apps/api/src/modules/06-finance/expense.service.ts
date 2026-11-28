@@ -253,7 +253,11 @@ export class ExpenseService {
 
       if (!policy) {
         const financeRole = await tx.role.findFirst({
-          where: { code: "FINANCE_OFFICER" },
+          where: {
+            universityId: principal.universityId,
+            OR: [{ code: "FINANCE_OFFICER" }, { code: "UNIVERSITY_ADMIN" }],
+          },
+          orderBy: { code: "asc" },
         });
 
         policy = await tx.approvalPolicy.create({

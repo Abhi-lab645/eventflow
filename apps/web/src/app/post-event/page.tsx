@@ -20,7 +20,12 @@ import {
   Sparkles,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
+import { AccessDeniedCard } from "@/components/auth/AccessDeniedCard";
 import { postEventClient } from "@/lib/post-event/client";
+import {
+  canReadEventReconciliation,
+  hasPostEventHubAccess,
+} from "@/lib/post-event/permissions";
 import { formatPaiseCurrency } from "@eventflow/shared";
 import { useAuth } from "@/contexts/AuthContext";
 import { cn } from "@/lib/utils";
@@ -40,28 +45,49 @@ interface PostEventOverviewItem {
 }
 
 export default function UniversityPostEventHubPage() {
-  const { principal } = useAuth();
+  const { principal, status: authStatus } = useAuth();
   const [items, setItems] = useState<PostEventOverviewItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [accessDenied, setAccessDenied] = useState(false);
+
+  const authReady = authStatus !== "initializing";
+  const hasHubAccess = hasPostEventHubAccess(principal);
+  const canSettleAccess = canReadEventReconciliation(principal);
 
   // Filters & Search
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
+  const [page, setPage] = useState(1);
+  const pageSize = 20;
 
   const loadData = useCallback(async () => {
+    if (!authReady) return;
+    if (!hasHubAccess) {
+      setAccessDenied(true);
+      setItems([]);
+      setLoading(false);
+      return;
+    }
+
     try {
       setLoading(true);
       setError(null);
+      setAccessDenied(false);
       const data = await postEventClient.getPostEventOverview();
       setItems(data || []);
     } catch (err: any) {
-      setError(err.message || "Failed to load post-event overview");
+      if (err?.status === 403) {
+        setAccessDenied(true);
+        setItems([]);
+      } else {
+        setError(err.message || "Failed to load post-event overview");
+      }
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [authReady, hasHubAccess]);
 
   useEffect(() => {
     loadData();
@@ -91,6 +117,14 @@ export default function UniversityPostEventHubPage() {
     if (statusFilter === "REPORT_PUBLISHED") return item.latestReport?.status === "PUBLISHED";
     return true;
   });
+
+  const totalFiltered = filteredItems.length;
+  const totalPages = Math.max(1, Math.ceil(totalFiltered / pageSize));
+  const currentPage = Math.min(page, totalPages);
+  const paginatedItems = filteredItems.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
+  );
 
   const totalEvents = items.length;
   const settledCount = items.filter((i) => i.settlement?.status === "SETTLED").length;
@@ -144,6 +178,18 @@ export default function UniversityPostEventHubPage() {
           </div>
         )}
 
+        {accessDenied ? (
+          <AccessDeniedCard
+            title="Institutional Authorization Required"
+            description="Post-event reports and financial settlement controls are restricted to Event Organizers, Department Approvers, Finance Officers, and University Administrators."
+            returnHref="/dashboard"
+            returnLabel="Return to Dashboard"
+            secondaryHref="/my-certificates"
+            secondaryLabel="My Certificates"
+          />
+        ) : (
+          <>
+
         {/* Top KPI Cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="bg-white rounded-2xl border border-[#E2E7EB] p-4 shadow-xs">
@@ -184,11 +230,15 @@ export default function UniversityPostEventHubPage() {
           <div className="relative flex-1 max-w-md">
             <Search className="w-4 h-4 text-[#627080] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
-              type="text"
+              type="search"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Search post-event records"
               placeholder="Search events by title or category..."
-              className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-[#E2E7EB] text-[#202A35] focus:outline-none focus:border-[#176B63]"
+              className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-ef-border bg-ef-surface text-ef-text focus:outline-none focus:border-ef-teal"
             />
           </div>
 
@@ -202,12 +252,17 @@ export default function UniversityPostEventHubPage() {
             ].map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setStatusFilter(tab.id)}
+                type="button"
+                aria-pressed={statusFilter === tab.id}
+                onClick={() => {
+                  setStatusFilter(tab.id);
+                  setPage(1);
+                }}
                 className={cn(
                   "px-3 py-1.5 rounded-xl font-medium transition-colors shrink-0",
                   statusFilter === tab.id
-                    ? "bg-[#176B63] text-white"
-                    : "text-[#627080] hover:bg-[#F6F8F9] hover:text-[#202A35]"
+                    ? "bg-ef-primary text-ef-primaryText"
+                    : "text-ef-textMuted hover:bg-ef-surfaceSecondary hover:text-ef-text"
                 )}
               >
                 {tab.label}
@@ -218,18 +273,18 @@ export default function UniversityPostEventHubPage() {
 
         {/* Events Table / Cards */}
         {loading ? (
-          <div className="bg-white rounded-2xl border border-[#E2E7EB] p-12 text-center">
-            <RefreshCw className="w-6 h-6 animate-spin text-[#176B63] mx-auto mb-2" />
-            <span className="text-xs text-[#627080]">Loading institutional post-event list...</span>
+          <div className="bg-ef-surface rounded-2xl border border-ef-border p-12 text-center">
+            <RefreshCw className="w-6 h-6 animate-spin text-ef-teal mx-auto mb-2" />
+            <span className="text-xs text-ef-textMuted">Loading institutional post-event list...</span>
           </div>
-        ) : filteredItems.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-[#E2E7EB] p-12 text-center space-y-2">
-            <p className="text-sm font-semibold text-[#202A35]">No events match current filter.</p>
-            <p className="text-xs text-[#627080]">Try adjusting your search query or filter selection.</p>
+        ) : paginatedItems.length === 0 ? (
+          <div className="bg-ef-surface rounded-2xl border border-ef-border p-12 text-center space-y-2">
+            <p className="text-sm font-semibold text-ef-text">No events match current filter.</p>
+            <p className="text-xs text-ef-textMuted">Try adjusting your search query or filter selection.</p>
           </div>
         ) : (
           <div className="space-y-3">
-            {filteredItems.map((item) => {
+            {paginatedItems.map((item) => {
               const turnoutPct =
                 item.totalRegistrations > 0
                   ? Math.round((item.attendedCount / item.totalRegistrations) * 100)
@@ -270,23 +325,23 @@ export default function UniversityPostEventHubPage() {
                             : "bg-[#F0F3F5] text-[#627080] border-[#E2E7EB]"
                         )}
                       >
-                        Report: {reportStatus}
+                        Report: {reportStatus.replace(/_/g, " ")}
                       </span>
                     </div>
 
-                    <h3 className="font-bold text-base text-[#202A35]">{item.title}</h3>
+                    <h3 className="font-semibold text-base text-ef-text">{item.title}</h3>
 
-                    <div className="flex items-center gap-4 text-xs text-[#627080] flex-wrap">
+                    <div className="flex items-center gap-4 text-xs text-ef-textMuted flex-wrap tabular-nums">
                       <span className="flex items-center gap-1">
                         <Calendar className="w-3.5 h-3.5" />
                         {new Date(item.startDate).toLocaleDateString()}
                       </span>
                       <span>
-                        Attendance: <strong className="text-[#202A35]">{item.attendedCount}</strong> / {item.totalRegistrations} ({turnoutPct}%)
+                        Attendance: <strong className="text-ef-text">{item.attendedCount}</strong> / {item.totalRegistrations} ({turnoutPct}%)
                       </span>
                       {item.settlement?.netBalancePaise && (
                         <span>
-                          Net: <strong className="text-[#202A35]">{formatPaiseCurrency(item.settlement.netBalancePaise)}</strong>
+                          Net: <strong className="text-ef-text">{formatPaiseCurrency(item.settlement.netBalancePaise)}</strong>
                         </span>
                       )}
                     </div>
@@ -296,7 +351,7 @@ export default function UniversityPostEventHubPage() {
                   <div className="flex items-center gap-2 flex-wrap md:shrink-0">
                     <Link
                       href={`/events/${item.id}/post-event`}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-[#176B63] text-white hover:bg-[#12574F] transition-colors shadow-xs"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl bg-ef-primary text-ef-primaryText hover:bg-ef-primaryHover transition-colors shadow-xs"
                     >
                       <Flag className="w-3.5 h-3.5" />
                       <span>Post-Event Hub</span>
@@ -304,24 +359,54 @@ export default function UniversityPostEventHubPage() {
 
                     <Link
                       href={`/events/${item.id}/analytics`}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border border-[#E2E7EB] text-[#202A35] hover:bg-[#F6F8F9] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border border-ef-border text-ef-text hover:bg-ef-surfaceSecondary transition-colors"
                     >
-                      <BarChart3 className="w-3.5 h-3.5 text-[#238A91]" />
+                      <BarChart3 className="w-3.5 h-3.5 text-ef-aqua" />
                       <span>Analytics</span>
                     </Link>
 
-                    <Link
-                      href={`/events/${item.id}/finance/reconciliation`}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border border-[#E2E7EB] text-[#202A35] hover:bg-[#F6F8F9] transition-colors"
-                    >
-                      <Scale className="w-3.5 h-3.5 text-[#9A680C]" />
-                      <span>Settle</span>
-                    </Link>
+                    {canSettleAccess && (
+                      <Link
+                        href={`/events/${item.id}/finance/reconciliation`}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border border-ef-border text-ef-text hover:bg-ef-surfaceSecondary transition-colors"
+                      >
+                        <Scale className="w-3.5 h-3.5 text-ef-golden" />
+                        <span>Settle</span>
+                      </Link>
+                    )}
                   </div>
                 </div>
               );
             })}
+
+            {totalPages > 1 && (
+              <div className="flex items-center justify-between pt-2 text-xs text-ef-textMuted tabular-nums">
+                <span>
+                  Showing {(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, totalFiltered)} of {totalFiltered} events
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={currentPage <= 1}
+                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    className="px-3 py-1.5 rounded-lg border border-ef-border bg-ef-surface text-ef-text font-medium hover:bg-ef-surfaceSecondary disabled:opacity-40 transition-colors"
+                  >
+                    Previous
+                  </button>
+                  <button
+                    type="button"
+                    disabled={currentPage >= totalPages}
+                    onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                    className="px-3 py-1.5 rounded-lg border border-ef-border bg-ef-surface text-ef-text font-medium hover:bg-ef-surfaceSecondary disabled:opacity-40 transition-colors"
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
+        )}
+          </>
         )}
       </div>
     </AppShell>

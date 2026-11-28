@@ -19,6 +19,20 @@ vi.mock("@/components/layout/AppShell", () => ({
   AppShell: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
+vi.mock("@/hooks/useAuth", () => ({
+  useAuth: () => ({
+    user: { id: "u2", email: "bob@example.edu", fullName: "Volunteer Bob" },
+    principal: {
+      userId: "u2",
+      membershipId: "m2",
+      universityId: "u1",
+      roles: ["VOLUNTEER"],
+      permissions: ["event.read", "task.update", "attendance.mark"],
+    },
+    status: "authenticated",
+  }),
+}));
+
 vi.mock("@/components/events/EventWorkspaceHeader", () => ({
   EventWorkspaceHeader: ({ event, activeTab }: any) => (
     <div data-testid="workspace-header">
